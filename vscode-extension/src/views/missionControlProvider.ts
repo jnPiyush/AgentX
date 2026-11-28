@@ -17,7 +17,7 @@ export const MISSION_CONTROL_COMMANDS: ReadonlySet<string> = new Set([
 
 type Message = {
  readonly type?: unknown; readonly page?: unknown; readonly id?: unknown; readonly path?: unknown; readonly number?: unknown;
- readonly name?: unknown; readonly action?: unknown; readonly from?: unknown;
+ readonly name?: unknown; readonly action?: unknown; readonly from?: unknown; readonly line?: unknown;
 };
 
 function isPage(value: unknown): value is Page {
@@ -104,6 +104,7 @@ export class MissionControlProvider implements vscode.WebviewViewProvider {
    const skillsPage = !!this.panel && this.visited.has('library');
    const model = await readMissionControlModel(this.agentx, {
     library: skillsPage,
+    workflow: !!this.panel && this.visited.has('workflow'),
     telemetry: this.panel && (this.visited.has('telemetry') || skillsPage)
      ? { folder: transcriptFolder(this.agentx.extensionContext.storageUri?.fsPath), sessionId: this.sessionId } : undefined,
     graph: !!this.panel && this.visited.has('visuals'),
@@ -162,7 +163,9 @@ export class MissionControlProvider implements vscode.WebviewViewProvider {
     return;
    case 'openFile': {
     const file = typeof message.path === 'string' ? this.openable.get(message.path) : undefined;
-    if (file) {await vscode.window.showTextDocument(vscode.Uri.file(file), { preview: true });}
+    if (!file) {return;}
+    const line = typeof message.line === 'number' && Number.isInteger(message.line) && message.line >= 1 ? message.line - 1 : undefined;
+    await vscode.window.showTextDocument(vscode.Uri.file(file), { preview: true, selection: line === undefined ? undefined : new vscode.Range(line, 0, line, 0) });
     return;
    }
    case 'openIssue':

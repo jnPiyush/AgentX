@@ -24,7 +24,7 @@ orders the work into sprints. Sprint 1 delivers the simplification foundation:
 - F2 (US-02): a Mission Control webview modelled on the Frontier-HVE Mission Control
   (meta_harness main-frontier-hve) replaces the tree side panel (Work, Status,
   Templates, Skills): a sidebar view (needs you, journey, one next step, loop meter,
-  work) and a dashboard panel (Overview, Plan, Quality loop, Work, Telemetry, Visuals,
+  work) and a dashboard panel (Overview with the quality loop, Workflow, Telemetry, Visuals,
   Skills & packs, Setup).
 - F3 (US-03): a "Repository Map" section in `CONTRIBUTING.md`.
 - F4: Telemetry page - per-request activity of a Copilot chat from its local
@@ -34,6 +34,10 @@ orders the work into sprints. Sprint 1 delivers the simplification foundation:
   layout, node details, hub finder, install guidance when graphify is missing).
 - F6: Skills & packs page - skills used per request and per chat, installed plugins
   with Enable, Disable and Uninstall, hash-confirmed Install from a folder or example.
+- F7: Workflow page - the Plan and Work pages merged: the request with progress over
+  stages and tasks, each stage opening into the plan's checklist items for it (next task
+  marked, each opens the plan at its line), then the backlog of open issues. The separate
+  Quality loop page is dropped: the Overview's loop meter gains the iteration history.
 
 P2-P8 of the PRD (US-04..US-43) remain for later sprints.
 
@@ -45,6 +49,7 @@ P2-P8 of the PRD (US-04..US-43) remain for later sprints.
 - [x] F2 Mission Control webview, host model, wiring, tests updated, host-model check.
 - [x] F3 repository map and its check.
 - [x] F4-F6 Telemetry, Visuals and Skills & packs pages, host modules, tests written, host-model and render checks.
+- [x] F7 Workflow page (commit 2ac92e16 holds F1-F6; F7 follows in its own loop and commit).
 - [ ] Regression suites: not run (need explicit user consent).
 
 ## Surprises & Discoveries
@@ -81,6 +86,7 @@ P2-P8 of the PRD (US-04..US-43) remain for later sprints.
 | Install graphify and Install plugin never run silently | Graphify install is typed into a terminal without Enter; plugins install only after a modal shows id, version, SHA-256 and tools, passed back as `-ConfirmHash` |
 | Plugin names, examples, chat ids and openable files are checked against the last model | The webview cannot name arbitrary plugins, paths or sessions |
 | Library page becomes Skills & packs (page id stays `library`) | One place for skills used, packs and the skill library |
+| Plan and Work merge into Workflow; stage tasks come from the bound plan's checklists | Task records hold only stage name, status and acceptance, and issues carry no stage link; plan checklists under a stage heading or stage list item are the tasks until feature records exist |
 | Repository map lives in `CONTRIBUTING.md` | The newcomer entry point; no new file to keep in sync |
 
 ## Context and Orientation
@@ -92,7 +98,7 @@ P2-P8 of the PRD (US-04..US-43) remain for later sprints.
   `loop-engineering.ps1`, the repository-context evaluation queries, and the
   tests that read, parse or copy the CLI.
 - Extension: `src/views/missionControl{Data,Model,Sources,Html,Provider}.ts`,
-  `src/views/missionControl{Telemetry,Graph,Packs,Actions}.ts` (F4-F6),
+  `src/views/missionControl{Telemetry,Graph,Packs,Actions}.ts` (F4-F6), `src/views/missionControlWorkflow.ts` (F7),
   `src/views/registry.ts`, `package.json` views and menus, and the webview in
   `media/mission-control/` (`ui`, `views`, `telemetry`, `visuals`, `packs`, `pages`, `app`).
 
@@ -114,6 +120,7 @@ Each feature has a non-test check; suites run only with consent.
 4. Build the Mission Control webview and host model, update its tests, render every state.
 5. Write the repository map and check links, folders, modules and commands.
 6. Add the Telemetry, Visuals and Skills & packs host modules and pages, then render them with real data.
+7. Merge Plan and Work into the Workflow page with plan tasks per stage.
 
 ## Concrete Steps
 
@@ -128,6 +135,7 @@ Each feature has a non-test check; suites run only with consent.
 | F3 map | `verify-f3.ps1` (ask folder `build/f3/`) | pass |
 | F4-F6 host models | same `real-models.js`: this chat's transcript, a sample node-link graph, canned plugin list plus the workspace example | pass (47 requests, 120 of 145 nodes, 1 plugin, 1 example) |
 | F4-F6 webview | clickthrough pages Telemetry, Visuals, Skills & packs in dark and light; request and node selection, node search | no script errors, no horizontal overflow at 699 px |
+| F7 host model and webview | `real-models.js`: stages design 2/2, build 2/4, test 0/2, 1 other plan item, 2 open issues; clickthrough of Workflow in dark, light and no-task, disclosure state kept across a redraw, Enter toggles a stage | pass, no script errors |
 
 ## Outcomes & Retrospective
 

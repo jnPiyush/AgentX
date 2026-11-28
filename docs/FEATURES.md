@@ -151,11 +151,13 @@ that every feature is present in an already installed Marketplace package.
 ## 11. Editor, CLI and MCP integration
 
 - VS Code extension and `@frontier` chat participant.
-- Mission Control webview: one sidebar view and an eight-page dashboard (Overview, Plan,
-  Quality loop, Work, Telemetry, Visuals, Skills & packs, Setup). Telemetry shows each
-  chat request from the local Copilot transcript (estimated tokens); Visuals draws the
-  graphify code graph; Skills & packs lists the skills used, installs plugins after a
-  hash-confirmed review, and enables, disables or uninstalls them.
+- Mission Control webview: one sidebar view and a six-page dashboard (Overview with the
+  quality loop, Workflow, Telemetry, Visuals, Skills & packs, Setup). Workflow shows the
+  request's stages with progress, each opening into its plan checklist tasks, plus the
+  open backlog. Telemetry shows each chat request from the local Copilot transcript
+  (estimated tokens); Visuals draws the graphify code graph; Skills & packs lists the
+  skills used, installs plugins after a hash-confirmed review, and enables, disables or
+  uninstalls them.
 - Optional VS Code Agents Window integration.
 - GitHub Copilot CLI and Claude Code commands.
 - Cursor commands, rules, workspace-bound MCP and policy/context hooks.

@@ -2,12 +2,13 @@ import { CliRead, LoopSnapshot, NextAction, TaskSnapshot, computeNextAction, has
 import { GraphModel } from './missionControlGraph';
 import { PacksModel } from './missionControlPacks';
 import { TelemetryModel } from './missionControlTelemetry';
+import { Workflow } from './missionControlWorkflow';
 
 /** The JSON model the Mission Control webview renders (schema 1); built on the host, never in the webview. */
 export type Availability = 'ready' | 'untrusted' | 'no-runtime' | 'no-workspace';
 export type Tone = 'error' | 'warn' | 'info';
-export type Page = 'overview' | 'plan' | 'loop' | 'work' | 'telemetry' | 'visuals' | 'library' | 'setup';
-export const PAGES: readonly Page[] = ['overview', 'plan', 'loop', 'work', 'telemetry', 'visuals', 'library', 'setup'];
+export type Page = 'overview' | 'workflow' | 'telemetry' | 'visuals' | 'library' | 'setup';
+export const PAGES: readonly Page[] = ['overview', 'workflow', 'telemetry', 'visuals', 'library', 'setup'];
 
 export interface Need { readonly tone: Tone; readonly title: string; readonly detail: string; readonly page?: Page }
 export interface JourneyStep { readonly id: string; readonly label: string; readonly state: 'done' | 'current' | 'blocked' | 'todo'; readonly hint: string }
@@ -17,7 +18,16 @@ export interface LibraryItem { readonly name: string; readonly group: string; re
 export interface Library { readonly skills: readonly LibraryItem[]; readonly templates: readonly LibraryItem[] }
 export interface Pending { readonly agentName?: string; readonly kind?: string }
 
-export interface MissionControlInput {
+/** Data read only for the dashboard pages that use it (see ReadOptions). */
+export interface PageData {
+ readonly workflow?: Workflow;
+ readonly library?: Library;
+ readonly telemetry?: TelemetryModel;
+ readonly graph?: GraphModel;
+ readonly packs?: PacksModel;
+}
+
+export interface MissionControlInput extends PageData {
  readonly availability: Availability;
  readonly workspace?: { readonly name: string; readonly root: string };
  readonly task?: CliRead<TaskSnapshot | undefined>;
@@ -25,14 +35,10 @@ export interface MissionControlInput {
  readonly pending?: Pending;
  readonly issues: readonly WorkIssue[];
  readonly setup: readonly SetupFact[];
- readonly library?: Library;
- readonly telemetry?: TelemetryModel;
- readonly graph?: GraphModel;
- readonly packs?: PacksModel;
  readonly now: Date;
 }
 
-export interface MissionControlModel {
+export interface MissionControlModel extends PageData {
  readonly schema: 1;
  readonly generatedAt: string;
  readonly availability: Availability;
@@ -45,10 +51,6 @@ export interface MissionControlModel {
  readonly needs: readonly Need[];
  readonly work: { readonly pending?: Pending; readonly issues: readonly WorkIssue[] };
  readonly setup: readonly SetupFact[];
- readonly library?: Library;
- readonly telemetry?: TelemetryModel;
- readonly graph?: GraphModel;
- readonly packs?: PacksModel;
 }
 
 type Step = [id: string, label: string, state: JourneyStep['state'], hint: string];
@@ -105,24 +107,24 @@ export function buildNeeds(input: MissionControlInput): Need[] {
  const needs: Need[] = [];
  const { task, loop, pending } = input;
  if (task && !task.ok) {needs.push({ tone: 'error', title: 'Mission Control cannot read the tasks', detail: task.short, page: 'setup' });}
- if (loop && !loop.ok) {needs.push({ tone: 'error', title: 'Mission Control cannot read the quality loop', detail: loop.short, page: 'loop' });}
+ if (loop && !loop.ok) {needs.push({ tone: 'error', title: 'Mission Control cannot read the quality loop', detail: loop.short, page: 'overview' });}
  const value = task?.ok ? task.value : undefined;
  if (value?.planStatus === 'changed') {
-  needs.push({ tone: 'warn', title: 'The plan changed since it was approved', page: 'plan',
+  needs.push({ tone: 'warn', title: 'The plan changed since it was approved', page: 'workflow',
    detail: `${value.planPath ?? 'The plan'} differs from revision ${value.planRevision ?? '?'}. Re-approve it, then reconcile.` });
  } else if (value?.planStatus === 'unavailable') {
-  needs.push({ tone: 'warn', title: 'The plan file cannot be read', detail: value.planPath ?? '', page: 'plan' });
+  needs.push({ tone: 'warn', title: 'The plan file cannot be read', detail: value.planPath ?? '', page: 'workflow' });
  }
  if (pending) {
   needs.push({ tone: 'warn', title: `${pending.kind === 'plan' ? 'Plan approval' : 'Clarification'} pending${pending.agentName ? ` (${pending.agentName})` : ''}`,
-   detail: 'Answer it in chat so the agent can continue.', page: 'work' });
+   detail: 'Answer it in chat so the agent can continue.', page: 'workflow' });
  }
  const state = loop?.ok ? loop.value : undefined;
  if (state?.active && state.lastReview && state.reviewIsLatest && state.lastReview.verdict !== 'approved') {
-  needs.push({ tone: 'warn', title: 'The last review requested changes', page: 'loop',
+  needs.push({ tone: 'warn', title: 'The last review requested changes', page: 'overview',
    detail: `${state.lastReview.high} high and ${state.lastReview.medium} medium findings to fix before the next review.` });
  } else if (state?.active && state.iteration >= state.minIterations && !hasApprovedReview(state)) {
-  needs.push({ tone: 'info', title: 'An independent review is due', detail: 'The loop met its minimum; record the reviewer verdict.', page: 'loop' });
+  needs.push({ tone: 'info', title: 'An independent review is due', detail: 'The loop met its minimum; record the reviewer verdict.', page: 'overview' });
  }
  return needs;
 }
@@ -148,6 +150,7 @@ export function buildMissionControlModel(input: MissionControlInput): MissionCon
   needs,
   work: { pending: input.pending, issues: input.issues },
   setup: input.setup,
+  workflow: ready ? input.workflow : undefined,
   library: input.library,
   telemetry: input.telemetry,
   graph: input.graph,

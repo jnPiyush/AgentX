@@ -174,6 +174,36 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 1px s
 .event-detail { color: var(--muted); overflow-wrap: anywhere; }
 .event time { color: var(--muted); font-size: .85em; white-space: nowrap; }
 .empty { display: flex; flex-direction: column; gap: 10px; }
+.history > summary { cursor: pointer; list-style: none; }
+.history > summary:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
+
+/* Workflow */
+.pill.info { border-color: var(--info); color: var(--info); }
+.progress-row { display: grid; grid-template-columns: minmax(150px, max-content) 1fr; gap: 10px; align-items: center; }
+.stage { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.stage.state-active { border-left: 3px solid var(--info); }
+.stage > summary { display: flex; align-items: center; gap: 8px; padding: 6px 10px; cursor: pointer; list-style: none; }
+.stage > summary::-webkit-details-marker, .history > summary::-webkit-details-marker { display: none; }
+.stage > summary::before, .history > summary::before { content: ''; border-left: 5px solid var(--muted); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.stage[open] > summary::before, .history[open] > summary::before { transform: rotate(90deg); }
+.stage > summary:focus-visible { outline: 1px solid var(--focus); outline-offset: -1px; }
+.stage > summary .meter { width: 90px; flex: none; }
+.stage-mark { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border); flex: none; }
+.stage-mark .icon { width: 11px; height: 11px; stroke-width: 2.4; }
+.stage.state-done .stage-mark { border-color: var(--good); color: var(--good); }
+.stage.state-active .stage-mark { border-color: var(--info); color: var(--info); }
+.stage.state-active .stage-mark .icon { fill: currentColor; }
+.stage-name { font-weight: 600; }
+.stage.state-skipped .stage-name { color: var(--muted); text-decoration: line-through; }
+.stage > p.muted { padding: 0 10px 8px 38px; }
+.tasks { list-style: none; margin: 0; padding: 0 10px 8px 38px; display: flex; flex-direction: column; }
+.task { display: flex; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--border); }
+.task:last-child { border-bottom: none; }
+.task .grow { flex: 1; min-width: 0; }
+.task > svg.icon { color: var(--muted); }
+.task.done > svg.icon { color: var(--good); }
+.task.done .grow { color: var(--muted); }
+.task.next .grow { font-weight: 600; }
 
 /* Telemetry */
 select.search { flex: 1 1 420px; min-width: 0; max-width: 640px; text-overflow: ellipsis; }

@@ -108,7 +108,7 @@ describe('Mission Control model', () => {
     const base = { availability: 'ready' as const, issues: [], setup: [], now: new Date() };
     const needs = buildNeeds({ ...base, task: task('changed'), loop: describeCliError('loop status', 'down'), pending: { agentName: 'Engineer' } });
     assert.deepEqual(needs.map((need) => need.tone), ['error', 'warn', 'warn']);
-    assert.equal(needs[1].page, 'plan');
+    assert.equal(needs[1].page, 'workflow');
     const due = buildNeeds({ ...base, task: task('current'), loop: loop(loopStatus(3, 3)) });
     assert.deepEqual(due.map((need) => need.title), ['An independent review is due']);
   });

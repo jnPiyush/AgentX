@@ -19,6 +19,10 @@
     } else if (action === 'local') {
       Object.assign(ui, data.state);
       focus = data.focus;
+    } else if (action === 'remember') {
+      ui[data.key] = data.value;
+      vscode.setState(ui);
+      return;
     } else {
       vscode.postMessage(Object.assign({ type: action }, data || {}));
       return;

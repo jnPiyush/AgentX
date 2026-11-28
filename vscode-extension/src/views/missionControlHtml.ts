@@ -4,7 +4,7 @@ import { Page } from './missionControlModel';
 
 export type MissionControlMode = 'sidebar' | 'dashboard';
 
-const SCRIPTS = ['ui.js', 'views.js', 'telemetry.js', 'visuals.js', 'packs.js', 'pages.js', 'app.js'];
+const SCRIPTS = ['ui.js', 'views.js', 'workflow.js', 'telemetry.js', 'visuals.js', 'packs.js', 'pages.js', 'app.js'];
 
 export function createNonce(): string {
  return crypto.randomBytes(16).toString('base64');

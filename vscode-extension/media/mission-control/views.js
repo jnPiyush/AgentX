@@ -2,8 +2,15 @@
 // Mission Control parts shared by the sidebar and the dashboard, built from the host's model.
 (function (root) {
   const { h, icon, button, plural, pill, section } = root.mcUi;
-  const PAGES = [['overview', 'Overview', 'home'], ['plan', 'Plan', 'map'], ['loop', 'Quality loop', 'loop'], ['work', 'Work', 'list'],
+  const PAGES = [['overview', 'Overview', 'home'], ['workflow', 'Workflow', 'map'],
     ['telemetry', 'Telemetry', 'pulse'], ['visuals', 'Visuals', 'graph'], ['library', 'Skills & packs', 'box'], ['setup', 'Setup', 'gear']];
+  /** Plan approval state: label, tone, explanation. */
+  const PLAN_TEXT = {
+    current: ['current', 'good', 'The plan matches the approved revision.'],
+    changed: ['changed since approval', 'warn', 'Re-approve the plan, then reconcile so stage acceptance matches it.'],
+    unavailable: ['unavailable', 'warn', 'The plan file cannot be read.'],
+    unbound: ['not bound', '', 'This task has no plan yet.'],
+  };
   const STEP_ICON = { done: 'check', current: 'dot', blocked: 'alert', todo: 'circle' };
   const STEP_WORD = { done: 'done', current: 'you are here', blocked: 'needs you', todo: 'not started' };
 
@@ -32,7 +39,7 @@
     return section('Needs you', h('ul', { class: 'needs' }, model.needs.map(need => h('li', { class: `need tone-${need.tone}` },
       icon(need.tone === 'info' ? 'info' : 'alert'),
       h('div', { class: 'need-text' }, h('strong', null, need.title), need.detail ? h('span', { class: compact ? 'clamp' : '' }, need.detail) : null),
-      need.page ? button(`Open ${need.page}`, () => act('openPage', { page: need.page }), { kind: 'icon', icon: 'chevron' }) : null))),
+      need.page && (compact || need.page !== 'overview') ? button(`Open ${need.page}`, () => act('openPage', { page: need.page }), { kind: 'icon', icon: 'chevron' }) : null))),
     { count: model.needs.length, className: 'needs-block' });
   }
 
@@ -84,7 +91,7 @@
       h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(minimum), 'aria-valuenow': String(Math.min(state.iteration, minimum)), 'aria-label': 'Iterations against the minimum' }, fill),
       h('div', { class: 'review-line' }, icon('eye'), 'Last review: ', pill(reviewText, !review ? '' : review.verdict === 'approved' && !review.high && !review.medium ? 'good' : 'warn'),
         review && !state.reviewIsLatest ? h('span', { class: 'muted' }, ' (on an earlier iteration)') : null),
-      compact ? button('Loop history', () => act('openPage', { page: 'loop' }), { kind: 'link', icon: 'chevron' }) : null,
+      compact ? button('Loop history', () => act('openPage', { page: 'overview' }), { kind: 'link', icon: 'chevron' }) : null,
     ]);
   }
 
@@ -93,7 +100,7 @@
     return section('Work', h('div', { class: 'work-line' },
       h('span', null, icon('chat'), pending ? `${pending.kind === 'plan' ? 'Plan approval' : 'Clarification'} pending${pending.agentName ? ` (${pending.agentName})` : ''}` : 'No pending clarification'),
       h('span', null, icon('list'), plural(model.work.issues.length, 'open issue')),
-      button('Open work', () => act('openPage', { page: 'work' }), { kind: 'icon', icon: 'chevron' })));
+      button('Open the workflow', () => act('openPage', { page: 'workflow' }), { kind: 'icon', icon: 'chevron' })));
   }
 
   function failure(label, read) {
@@ -133,5 +140,5 @@
       model.availability !== 'no-workspace' ? workSummary(model, act) : null, model.availability !== 'no-workspace' ? pageLinks(act) : null);
   }
 
-  root.mcViews = { PAGES, header, needsList, journey, nextStep, loopMeter, workSummary, failure, unavailable, nowCard, sidebar };
+  root.mcViews = { PAGES, PLAN_TEXT, header, needsList, journey, nextStep, loopMeter, workSummary, failure, unavailable, nowCard, sidebar };
 })(typeof window === 'undefined' ? globalThis : window);

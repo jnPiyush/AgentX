@@ -109,5 +109,17 @@
       children);
   }
 
-  root.mcUi = { h, append, icon, button, plural, ago, pill, section };
+  /** A <details> whose open state is kept in ui.open only while it differs from defaultOpen. */
+  function disclosure(key, defaultOpen, ui, act, attrs, ...children) {
+    const open = ui.open && key in ui.open ? ui.open[key] : defaultOpen;
+    const details = h('details', Object.assign({}, attrs, { open, dataset: { key } }), ...children);
+    details.addEventListener('toggle', () => {
+      const value = Object.assign({}, ui.open);
+      if (details.open === defaultOpen) delete value[key]; else value[key] = details.open;
+      act('remember', { key: 'open', value });
+    });
+    return details;
+  }
+
+  root.mcUi = { h, append, icon, button, plural, ago, pill, section, disclosure };
 })(typeof window === 'undefined' ? globalThis : window);

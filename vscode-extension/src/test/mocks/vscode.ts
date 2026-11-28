@@ -95,6 +95,17 @@ export class ThemeColor {
   constructor(public readonly id: string) {}
 }
 
+// --- Range ---------------------------------------------------------------
+
+export class Range {
+  readonly start: { line: number; character: number };
+  readonly end: { line: number; character: number };
+  constructor(startLine: number, startCharacter: number, endLine: number, endCharacter: number) {
+    this.start = { line: startLine, character: startCharacter };
+    this.end = { line: endLine, character: endCharacter };
+  }
+}
+
 // --- Workspace stubs -----------------------------------------------------
 
 const _configMap: Record<string, unknown> = {};

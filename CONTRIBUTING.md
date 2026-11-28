@@ -161,7 +161,7 @@ module also goes into that list, both pack manifests and the install manifest.
 | `vscode-extension/src/` | Responsibility |
 |-------------------------|----------------|
 | `frontierContext.ts` | Workspace state and the CLI bridge (`runCli`) every surface uses |
-| `views/` | Mission Control host: model (`missionControlData.ts`, `missionControlModel.ts`), reads (`missionControlSources.ts`, plus `missionControlTelemetry.ts`, `missionControlGraph.ts`, `missionControlPacks.ts` for the Telemetry, Visuals and Skills & packs pages), state-changing actions (`missionControlActions.ts`) and the webview provider; the webview itself is in `vscode-extension/media/mission-control/` (one script per page group) |
+| `views/` | Mission Control host: model (`missionControlData.ts`, `missionControlModel.ts`), reads (`missionControlSources.ts`, plus `missionControlWorkflow.ts`, `missionControlTelemetry.ts`, `missionControlGraph.ts`, `missionControlPacks.ts` for the Workflow, Telemetry, Visuals and Skills & packs pages), state-changing actions (`missionControlActions.ts`) and the webview provider; the webview itself is in `vscode-extension/media/mission-control/` (one script per page group) |
 | `commands/` | Command palette handlers |
 | `chat/` | `@frontier` chat participant |
 | `runtime/` | Loop-state mirror, MCP provider, policy hooks, verification loop |

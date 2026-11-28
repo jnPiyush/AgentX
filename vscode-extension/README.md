@@ -386,20 +386,18 @@ CI, commit and production gates retain their existing behavior.
 
 ## Mission Control
 
-The Frontier activity bar holds one view, **Mission Control**. Its dashboard (`Frontier: Open Mission Control`, or the expand button) has eight pages:
+The Frontier activity bar holds one view, **Mission Control**. Its dashboard (`Frontier: Open Mission Control`, or the expand button) has six pages:
 
 | Page | Contents |
 |:-----|:---------|
-| **Overview** | Needs you, the journey strip with "you are here", the next step, the quality loop and work at a glance. |
-| **Plan** | Task, plan file and status, stages with sign-off. |
-| **Quality loop** | Iterations against the minimum, last review, iteration history. |
-| **Work** | Pending clarification and open issues. |
+| **Overview** | Needs you, the journey strip with "you are here", the next step, the quality loop (iterations against the minimum, last review, and the iteration history folded underneath) and work at a glance. |
+| **Workflow** | The request (task, plan and approval state) with progress over stages and tasks; each stage opens into its tasks like a backlog (done, open, the next one), and each task opens the plan at its line; then the backlog of pending clarification and open issues. Tasks are the plan's checklist items (`- [ ]`, `- [x]`) under a heading or list item that names the stage. |
 | **Telemetry** | Per-request activity of a Copilot chat in this workspace, read from its local transcript: requests as bars, then one request's time, model turns, tool calls, failed calls, where the tokens went, and the skills and files it read. Token figures are estimates (about four characters per token). |
 | **Visuals** | The graphify code graph of the workspace: build it on request (code only, kept in Frontier's state folder: `.frontier/state/graph/`, or the private state root), see the best-connected nodes coloured by group, pick a node for its links and file. Install graphify prepares `uv tool install "graphifyy[mcp]==0.9.71"; uv tool update-shell` in a terminal for you to run. |
 | **Skills & packs** | Skills the selected request and the whole chat read; installed plugins (expertise packs) with Enable, Disable and Uninstall; Install plugin from a folder or a workspace example after reviewing its id, version, SHA-256 and tools; the 134 production skills and the output templates with a filter, Add skill and Add agent. |
 | **Setup** | Workspace, version, mode, LLM adapter, MCP connections, Azure skills. |
 
-Telemetry, Visuals and Skills & packs read their data from the first time their page is opened, and on each refresh while the dashboard stays open.
+Workflow, Telemetry, Visuals and Skills & packs read their data from the first time their page is opened, and on each refresh while the dashboard stays open.
 
 ---
 
