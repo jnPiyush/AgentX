@@ -1,6 +1,6 @@
 {
   "version": "9.8.1",
-  "createdAt": "2026-11-27T23:59:55Z",
+  "createdAt": "2026-11-28T19:43:47Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -150,6 +150,186 @@
       "category": "cli"
     },
     {
+      "path": ".frontier/runtime/cli/ado.ps1",
+      "sha256": "0caf066afff1e8c201219fc8cb9e320a9187993ab4e27fd40037daf110bb879f",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/agent-hooks.ps1",
+      "sha256": "fe9c5c7814680dcdf4f0c01fd40c07d0042b76b7e00691e97d3879554ddb21d4",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/agents.ps1",
+      "sha256": "8dc1ecc960f94b67502a9a6adffd9045735c55d60e2e92042986626b348de520",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/audit.ps1",
+      "sha256": "48339d531a3387ca12d708445259acf553fd37098d96fe9bc5817dd457d87131",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/backlog-1.ps1",
+      "sha256": "c8ef2cc179301300aac85109d0f312a52ee2b65f23b86cb0c86d229e7b97b42a",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/backlog-2.ps1",
+      "sha256": "fd0cb447990aac1cf5b747bb42dc1b68034b163bf7a2af7d5174af17ca730ceb",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/bundles-1.ps1",
+      "sha256": "de538b713a10fb9586378b50f035b8ffb111f5b442b14cafb32f27be84e4b7df",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/bundles-2.ps1",
+      "sha256": "82c3a0dcf55749d97f51efe237f09fdc6ab4277b91644935a7f1cd881a12c1a9",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/config.ps1",
+      "sha256": "7a05b9f50a18001c79627c912e8b26fd9e73ace77807455b514016a9f26a894a",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/core.ps1",
+      "sha256": "d333129a801902eba7906894626683ca32673d05aab322fd451bc324dbbd1922",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/diagnose.ps1",
+      "sha256": "2963fc30fd2245148b32d822b3bb82a9384059e40930c65f22461e8c274bb0a7",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/discover.ps1",
+      "sha256": "ab49abe0b56c1b8a53c0f99f4840046331b43a9605d51ddbab578b6f965178dc",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/engine-run.ps1",
+      "sha256": "1710bc42972c4dc7cd4ae4976804bc7e977b82f4160715a57d47e4fe45cffdbe",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/git-data.ps1",
+      "sha256": "a4424a3146fea6bafc53711e70e579a0bfe5946da56df4de430ee9ef2c99ee09",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/git-hooks.ps1",
+      "sha256": "f244d9d3cc524f198763622eae9ad86e36c8add21b6bba15386eed68b7aec463",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/graduate.ps1",
+      "sha256": "7d48c46e76f097aff959100ef1888a6fa5777c4ba7fbe6cf7ee21e1d6f7b3329",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/info.ps1",
+      "sha256": "0e6cd010cbc56e02a45cb7932bb3b31671235d57be17a167b64253a1db6acce8",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/issue-sync.ps1",
+      "sha256": "0643092fe1fe7398ce7383569c5eadd0f68cb0bf735f833caf192dfd627bf8a8",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/issues-1.ps1",
+      "sha256": "021b06fd8b69b47e0643a94f711ca3d08a98a38144995e6ba5e780610b975aec",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/issues-2.ps1",
+      "sha256": "6283436d380260fd083aceb1fe814abc3935821b576683b398a3d4d9c5f79a03",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/lessons-1.ps1",
+      "sha256": "dd18d5301dfc80d7101f142fff5bf5769f9e6d4ff3cd7fb0c88899af4260a4a0",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/lessons-2.ps1",
+      "sha256": "b89e703eac4966de804d7372fea7df3579957eeae9eb96729264b141bfe29337",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/loop-1.ps1",
+      "sha256": "fc857ba442431c0d8ac1a3c58d2911f414a20e691b49b79a8116a571fc013be5",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/loop-2.ps1",
+      "sha256": "ea21955226757f16ecf9fa86d1df859a4455be5c518dee57692285a94a1a7a55",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/loop-3.ps1",
+      "sha256": "5ccdfb85f91049e42f6cc926cb6b6207591b079ff9f06da2e52f8eee803faa67",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/loop-4.ps1",
+      "sha256": "67791d45d9ae8ed700b34980149bc3851b1052ab1974d2e730866a0c50735d2d",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/loop-5.ps1",
+      "sha256": "8d366b3a09b22328018643619e157f26ccbf2a893c5cfa0eb3f45f0863d4a06b",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/loop-6.ps1",
+      "sha256": "05f00188a0da05cd403c70f1ef588dd9747652891e0e924c94839079fcd21f75",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/parallel.ps1",
+      "sha256": "9cf38ffa68c21b6c4c1095189ebd58988438724ec89c7debf01a223fc5edb93c",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/policy-hook-1.ps1",
+      "sha256": "ee0cc6715d657ea2eedba03e40a94152a535e87ebbd93a1981fddec61ee60642",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/policy-hook-2.ps1",
+      "sha256": "f1fff4fc5d174d8b6d66f82587b718d4a19f59965852819680cbb6a98ae361dd",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/providers.ps1",
+      "sha256": "e6624228c036ecc717b2e4f836d8f8d6c26e0680b2c48b4ddd6df938b6cb0b1c",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/sprint.ps1",
+      "sha256": "df6c870d9878183458fa338958f873d26e73e78e880094b1ebc23179b3ce0d27",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/validate.ps1",
+      "sha256": "991f0f2b40d157c9dd5128b5f0296952a54fe01d1cb57c04bd42898d31ed2427",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/work.ps1",
+      "sha256": "520f22c047124fdd5b4cdaab301a30a8524aa6b7405aeea4791e51c819b31703",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/cli/wrappers.ps1",
+      "sha256": "b2ddcafcf4d046c9cbd98b41cf4bc69d86fdf460ad8c81b0caa129d14d55eba2",
+      "category": "cli"
+    },
+    {
       "path": ".frontier/runtime/cursor-hook.js",
       "sha256": "ec56ac8eddb83894e0c4db8b07a3cb800b8c377b26ee75ecf8129e1beb22f7e9",
       "category": "cli"
@@ -166,7 +346,7 @@
     },
     {
       "path": ".frontier/runtime/frontier-cli.ps1",
-      "sha256": "0e873861a5cc68cafb4fd7dbf5713c132dbbf8c5a02716145ec6b62a744000c9",
+      "sha256": "937966252f039696efb1130c87813d2b23585da0e6b9cef8dc203077108c7566",
       "category": "cli"
     },
     {
@@ -206,7 +386,7 @@
     },
     {
       "path": ".frontier/runtime/loop-engineering.ps1",
-      "sha256": "466244c6bd3114027248b23d0d6f97b88c0ff0c8232a48a2c901b68172f73035",
+      "sha256": "3f23b711db33d6a8d08e50251e1d4cb8539b0edbcb031ca8744fc430dc5375f9",
       "category": "cli"
     },
     {
@@ -276,7 +456,7 @@
     },
     {
       "path": ".frontier/runtime/workspace-sandbox.ps1",
-      "sha256": "eaeedca8fcca29d93de0457c027a211eb7bd405a64febb871eb1494a252280d7",
+      "sha256": "1ce2c92bd7ed96cd54d2c086454d5fa0f251c2b0f0ea11ff5aa74bcec538a9e8",
       "category": "cli"
     },
     {
@@ -1561,27 +1741,27 @@
     },
     {
       "path": "packs/frontier-copilot-cli/install.ps1",
-      "sha256": "24bf0765aca59d279bec3c5a202f6117aa7e12789b8e0a8dc286ddf13c3444d9",
+      "sha256": "e54b3ad4a16f1b42044c6b67a402fafcbc6572202144435e75bcffe553af023b",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.sh",
-      "sha256": "18899404686af939bd337d2b57812b08df1dbf7db7777b60e652809baf91042a",
+      "sha256": "9ae911ca63fa5ec4a1f90f64ab4f401f7be224497b6745312a54dd4560fd59db",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/manifest.json",
-      "sha256": "135ed035351e2d40a907807209f2b035d94d375ba1b47b2210d28e63c129f389",
+      "sha256": "2d7d3c306950c2c632ce66d799fb46436477f0f12d5c9bfde89e04ecf48bfa3f",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/README.md",
-      "sha256": "678749111677522f20db643300681cb2ee0ac06e5e54955821d34ee5a45afdef",
+      "sha256": "57c4554037c1d41aba9f3a090fa362dd247213e8278de168cf62492a02a5c3fa",
       "category": "pack"
     },
     {
       "path": "packs/frontier-core/manifest.json",
-      "sha256": "62e31e3b9be3df622165307375538f1f47f179331d8351c554bafa0a5b4198c1",
+      "sha256": "d2c5e4d16437850f90058df9428a0cca2e8804d5929bc66ed53b2de7399774f0",
       "category": "pack"
     },
     {
@@ -1666,7 +1846,7 @@
     },
     {
       "path": "scripts/install-manifest.ps1",
-      "sha256": "9bc51e9d804a33aba7d72d36fe92de5478bc2db8607fff413671c2089e8b78b3",
+      "sha256": "89e2e2be97edcb8282c52444855209b43c2abd015f1162a465b578f5eadfe128",
       "category": "script"
     },
     {

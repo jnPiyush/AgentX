@@ -60,7 +60,7 @@ describe('agent-native review', () => {
       'tryHandleTaskBundleRequest',
       'tryHandleBoundedParallelRequest',
     ].join('\n'));
-    writeFile(tmpDir, 'vscode-extension/src/views/workTreeProvider.ts', [
+    writeFile(tmpDir, 'vscode-extension/src/views/missionControlProvider.ts', [
       'Brainstorm',
       'frontier.showBrainstormGuide',
       'Show workflow steps',
@@ -71,8 +71,8 @@ describe('agent-native review', () => {
       'frontier.showCompoundLoop',
       'Capture guidance',
       'frontier.showKnowledgeCaptureGuidance',
+      'frontier.showAgentNativeReview',
     ].join('\n'));
-    writeFile(tmpDir, 'vscode-extension/src/views/statusTreeProvider.ts', 'frontier.showAgentNativeReview\n');
     writeFile(tmpDir, 'vscode-extension/src/frontierContext.ts', [
       'workspaceRoot',
       'getPendingClarification',

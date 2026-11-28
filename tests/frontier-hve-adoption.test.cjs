@@ -24,7 +24,11 @@ function runPwshJson(scriptRel, args, cwd = root) {
 }
 
 test('Frontier-HVE parity scripts are registered in CLI, MCP, VSIX generator, and core pack manifest', () => {
-  const cli = fs.readFileSync(path.join(root, '.frontier', 'runtime', 'frontier-cli.ps1'), 'utf8');
+  // The CLI entry point routes commands; its functions live in .frontier/runtime/cli/*.ps1.
+  const runtimeDir = path.join(root, '.frontier', 'runtime');
+  const router = fs.readFileSync(path.join(runtimeDir, 'frontier-cli.ps1'), 'utf8');
+  const cliModules = fs.readdirSync(path.join(runtimeDir, 'cli')).filter((name) => name.endsWith('.ps1')).sort();
+  const cli = [router, ...cliModules.map((name) => fs.readFileSync(path.join(runtimeDir, 'cli', name), 'utf8'))].join('\n');
   const mcp = fs.readFileSync(path.join(root, '.frontier', 'runtime', 'mcp-server', 'index.js'), 'utf8');
   const copy = fs.readFileSync(path.join(root, 'vscode-extension', 'scripts', 'copy-assets.js'), 'utf8');
   const core = JSON.parse(fs.readFileSync(path.join(root, 'packs', 'frontier-core', 'manifest.json'), 'utf8'));
@@ -41,10 +45,10 @@ test('Frontier-HVE parity scripts are registered in CLI, MCP, VSIX generator, an
   assert.ok(core.artifacts.scripts.includes('scripts/task-records-store.ps1'), 'frontier-core manifest missing scripts/task-records-store.ps1');
 
   for (const cmd of ['provenance', 'templates', 'recommend-skills', 'context-load', 'check-context-load', 'task']) {
-    assert.ok(cli.includes(`'${cmd}'`), `frontier-cli.ps1 router missing ${cmd}`);
+    assert.ok(router.includes(`'${cmd}'`), `frontier-cli.ps1 router missing ${cmd}`);
   }
   // 'task' also appears elsewhere in the CLI, so check the router case itself.
-  assert.match(cli, /'task'\s*\{\s*Invoke-TaskCmd\s*\}/, 'frontier-cli.ps1 router does not route task to Invoke-TaskCmd');
+  assert.match(router, /'task'\s*\{\s*Invoke-TaskCmd\s*\}/, 'frontier-cli.ps1 router does not route task to Invoke-TaskCmd');
 
   for (const tool of ['frontier_provenance', 'frontier_templates', 'frontier_recommend_skills', 'frontier_task']) {
     assert.ok(mcp.includes(`name: '${tool}'`), `MCP server missing ${tool}`);

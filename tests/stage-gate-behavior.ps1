@@ -420,6 +420,7 @@ try {
     $install = Join-Path $runRoot 'install'
     New-Item -ItemType Directory -Path (Join-Path $install '.frontier/runtime'), (Join-Path $install 'scripts') -Force | Out-Null
     Get-ChildItem -LiteralPath (Split-Path $cliPath -Parent) -File | Copy-Item -Destination (Join-Path $install '.frontier/runtime')
+    Copy-Item -LiteralPath (Join-Path (Split-Path $cliPath -Parent) 'cli') -Destination (Join-Path $install '.frontier/runtime') -Recurse
     Copy-Item -LiteralPath $evaluatorPath -Destination (Join-Path $install 'scripts/score-stage-gate.ps1')
     $installedCli = Join-Path $install '.frontier/runtime/frontier-cli.ps1'
     Write-Text $cli '.frontier/config.json' '{ "provider": "local" }'

@@ -125,6 +125,7 @@ function Get-ManifestEntries {
     Add-Group -Pattern '.cursor/rules/*.mdc' -Category 'instruction'
     Add-Group -Pattern '.frontier/runtime/cursor-assets/commands/*.md' -Category 'prompt'
     Add-Group -Pattern '.frontier/runtime/cursor-assets/rules/*.mdc' -Category 'instruction'
+    Add-Group -Pattern '.frontier/runtime/cli/*.ps1' -Category 'cli'
 
     $singletons = @(
         @{ path = '.frontier/runtime/frontier.ps1';       category = 'cli' },

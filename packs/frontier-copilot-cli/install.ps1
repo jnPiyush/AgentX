@@ -362,6 +362,11 @@ function Install-CliRuntimeBundle {
   $copied += $result.Copied
   $skipped += $result.Skipped
  }
+ foreach ($moduleFile in @(Get-ChildItem -LiteralPath (Join-Path $SourceRoot '.frontier' 'runtime' 'cli') -Filter '*.ps1' -File -ErrorAction SilentlyContinue | Sort-Object Name)) {
+  $result = Copy-FileIfNeeded -SrcPath $moduleFile.FullName -DestPath (Join-Path $TargetRoot $RuntimeBundleRoot 'cli' $moduleFile.Name) -Overwrite:$Force
+  $copied += $result.Copied
+  $skipped += $result.Skipped
+ }
  $trustedFiles = @(
   @{ Source = 'scripts/scrub.ps1'; Destination = '.github/frontier/scripts/scrub.ps1' },
   @{ Source = 'scripts/score-code-quality.ps1'; Destination = '.github/frontier/scripts/score-code-quality.ps1' },

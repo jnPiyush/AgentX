@@ -26,7 +26,7 @@
       "split": "held-out",
       "query": "Invoke-RunCmd",
       "agent": "engineer",
-      "files": [".frontier/runtime/frontier-cli.ps1"],
+      "files": [".frontier/runtime/cli/engine-run.ps1"],
       "symbols": ["Invoke-RunCmd"]
     },
     {
@@ -34,7 +34,7 @@
       "split": "held-out",
       "query": "Get-RepositorySessionContext",
       "agent": "engineer",
-      "files": [".frontier/runtime/frontier-cli.ps1"],
+      "files": [".frontier/runtime/cli/policy-hook-1.ps1"],
       "symbols": ["Get-RepositorySessionContext"]
     },
     {

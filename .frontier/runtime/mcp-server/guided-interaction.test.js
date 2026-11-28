@@ -165,6 +165,7 @@ test('real direct CLI with workspace state reaches MCP elicitation and preserves
     for (const name of ['frontier-cli.ps1', 'agentic-runner.ps1', 'guided-interaction.ps1', 'workspace-sandbox.ps1', 'workspace-state.ps1']) {
       fs.copyFileSync(path.join(__dirname, '..', name), path.join(runtime, name));
     }
+    fs.cpSync(path.join(__dirname, '..', 'cli'), path.join(runtime, 'cli'), { recursive: true });
     fs.writeFileSync(path.join(root, '.frontier', 'config.json'), '{"mode":"local"}');
     const setup = path.join(root, 'setup.ps1');
     fs.writeFileSync(setup, [

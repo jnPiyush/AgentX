@@ -1,0 +1,136 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- Partial VS Code and FrontierContext mocks. */
+import { strict as assert } from 'assert';
+import fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
+import * as sinon from 'sinon';
+import * as vscode from 'vscode';
+import { registerFrontierStateDirectory } from '../../utils/frontierPaths';
+import { installPlugin, setPlugin } from '../../views/missionControlActions';
+import { GRAPHIFY_INSTALL, graphFolder, readGraph } from '../../views/missionControlGraph';
+import { MissionControlProvider } from '../../views/missionControlProvider';
+import { parseTranscript } from '../../views/missionControlTelemetry';
+
+const tempRoot = () => fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-mc-actions-'));
+const event = (type: string, data: object, timestamp: string) => JSON.stringify({ type, data, timestamp });
+const settle = async (until: () => boolean) => {
+  for (let wait = 0; wait < 200 && !until(); wait++) {await new Promise((resolve) => setTimeout(resolve, 5));}
+  await new Promise((resolve) => setTimeout(resolve, 5));
+};
+
+function fakeContext(root: string, outputs: (command: string, args: string[]) => string, environment: () => NodeJS.ProcessEnv = () => ({ FRONTIER_WORKSPACE_ROOT: root })) {
+  const calls: string[] = [];
+  const context = {
+    workspaceRoot: root, githubConnected: false, adoConnected: false,
+    extensionContext: { extensionPath: root, extensionUri: vscode.Uri.file(os.tmpdir()), storageUri: undefined },
+    workspaceState: { environment },
+    getPendingClarification: async () => undefined, hasCliRuntime: () => true, getCliCommand: () => "C:/it's/frontier.ps1",
+    runCli: async (command: string, args: string[]) => { calls.push([command, ...args].join(' ')); return outputs(command, args); },
+  } as any;
+  return { context, calls };
+}
+
+function fakeWebview() {
+  const box: { handler: (message: unknown) => void } = { handler: () => undefined };
+  const posted: any[] = [];
+  const webview = { cspSource: 'x', asWebviewUri: (uri: vscode.Uri) => uri, postMessage: async (message: unknown) => { posted.push(message); return true; }, options: {}, html: '',
+    onDidReceiveMessage: (listener: (message: unknown) => void) => { box.handler = listener; return { dispose: () => undefined }; } };
+  return { webview, posted, send: (message: unknown) => box.handler(message) };
+}
+
+const cliOutputs = (command: string, args: string[]) => (command === 'task' ? '{"ok":true,"tasks":[]}' : command === 'loop' ? '{"active":false}'
+  : command === 'plugin' && args[0] === 'list' ? JSON.stringify([{ id: 'contoso.oracle', name: 'oracle', version: '1.0.0', enabled: true }]) : '[]');
+
+describe('Mission Control actions', () => {
+  let sandbox: sinon.SinonSandbox;
+  beforeEach(() => { sandbox = sinon.createSandbox(); });
+  afterEach(() => { sandbox.restore(); });
+
+  it('installs a plugin only after the modal, passing the inspected hash', async () => {
+    const sha256 = 'b'.repeat(64);
+    const { context, calls } = fakeContext('/w', (_command, args) => (args[0] === 'inspect' ? JSON.stringify({ id: 'c.p', version: '1.0.0', sha256, tools: [] }) : '{"installed":true}'));
+    const warn = sandbox.stub(vscode.window, 'showWarningMessage').resolves(undefined as any);
+    assert.equal(await installPlugin(context, '/w', '/src/p'), false);
+    assert.deepEqual(calls, ['plugin inspect /src/p -Json']);
+    warn.resolves('Install' as any);
+    assert.equal(await installPlugin(context, '/w', '/src/p'), true);
+    assert.equal(calls[2], `plugin install /src/p -ConfirmHash ${sha256} -Json`);
+  });
+
+  it('acts only on installed plugins and known actions once the packs page has loaded them', async () => {
+    const { context, calls } = fakeContext(tempRoot(), cliOutputs);
+    const panel = fakeWebview();
+    sandbox.stub(vscode.window, 'createWebviewPanel').returns({ webview: panel.webview, reveal: () => undefined, onDidDispose: () => ({ dispose: () => undefined }) } as any);
+    sandbox.stub(vscode.window, 'showWarningMessage').callsFake(async (...args: unknown[]) => args[2] as any);
+    new MissionControlProvider(context).openDashboard('library');
+    panel.send({ type: 'ready', page: 'library' });
+    await settle(() => panel.posted.some((message) => message.type === 'model' && message.model.packs));
+    panel.send({ type: 'pluginAction', name: 'other', action: 'uninstall' });
+    panel.send({ type: 'pluginAction', name: 'oracle', action: 'delete' });
+    panel.send({ type: 'pluginAction', name: 'oracle', action: 'uninstall' });
+    await settle(() => calls.some((call) => call.startsWith('plugin uninstall')));
+    assert.deepEqual(calls.filter((call) => /^plugin (?!list)/.test(call)), ['plugin uninstall oracle -Json']);
+  });
+
+  it('prepares commands in a terminal with the Frontier state environment, quoted, without Enter', async () => {
+    const root = tempRoot();
+    let environment: NodeJS.ProcessEnv = { FRONTIER_WORKSPACE_ROOT: root, FRONTIER_STATE_ROOT: '/private/a' };
+    const { context, calls } = fakeContext(root, cliOutputs, () => environment);
+    const sent: [string, boolean | undefined][] = [];
+    const disposed = sinon.spy();
+    const create = sandbox.stub(vscode.window, 'createTerminal').callsFake(() => ({ show: () => undefined, sendText: (text: string, enter?: boolean) => { sent.push([text, enter]); },
+      exitStatus: undefined, dispose: disposed }) as any);
+    const view = fakeWebview();
+    new MissionControlProvider(context).resolveWebviewView({ webview: view.webview, onDidDispose: () => undefined, onDidChangeVisibility: () => undefined, visible: true } as any);
+    view.send({ type: 'installGraphify' });
+    view.send({ type: 'installGraphify' });
+    assert.equal(create.callCount, 1);
+    assert.equal((create.firstCall.args[0] as any).env.FRONTIER_STATE_ROOT, '/private/a');
+    environment = { FRONTIER_WORKSPACE_ROOT: root, FRONTIER_STATE_ROOT: '/private/b' };
+    view.send({ type: 'installGraphify' });
+    assert.equal(create.callCount, 2);
+    assert.equal(disposed.callCount, 0);
+    assert.deepEqual(sent[0], [GRAPHIFY_INSTALL, false]);
+    view.send({ type: 'ready' });
+    await settle(() => calls.includes('loop status --json'));
+    view.send({ type: 'prepare' });
+    assert.match(sent[sent.length - 1][0], /^& 'C:\/it''s\/frontier\.ps1' task /);
+    assert.equal(sent[sent.length - 1][1], false);
+  });
+
+  it('never touches network or relative paths when sizing file reads', async () => {
+    const root = tempRoot();
+    const file = path.join(root, 'chat.jsonl');
+    fs.writeFileSync(file, [event('user.message', { content: 'x' }, '2026-11-28T10:00:00Z'),
+      event('tool.execution_start', { toolName: 'read_file', arguments: { filePath: '\\\\server\\share\\x.ts', startLine: 1, endLine: 10 } }, '2026-11-28T10:00:01Z'),
+      event('tool.execution_start', { toolName: 'read_file', arguments: { filePath: 'relative/x.ts', startLine: 1, endLine: 2 } }, '2026-11-28T10:00:02Z')].join('\n'), 'utf8');
+    const stat = sandbox.spy(fs, 'statSync');
+    const { requests } = await parseTranscript(file);
+    assert.equal(requests[0].groups.find((group) => group.group === 'reads')?.tokens, (10 + 2) * 80 / 4);
+    assert.equal(stat.getCalls().filter((call) => /server|relative/.test(String(call.args[0]))).length, 0);
+  });
+
+  it('asks before disabling or uninstalling and runs nothing when declined', async () => {
+    const { context, calls } = fakeContext('/w', () => '{}');
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves(undefined as any);
+    assert.equal(await setPlugin(context, '/w', 'oracle', 'uninstall'), false);
+    assert.equal(await setPlugin(context, '/w', 'oracle', 'disable'), false);
+    assert.equal(await setPlugin(context, '/w', 'oracle', 'delete'), false);
+    assert.deepEqual(calls, []);
+    assert.equal(await setPlugin(context, '/w', 'oracle', 'enable'), true);
+    assert.deepEqual(calls, ['plugin enable oracle -Json']);
+  });
+
+  it('keeps the graph in the private state folder and reports an unavailable one', () => {
+    const root = tempRoot();
+    const privateRoot = tempRoot();
+    registerFrontierStateDirectory(root, privateRoot);
+    try {
+      assert.equal(graphFolder(root), path.join(privateRoot, 'state', 'graph'));
+      registerFrontierStateDirectory(root, new Error('state root is locked'));
+      assert.match(String(readGraph(root, true).error), /state folder unavailable: state root is locked/);
+    } finally {
+      registerFrontierStateDirectory(root);
+    }
+  });
+});

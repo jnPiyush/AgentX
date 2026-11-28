@@ -303,7 +303,8 @@ try {
     Remove-Item -LiteralPath $workspace -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-$cliContent = Get-Content -LiteralPath (Join-Path $repoRoot '.frontier/runtime/frontier-cli.ps1') -Raw -Encoding utf8
+$cliSourceFiles = @((Join-Path $repoRoot '.frontier/runtime/frontier-cli.ps1')) + @(Get-ChildItem -LiteralPath (Join-Path $repoRoot '.frontier/runtime/cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+$cliContent = ($cliSourceFiles | ForEach-Object { Get-Content -LiteralPath $_ -Raw -Encoding utf8 }) -join "`n"
 Assert-True ($cliContent -match 'score-code-quality\.ps1') 'Loop CLI dispatches the code-quality evaluator'
 Assert-True ($cliContent -match '(?s)function Invoke-LoopComplete.+Invoke-CodeQualityEvaluator -Mode Validate') 'Loop completion explicitly enforces rubric validation'
 

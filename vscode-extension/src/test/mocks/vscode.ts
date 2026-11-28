@@ -172,6 +172,7 @@ export const window = {
   showQuickPick: async (..._args: unknown[]) => undefined,
   showInputBox: async (..._args: unknown[]) => undefined,
   registerTreeDataProvider: () => ({ dispose: () => { /* noop */ } }),
+  registerWebviewViewProvider: (_viewId: string, _provider: unknown, _options?: unknown) => ({ dispose: () => { /* noop */ } }),
   createOutputChannel: (_name?: string) => ({
     appendLine: () => { /* noop */ },
     append: () => { /* noop */ },
@@ -269,6 +270,7 @@ export function __clearExtensions(): void {
 export const env = {
   remoteName: undefined as string | undefined,
   openExternal: async (_uri: unknown) => true,
+  clipboard: { writeText: async (_text: string) => undefined, readText: async () => '' },
 };
 
 // --- Commands stubs ------------------------------------------------------

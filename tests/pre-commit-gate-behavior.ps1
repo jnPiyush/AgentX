@@ -179,7 +179,12 @@ function Invoke-HookGate {
                 -Value ("& '{0}' @args; exit `$LASTEXITCODE" -f $script:frontierCliPath.Replace("'", "''")) -Encoding utf8
             Copy-Item -LiteralPath $script:scrubPath -Destination (Join-Path $repo 'scripts\scrub.ps1') -Force
             if ($StageUnstagedValidatorDrift) {
-                git add .frontier/runtime/frontier.ps1 .frontier/runtime/frontier-cli.ps1 scripts/scrub.ps1 2>&1 | Out-Null
+                $validatorFile = Join-Path $repo $ValidatorPath
+                if (-not (Test-Path -LiteralPath $validatorFile)) {
+                    New-Item -ItemType Directory -Path (Split-Path $validatorFile -Parent) -Force | Out-Null
+                    Set-Content -LiteralPath $validatorFile -Value '# validator module baseline' -Encoding utf8
+                }
+                git add .frontier/runtime/frontier.ps1 .frontier/runtime/frontier-cli.ps1 $ValidatorPath scripts/scrub.ps1 2>&1 | Out-Null
                 git commit --quiet -m 'test: add validator baseline'
                 Add-Content -LiteralPath (Join-Path $repo $ValidatorPath) -Value '# unstaged permissive validator drift'
             }
@@ -493,6 +498,12 @@ if (-not $bashPath) {
     ))
     Assert-True ($launcherDrift.ExitCode -ne 0) 'unstaged Frontier launcher changes block staged code'
     Assert-True ($launcherDrift.Output -match 'validators have unstaged changes') 'Frontier launcher drift rejection is actionable'
+
+    $moduleDrift = Invoke-HookGate -BashPath $bashPath -StageUnstagedValidatorDrift -ValidatorPath '.frontier/runtime/cli/loop-4.ps1' -LoopState (New-HookLoopState -History @(
+        (New-HookHistoryEntry -Iteration 5 -Summary 'Subagent Review: approved' -Review $approved),
+        $completionEntry
+    ))
+    Assert-True ($moduleDrift.ExitCode -ne 0 -and $moduleDrift.Output -match 'validators have unstaged changes') 'unstaged CLI command module changes block staged code'
 
     $committed = Invoke-HookGate -BashPath $bashPath -RunPostCommit -ReviewCurrent -LoopState (New-HookLoopState -History @(
         (New-HookHistoryEntry -Iteration 5 -Summary 'Subagent Review: approved' -Review $approved),

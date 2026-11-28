@@ -37,12 +37,12 @@ The review asks three questions:
 
 | Capability | User Surface | Agent Surface | Shared Artifacts | Why It Matters |
 |------------|--------------|---------------|------------------|----------------|
-| Brainstorm with learnings | Command palette, Work sidebar | `@frontier brainstorm ...` | this guide, `docs/artifacts/learnings/` | Planning should start from reusable lessons instead of a cold start when prior knowledge exists |
-| Workflow execution | Command palette, Work sidebar | `@frontier run ...` | issue, plan, workflow state | Review findings are weak if agents cannot trigger the same delivery flow |
-| Review learnings retrieval | Command palette, Work sidebar | `@frontier learnings review ...` | `docs/artifacts/learnings/` | Review should reuse prior solutions without user-only lookup steps |
-| Compound loop visibility | Command palette, Work and Quality sidebars | `@frontier compound` | this guide, `docs/artifacts/learnings/`, `docs/artifacts/reviews/findings/` | Operators and agents should inspect the same post-review capture and follow-up state |
-| Knowledge capture guidance | Command palette, Work sidebar | `@frontier capture guidance` | this guide, `docs/artifacts/learnings/` | Reusable outcomes should be preserved consistently after review |
-| Learning capture scaffold | Command palette, Work and Quality sidebars | `@frontier create learning capture` | `docs/artifacts/learnings/`, harness state | Capture should start from the active issue context instead of a blank file |
+| Brainstorm with learnings | Command palette | `@frontier brainstorm ...` | this guide, `docs/artifacts/learnings/` | Planning should start from reusable lessons instead of a cold start when prior knowledge exists |
+| Workflow execution | Command palette | `@frontier run ...` | issue, plan, workflow state | Review findings are weak if agents cannot trigger the same delivery flow |
+| Review learnings retrieval | Command palette | `@frontier learnings review ...` | `docs/artifacts/learnings/` | Review should reuse prior solutions without user-only lookup steps |
+| Compound loop visibility | Command palette | `@frontier compound` | this guide, `docs/artifacts/learnings/`, `docs/artifacts/reviews/findings/` | Operators and agents should inspect the same post-review capture and follow-up state |
+| Knowledge capture guidance | Command palette | `@frontier capture guidance` | this guide, `docs/artifacts/learnings/` | Reusable outcomes should be preserved consistently after review |
+| Learning capture scaffold | Command palette | `@frontier create learning capture` | `docs/artifacts/learnings/`, harness state | Capture should start from the active issue context instead of a blank file |
 | Durable review findings | Command palette, Quality sidebar | `@frontier review findings` | this guide, `docs/artifacts/reviews/findings/` | Important review outcomes should remain visible across sessions |
 
 ### Scoring Rubric
@@ -90,7 +90,6 @@ Use the brainstorm step before planning when the repo likely already contains re
 Operator surfaces:
 
 - Command palette: `Frontier: Show Brainstorm Guide`
-- Work sidebar: `Brainstorm`
 - Chat: `@frontier brainstorm <topic>`
 
 The brainstorm output should pull forward the highest-signal planning learnings, restate the active issue context when available, and make the next narrowing step explicit before execution begins.

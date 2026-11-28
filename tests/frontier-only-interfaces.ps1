@@ -69,6 +69,7 @@ try {
         'scripts/validate-references.ps1', 'scripts/score-stage-gate.ps1',
         'scripts/validate-handoff.ps1', 'scripts/scan.ps1'
     )
+    $paths += @(Get-ChildItem -LiteralPath (Join-Path $repo '.frontier/runtime/cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object { '.frontier/runtime/cli/' + $_.Name })
     foreach ($relative in $paths) {
         $tokens = $null; $errors = $null
         $syntax = [Management.Automation.Language.Parser]::ParseFile((Join-Path $repo $relative), [ref]$tokens, [ref]$errors)

@@ -131,7 +131,8 @@ that every feature is present in an already installed Marketplace package.
   The MCP `frontier_task` tool is read-only (show, list, where). Acceptance is a
   sign-off record, not independent review.
 - Bounded parallel-delivery assessment and reconciliation.
-- Workflow next-step guidance, status views and digests.
+- Workflow next-step guidance, digests and Mission Control (sidebar and dashboard:
+  what needs you, the journey from task to sign-off, one next step, the quality loop).
 
 ## 10. Models and execution options
 
@@ -150,7 +151,11 @@ that every feature is present in an already installed Marketplace package.
 ## 11. Editor, CLI and MCP integration
 
 - VS Code extension and `@frontier` chat participant.
-- Work, Status, Templates and Skills sidebar views.
+- Mission Control webview: one sidebar view and an eight-page dashboard (Overview, Plan,
+  Quality loop, Work, Telemetry, Visuals, Skills & packs, Setup). Telemetry shows each
+  chat request from the local Copilot transcript (estimated tokens); Visuals draws the
+  graphify code graph; Skills & packs lists the skills used, installs plugins after a
+  hash-confirmed review, and enables, disables or uninstalls them.
 - Optional VS Code Agents Window integration.
 - GitHub Copilot CLI and Claude Code commands.
 - Cursor commands, rules, workspace-bound MCP and policy/context hooks.

@@ -103,8 +103,8 @@ export function activate(context: vscode.ExtensionContext) {
   }
  };
 
- // Register sidebar tree view providers (VS Code-only value)
- registerSidebarProviders(sidebarProviders);
+// Register the Mission Control sidebar webview and its dashboard command
+  context.subscriptions.push(...registerSidebarProviders(sidebarProviders));
 
  // Register commands
  registerFrontierCommands(context, frontierContext);

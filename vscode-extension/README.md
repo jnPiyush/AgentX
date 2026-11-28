@@ -31,7 +31,7 @@ while preserving the repository as the system of record.
 | **Copilot Chat Participant** | Native `@frontier` chat participant for triggering routines, brainstorm, learnings, and compound-loop inspection. |
 | **Karpathy Guidelines (built-in)** | The `karpathy-guidelines` skill is auto-loaded for Engineer, Architect, Reviewer, Auto-Fix Reviewer, DevOps, Tester, and Data Scientist -- enforcing *think before coding*, surgical diffs, assumption audits, and goal-driven execution to block common LLM coding pitfalls at authoring and review time. |
 | **Workspace Setup Wizard** | Local-runtime-first setup with optional remote adapters for GitHub or Azure DevOps and configurable LLM adapters. |
-| **4 Sidebar Views** | **Work** (queues, workflow next step, brainstorm, learnings), **Status** (agent states, loop, dependencies, evaluation), **Templates** (output templates), **Skills** (134 production skills). |
+| **Mission Control** | One sidebar view plus a dashboard: what needs you, where the work is (task, plan, build, review, complete, sign-off), one next step with its command, the quality loop, open work, per-request chat telemetry, a graphify code map, and a Skills & packs page with plugin install and configuration. |
 | **50 Commands** | Workflow, loop management, knowledge compounding, AI evaluation, task bundles, bounded parallel delivery, and plugin management from the Command Palette. |
 | **Knowledge Compounding** | Ranked learnings, compound-loop visibility, learning-capture scaffolds, durable review-finding promotion, and agent-native review parity checks. |
 | **AI Evaluation** | Scaffold, run, and inspect AI evaluation contracts with rubric-based quality gates. |
@@ -379,20 +379,27 @@ CI, commit and production gates retain their existing behavior.
 
 ### Sidebar And Command Palette
 
-- Work sidebar: `Brainstorm`, `Planning learnings`, `Review learnings`, `Compound loop`, `Create learning capture`
-- Status sidebar: `Compound loop`, `Create learning capture`, `Agent-native review`, `Review findings`, `AI Evaluation Status`
-- Command palette equivalents exist for each of the same surfaces under the `Frontier:` prefix
+- Mission Control sidebar: needs you, the journey from task to sign-off, one next step (Prepare in terminal or Copy; nothing runs by itself), the quality loop meter and open work; `Frontier: Open Mission Control` opens the dashboard
+- Command palette: `Brainstorm`, `Planning learnings`, `Review learnings`, `Compound loop`, `Create learning capture`, `Agent-native review`, `Review findings`, `AI Evaluation Status` under the `Frontier:` prefix
 
 ---
 
-## Sidebar Views
+## Mission Control
 
-| View | Contents |
+The Frontier activity bar holds one view, **Mission Control**. Its dashboard (`Frontier: Open Mission Control`, or the expand button) has eight pages:
+
+| Page | Contents |
 |:-----|:---------|
-| **Work** | Workflow next step, brainstorm guidance, planning and review learnings, compound loop, learning capture, ready queue, and workflow rollout surfaces. |
-| **Status** | Agent status, loop state, dependency checks, AI evaluation, review findings, task bundles, bounded parallel runs, and digests. |
-| **Templates** | All output templates (PRD, ADR, Spec, UX, Review, Security Plan, Progress, Roadmap, Exec Plan, Contract, Evidence). |
-| **Skills** | 134 production skills across 14 categories (architecture, development, languages, operations, infrastructure, data, documents, AI systems, design, testing, domain, product, diagrams, low-code). |
+| **Overview** | Needs you, the journey strip with "you are here", the next step, the quality loop and work at a glance. |
+| **Plan** | Task, plan file and status, stages with sign-off. |
+| **Quality loop** | Iterations against the minimum, last review, iteration history. |
+| **Work** | Pending clarification and open issues. |
+| **Telemetry** | Per-request activity of a Copilot chat in this workspace, read from its local transcript: requests as bars, then one request's time, model turns, tool calls, failed calls, where the tokens went, and the skills and files it read. Token figures are estimates (about four characters per token). |
+| **Visuals** | The graphify code graph of the workspace: build it on request (code only, kept in Frontier's state folder: `.frontier/state/graph/`, or the private state root), see the best-connected nodes coloured by group, pick a node for its links and file. Install graphify prepares `uv tool install "graphifyy[mcp]==0.9.71"; uv tool update-shell` in a terminal for you to run. |
+| **Skills & packs** | Skills the selected request and the whole chat read; installed plugins (expertise packs) with Enable, Disable and Uninstall; Install plugin from a folder or a workspace example after reviewing its id, version, SHA-256 and tools; the 134 production skills and the output templates with a filter, Add skill and Add agent. |
+| **Setup** | Workspace, version, mode, LLM adapter, MCP connections, Azure skills. |
+
+Telemetry, Visuals and Skills & packs read their data from the first time their page is opened, and on each refresh while the dashboard stays open.
 
 ---
 

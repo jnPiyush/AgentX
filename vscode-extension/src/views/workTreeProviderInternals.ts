@@ -71,25 +71,19 @@ export function getLocalIssues(root: string): LocalIssue[] {
   .filter((issue): issue is LocalIssue => !!issue));
 }
 
-export function buildOverviewChildren(
- root: string,
+export function buildPendingClarificationItem(
  pendingClarification: { agentName?: string; interaction?: { kind: string } } | undefined,
- openIssueCount: number,
-): SidebarTreeItem[] {
- return [
-  SidebarTreeItem.detail('Workspace', 'root-folder', path.basename(root), root),
-  pendingClarification
-   ? SidebarTreeItem.action(
-    pendingClarification.interaction?.kind === 'plan' ? 'Pending plan approval' : 'Pending clarification',
-    'comment-discussion',
-    'frontier.showPendingClarification',
-    'Show Pending Clarification',
-    [],
-    pendingClarification.agentName,
-   )
-   : SidebarTreeItem.detail('Pending clarification', 'comment-discussion', 'none'),
-  SidebarTreeItem.detail('Open issues', 'issues', String(openIssueCount)),
- ];
+): SidebarTreeItem {
+ return pendingClarification
+  ? SidebarTreeItem.action(
+   pendingClarification.interaction?.kind === 'plan' ? 'Pending plan approval' : 'Pending clarification',
+   'comment-discussion',
+   'frontier.showPendingClarification',
+   'Show Pending Clarification',
+   [],
+   pendingClarification.agentName,
+  )
+  : SidebarTreeItem.detail('Pending clarification', 'comment-discussion', 'none');
 }
 
 export function buildActiveThreadChildren(

@@ -54,7 +54,7 @@ fi
 # The loop and scrub decisions below execute through the workspace launcher.
 # Reject unstaged edits to any implementation in that call chain; otherwise an
 # unrelated staged change could be approved by permissive worktree-only code.
-UNSTAGED_VALIDATORS=$(git diff --name-only -- .frontier/runtime/frontier.ps1 .frontier/runtime/frontier-cli.ps1 scripts/scrub.ps1) || { echo "[FAIL] BLOCK: cannot inspect Git validators"; exit 1; }
+UNSTAGED_VALIDATORS=$(git diff --name-only -- .frontier/runtime/frontier.ps1 .frontier/runtime/frontier-cli.ps1 .frontier/runtime/cli scripts/scrub.ps1) || { echo "[FAIL] BLOCK: cannot inspect Git validators"; exit 1; }
 if [ -n "$UNSTAGED_VALIDATORS" ]; then
  echo -e "${RED}[FAIL] Quality-gate validators have unstaged changes${NC}"
  echo "$UNSTAGED_VALIDATORS" | sed 's/^/  /'
