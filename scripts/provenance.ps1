@@ -20,7 +20,7 @@
   Session ID to inspect, or 'latest' (default).
 
 .PARAMETER Require
-  Comma-separated or array of required component IDs (loop, hooks, context, skills, templates, stage-gates).
+  Comma-separated or array of required component IDs (loop, hooks, context, skills, templates, stage-gates, tasks).
 
 .PARAMETER WorkspaceRoot
   Optional workspace root override.
@@ -53,7 +53,7 @@ $root = if ($WorkspaceRoot) {
 }
 
 $stateRoot = Get-FrontierStateRoot $root
-$supportedComponents = @('loop', 'hooks', 'context', 'skills', 'templates', 'stage-gates')
+$supportedComponents = @('loop', 'hooks', 'context', 'skills', 'templates', 'stage-gates', 'tasks')
 
 $requiredList = [System.Collections.Generic.List[string]]::new()
 foreach ($item in $Require) {
@@ -232,13 +232,33 @@ foreach ($gateDir in $gateDirs) {
     }
 }
 
+# 8. Component: tasks (durable task records; any invalid record fails the component)
+$tasksStatus = 'not-exercised'
+$tasksEvidence = 'No task records found.'
+try {
+    . (Join-Path $PSScriptRoot 'task-records-store.ps1')
+    $taskSummary = Get-TaskStoreSummary $root
+    if ($taskSummary.invalid.Count -gt 0) {
+        $tasksStatus = 'failed'
+        $named = @($taskSummary.invalid | Select-Object -First 5 | ForEach-Object { [IO.Path]::GetFileName($_['file']) }) -join ', '
+        $tasksEvidence = "$($taskSummary.invalid.Count) invalid task record(s) under $($taskSummary.dir): $named."
+    } elseif ($taskSummary.valid -gt 0) {
+        $tasksStatus = 'verified'
+        $tasksEvidence = "$($taskSummary.valid) valid task record(s) under $($taskSummary.dir)."
+    }
+} catch {
+    $tasksStatus = 'failed'
+    $tasksEvidence = "Task store unreadable: $($_.Exception.Message)"
+}
+
 $components = @(
     [PSCustomObject]@{ id = 'loop';        status = $loopStatus;      required = $requiredList.Contains('loop');        evidence = $loopEvidence },
     [PSCustomObject]@{ id = 'hooks';       status = $hooksStatus;     required = $requiredList.Contains('hooks');       evidence = $hooksEvidence },
     [PSCustomObject]@{ id = 'context';     status = $contextStatus;   required = $requiredList.Contains('context');     evidence = $contextEvidence },
     [PSCustomObject]@{ id = 'skills';      status = $skillsStatus;    required = $requiredList.Contains('skills');      evidence = $skillsEvidence },
     [PSCustomObject]@{ id = 'templates';   status = $templatesStatus; required = $requiredList.Contains('templates');   evidence = $templatesEvidence },
-    [PSCustomObject]@{ id = 'stage-gates'; status = $stageGateStatus; required = $requiredList.Contains('stage-gates'); evidence = $stageGateEvidence }
+    [PSCustomObject]@{ id = 'stage-gates'; status = $stageGateStatus; required = $requiredList.Contains('stage-gates'); evidence = $stageGateEvidence },
+    [PSCustomObject]@{ id = 'tasks';       status = $tasksStatus;     required = $requiredList.Contains('tasks');       evidence = $tasksEvidence }
 )
 
 $failures = [System.Collections.Generic.List[string]]::new()

@@ -1,6 +1,6 @@
 {
   "version": "9.8.1",
-  "createdAt": "2026-10-19T15:05:36Z",
+  "createdAt": "2026-11-27T23:59:55Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -146,7 +146,7 @@
     },
     {
       "path": ".frontier/runtime/agentic-runner.ps1",
-      "sha256": "bb186db9e6677399d51a7a914748671d641b49d211e4398d22cf3338a0e750dc",
+      "sha256": "6d76db30beeb53bc89c66e52ab384875c20ce784d45a202865e79c2957c18f29",
       "category": "cli"
     },
     {
@@ -166,7 +166,7 @@
     },
     {
       "path": ".frontier/runtime/frontier-cli.ps1",
-      "sha256": "0e81263c7375fcaf18b38415a1c0fbaa0a575026ee12d79ecf903d38d11e302d",
+      "sha256": "0e873861a5cc68cafb4fd7dbf5713c132dbbf8c5a02716145ec6b62a744000c9",
       "category": "cli"
     },
     {
@@ -216,7 +216,7 @@
     },
     {
       "path": ".frontier/runtime/mcp-server/index.js",
-      "sha256": "f7b901252ecdfd9af6c60b1498590a150a68bb3f12e9232e6c6589dc78c0219f",
+      "sha256": "979bc7eb9867b83844577c428607c611de2f25a3c8f90600a9c1abcfa6b9bd76",
       "category": "cli"
     },
     {
@@ -1581,7 +1581,7 @@
     },
     {
       "path": "packs/frontier-core/manifest.json",
-      "sha256": "5a7845cc3bfe076db4d0286d316ab871068a265630cbe43e017b755e992ffde2",
+      "sha256": "62e31e3b9be3df622165307375538f1f47f179331d8351c554bafa0a5b4198c1",
       "category": "pack"
     },
     {
@@ -1706,12 +1706,12 @@
     },
     {
       "path": "scripts/provenance.ps1",
-      "sha256": "fc15b198031a7e6c7d2605ccc281cf349ff6e40391b5d55a0ad88b7702730f59",
+      "sha256": "7e4dc2e2fb2dcb33d2b6ba8e2d5ce5bb28aa19f5525c703fae51ea8673e7cb1e",
       "category": "script"
     },
     {
       "path": "scripts/recommend-skills.ps1",
-      "sha256": "d427b6109b749ee8650f948396cd95730f15bac9c87b254981105ddc921ff506",
+      "sha256": "631aae8bb0ab60f4d2506d143bae87cacf136cc05424333ec6500f57b085a8c8",
       "category": "script"
     },
     {
@@ -1787,6 +1787,16 @@
     {
       "path": "scripts/takeoff.ps1",
       "sha256": "e50362ac49fcac6af8d41f4d90cf798945bece343966ae1bed630a88bed50a6c",
+      "category": "script"
+    },
+    {
+      "path": "scripts/task-records-store.ps1",
+      "sha256": "bd4fecdb0aec3d0ef8b8de8e662df8de54d464c604ef3709aed9bd96553463ee",
+      "category": "script"
+    },
+    {
+      "path": "scripts/task-records.ps1",
+      "sha256": "04014456eca33d94397dcc892bb5f86cc9dee9b3598e65fa44a7334e4a5625a9",
       "category": "script"
     },
     {

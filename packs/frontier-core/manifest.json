@@ -88,6 +88,8 @@
       "scripts/templates.ps1",
       "scripts/plugins.ps1",
       "scripts/recommend-skills.ps1",
+      "scripts/task-records.ps1",
+      "scripts/task-records-store.ps1",
       "scripts/modules/CIHelpers.psm1",
       "scripts/modules/SecurityHelpers.psm1"
     ]

@@ -59,6 +59,8 @@ const runtimeScriptFiles = [
     'templates.ps1',
     'plugins.ps1',
     'recommend-skills.ps1',
+    'task-records.ps1',
+    'task-records-store.ps1',
     'parse-yaml.js',
 ];
 

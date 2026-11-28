@@ -9041,6 +9041,7 @@ $($C.w)  Commands:$($C.n)
   issue <create|list|get|update|close|comment>  Issue management
     bundle <create|list|get|resolve|promote>  Task bundle management
     parallel <assess|start|list|get|reconcile>  Bounded parallel delivery
+    task <create|show|list|link-session|link|stage|accept|reconcile|where>  Durable task records; mutations need -ExpectedRevision
     backlog-sync [github] [--force]  Force sync local backlog to GitHub on demand
   lessons [list|query|show|stats|promote|archive|clean]  Learning pipeline management
   tokens [count|check|report|context]  Token budgets; context = always-on cost paid every request
@@ -10399,6 +10400,7 @@ function Invoke-TemplatesCmd     { Invoke-ScriptWrapper -ScriptRelPath 'scripts/
 function Invoke-PluginCmd        { Invoke-ScriptWrapper -ScriptRelPath 'scripts/plugins.ps1'         -Label 'plugin' }
 function Invoke-RecommendSkillsCmd { Invoke-ScriptWrapper -ScriptRelPath 'scripts/recommend-skills.ps1' -Label 'recommend-skills' }
 function Invoke-ContextLoadCmd   { $Script:SubArgs = @('-Mode', 'context-load') + @($Script:SubArgs); Invoke-ScriptWrapper -ScriptRelPath 'scripts/recommend-skills.ps1' -Label 'context-load' }
+function Invoke-TaskCmd         { Invoke-ScriptWrapper -ScriptRelPath 'scripts/task-records.ps1'    -Label 'task' }
 
 # ---------------------------------------------------------------------------
 # Main router
@@ -10459,6 +10461,7 @@ switch ($Script:Command) {
     'recommend-skills' { Invoke-RecommendSkillsCmd }
     'context-load'     { Invoke-ContextLoadCmd }
     'check-context-load' { Invoke-ContextLoadCmd }
+    'task'             { Invoke-TaskCmd }
     'score'    { Invoke-ScoreCmd }
     'discover' { Invoke-DiscoverCmd }
     'graduate' { Invoke-GraduateCmd }
