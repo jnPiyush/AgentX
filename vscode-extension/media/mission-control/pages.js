@@ -79,7 +79,7 @@
       : safePage === 'telemetry' ? root.mcTelemetry.page(model, act, ui)
       : safePage === 'visuals' ? root.mcVisuals.page(model, act, ui)
       : safePage === 'library' ? root.mcPacks.page(model, act, ui)
-      : safePage === 'setup' ? setup(model, act, ui)
+      : safePage === 'setup' ? setup(model, act)
       : overview(model, act, ui);
     return h('main', { class: 'mc dashboard' }, V.header(model, act, 'dashboard'), tabs(safePage, act),
       h('div', { id: 'page', class: `page page-${safePage}`, role: 'tabpanel', 'aria-labelledby': `tab-${safePage}` }, pageContent));
