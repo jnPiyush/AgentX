@@ -75,9 +75,11 @@
 
   /** The full dashboard: header, tabs and the current page. */
   function dashboard(model, act, ui) {
-    const page = RENDER[ui.page] ? ui.page : 'overview';
-    return h('main', { class: 'mc dashboard' }, V.header(model, act, 'dashboard'), tabs(page, act),
-      h('div', { id: 'page', class: `page page-${page}`, role: 'tabpanel', 'aria-labelledby': `tab-${page}` }, RENDER[page](model, act, ui)));
+    const requestedPage = ui && typeof ui.page === 'string' ? ui.page : '';
+    const safePage = Object.prototype.hasOwnProperty.call(RENDER, requestedPage) && typeof RENDER[requestedPage] === 'function' ? requestedPage : 'overview';
+    const renderPage = RENDER[safePage];
+    return h('main', { class: 'mc dashboard' }, V.header(model, act, 'dashboard'), tabs(safePage, act),
+      h('div', { id: 'page', class: `page page-${safePage}`, role: 'tabpanel', 'aria-labelledby': `tab-${safePage}` }, renderPage(model, act, ui)));
   }
 
   root.mcPages = { dashboard };
