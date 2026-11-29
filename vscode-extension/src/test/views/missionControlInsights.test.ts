@@ -128,10 +128,22 @@ describe('Mission Control insight actions', () => {
       telemetry: { available: true, sessions: [], requests: [{ index: 1, at: '', prompt: '', durationMs: 0, turns: 0, toolCalls: 0, failures: 0, promptTokens: 0, replyTokens: 0,
         groups: [], filesRead: ['/w/src/x.ts'], skills: [] }], skippedLines: 0 } });
     const files = collectOpenableFiles(model);
-    assert.equal(files.get('src/a.ts'), path.join('/w', 'src/a.ts'));
+    assert.equal(files.get('src/a.ts'), path.resolve('/w', 'src/a.ts'));
     assert.equal(files.get('/w/src/x.ts'), '/w/src/x.ts');
     assert.equal(files.get(graphFile), graphFile);
     assert.equal(files.has('src/other.ts'), false);
+  });
+
+  it('refuses graph nodes outside the workspace and transcript paths that are relative or UNC', () => {
+    const node = (file: string) => ({ id: file, label: file, file, group: 'src', degree: 0 });
+    const model = buildMissionControlModel({ availability: 'ready', workspace: { name: 'w', root: '/w' }, issues: [], setup: [], now: new Date(),
+      graph: { installed: true, built: false, nodes: 3, links: 0, shown: [node('../outside.ts'), node('/elsewhere/b.ts'), node('/w/src/c.ts')], edges: [], groups: [],
+        graphFile: '/w/.frontier/state/graph/graph.json' },
+      telemetry: { available: true, sessions: [], requests: [{ index: 1, at: '', prompt: '', durationMs: 0, turns: 0, toolCalls: 0, failures: 0, promptTokens: 0, replyTokens: 0,
+        groups: [], filesRead: ['src/relative.ts', '\\\\server\\share\\x.ts', '//server/share/y.ts', '/w/src/x.ts'], skills: [] }], skippedLines: 0 } });
+    const files = collectOpenableFiles(model);
+    assert.deepEqual([...files.keys()].sort(), ['/w/src/c.ts', '/w/src/x.ts']);
+    assert.equal(files.get('/w/src/c.ts'), path.resolve('/w', '/w/src/c.ts'));
   });
 
   it('ignores plugin actions and chat selections that are not in the model', async () => {

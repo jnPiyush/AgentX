@@ -24,22 +24,37 @@ function isPage(value: unknown): value is Page {
  return typeof value === 'string' && (PAGES as readonly string[]).includes(value);
 }
 
-/** Files the webview may open: the task plan inside the workspace and the listed library files, keyed as the webview names them. */
+/** The absolute path of `file` when it resolves inside `root`; undefined for the root itself and for paths that escape it. */
+function insideRoot(root: string, file: string): string | undefined {
+ const absolute = path.resolve(root, file);
+ const relative = path.relative(root, absolute);
+ return relative && !relative.startsWith('..') && !path.isAbsolute(relative) ? absolute : undefined;
+}
+
+/** A local absolute path; relative and UNC paths (\\server\share, //server/share) are refused so a click never reaches a remote share. */
+function isLocalAbsolute(file: string): boolean {
+ return path.isAbsolute(file) && !/^[\\/]{2}/.test(file);
+}
+
+/**
+ * Files the webview may open, keyed as the webview names them: the task plan and graph nodes inside the workspace,
+ * local absolute paths read in the chat, the listed library files and the built graph file.
+ */
 export function collectOpenableFiles(model: MissionControlModel): Map<string, string> {
  const files = new Map<string, string>();
  const root = model.workspace?.root;
  const planPath = model.task?.ok ? model.task.value?.planPath : undefined;
- if (root && planPath) {
-  const absolute = path.resolve(root, planPath);
-  const relative = path.relative(root, absolute);
-  if (relative && !relative.startsWith('..') && !path.isAbsolute(relative)) {files.set(planPath, absolute);}
- }
+ const plan = root && planPath ? insideRoot(root, planPath) : undefined;
+ if (planPath && plan) {files.set(planPath, plan);}
  for (const item of [...(model.library?.skills ?? []), ...(model.library?.templates ?? [])]) {files.set(item.path, item.path);}
  for (const request of model.telemetry?.requests ?? []) {
-  for (const file of request.filesRead) {files.set(file, file);}
+  for (const file of request.filesRead) {
+   if (isLocalAbsolute(file)) {files.set(file, file);}
+  }
  }
- for (const node of root ? model.graph?.shown ?? [] : []) {
-  if (node.file) {files.set(node.file, path.join(root as string, node.file));}
+ for (const node of model.graph?.shown ?? []) {
+  const file = root && node.file ? insideRoot(root, node.file) : undefined;
+  if (node.file && file) {files.set(node.file, file);}
  }
  if (model.graph?.built) {files.set(model.graph.graphFile, model.graph.graphFile);}
  return files;
