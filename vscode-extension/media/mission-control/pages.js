@@ -71,8 +71,6 @@
         button('Show workflow steps', () => act('command', { id: 'frontier.runWorkflow' }), { icon: 'list' }))];
   }
 
-  const RENDER = { overview, workflow: root.mcWorkflow.page, telemetry: root.mcTelemetry.page, visuals: root.mcVisuals.page, library: root.mcPacks.page, setup };
-
   /** The full dashboard: header, tabs and the current page. */
   function dashboard(model, act, ui) {
     const requestedPage = ui && typeof ui.page === 'string' ? ui.page : '';
