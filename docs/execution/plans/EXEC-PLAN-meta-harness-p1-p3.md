@@ -115,6 +115,19 @@ Regression suites (run only after loop completion with user consent):
 `pwsh -NoProfile -File tests/skill-accounting-behavior.ps1`,
 `node --test tests/frontier-hve-adoption.test.cjs tests/plugin-architecture.test.cjs`.
 
+## Validation and Acceptance
+
+- [x] AC1-AC9 feature checks pass, including the strict install-manifest check (`ac9.ps1 -Manifest`).
+- [x] Independent review with 0 HIGH/MEDIUM: r2 86/100; the commit-time follow-up loop r3 84/100.
+- [ ] RC1-RC5 regression suites: authored, not run locally; `task-records-behavior.ps1` and `skill-accounting-behavior.ps1` are not yet in CI (US-05).
+
+Validation command: `pwsh -NoProfile -File .aria/asks/20261127-1601-adopt-meta-harness-concepts/verify/ac1.ps1` (repeat for ac2-ac9).
+
+## Artifacts and Notes
+
+- Evidence: commit 68c23364 records the AC1-AC9 results and the r3 review; it ships to `master` through PR 465.
+- Open decision Q1: the default `-MaxTokens` under full-body accounting.
+
 ## Outcomes & Retrospective
 
 - Delivered F1-F3 and the docs and manifest step; AC1-AC9 and the strict install manifest pass.

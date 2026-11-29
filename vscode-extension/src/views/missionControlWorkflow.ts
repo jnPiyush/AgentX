@@ -120,15 +120,20 @@ export function readWorkflow(root: string, task: TaskSnapshot): Workflow {
  if (!task.planPath) {return stagesOnly();}
  try {
   const file = planFile(root, task.planPath);
-  const stat = fs.statSync(file);
-  if (stat.size > PLAN_MAX_BYTES) {return stagesOnly(`The plan is larger than ${PLAN_MAX_BYTES / 1024} KB, so its tasks are not listed.`);}
-  const key = JSON.stringify([stat.mtimeMs, stat.size, task.stages]);
-  const cached = cache.get(file);
-  if (cached?.key === key) {return cached.workflow;}
-  const { byStage, unplaced, truncated } = parsePlanTasks(fs.readFileSync(file, 'utf8'), task.stages.map((stage) => stage.name));
-  const workflow = { stages: task.stages.map((stage) => ({ ...stage, tasks: byStage.get(stage.name) ?? [] })), unplaced, truncated };
-  cache.set(file, { key, workflow });
-  return workflow;
+  const fd = fs.openSync(file, 'r');
+  try {
+   const stat = fs.fstatSync(fd);
+   if (stat.size > PLAN_MAX_BYTES) {return stagesOnly(`The plan is larger than ${PLAN_MAX_BYTES / 1024} KB, so its tasks are not listed.`);}
+   const key = JSON.stringify([stat.mtimeMs, stat.size, task.stages]);
+   const cached = cache.get(file);
+   if (cached?.key === key) {return cached.workflow;}
+   const { byStage, unplaced, truncated } = parsePlanTasks(fs.readFileSync(fd, 'utf8'), task.stages.map((stage) => stage.name));
+   const workflow = { stages: task.stages.map((stage) => ({ ...stage, tasks: byStage.get(stage.name) ?? [] })), unplaced, truncated };
+   cache.set(file, { key, workflow });
+   return workflow;
+  } finally {
+   fs.closeSync(fd);
+  }
  } catch (error) {
   return stagesOnly(`The plan's tasks cannot be read: ${error instanceof Error ? error.message : String(error)}`);
  }

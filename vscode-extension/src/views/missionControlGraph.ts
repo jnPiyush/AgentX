@@ -92,13 +92,19 @@ export function readGraph(root: string, installed: boolean): GraphModel {
  } catch (error) {
   return { ...empty, error: `Frontier state folder unavailable: ${message(error)}` };
  }
- if (!fs.existsSync(graphFile)) {return { ...empty, graphFile };}
+ let fd: number;
  try {
-  const stat = fs.statSync(graphFile);
+  fd = fs.openSync(graphFile, 'r');
+ } catch (error) {
+  const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
+  return missing ? { ...empty, graphFile } : { ...empty, graphFile, error: `graph.json cannot be read: ${message(error)}` };
+ }
+ try {
+  const stat = fs.fstatSync(fd);
   const key = `${stat.mtimeMs}:${stat.size}`;
   let cached = summaries.get(graphFile);
   if (!cached || cached.key !== key) {
-   const graph = JSON.parse(fs.readFileSync(graphFile, 'utf8')) as Json;
+   const graph = JSON.parse(fs.readFileSync(fd, 'utf8')) as Json;
    if (!graph || !Array.isArray(graph.nodes)) {throw new Error('it has no nodes list (expected node-link JSON from graphify)');}
    cached = { key, summary: summarizeGraph(graph, root) };
    summaries.set(graphFile, cached);
@@ -106,6 +112,8 @@ export function readGraph(root: string, installed: boolean): GraphModel {
   return { ...empty, graphFile, built: true, builtAt: stat.mtime.toISOString(), ...cached.summary };
  } catch (error) {
   return { ...empty, graphFile, error: `graph.json cannot be read: ${message(error)}` };
+ } finally {
+  fs.closeSync(fd);
  }
 }
 

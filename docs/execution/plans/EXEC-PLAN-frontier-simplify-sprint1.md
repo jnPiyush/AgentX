@@ -136,12 +136,34 @@ Each feature has a non-test check; suites run only with consent.
 | F4-F6 host models | same `real-models.js`: this chat's transcript, a sample node-link graph, canned plugin list plus the workspace example | pass (47 requests, 120 of 145 nodes, 1 plugin, 1 example) |
 | F4-F6 webview | clickthrough pages Telemetry, Visuals, Skills & packs in dark and light; request and node selection, node search | no script errors, no horizontal overflow at 699 px |
 | F7 host model and webview | `real-models.js`: stages design 2/2, build 2/4, test 0/2, 1 other plan item, 2 open issues; clickthrough of Workflow in dark, light and no-task, disclosure state kept across a redraw, Enter toggles a stage | pass, no script errors |
+| File links | `probe-openable.js` (ask folder `build/f8/`): graph nodes inside the workspace, transcript paths local and absolute | pass |
+| PR 465 CodeQL fix | `probe-readers.js` (ask folder `build/ci465/`): plan and graph.json read through one descriptor; missing, malformed, folder, cache, refresh and size cap | pass, 9 of 9 |
+
+## Validation and Acceptance
+
+- [x] F1: read-only CLI output equals the single-file CLI on 42 golden cases; 350 functions defined once; entry and modules at most 500 lines.
+- [x] F2-F7: the webview renders every host-model state without script errors; Workflow lists plan tasks per stage.
+- [x] F3: the Repository Map names every folder, entry point and CLI module.
+- [x] Webview file links open only contained graph nodes and local transcript paths.
+- [x] CodeQL js/file-system-race alerts 205 and 206 resolved: no check-then-read by path.
+- [x] Independent reviews with 0 HIGH/MEDIUM: F1-F6 81/100, F7 88/100, file links 84/100.
+- [ ] Regression suites: not run locally (consent declined); CI Quality Loop on ubuntu and macos passed on PR 465.
+- [ ] Extension Development Host smoke run and an axe scan (US-50).
+
+Validation command: `pwsh -NoProfile -File <ask>/build/checks/run-sprint-checks.ps1 -LogPath <log>` runs every non-test check above in one log.
+
+## Artifacts and Notes
+
+- Evidence: `.frontier/state/loop-evidence/` (local) holds each run's log; the last combined run printed [PASS] for every non-test check.
+- PR 465 (`feat/frontier-simplify-sprint1` into `master`) also carries the P1-P3 commit 68c23364.
+- Learning: `docs/artifacts/learnings/LEARNING-frontier-simplify-sprint1.md`.
+- Open decisions: Q1 default skill budget, Q6 pack provenance review, Q8 telemetry excerpt opt-in.
 
 ## Outcomes & Retrospective
 
 Sprint 1 leaves the runtime easier to navigate (largest file 468 lines instead
 of 10,497), one Mission Control view instead of four tree views, and a map from folders to modules.
 Mission Control also shows per-request chat telemetry, a code map and the packs in use.
-Behaviour is unchanged except for the sidebar and the new pages. Regression suites were not run;
-run them before merging. Next sprint: US-04..US-10 (needs the default skill
+Behaviour is unchanged except for the sidebar and the new pages. Regression suites were not run
+locally; the CI Quality Loop ran them on PR 465. Next sprint: US-04..US-10 (needs the default skill
 budget decision).
