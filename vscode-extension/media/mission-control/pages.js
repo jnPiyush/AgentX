@@ -76,10 +76,15 @@
   /** The full dashboard: header, tabs and the current page. */
   function dashboard(model, act, ui) {
     const requestedPage = ui && typeof ui.page === 'string' ? ui.page : '';
-    const safePage = Object.prototype.hasOwnProperty.call(RENDER, requestedPage) && typeof RENDER[requestedPage] === 'function' ? requestedPage : 'overview';
-    const renderPage = RENDER[safePage];
+    const safePage = requestedPage === 'workflow' || requestedPage === 'telemetry' || requestedPage === 'visuals' || requestedPage === 'library' || requestedPage === 'setup' || requestedPage === 'overview' ? requestedPage : 'overview';
+    const pageContent = safePage === 'workflow' ? root.mcWorkflow.page(model, act, ui)
+      : safePage === 'telemetry' ? root.mcTelemetry.page(model, act, ui)
+      : safePage === 'visuals' ? root.mcVisuals.page(model, act, ui)
+      : safePage === 'library' ? root.mcPacks.page(model, act, ui)
+      : safePage === 'setup' ? setup(model, act, ui)
+      : overview(model, act, ui);
     return h('main', { class: 'mc dashboard' }, V.header(model, act, 'dashboard'), tabs(safePage, act),
-      h('div', { id: 'page', class: `page page-${safePage}`, role: 'tabpanel', 'aria-labelledby': `tab-${safePage}` }, renderPage(model, act, ui)));
+      h('div', { id: 'page', class: `page page-${safePage}`, role: 'tabpanel', 'aria-labelledby': `tab-${safePage}` }, pageContent));
   }
 
   root.mcPages = { dashboard };
