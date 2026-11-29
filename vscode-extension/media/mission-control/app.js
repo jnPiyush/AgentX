@@ -71,6 +71,8 @@
   }
 
   root.addEventListener('message', event => {
+    const trustedOrigin = root.location.origin;
+    if (event.origin !== trustedOrigin) return;
     const message = event.data;
     if (!message || typeof message !== 'object') return;
     if (message.type === 'model' && message.model && message.model.schema === 1) {
