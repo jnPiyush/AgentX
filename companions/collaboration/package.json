@@ -14,7 +14,7 @@
     "audit:runtime": "npm audit --omit=dev --audit-level=high"
   },
   "dependencies": {
-    "@microsoft/agents-hosting": "1.8.1",
+    "@microsoft/agents-hosting": "1.10.2",
     "@octokit/app": "16.1.4",
     "@octokit/webhooks": "14.2.0",
     "express": "5.2.1",
