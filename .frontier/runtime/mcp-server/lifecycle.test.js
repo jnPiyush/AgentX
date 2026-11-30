@@ -380,7 +380,7 @@ test('spawn errors return failure without leaking active children', async () => 
   await runner.stop();
 });
 
-test('SDK requests advertise exactly 24 Frontier tools, reject obsolete aliases, and forward request cancellation', async () => {
+test('SDK requests advertise exactly 29 Frontier tools, reject obsolete aliases, and forward request cancellation', async () => {
   let cancelled;
   const cancellation = new Promise(resolve => { cancelled = resolve; });
   let started;
@@ -402,7 +402,7 @@ test('SDK requests advertise exactly 24 Frontier tools, reject obsolete aliases,
     await server.connect(serverTransport);
     await client.connect(clientTransport);
     const catalog = await client.listTools();
-    assert.equal(catalog.tools.length, 24);
+    assert.equal(catalog.tools.length, 29);
     assert.ok(catalog.tools.some(tool => tool.name === 'frontier_resume'));
     assert.ok(catalog.tools.every(tool => tool.name.startsWith('frontier_')));
     assert.equal((await client.callTool({ name: 'frontier_loop_status', arguments: {} })).isError, false);
