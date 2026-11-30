@@ -1327,6 +1327,7 @@ try {
     }
     # The gate implementations are protected by the same rationale as the state.
     Assert-True (-not (Test-SandboxPath -Path '.frontier/runtime/frontier-cli.ps1' -WorkspaceRoot $sandboxRoot).allowed) 'the CLI that implements the gate is blocked'
+    Assert-True (-not (Test-SandboxPath -Path '.frontier/runtime/cli/loop-4.ps1' -WorkspaceRoot $sandboxRoot).allowed) 'the CLI command modules that implement the gate are blocked'
     Assert-True (-not (Test-SandboxPath -Path '.github/hooks/pre-commit' -WorkspaceRoot $sandboxRoot).allowed) 'the installed hook source is blocked'
     Assert-True (Test-SandboxPath -Path '.github/workflows/ci.yml' -WorkspaceRoot $sandboxRoot).allowed 'the .github directory is not confused with .git'
     Assert-True (Test-SandboxPath -Path '.frontier/runtime/plugins/readme.md' -WorkspaceRoot $sandboxRoot).allowed 'only gate-bearing paths under .frontier/runtime are blocked'

@@ -145,6 +145,12 @@
         "icon": "$(refresh)"
       },
       {
+        "command": "frontier.openMissionControl",
+        "title": "Open Mission Control",
+        "category": "Frontier",
+        "icon": "$(link-external)"
+      },
+      {
         "command": "frontier.showIssue",
         "title": "Show Issue Detail",
         "category": "Frontier",
@@ -391,48 +397,24 @@
     "views": {
       "frontier-sidebar": [
         {
+          "type": "webview",
           "id": "frontier-work",
-          "name": "Work",
+          "name": "Mission Control",
           "icon": "$(briefcase)",
-          "contextualTitle": "Frontier Work"
-        },
-        {
-          "id": "frontier-status",
-          "name": "Status",
-          "icon": "$(pulse)",
-          "contextualTitle": "Frontier Status"
-        },
-        {
-          "id": "frontier-templates",
-          "name": "Templates",
-          "icon": "$(file-text)",
-          "contextualTitle": "Frontier Templates"
-        },
-        {
-          "id": "frontier-skills",
-          "name": "Skills",
-          "icon": "$(library)",
-          "contextualTitle": "Frontier Skills"
+          "contextualTitle": "Frontier Mission Control"
         }
       ]
     },
-    "viewsWelcome": [
-      {
-        "view": "frontier-work",
-        "contents": "No active work yet.\n\n[Show Workflow Steps](command:frontier.runWorkflow)\n[Show Agent Status](command:frontier.showStatus)",
-        "when": "frontier.initialized"
-      }
-    ],
     "menus": {
       "view/title": [
         {
           "command": "frontier.refresh",
-          "when": "view == frontier-work || view == frontier-status || view == frontier-skills",
+          "when": "view == frontier-work",
           "group": "navigation"
         },
         {
-          "command": "frontier.addSkill",
-          "when": "view == frontier-skills",
+          "command": "frontier.openMissionControl",
+          "when": "view == frontier-work",
           "group": "navigation"
         },
         {

@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+### Changed
+
+- `.frontier/runtime/frontier-cli.ps1` is now a short entry point that loads 36
+  modules from `.frontier/runtime/cli/`, each at most 500 lines. A golden check
+  confirms that read-only commands give the same output as the single file did.
+- Mission Control is a single webview with a sidebar (needs you, journey, next
+  step, loop meter) and a dashboard with six pages: Overview, Workflow,
+  Telemetry, Visuals, Skills & packs, and Setup. It replaces the old tree views
+  in the side panel.
+- CONTRIBUTING.md has a Repository Map that names every folder, entry point and
+  CLI module.
+
+### Added
+
+- Telemetry page: for each request, turns, tool calls, failures, files and skills
+  read, and estimated tokens. It reads Copilot Chat's local transcripts, stores
+  nothing, and the token figures are estimates.
+- Visuals page: an interactive code graph built with graphify, with install
+  guidance when graphify is missing.
+- Skills & packs page: the skills used in the request and the skill library.
+  Packs can be installed, enabled, disabled and uninstalled through
+  `frontier plugin`, after a hash review.
+- Workflow page: the request's stages and their progress. Each stage opens into
+  its plan tasks, and other plan items and open issues are listed below. The
+  quality loop history is now part of the Overview.
+
 ## 9.8.1 - 2026-10-09
 
 ### Fixed

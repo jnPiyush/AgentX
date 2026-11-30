@@ -28,9 +28,12 @@ function Assert-Match($text, $pattern, $message) {
 }
 
 $cliPath = Join-Path $script:repoRoot '.frontier/runtime/frontier-cli.ps1'
+# The CLI keeps its functions in .frontier/runtime/cli/*.ps1; parse the entry point and every module.
+$cliSourceFiles = @($cliPath) + @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $cliPath -Parent) 'cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+$cliSource = ($cliSourceFiles | ForEach-Object { Get-Content -LiteralPath $_ -Raw -Encoding utf8 }) -join "`n"
 $parseTokens = $null
 $parseErrors = $null
-$ast = [System.Management.Automation.Language.Parser]::ParseFile($cliPath, [ref]$parseTokens, [ref]$parseErrors)
+$ast = [System.Management.Automation.Language.Parser]::ParseInput($cliSource, [ref]$parseTokens, [ref]$parseErrors)
 foreach ($definition in $ast.FindAll({
     param($node)
     $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and

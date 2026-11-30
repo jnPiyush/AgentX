@@ -2,7 +2,7 @@
 #Requires -Version 7.0
 <#
 .SYNOPSIS
-  Rank skills for a task within a strict loadout budget (10 skills, 2,000 tokens)
+  Rank skills for a task within a loadout budget (default 10 skills, 2,000 tokens)
   and inspect request-time context load.
 
 .DESCRIPTION
@@ -11,9 +11,12 @@
 
   Modes:
     - recommend (default): Ranks skills from .github/registries/skills.json
-      by prompt keyword relevance, category match, and compact token size;
-      selects up to MaxSkills (default 10) within MaxTokens (default 2000),
-      and writes a loadout receipt to <state>/state/skills-loadout.json.
+      by prompt keyword relevance, category match, and token size; selects up
+      to MaxSkills (default 10) within MaxTokens (default 2000), and writes a
+      loadout receipt to <state>/state/skills-loadout.json. -Basis full (default)
+      budgets each skill's measured full SKILL.md body and records its SHA-256;
+      -Basis summary budgets the legacy compact estimate. MaxTokens bounds the
+      recommended loadout; it is not a host-enforced cap.
     - context-load: Measures always-on context closure, metadata tier,
       context-window percentage (against WindowSize, default 128000), top
       contributors, duplicate skill names, and oversized skills (>800 tokens).
@@ -30,6 +33,8 @@ param(
     [int]$MaxTokens = 2000,
     [ValidateRange(8000, 2000000)]
     [int]$WindowSize = 128000,
+    [ValidateSet('full', 'summary')]
+    [string]$Basis = 'full',
     [string]$WorkspaceRoot = '',
     [switch]$Json
 )
@@ -245,10 +250,30 @@ $queryTokens = @(
     Select-Object -Unique
 )
 
+# Reads the SKILL.md a host would load: tokens and SHA-256 come from the same LF-normalized text.
+function Get-SkillMeasure([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $null }
+    try { $text = [IO.File]::ReadAllText($Path).Replace("`r`n", "`n") } catch { return $null }
+    $full = Get-EstimatedTokens $text
+    $summary = [long][Math]::Min($full, [Math]::Max(120L, [long][Math]::Round($full * 0.25)))
+    $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.UTF8Encoding]::new($false).GetBytes($text))).ToLowerInvariant()
+    return [PSCustomObject]@{ full = $full; summary = $summary; sha256 = $digest }
+}
+
+function New-SkillCandidate($Source, [string]$Path, [string]$Category, [int]$Relevance, [string]$Plugin) {
+    $measure = Get-SkillMeasure $Path
+    $candidate = [ordered]@{ id = $Source.id; name = $Source.name; category = $Category; path = $Path }
+    if ($Plugin) { $candidate['plugin'] = $Plugin }
+    $candidate['relevance'] = $Relevance
+    $candidate['loadoutTokens'] = ($null -eq $measure) ? $null : $measure.summary
+    $candidate['fullTokens'] = ($null -eq $measure) ? $null : $measure.full
+    $candidate['budgetTokens'] = ($null -eq $measure) ? $null : (($Basis -eq 'full') ? $measure.full : $measure.summary)
+    $candidate['sha256'] = ($null -eq $measure) ? $null : $measure.sha256
+    return [PSCustomObject]$candidate
+}
+
 $scoredSkills = [System.Collections.Generic.List[object]]::new()
 foreach ($ps in $selectedPluginSkills) {
-    $bodyTokens = [Math]::Max(120L, [long]$ps.skillTokens)
-    $loadoutTokens = [long][Math]::Min($bodyTokens, [Math]::Max(120L, [long][Math]::Round($bodyTokens * 0.25)))
     $haystackName = ("$($ps.name) $($ps.category)").ToLowerInvariant()
     $haystackDesc = ([string]$ps.description).ToLowerInvariant()
     $relevance = 25
@@ -258,27 +283,11 @@ foreach ($ps in $selectedPluginSkills) {
         if ($haystackDesc -match "\b$([regex]::Escape($qt))\b") { $relevance += 10 }
         elseif ($haystackDesc.Contains($qt)) { $relevance += 4 }
     }
-    $scoredSkills.Add([PSCustomObject]@{
-        id            = $ps.id
-        name          = $ps.name
-        category      = $ps.plugin
-        path          = $ps.path
-        plugin        = $ps.plugin
-        relevance     = $relevance
-        loadoutTokens = $loadoutTokens
-        fullTokens    = $bodyTokens
-    })
+    $scoredSkills.Add((New-SkillCandidate $ps $ps.path $ps.plugin $relevance $ps.plugin))
 }
 
 foreach ($s in $skillsList) {
     $fullPath = Join-Path $catalogInfo.base $s.path
-    $bodyTokens = if (Test-Path -LiteralPath $fullPath -PathType Leaf) {
-        Get-EstimatedTokens ([IO.File]::ReadAllText($fullPath))
-    } else {
-        350L
-    }
-    # Compact operational summary cost (frontmatter + core rules) used for loadout budgeting
-    $loadoutTokens = [long][Math]::Min($bodyTokens, [Math]::Max(120L, [long][Math]::Round($bodyTokens * 0.25)))
 
     $haystackName = ("$($s.name) $($s.category)").ToLowerInvariant()
     $haystackDesc = ([string]$s.description).ToLowerInvariant()
@@ -301,30 +310,32 @@ foreach ($s in $skillsList) {
     }
 
     if ($relevance -gt 0) {
-        $scoredSkills.Add([PSCustomObject]@{
-            id            = $s.id
-            name          = $s.name
-            category      = $s.category
-            path          = $s.path
-            relevance     = $relevance
-            loadoutTokens = $loadoutTokens
-            fullTokens    = $bodyTokens
-        })
+        $candidate = New-SkillCandidate $s $fullPath $s.category $relevance ''
+        $candidate.path = $s.path
+        $scoredSkills.Add($candidate)
     }
 }
 
-$ranked = @($scoredSkills | Sort-Object @{ Expression = { -$_.relevance } }, @{ Expression = { $_.loadoutTokens } }, @{ Expression = { $_.id } })
+# Unreadable skills sort last; they are never loaded.
+$ranked = @($scoredSkills | Sort-Object @{ Expression = { -$_.relevance } }, @{ Expression = { ($null -eq $_.budgetTokens) ? [long]::MaxValue : $_.budgetTokens } }, @{ Expression = { $_.id } })
 
 $loaded = [System.Collections.Generic.List[object]]::new()
 $deferred = [System.Collections.Generic.List[object]]::new()
 $usedTokens = 0L
 
+# A skill is loaded whole or not at all; the scan continues so a smaller skill can still fit.
 foreach ($candidate in $ranked) {
-    if ($loaded.Count -lt $MaxSkills -and ($usedTokens + $candidate.loadoutTokens) -le $MaxTokens) {
-        $loaded.Add($candidate)
-        $usedTokens += $candidate.loadoutTokens
-    } else {
+    $reason = if ($null -eq $candidate.budgetTokens) { 'unreadable' }
+    elseif ($candidate.budgetTokens -gt $MaxTokens) { 'exceeds-budget' }
+    elseif ($loaded.Count -ge $MaxSkills) { 'max-skills' }
+    elseif (($usedTokens + $candidate.budgetTokens) -gt $MaxTokens) { 'budget-exhausted' }
+    else { '' }
+    if ($reason) {
+        $candidate | Add-Member -NotePropertyName reason -NotePropertyValue $reason
         $deferred.Add($candidate)
+    } else {
+        $loaded.Add($candidate)
+        $usedTokens += $candidate.budgetTokens
     }
 }
 
@@ -335,12 +346,15 @@ if (-not (Test-Path -LiteralPath $stateDir)) {
 $receiptPath = Join-Path $stateDir 'skills-loadout.json'
 $receipt = [ordered]@{
     version       = 1
+    basis         = $Basis
+    estimator     = [ordered]@{ name = 'chars-div-4'; version = 1 }
     generatedAt   = [DateTimeOffset]::UtcNow.ToString('o')
     prompt        = $Prompt
     budget        = [ordered]@{ maxSkills = $MaxSkills; maxTokens = $MaxTokens }
     pluginRouting = $pluginRouting
     totalSkills   = $loaded.Count
     totalTokens   = $usedTokens
+    totalFullTokens = [long](@($loaded | ForEach-Object { $_.fullTokens }) | Measure-Object -Sum).Sum
     loaded        = @($loaded)
     deferred      = @($deferred | Select-Object -First 10)
     receiptPath   = $receiptPath
@@ -351,16 +365,16 @@ $receipt = [ordered]@{
 if ($Json) {
     [Console]::Out.WriteLine(($receipt | ConvertTo-Json -Depth 8 -Compress))
 } else {
-    Write-Host "`n  Frontier Budgeted Skill Loadout (max $MaxSkills skills / $MaxTokens tokens)"
-    Write-Host "  Selected: $($loaded.Count) skill(s) ($usedTokens / $MaxTokens loadout tokens)"
+    Write-Host "`n  Frontier Budgeted Skill Loadout (max $MaxSkills skills / $MaxTokens tokens; basis $Basis, estimator chars-div-4 v1)"
+    Write-Host "  Selected: $($loaded.Count) skill(s) ($usedTokens / $MaxTokens budget tokens)"
     Write-Host "  Receipt:  $receiptPath`n"
     foreach ($item in $loaded) {
-        Write-Host ("    [LOAD] {0,-34} rel={1,3}  ~{2,4} tok  ({3})" -f $item.id, $item.relevance, $item.loadoutTokens, $item.path)
+        Write-Host ("    [LOAD] {0,-34} rel={1,3}  ~{2,4} tok  ({3})" -f $item.id, $item.relevance, $item.budgetTokens, $item.path)
     }
     if ($deferred.Count -gt 0) {
         Write-Host "`n  Deferred (top ranked outside budget):"
         foreach ($d in ($deferred | Select-Object -First 5)) {
-            Write-Host ("    [SKIP] {0,-34} rel={1,3}  ~{2,4} tok" -f $d.id, $d.relevance, $d.loadoutTokens)
+            Write-Host ("    [SKIP] {0,-34} rel={1,3}  ~{2,4} tok  {3}" -f $d.id, $d.relevance, $d.budgetTokens, $d.reason)
         }
     }
     Write-Host ""

@@ -742,13 +742,13 @@ const TOOLS = [
   },
   {
     name: 'frontier_provenance',
-    description: 'Inspect and verify session provenance across Frontier harness components (loop, hooks, context, skills, templates, stage-gates). Fails closed when required components were not exercised.',
+    description: 'Inspect and verify session provenance across Frontier harness components (loop, hooks, context, skills, templates, stage-gates, tasks). Fails closed when required components were not exercised.',
     inputSchema: {
       type: 'object',
       properties: {
         agent: { type: 'string', pattern: '^[a-zA-Z0-9._/-]{1,80}$' },
         session: { type: 'string', pattern: '^[a-zA-Z0-9._-]{1,128}$', default: 'latest' },
-        require: { type: 'array', items: { type: 'string', enum: ['loop', 'hooks', 'context', 'skills', 'templates', 'stage-gates'] } },
+        require: { type: 'array', items: { type: 'string', enum: ['loop', 'hooks', 'context', 'skills', 'templates', 'stage-gates', 'tasks'] } },
       },
       additionalProperties: false,
     },
@@ -757,6 +757,39 @@ const TOOLS = [
       if (a.agent) args.push('-Agent', a.agent);
       if (a.session) args.push('-Session', a.session);
       if (Array.isArray(a.require) && a.require.length > 0) args.push('-Require', a.require.join(','));
+      args.push('-Json');
+      return args;
+    },
+  },
+  {
+    // Read-only by design: a model-callable accept would let a chat sign off its own milestone.
+    name: 'frontier_task',
+    description: 'Read durable Frontier task records (show, list) or get an advisory continue/new-task verdict for a request (where). Read-only; mutations use the trusted CLI.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', enum: ['show', 'list', 'where'] },
+        id: { type: 'string', pattern: '^[a-z0-9][a-z0-9-]{2,63}$' },
+        request: { type: 'string', minLength: 1, maxLength: 4000, pattern: '^[^\\s\\u2013\\u2014\\u2015-]' },
+      },
+      required: ['action'],
+      additionalProperties: false,
+    },
+    build: (a) => {
+      // The call handler does not validate inputSchema, so build() is the read-only boundary.
+      if (!['show', 'list', 'where'].includes(a.action)) throw new Error('action must be show, list or where');
+      const extra = Object.keys(a).filter((key) => !['action', 'id', 'request'].includes(key));
+      if (extra.length > 0) throw new Error(`unexpected argument: ${extra[0]}`);
+      if (a.id !== undefined && (typeof a.id !== 'string' || !/^[a-z0-9][a-z0-9-]{2,63}$/.test(a.id))) throw new Error('id must be 3-64 lowercase letters, digits or hyphens');
+      // PowerShell also reads en dash, em dash and horizontal bar as a parameter prefix.
+      if (a.request !== undefined && (typeof a.request !== 'string' || a.request.length > 4000 || !/^[^\s\u2013\u2014\u2015-]/.test(a.request))) {
+        throw new Error('request must be 1-4000 characters and must not start with a dash or whitespace');
+      }
+      if (a.action === 'show' && !a.id) throw new Error('show requires id');
+      if (a.action === 'where' && !a.request) throw new Error('where requires request');
+      const args = ['task', a.action];
+      if (a.action === 'show') args.push('-Id', a.id);
+      if (a.action === 'where') args.push('-Request', a.request);
       args.push('-Json');
       return args;
     },

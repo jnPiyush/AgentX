@@ -15,37 +15,29 @@ describe('sidebar registry', () => {
     sandbox.restore();
   });
 
-  it('creates sidebar providers backed by the shared Frontier context', () => {
+  it('creates the Mission Control provider backed by the shared Frontier context', () => {
     const agentx = { workspaceRoot: 'c:/repo' } as any;
 
     const providers = createSidebarProviders(agentx);
 
-    assert.equal(providers.workTreeProvider.constructor.name, 'WorkTreeProvider');
-    assert.equal(providers.statusTreeProvider.constructor.name, 'StatusTreeProvider');
-    assert.equal(providers.templateProvider.constructor.name, 'TemplateTreeProvider');
-    assert.equal(providers.skillProvider.constructor.name, 'SkillTreeProvider');
+    assert.equal(providers.missionControlProvider.constructor.name, 'MissionControlProvider');
+    assert.deepEqual(Object.keys(providers), ['missionControlProvider']);
   });
 
-  it('registers and refreshes all sidebar providers', () => {
-    const registerSpy = sandbox.spy(vscode.window, 'registerTreeDataProvider');
-    const providers = {
-      workTreeProvider: { refresh: sandbox.stub() },
-      statusTreeProvider: { refresh: sandbox.stub() },
-      templateProvider: { refresh: sandbox.stub() },
-      skillProvider: { refresh: sandbox.stub() },
-    } as any;
+  it('registers Mission Control as the only sidebar view, adds its dashboard command and refreshes it', () => {
+    const viewSpy = sandbox.spy(vscode.window, 'registerWebviewViewProvider' as any);
+    const treeSpy = sandbox.spy(vscode.window, 'registerTreeDataProvider');
+    const commandSpy = sandbox.spy(vscode.commands, 'registerCommand');
+    const providers = { missionControlProvider: { refresh: sandbox.stub(), openDashboard: sandbox.stub() } } as any;
 
-    registerSidebarProviders(providers);
+    const disposables = registerSidebarProviders(providers);
     refreshSidebarProviders(providers);
 
-    assert.equal(registerSpy.callCount, 4);
-    assert.ok(registerSpy.calledWith('frontier-work', providers.workTreeProvider));
-    assert.ok(registerSpy.calledWith('frontier-status', providers.statusTreeProvider));
-    assert.ok(registerSpy.calledWith('frontier-templates', providers.templateProvider));
-    assert.ok(registerSpy.calledWith('frontier-skills', providers.skillProvider));
-    assert.ok(providers.workTreeProvider.refresh.calledOnce);
-    assert.ok(providers.statusTreeProvider.refresh.calledOnce);
-    assert.ok(providers.templateProvider.refresh.calledOnce);
-    assert.ok(providers.skillProvider.refresh.calledOnce);
+    assert.equal(viewSpy.callCount, 1);
+    assert.ok(viewSpy.calledWith('frontier-work', providers.missionControlProvider));
+    assert.equal(treeSpy.callCount, 0);
+    assert.ok(commandSpy.calledWith('frontier.openMissionControl'));
+    assert.equal(disposables.length, 2);
+    assert.ok(providers.missionControlProvider.refresh.calledOnce);
   });
 });

@@ -8,6 +8,13 @@ $script:pass = 0
 $script:fail = 0
 $script:repoRoot = Split-Path $PSScriptRoot -Parent
 
+# The CLI keeps its functions in .frontier/runtime/cli/*.ps1; parse the entry point and every module together.
+function Get-FrontierCliAst([ref]$Tokens, [ref]$ParseErrors) {
+    $files = @((Join-Path $script:repoRoot '.frontier/runtime/frontier-cli.ps1')) + @(Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.frontier/runtime/cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+    $text = ($files | ForEach-Object { Get-Content -LiteralPath $_ -Raw -Encoding utf8 }) -join "`n"
+    return [System.Management.Automation.Language.Parser]::ParseInput($text, $Tokens, $ParseErrors)
+}
+
 function Assert-True($condition, $message) {
     if ($condition) {
         Write-Host " [PASS] $message" -ForegroundColor Green
@@ -22,8 +29,7 @@ function Test-ProjectIssueIdentity {
     Set-StrictMode -Version Latest
     $tokens = $null
     $parseErrors = $null
-    $ast = [System.Management.Automation.Language.Parser]::ParseFile(
-        (Join-Path $script:repoRoot '.frontier/runtime/frontier-cli.ps1'), [ref]$tokens, [ref]$parseErrors)
+    $ast = Get-FrontierCliAst ([ref]$tokens) ([ref]$parseErrors)
     if ($parseErrors.Count) { throw ($parseErrors -join "`n") }
     foreach ($name in @('Test-GitHubProjectIssueIdentity', 'Get-GitHubProjectIssueItem', 'Get-GitHubProjectIssueStatusMap')) {
         $definition = $ast.Find({ param($node)
@@ -91,8 +97,7 @@ function Test-ProjectIssueIdentity {
 function Test-LearningPromotion {
     $tokens = $null
     $parseErrors = $null
-    $ast = [System.Management.Automation.Language.Parser]::ParseFile(
-        (Join-Path $script:repoRoot '.frontier/runtime/frontier-cli.ps1'), [ref]$tokens, [ref]$parseErrors)
+    $ast = Get-FrontierCliAst ([ref]$tokens) ([ref]$parseErrors)
     $definition = $ast.Find({ param($node)
         $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Invoke-LessonsPromote'
     }, $true)
@@ -234,8 +239,7 @@ function Test-LearningPromotion {
 function Test-ProviderBoundaryContracts {
     Set-StrictMode -Version Latest
     $tokens = $null; $errors = $null
-    $ast = [Management.Automation.Language.Parser]::ParseFile(
-        (Join-Path $script:repoRoot '.frontier/runtime/frontier-cli.ps1'), [ref]$tokens, [ref]$errors)
+    $ast = Get-FrontierCliAst ([ref]$tokens) ([ref]$errors)
     foreach ($name in @('ConvertFrom-AdoMcpToolResult', 'Get-ConfigValue', 'Invoke-GitHubCli',
         'Get-GitHubIssue', 'Get-ProviderIssues', 'Convert-GitHubIssueToFrontierIssue', 'ConvertFrom-GitHubCliJson',
         'Convert-GitHubIssueStateToIssueState', 'Get-IssueDeps', 'Get-UnresolvedIssueDependencies')) {
@@ -334,6 +338,7 @@ function New-TestWorkspace([string]$name) {
     New-Item -ItemType Directory -Path (Join-Path $root 'scripts') -Force | Out-Null
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\frontier.ps1') (Join-Path $root '.frontier\runtime\frontier.ps1') -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\frontier-cli.ps1') (Join-Path $root '.frontier\runtime\frontier-cli.ps1') -Force
+    Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\cli') (Join-Path $root '.frontier\runtime\cli') -Recurse -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\workspace-state.ps1') (Join-Path $root '.frontier\runtime\workspace-state.ps1') -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\loop-engineering.ps1') (Join-Path $root '.frontier\runtime\loop-engineering.ps1') -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\loop-static-checks.js') (Join-Path $root '.frontier\runtime\loop-static-checks.js') -Force

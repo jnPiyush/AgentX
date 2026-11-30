@@ -199,7 +199,9 @@ function Test-StagedScope {
     Assert-True ($deletePass.ExitCode -eq 0 -and $deleteState.history[0].coveredScope[0].mode -eq '000000') 'delete approval binds the deleted path and zero mode'
     $tokens = $null
     $parseErrors = $null
-    $ast = [Management.Automation.Language.Parser]::ParseFile($cliPath, [ref]$tokens, [ref]$parseErrors)
+    # The CLI keeps its functions in .frontier/runtime/cli/*.ps1; parse the entry point and every module.
+    $cliSourceFiles = @($cliPath) + @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $cliPath -Parent) 'cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+    $ast = [Management.Automation.Language.Parser]::ParseInput((($cliSourceFiles | ForEach-Object { Get-Content -LiteralPath $_ -Raw -Encoding utf8 }) -join "`n"), [ref]$tokens, [ref]$parseErrors)
     foreach ($name in @('ConvertTo-LoopArtifactPattern', 'Get-LoopDeclaredArtifactPatterns', 'Test-LoopCoveredPath', 'Invoke-LoopGit', 'Get-LoopCoveredSnapshot', 'Get-LoopCoveredScope')) {
         $definition = $ast.Find({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $false)
         . ([scriptblock]::Create($definition.Extent.Text))
@@ -371,6 +373,7 @@ try {
     New-Item -ItemType Directory -Path (Join-Path $installCopy '.frontier/runtime') -Force | Out-Null
     # Mirror an installed runtime that lacks only the evaluator; loop complete loads sibling modules first.
     Get-ChildItem -LiteralPath (Split-Path $cliPath -Parent) -File | Copy-Item -Destination (Join-Path $installCopy '.frontier/runtime')
+    Copy-Item -LiteralPath (Join-Path (Split-Path $cliPath -Parent) 'cli') -Destination (Join-Path $installCopy '.frontier/runtime') -Recurse
     Copy-Item -LiteralPath (Join-Path $repoRoot 'scripts') -Destination (Join-Path $installCopy 'scripts') -Recurse
     Remove-Item -LiteralPath (Join-Path $installCopy 'scripts/score-code-quality.ps1')
     $noEvaluator = Invoke-Process @('-File', (Join-Path $installCopy '.frontier/runtime/frontier-cli.ps1'), 'loop', 'complete', '-s', 'No evaluator', '-e', (New-Evidence 'final-x.txt'), '--passing', 'widget=3')

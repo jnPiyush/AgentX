@@ -198,13 +198,30 @@ foreach ($cmd in $cliCommands) {
  Assert-FileContains ".frontier/runtime/frontier-cli.ps1" "'$cmd'" "CLI supports: $cmd"
 }
 
+# The CLI entry point loads every cli/*.ps1 module from one fixed list; modules define functions only, once each.
+$cliEntryAst = [Management.Automation.Language.Parser]::ParseFile((Join-Path $script:root '.frontier/runtime/frontier-cli.ps1'), [ref]$null, [ref]$null)
+$cliLoader = @($cliEntryAst.EndBlock.Statements | Where-Object { $_ -is [Management.Automation.Language.ForEachStatementAst] -and $_.Variable.VariablePath.UserPath -eq 'frontierCliModule' })
+$cliListed = @($cliLoader | ForEach-Object { $_.Condition.FindAll({ param($node) $node -is [Management.Automation.Language.StringConstantExpressionAst] }, $true) } | ForEach-Object Value)
+$cliModuleFiles = @(Get-ChildItem -LiteralPath (Join-Path $script:root '.frontier/runtime/cli') -Filter '*.ps1' -File)
+Assert-True ($cliLoader.Count -eq 1 -and (@($cliListed | Sort-Object) -join ',') -ceq (@($cliModuleFiles.BaseName | Sort-Object) -join ',')) "CLI loads exactly the $($cliModuleFiles.Count) modules in .frontier/runtime/cli"
+$cliFunctionNames = [Collections.Generic.List[string]]::new()
+$cliNonFunctions = 0
+foreach ($moduleFile in $cliModuleFiles) {
+ $moduleAst = [Management.Automation.Language.Parser]::ParseFile($moduleFile.FullName, [ref]$null, [ref]$null)
+ foreach ($statement in $moduleAst.EndBlock.Statements) {
+  if ($statement -is [Management.Automation.Language.FunctionDefinitionAst]) { $cliFunctionNames.Add($statement.Name.ToLowerInvariant()) } else { $cliNonFunctions++ }
+ }
+}
+Assert-True ($cliNonFunctions -eq 0 -and @($cliEntryAst.EndBlock.Statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] }).Count -eq 0) "CLI modules hold function definitions only and the entry point defines none"
+Assert-True (@($cliFunctionNames | Group-Object | Where-Object Count -gt 1).Count -eq 0) "Each of the $($cliFunctionNames.Count) CLI functions is defined once"
+
 # Agentic runner has tool definitions
 Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "Invoke-AgenticLoop" "Agentic runner has main loop function"
 Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "file_read" "Agentic runner has file_read tool"
 Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "Autonomous terminal execution is disabled" "Agentic runner blocks autonomous terminal execution"
-Assert-FileContains ".frontier/runtime/frontier-cli.ps1" "SetUnixFileMode" "Hook installer sets POSIX executable permissions"
-Assert-FileContains ".frontier/runtime/frontier-cli.ps1" "GroupExecute" "Hook installer verifies group executable permission"
-Assert-FileContains ".frontier/runtime/frontier-cli.ps1" "OtherExecute" "Hook installer verifies other executable permission"
+Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "SetUnixFileMode" "Hook installer sets POSIX executable permissions"
+Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "GroupExecute" "Hook installer verifies group executable permission"
+Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "OtherExecute" "Hook installer verifies other executable permission"
 Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "Copilot" "Agentic runner supports Copilot API"
 Assert-FileExists "tests/provider-behavior.ps1" "Provider behavior test script"
 Assert-FileExists "tests/task-bundle-behavior.ps1" "Task bundle behavior test script"

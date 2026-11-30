@@ -24,22 +24,33 @@ function runPwshJson(scriptRel, args, cwd = root) {
 }
 
 test('Frontier-HVE parity scripts are registered in CLI, MCP, VSIX generator, and core pack manifest', () => {
-  const cli = fs.readFileSync(path.join(root, '.frontier', 'runtime', 'frontier-cli.ps1'), 'utf8');
+  // The CLI entry point routes commands; its functions live in .frontier/runtime/cli/*.ps1.
+  const runtimeDir = path.join(root, '.frontier', 'runtime');
+  const router = fs.readFileSync(path.join(runtimeDir, 'frontier-cli.ps1'), 'utf8');
+  const cliModules = fs.readdirSync(path.join(runtimeDir, 'cli')).filter((name) => name.endsWith('.ps1')).sort();
+  const cli = [router, ...cliModules.map((name) => fs.readFileSync(path.join(runtimeDir, 'cli', name), 'utf8'))].join('\n');
   const mcp = fs.readFileSync(path.join(root, '.frontier', 'runtime', 'mcp-server', 'index.js'), 'utf8');
   const copy = fs.readFileSync(path.join(root, 'vscode-extension', 'scripts', 'copy-assets.js'), 'utf8');
   const core = JSON.parse(fs.readFileSync(path.join(root, 'packs', 'frontier-core', 'manifest.json'), 'utf8'));
 
-  for (const scriptName of ['provenance.ps1', 'templates.ps1', 'recommend-skills.ps1']) {
+  for (const scriptName of ['provenance.ps1', 'templates.ps1', 'recommend-skills.ps1', 'task-records.ps1']) {
     assert.ok(fs.existsSync(path.join(root, 'scripts', scriptName)), `Missing scripts/${scriptName}`);
     assert.ok(copy.includes(`'${scriptName}'`), `copy-assets.js missing ${scriptName}`);
     assert.ok(core.artifacts.scripts.includes(`scripts/${scriptName}`), `frontier-core manifest missing scripts/${scriptName}`);
   }
 
-  for (const cmd of ['provenance', 'templates', 'recommend-skills', 'context-load', 'check-context-load']) {
-    assert.ok(cli.includes(`'${cmd}'`), `frontier-cli.ps1 router missing ${cmd}`);
-  }
+  // task-records-store.ps1 is dot-sourced by task-records.ps1 and provenance.ps1: bundled, never routed.
+  assert.ok(fs.existsSync(path.join(root, 'scripts', 'task-records-store.ps1')), 'Missing scripts/task-records-store.ps1');
+  assert.ok(copy.includes("'task-records-store.ps1'"), 'copy-assets.js missing task-records-store.ps1');
+  assert.ok(core.artifacts.scripts.includes('scripts/task-records-store.ps1'), 'frontier-core manifest missing scripts/task-records-store.ps1');
 
-  for (const tool of ['frontier_provenance', 'frontier_templates', 'frontier_recommend_skills']) {
+  for (const cmd of ['provenance', 'templates', 'recommend-skills', 'context-load', 'check-context-load', 'task']) {
+    assert.ok(router.includes(`'${cmd}'`), `frontier-cli.ps1 router missing ${cmd}`);
+  }
+  // 'task' also appears elsewhere in the CLI, so check the router case itself.
+  assert.match(router, /'task'\s*\{\s*Invoke-TaskCmd\s*\}/, 'frontier-cli.ps1 router does not route task to Invoke-TaskCmd');
+
+  for (const tool of ['frontier_provenance', 'frontier_templates', 'frontier_recommend_skills', 'frontier_task']) {
     assert.ok(mcp.includes(`name: '${tool}'`), `MCP server missing ${tool}`);
   }
 
@@ -124,6 +135,36 @@ test('provenance.ps1 verifies components and fails closed when --Require is unme
     const metLoop = runPwshJson('scripts/provenance.ps1', ['-Agent', 'engineer', '-Require', 'loop', '-WorkspaceRoot', tempWorkspace]);
     assert.equal(metLoop.status, 0, metLoop.stderr);
     assert.equal(metLoop.json.passed, true);
+  } finally {
+    fs.rmSync(tempWorkspace, { recursive: true, force: true });
+  }
+});
+
+test('provenance.ps1 reports the tasks component as not-exercised, verified, or failed', () => {
+  // realpath: state paths must not traverse links, and os.tmpdir() sits behind /var -> /private/var on macOS.
+  const tempWorkspace = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-provenance-tasks-')));
+  try {
+    fs.mkdirSync(path.join(tempWorkspace, '.frontier', 'state'), { recursive: true });
+    fs.writeFileSync(path.join(tempWorkspace, '.frontier', 'config.json'), '{"provider":"local"}\n');
+    const requireTasks = () => runPwshJson('scripts/provenance.ps1', ['-Agent', 'engineer', '-Require', 'tasks', '-WorkspaceRoot', tempWorkspace]);
+    const tasksStatus = (run) => run.json.components.find((component) => component.id === 'tasks').status;
+
+    const empty = requireTasks();
+    assert.equal(empty.status, 1, 'a required tasks component without records must exit 1');
+    assert.equal(tasksStatus(empty), 'not-exercised');
+
+    const created = runPwshJson('scripts/task-records.ps1', ['create', '-Id', 'prov-task', '-Title', 'Provenance probe', '-Request', 'Record one task for provenance', '-ExpectedRevision', '0', '-WorkspaceRoot', tempWorkspace]);
+    assert.equal(created.status, 0, created.stdout || created.stderr);
+    assert.equal(created.json.task.revision, 1);
+
+    const verified = requireTasks();
+    assert.equal(verified.status, 0, verified.stdout || verified.stderr);
+    assert.equal(tasksStatus(verified), 'verified');
+
+    fs.writeFileSync(path.join(tempWorkspace, '.frontier', 'state', 'tasks', 'zz-bad.json'), '{');
+    const failed = requireTasks();
+    assert.equal(failed.status, 1, 'an invalid task record must fail provenance');
+    assert.equal(tasksStatus(failed), 'failed');
   } finally {
     fs.rmSync(tempWorkspace, { recursive: true, force: true });
   }

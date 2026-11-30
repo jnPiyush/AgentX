@@ -172,6 +172,8 @@ $RUNTIME_FILES = @(
  ".frontier/state/agent-status.json",
  ".frontier/runtime/frontier.ps1",
  ".frontier/runtime/frontier-cli.ps1",
+ ".frontier/runtime/cli/core.ps1",
+ ".frontier/runtime/cli/wrappers.ps1",
  ".frontier/runtime/repository-context.ps1",
  ".frontier/runtime/hydrafusion.ps1",
  ".frontier/runtime/hydrafusion-policy.ps1",

@@ -27,6 +27,7 @@ function New-TestWorkspace([string]$name) {
 
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\frontier.ps1') (Join-Path $root '.frontier\runtime\frontier.ps1') -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\frontier-cli.ps1') (Join-Path $root '.frontier\runtime\frontier-cli.ps1') -Force
+    Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\cli') (Join-Path $root '.frontier\runtime\cli') -Recurse -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\workspace-state.ps1') (Join-Path $root '.frontier\runtime\workspace-state.ps1') -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\loop-engineering.ps1') (Join-Path $root '.frontier\runtime\loop-engineering.ps1') -Force
     Copy-Item (Join-Path $script:repoRoot '.frontier\runtime\loop-static-checks.js') (Join-Path $root '.frontier\runtime\loop-static-checks.js') -Force
@@ -212,8 +213,9 @@ if ($SubprocessOnly) {
     try {
         $tokens = $null
         $errors = $null
-        $source = [Management.Automation.Language.Parser]::ParseFile(
-            (Join-Path $script:repoRoot '.frontier/runtime/frontier-cli.ps1'), [ref]$tokens, [ref]$errors)
+        $cliSourceFiles = @((Join-Path $script:repoRoot '.frontier/runtime/frontier-cli.ps1')) + @(Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.frontier/runtime/cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+        $source = [Management.Automation.Language.Parser]::ParseInput(
+            (($cliSourceFiles | ForEach-Object { Get-Content -LiteralPath $_ -Raw -Encoding utf8 }) -join "`n"), [ref]$tokens, [ref]$errors)
         $definitions = @($source.FindAll({
             param($node)
             $node -is [Management.Automation.Language.FunctionDefinitionAst] -and
@@ -374,6 +376,7 @@ try {
     New-Item -ItemType Directory -Path (Join-Path $bundleFixture 'evaluation\rubrics') -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $script:repoRoot '.frontier\runtime\frontier.ps1') -Destination (Join-Path $bundleFixture '.frontier\runtime\frontier.ps1') -Force
     Copy-Item -LiteralPath (Join-Path $script:repoRoot '.frontier\runtime\frontier-cli.ps1') -Destination (Join-Path $bundleFixture '.frontier\runtime\frontier-cli.ps1') -Force
+    Copy-Item -LiteralPath (Join-Path $script:repoRoot '.frontier\runtime\cli') -Destination (Join-Path $bundleFixture '.frontier\runtime\cli') -Recurse -Force
     Copy-Item -LiteralPath (Join-Path $script:repoRoot '.frontier\runtime\workspace-state.ps1') -Destination (Join-Path $bundleFixture '.frontier\runtime\workspace-state.ps1') -Force
     Copy-Item -LiteralPath (Join-Path $script:repoRoot '.frontier\runtime\loop-engineering.ps1') -Destination (Join-Path $bundleFixture '.frontier\runtime\loop-engineering.ps1') -Force
     Copy-Item -LiteralPath (Join-Path $script:repoRoot '.frontier\runtime\loop-static-checks.js') -Destination (Join-Path $bundleFixture '.frontier\runtime\loop-static-checks.js') -Force

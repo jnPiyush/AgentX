@@ -103,7 +103,8 @@ $tempRoot = Join-Path ([IO.Path]::GetTempPath()) ("frontier-identity-{0}" -f [gu
 
 try {
     $runnerPath = Join-Path $repoRoot '.frontier/runtime/agentic-runner.ps1'
-    foreach ($runtimeFile in @($cliPath, $runnerPath)) {
+    $cliModules = @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $cliPath -Parent) 'cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+    foreach ($runtimeFile in @($cliPath, $runnerPath) + $cliModules) {
         $tokens = $null
         $parseErrors = $null
         $syntax = [Management.Automation.Language.Parser]::ParseFile($runtimeFile, [ref]$tokens, [ref]$parseErrors)

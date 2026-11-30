@@ -95,6 +95,17 @@ export class ThemeColor {
   constructor(public readonly id: string) {}
 }
 
+// --- Range ---------------------------------------------------------------
+
+export class Range {
+  readonly start: { line: number; character: number };
+  readonly end: { line: number; character: number };
+  constructor(startLine: number, startCharacter: number, endLine: number, endCharacter: number) {
+    this.start = { line: startLine, character: startCharacter };
+    this.end = { line: endLine, character: endCharacter };
+  }
+}
+
 // --- Workspace stubs -----------------------------------------------------
 
 const _configMap: Record<string, unknown> = {};
@@ -172,6 +183,7 @@ export const window = {
   showQuickPick: async (..._args: unknown[]) => undefined,
   showInputBox: async (..._args: unknown[]) => undefined,
   registerTreeDataProvider: () => ({ dispose: () => { /* noop */ } }),
+  registerWebviewViewProvider: (_viewId: string, _provider: unknown, _options?: unknown) => ({ dispose: () => { /* noop */ } }),
   createOutputChannel: (_name?: string) => ({
     appendLine: () => { /* noop */ },
     append: () => { /* noop */ },
@@ -269,6 +281,7 @@ export function __clearExtensions(): void {
 export const env = {
   remoteName: undefined as string | undefined,
   openExternal: async (_uri: unknown) => true,
+  clipboard: { writeText: async (_text: string) => undefined, readText: async () => '' },
 };
 
 // --- Commands stubs ------------------------------------------------------

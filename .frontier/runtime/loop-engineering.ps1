@@ -155,6 +155,10 @@ function Get-LoopEngineeringToolIdentity($Context, [switch]$ForDelivery) {
         (Join-Path $Context.stateRoot 'workspace-binding.json'),
         [Management.Automation.PSObject].Assembly.Location
     )
+    $cliModuleRoot = Join-Path $Context.installRoot '.frontier/runtime/cli'
+    if (Test-Path -LiteralPath $cliModuleRoot -PathType Container) {
+        $paths += @(Get-ChildItem -LiteralPath $cliModuleRoot -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+    }
     $node = Get-Command $(if ($IsWindows) { 'node.exe' } else { 'node' }) -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($node) { $paths += $node.Source }
     foreach ($base in @('.frontier/runtime/repository-parser', 'vscode-extension')) {

@@ -63,12 +63,12 @@ describe('registerAgentNativeReviewCommand', () => {
       'learnings review',
       'capture guidance',
     ].join('\n'), 'utf-8');
-    fs.writeFileSync(path.join(root, 'vscode-extension', 'src', 'views', 'workTreeProvider.ts'), [
+    fs.writeFileSync(path.join(root, 'vscode-extension', 'src', 'views', 'missionControlProvider.ts'), [
       'frontier.runWorkflow',
       'frontier.showReviewLearnings',
       'frontier.showKnowledgeCaptureGuidance',
+      'frontier.showAgentNativeReview',
     ].join('\n'), 'utf-8');
-    fs.writeFileSync(path.join(root, 'vscode-extension', 'src', 'views', 'statusTreeProvider.ts'), 'frontier.showAgentNativeReview\n', 'utf-8');
     fs.writeFileSync(path.join(root, 'vscode-extension', 'src', 'frontierContext.ts'), [
       'workspaceRoot',
       'getPendingClarification',

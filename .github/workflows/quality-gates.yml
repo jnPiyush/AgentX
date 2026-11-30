@@ -87,10 +87,11 @@ jobs:
       - name: Check Secrets in Code
         run: |
           echo "Scanning for hardcoded secrets..."
-          if git diff HEAD~1..HEAD | grep -iE '(password|api[_-]?key|secret|token|private[_-]?key)\s*=\s*["\047]'; then
+          secret_pattern="(password|api[_-]?key|secret|token|private[_-]?key)[[:space:]]*=[[:space:]]*[\"']"
+          if git diff HEAD~1..HEAD | grep -iE "$secret_pattern"; then
             echo "[FAIL] BLOCKED: Potential secrets detected in commit"
             echo "Detected patterns:"
-            git diff HEAD~1..HEAD | grep -iE '(password|api[_-]?key|secret|token|private[_-]?key)\s*=\s*["\047]' || true
+            git diff HEAD~1..HEAD | grep -iE "$secret_pattern" || true
             exit 1
           fi
           echo "[PASS] No secrets detected"

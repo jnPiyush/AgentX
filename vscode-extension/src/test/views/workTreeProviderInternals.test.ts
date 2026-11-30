@@ -8,7 +8,7 @@ import {
   buildActiveAgentChildren,
   buildActiveThreadChildren,
   buildIssueChildren,
-  buildOverviewChildren,
+  buildPendingClarificationItem,
   buildWorkflowGuidanceChildren,
   formatTimestamp,
   getLocalIssues,
@@ -68,15 +68,16 @@ describe('workTreeProviderInternals', () => {
     assert.deepEqual(issues.map((issue) => issue.number), [1, 2]);
   });
 
-  it('builds overview children with and without pending clarification', () => {
-    const withPending = buildOverviewChildren(tempRoot, { agentName: 'Engineer' }, 3);
-    const withoutPending = buildOverviewChildren(tempRoot, undefined, 0);
+  it('builds the pending clarification row with and without a pending request', () => {
+    const withPending = buildPendingClarificationItem({ agentName: 'Engineer' });
+    const planApproval = buildPendingClarificationItem({ agentName: 'Architect', interaction: { kind: 'plan' } });
+    const withoutPending = buildPendingClarificationItem(undefined);
 
-    assert.equal(withPending[1].label, 'Pending clarification');
-    assert.equal(withPending[1].description, 'Engineer');
-    assert.equal(withoutPending[1].description, 'none');
-    assert.equal(withoutPending[2].description, '0');
-    assert.equal(withoutPending[2].label, 'Open issues');
+    assert.equal(withPending.label, 'Pending clarification');
+    assert.equal(withPending.description, 'Engineer');
+    assert.equal(planApproval.label, 'Pending plan approval');
+    assert.equal(withoutPending.label, 'Pending clarification');
+    assert.equal(withoutPending.description, 'none');
   });
 
   it('builds active thread children for missing and populated active threads', () => {

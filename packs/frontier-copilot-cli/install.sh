@@ -227,6 +227,11 @@ install_cli_runtime_bundle() {
   for file_name in "${RUNTIME_BUNDLE_FILES[@]}"; do
     copy_file ".frontier/runtime/$file_name" "$RUNTIME_BUNDLE_ROOT/$file_name"
   done
+  for module_path in "$SOURCE"/.frontier/runtime/cli/*.ps1; do
+    [ -f "$module_path" ] || continue
+    module_name="$(basename "$module_path")"
+    copy_file ".frontier/runtime/cli/$module_name" "$RUNTIME_BUNDLE_ROOT/cli/$module_name"
+  done
   copy_file "scripts/scrub.ps1" ".github/frontier/scripts/scrub.ps1"
   copy_file "scripts/score-code-quality.ps1" ".github/frontier/scripts/score-code-quality.ps1"
   copy_file "evaluation/rubrics/code-quality.md" ".github/frontier/evaluation/rubrics/code-quality.md"

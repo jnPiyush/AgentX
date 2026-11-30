@@ -119,6 +119,7 @@ your-project/
         frontier.ps1
         frontier.sh
         frontier-cli.ps1
+        cli/                   # CLI command modules loaded by frontier-cli.ps1
         agentic-runner.ps1
         local-issue-manager.ps1
         local-issue-manager.sh

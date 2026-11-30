@@ -51,8 +51,7 @@ interface ReviewSignals {
  readonly chatParticipant: string;
  readonly requestRouter: string;
  readonly requestRouterInternals: string;
- readonly workTreeProvider: string;
- readonly statusTreeProvider: string;
+ readonly missionControlProvider: string;
  readonly frontierContext: string;
 }
 
@@ -139,8 +138,7 @@ function readSignals(root: string): ReviewSignals {
   chatParticipant: readText(path.join(root, 'vscode-extension', 'src', 'chat', 'chatParticipant.ts')),
   requestRouter: readText(path.join(root, 'vscode-extension', 'src', 'chat', 'requestRouter.ts')),
   requestRouterInternals: readText(path.join(root, 'vscode-extension', 'src', 'chat', 'requestRouterInternals.ts')),
-  workTreeProvider: readText(path.join(root, 'vscode-extension', 'src', 'views', 'workTreeProvider.ts')),
-  statusTreeProvider: readText(path.join(root, 'vscode-extension', 'src', 'views', 'statusTreeProvider.ts')),
+  missionControlProvider: readText(path.join(root, 'vscode-extension', 'src', 'views', 'missionControlProvider.ts')),
   frontierContext: readText(path.join(root, 'vscode-extension', 'src', 'frontierContext.ts')),
  };
 }
@@ -166,7 +164,7 @@ function getSeverity(userSurface: boolean, agentSurface: boolean, sharedArtifact
 
 function buildCapabilityMap(signals: ReviewSignals): CapabilityMapEntry[] {
  return CAPABILITIES.map((capability) => {
-  const userSurface = hasAllSignals(`${signals.packageJson}\n${signals.workTreeProvider}`, capability.userSignals);
+  const userSurface = hasAllSignals(`${signals.packageJson}\n${signals.missionControlProvider}`, capability.userSignals);
   const agentSurface = hasAllSignals(
    `${signals.chatParticipant}\n${signals.requestRouter}\n${signals.requestRouterInternals}`,
    capability.agentSignals,
@@ -207,7 +205,7 @@ function buildChecks(
  const workspaceGuideExists = fileExists(root, extensionPath, WORKFLOW_GUIDE_PATH);
  const reviewTemplateExists = fileExists(root, extensionPath, '.github/templates/REVIEW-TEMPLATE.md');
  const archReviewTemplateExists = fileExists(root, extensionPath, '.github/templates/ARCH-REVIEW-TEMPLATE.md');
- const reviewSurfaceExists = readText(path.join(root, 'vscode-extension', 'src', 'views', 'statusTreeProvider.ts')).includes('showAgentNativeReview');
+ const reviewSurfaceExists = readText(path.join(root, 'vscode-extension', 'src', 'views', 'missionControlProvider.ts')).includes('showAgentNativeReview');
 
  const actionMatches = capabilityMap.filter((entry) => entry.userSurface && entry.agentSurface).length;
  const actionScore = actionMatches * 10;

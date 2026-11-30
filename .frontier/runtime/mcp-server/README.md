@@ -9,7 +9,7 @@ Instead of asking the model to type `pwsh .frontier/runtime/frontier-cli.ps1 loo
 
 ## Tools Exposed
 
-The server advertises 24 `frontier_*` tools. AgentX/HVE tool aliases are not
+The server advertises 29 `frontier_*` tools. AgentX/HVE tool aliases are not
 accepted; callers must use the advertised Frontier names.
 
 | Tool | Wraps | Purpose |
@@ -38,6 +38,11 @@ accepted; callers must use the advertised Frontier names.
 | `frontier_config_set` | `config set <key> <value>` | Set a Frontier configuration value |
 | `frontier_learn` | `learn [run\|status\|reset]` | Run pattern-discovery pipeline over recent sessions |
 | `frontier_promote` | `promote [run\|status]` | Stage stable discovered patterns as skills for human review |
+| `frontier_provenance` | `provenance [-Agent <a>] [-Session <id>] [-Require <list>] -Json` | Inspect and verify session provenance; fails closed when a required component was not exercised |
+| `frontier_task` | `task show\|list\|where [-Id <id>] [-Request "<text>"] -Json` | Read durable task records or get an advisory continue/new-task verdict; read-only |
+| `frontier_templates` | `templates -Action <action> [-Type <t>] [-Slug <s>] -Json` | Manage deliverable templates and verify their SHA-256 provenance without overwriting files |
+| `frontier_recommend_skills` | `recommend-skills -Mode recommend\|context-load -Json` with prompt and budget options | Rank skills within a bounded loadout budget or inspect pre-prompt context load |
+| `frontier_plugin` | `plugin -Action <action> -Json` with action-specific options | Manage Frontier offering plugins in the global store |
 
 ## Prerequisites
 
@@ -77,7 +82,7 @@ Verify it starts:
 
 ```bash
 node index.js
-# Expect a ready message on stderr with the repository and 24 tools.
+# Expect a ready message on stderr with the repository and 29 tools.
 # Then it blocks waiting for MCP requests on stdin. Ctrl+C to exit.
 ```
 
@@ -190,7 +195,7 @@ The model emits `frontier_loop_start({ prompt: "auth refactor", issue: 42 })`, F
 ## Limitations
 
 - Commands have a ten-minute deadline and a combined 1 MiB stdout/stderr limit. MCP request cancellation and transport shutdown terminate the owned process tree. Termination waits for child closure with a bounded deadline; failure to confirm closure is an error and prevents another writer from starting. Host deadlines may be shorter.
-- `npm test` checks lifecycle/guided behavior and a 23-tool smoke fixture, including rejected obsolete aliases and a real-process pending-input check. It does not execute a live model or certify every CLI tool end to end.
+- `npm test` checks lifecycle/guided behavior and a 29-tool smoke fixture, including rejected obsolete aliases and a real-process pending-input check. It does not execute a live model or certify every CLI tool end to end.
 - Console stdin prompts are not supported. Guided run/resume uses MCP client form elicitation or leaves the task pending for a trusted CLI reply.
 - The MCP server itself does not enforce the Frontier pre-edit gate; that enforcement lives in the hooks and pre-commit, exactly as in CLI-only flows.
 

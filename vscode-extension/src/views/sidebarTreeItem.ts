@@ -51,8 +51,12 @@ export class SidebarTreeItem extends vscode.TreeItem {
   iconId: string,
   children: SidebarTreeItem[],
   description?: string,
+  collapsed = false,
  ): SidebarTreeItem {
-  const item = new SidebarTreeItem(label, vscode.TreeItemCollapsibleState.Expanded);
+  const item = new SidebarTreeItem(
+   label,
+   collapsed ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.Expanded,
+  );
   item.iconPath = new vscode.ThemeIcon(iconId);
   item.children = children;
   item.description = description;

@@ -109,7 +109,7 @@ describe('Automatic Frontier workspace state', () => {
     const companions = await import('../utils/companionExtensions');
     const agentsWindow = await import('../utils/agentsWindowOptIn');
     sinon.stub(registry, 'registerFrontierCommands');
-    sinon.stub(views, 'registerSidebarProviders');
+    sinon.stub(views, 'registerSidebarProviders').returns([]);
     const refresh = sinon.stub(views, 'refreshSidebarProviders');
     sinon.stub(mcp, 'registerFrontierMcp');
     sinon.stub(capability, 'warnIfHostUnsupported').resolves();

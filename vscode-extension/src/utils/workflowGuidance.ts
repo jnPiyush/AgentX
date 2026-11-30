@@ -592,7 +592,7 @@ const inFlightIssueLists = new Map<string, Promise<LocalIssue[]>>();
  * Fetch provider-aware issues via the CLI ('frontier issue list --json'), with
  * a local-file fallback. Use this from async callers (chat router, command
  * handlers) so workflow guidance reflects GitHub/ADO state rather than only
- * .frontier/issues/ JSON. Mirrors WorkTreeProvider.getOpenIssues.
+ * .frontier/issues/ JSON. Mirrors readOpenIssues in views/missionControlSources.ts.
  * Concurrent callers for one workspace share a single in-flight fetch; results are not cached.
  */
 export function fetchProviderAwareIssues(

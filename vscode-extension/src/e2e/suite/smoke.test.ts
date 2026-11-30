@@ -36,8 +36,8 @@ suite('Frontier Extension Host smoke', () => {
 
     assert.deepEqual(
       getRegisteredSidebarViewIds(),
-      ['frontier-work', 'frontier-status', 'frontier-templates', 'frontier-skills'],
-      'all sidebar providers should be registered during activation',
+      ['frontier-work'],
+      'the Mission Control webview should be the only sidebar view registered during activation',
     );
 
     await vscode.commands.executeCommand('workbench.view.extension.frontier-sidebar');

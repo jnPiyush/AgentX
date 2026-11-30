@@ -333,7 +333,7 @@ export function buildCliCommand(extensionPath: string, shell: string): string {
   return path.join(runtimeDir, 'frontier.ps1');
 }
 
-function safeQuoteArg(arg: string, isPwsh: boolean): string {
+export function safeQuoteArg(arg: string, isPwsh: boolean): string {
   return isPwsh
     ? `'${arg.replace(/['\u2018\u2019\u201a\u201b]/g, quote => quote + quote)}'`
     : `'${arg.replace(/'/g, "'\"'\"'")}'`;

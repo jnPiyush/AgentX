@@ -20,6 +20,7 @@ const rootDirs = [
     { src: path.join(repoRoot, '.github', 'hooks'), dest: path.join('.github', 'hooks') },
     { src: path.join(repoRoot, '.frontier', 'runtime', 'templates'), dest: path.join('.frontier', 'runtime', 'templates') },
     { src: path.join(repoRoot, '.frontier', 'runtime', 'plugins'), dest: path.join('.frontier', 'runtime', 'plugins') },
+    { src: path.join(repoRoot, '.frontier', 'runtime', 'cli'), dest: path.join('.frontier', 'runtime', 'cli') },
     { src: path.join(repoRoot, '.cursor'), dest: path.join('.frontier', 'runtime', 'cursor-assets') },
     { src: path.join(repoRoot, 'packs'), dest: 'packs' },
 ];
@@ -59,6 +60,8 @@ const runtimeScriptFiles = [
     'templates.ps1',
     'plugins.ps1',
     'recommend-skills.ps1',
+    'task-records.ps1',
+    'task-records-store.ps1',
     'parse-yaml.js',
 ];
 

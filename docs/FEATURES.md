@@ -109,6 +109,12 @@ that every feature is present in an already installed Marketplace package.
 - Learned patterns are staged outside discoverable skill folders.
   `frontier graduate publish <name>` makes a reviewed skill discoverable;
   existing staged or published skills are not overwritten.
+- Skill loadouts budget each skill's measured full `SKILL.md` body by default
+  and record its SHA-256 in the loadout receipt; `-Basis summary` keeps the
+  older compact estimate. The token budget bounds the recommendation; it is not
+  a host-enforced cap. Full bodies cost more than the old estimate, so the
+  default 2,000-token budget admits fewer skills; raise `-MaxTokens` when a
+  task needs more.
 
 ## 9. Task and backlog management
 
@@ -117,8 +123,16 @@ that every feature is present in an already installed Marketplace package.
 - Azure DevOps work-item workflows.
 - Dependency tracking and ready-work queues.
 - Scoped task bundles.
+- Durable task records (`frontier task`) that link a request, sessions, an
+  issue and a loop across chats. Each record binds its plan file by SHA-256
+  revision; editing the plan invalidates milestone acceptance until
+  `reconcile`. Every mutation needs `-ExpectedRevision`, so stale writers fail
+  instead of overwriting. `where` gives an advisory continue/new-task verdict.
+  The MCP `frontier_task` tool is read-only (show, list, where). Acceptance is a
+  sign-off record, not independent review.
 - Bounded parallel-delivery assessment and reconciliation.
-- Workflow next-step guidance, status views and digests.
+- Workflow next-step guidance, digests and Mission Control (sidebar and dashboard:
+  what needs you, the journey from task to sign-off, one next step, the quality loop).
 
 ## 10. Models and execution options
 
@@ -137,7 +151,13 @@ that every feature is present in an already installed Marketplace package.
 ## 11. Editor, CLI and MCP integration
 
 - VS Code extension and `@frontier` chat participant.
-- Work, Status, Templates and Skills sidebar views.
+- Mission Control webview: one sidebar view and a six-page dashboard (Overview with the
+  quality loop, Workflow, Telemetry, Visuals, Skills & packs, Setup). Workflow shows the
+  request's stages with progress, each opening into its plan checklist tasks, plus the
+  open backlog. Telemetry shows each chat request from the local Copilot transcript
+  (estimated tokens); Visuals draws the graphify code graph; Skills & packs lists the
+  skills used, installs plugins after a hash-confirmed review, and enables, disables or
+  uninstalls them.
 - Optional VS Code Agents Window integration.
 - GitHub Copilot CLI and Claude Code commands.
 - Cursor commands, rules, workspace-bound MCP and policy/context hooks.
