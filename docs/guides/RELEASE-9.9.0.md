@@ -2,8 +2,8 @@
 
 Prepared on 2026-10-19 from source based on commit `2b6fedf9`.
 Rebased on 2026-11-30 onto master `f9da12f5`, which adds Mission Control, the
-modular CLI and durable task records; see the
-[changelog](../../CHANGELOG.md#990---2026-11-30).
+modular CLI and durable task records; see the 9.9.0 entry in the repository
+`CHANGELOG.md`.
 The 2026-10-19 package predates that rebase and must not be uploaded.
 Merging this version bump to master runs `auto-release.yml`, which creates tag
 `v9.9.0` and a GitHub release with a VSIX built in CI. Marketplace publication
