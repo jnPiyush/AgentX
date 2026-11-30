@@ -215,14 +215,15 @@ foreach ($moduleFile in $cliModuleFiles) {
 Assert-True ($cliNonFunctions -eq 0 -and @($cliEntryAst.EndBlock.Statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] }).Count -eq 0) "CLI modules hold function definitions only and the entry point defines none"
 Assert-True (@($cliFunctionNames | Group-Object | Where-Object Count -gt 1).Count -eq 0) "Each of the $($cliFunctionNames.Count) CLI functions is defined once"
 
-# Agentic runner has tool definitions
-Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "Invoke-AgenticLoop" "Agentic runner has main loop function"
-Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "file_read" "Agentic runner has file_read tool"
-Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "Autonomous terminal execution is disabled" "Agentic runner blocks autonomous terminal execution"
+# Agentic runner has tool definitions (the entry plus its agentic-runner-*.ps1 modules)
+$agenticRunnerSource = (Get-ChildItem -LiteralPath (Join-Path $script:root '.frontier/runtime') -Filter 'agentic-runner*.ps1' -File | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
+Assert-True ($agenticRunnerSource -match "Invoke-AgenticLoop") "Agentic runner has main loop function"
+Assert-True ($agenticRunnerSource -match "file_read") "Agentic runner has file_read tool"
+Assert-True ($agenticRunnerSource -match "Autonomous terminal execution is disabled") "Agentic runner blocks autonomous terminal execution"
 Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "SetUnixFileMode" "Hook installer sets POSIX executable permissions"
 Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "GroupExecute" "Hook installer verifies group executable permission"
 Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "OtherExecute" "Hook installer verifies other executable permission"
-Assert-FileContains ".frontier/runtime/agentic-runner.ps1" "Copilot" "Agentic runner supports Copilot API"
+Assert-True ($agenticRunnerSource -match "Copilot") "Agentic runner supports Copilot API"
 Assert-FileExists "tests/provider-behavior.ps1" "Provider behavior test script"
 Assert-FileExists "tests/task-bundle-behavior.ps1" "Task bundle behavior test script"
 Assert-FileExists "tests/bounded-parallel-behavior.ps1" "Bounded parallel behavior test script"

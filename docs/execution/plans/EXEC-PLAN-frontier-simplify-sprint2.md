@@ -1,11 +1,12 @@
 ---
-title: Execution Plan - Frontier Simplification Sprint 2
-description: Slim the repository - remove dead extension code, keep session logs local and map the remaining folders, using meta_harness main-frontier-hve as the structural reference.
+title: Execution Plan - Frontier Simplification Sprints 2 and 3
+description: Slim the repository - remove dead extension code, keep session logs local, map the remaining folders, then split the runner, archive finished plans, group tests, retire unused skills and trim token overages, using meta_harness main-frontier-hve as the structural reference.
 ---
 
-# Execution Plan: Frontier Simplification - Sprint 2
+# Execution Plan: Frontier Simplification - Sprints 2 and 3
 
-Status: Sprint 2 increment built on branch `chore/slim-repo` (2026-11-30).
+Status: Sprint 2 built (2026-11-30). Sprint 3 in progress on branch
+`chore/slim-repo`: proposals 1, 2, 3, 5 and 6 below; proposal 4 is out of scope.
 
 ## Purpose / Big Picture
 
@@ -34,6 +35,20 @@ remaining folders; larger moves are planned below for a decision.
   files stay on disk and `.gitignore` covers the folder. Installers still create
   the folder and seed `memories/` from `.frontier/runtime/templates/memories`.
 - [x] F10 The Repository Map in `CONTRIBUTING.md` lists `memories/` and `prompts/`.
+- [x] F11 (proposal 3) The release 9.6.2, 9.8.0 and 9.8.1 plans moved to
+  `docs/archive/plans/`; the learnings that cite them point there.
+- [x] F12 (proposal 1) `.frontier/runtime/agentic-runner.ps1` is now a 49-line
+  entry (the original header and 19 dot-source lines in the original order) and
+  19 `agentic-runner-<area>.ps1` modules beside it, holding the original code
+  unedited. Every consumer covers the modules: the sandbox protected list, the
+  Copilot CLI pack installers and manifest, the extension bundle list, the
+  install-manifest generator and manifest, the version stamper, the pre-commit
+  blocked-command exclusion, tests that read the runner source, and the
+  repository-context evaluation queries.
+- [ ] F13 (proposal 2) Group `tests/` by area.
+- [ ] F14 (proposal 5) Retire skills that no session read, no agent or
+  instruction loads, and another skill covers.
+- [ ] F15 (proposal 6) Bring the documents over their token budgets back under.
 
 ## Decision Log
 
@@ -47,17 +62,31 @@ remaining folders; larger moves are planned below for a decision.
 - 2026-11-30: `parseTemplate` behavior was kept as is. It reads input keys indented
   by one space while the shipped templates use two, so Mission Control's Library
   shows no input counts for them; fixing it is a separate bug fix.
+- 2026-11-30: Sprint 3 implements proposals 1, 2, 3, 5 and 6; moving the
+  companions to their own repositories (proposal 4) is out of scope.
+- 2026-11-30: The runner split moves code without editing it. Instead of golden
+  output, two proofs show equivalence: the modules concatenated in load order,
+  less each module's one-line header comment, equal the original body line for
+  line, and dot-sourcing the old and new runner defines the same 257 functions
+  with identical bodies.
+- 2026-11-30: `agentic-runner-loop.ps1` stays at 966 lines because
+  `Invoke-AgenticLoop` alone is 935 lines; splitting that function needs code
+  edits, which this move rules out, so it is tracked as TD-019.
+- 2026-11-30: The pre-commit blocked-command exclusion is anchored to the runtime
+  runner files, so `tests/agentic-runner-behavior.ps1` is still scanned, and 14
+  decorative separator comments were removed so the hook stays under 500 lines
+  (TD-020 tracks a real split).
 
 ## Plan of Work
 
-Done in this sprint: F8, F9 and F10 above. Proposed next, each needing a decision:
+Done in sprint 2: F8, F9 and F10 above. Sprint 3 order: 3 (F11), 1 (F12),
+2 (F13), 5 (F14), 6 (F15), then one pull request to master.
 
 1. Split `.frontier/runtime/agentic-runner.ps1` (5,729 lines, 262 KB) into
-   modules behind the same entry point, proven by golden output as the CLI split was.
+   modules behind the same entry point. Done (F12).
 2. Group the 76 files in `tests/` by area, updating CI and runner paths.
-3. Archive completed plans (release 9.6.2, 9.8.0, 9.8.1); renamed `EXEC-PLAN-*`
-   files must then meet the harness-compliance sections.
-4. Move the optional companions to their own repositories.
+3. Archive completed plans (release 9.6.2, 9.8.0, 9.8.1). Done (F11).
+4. Move the optional companions to their own repositories. Out of scope.
 5. Audit the 134 skills against usage and retire unused ones.
 6. Trim the 98 documents over their token budgets, starting with `docs/GUIDE.md`.
 
@@ -68,11 +97,16 @@ Validation command: `pwsh -NoProfile -File .aria/asks/20261128-0026-complete-fea
 imports of removed modules, `tsc --noEmit`, session logs untracked and ignored,
 map rows, references).
 Validation command: `npx eslint src --ext ts` and `npx tsc -p ./ --noEmit` in `vscode-extension/`.
+Validation command: `pwsh -NoProfile -File .aria/asks/20261128-0026-complete-features-simplify-ui-code/build/slim/check-runner-split.ps1`
+and `check-runner-functions.ps1` in the same folder (runner split proofs), plus
+`pwsh scripts/install-manifest.ps1 -Action verify -Strict` and
+`node scripts/copy-assets.js --check` in `vscode-extension/`.
 
 ## Artifacts and Notes
 
 - Evidence: `.frontier/state/loop-evidence/slim-repo/` (local) holds the check
-  logs and the scan output.
+  logs and the scan output; `.frontier/state/loop-evidence/runner-split/` holds
+  the runner split proofs, gate results and the consumer scan.
 - Extension coverage before the change was 86.08% lines and 77.33% branches;
   the removed modules were small next to the total, so the CI thresholds (80/73)
   keep their margin. CI confirms on the pull request.

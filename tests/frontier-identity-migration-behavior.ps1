@@ -103,8 +103,9 @@ $tempRoot = Join-Path ([IO.Path]::GetTempPath()) ("frontier-identity-{0}" -f [gu
 
 try {
     $runnerPath = Join-Path $repoRoot '.frontier/runtime/agentic-runner.ps1'
+    $runnerModules = @(Get-ChildItem -LiteralPath (Split-Path $runnerPath -Parent) -Filter 'agentic-runner-*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
     $cliModules = @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $cliPath -Parent) 'cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
-    foreach ($runtimeFile in @($cliPath, $runnerPath) + $cliModules) {
+    foreach ($runtimeFile in @($cliPath, $runnerPath) + $runnerModules + $cliModules) {
         $tokens = $null
         $parseErrors = $null
         $syntax = [Management.Automation.Language.Parser]::ParseFile($runtimeFile, [ref]$tokens, [ref]$parseErrors)
@@ -115,7 +116,8 @@ try {
 
     $tokens = $null
     $parseErrors = $null
-    $runnerSyntax = [Management.Automation.Language.Parser]::ParseFile($runnerPath, [ref]$tokens, [ref]$parseErrors)
+    $runnerSource = ((@($runnerPath) + $runnerModules) | ForEach-Object { Get-Content -LiteralPath $_ -Raw }) -join "`n"
+    $runnerSyntax = [Management.Automation.Language.Parser]::ParseInput($runnerSource, [ref]$tokens, [ref]$parseErrors)
     $stateFunction = $runnerSyntax.Find({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-FrontierStateDirectory' }, $false)
     . (Join-Path $repoRoot '.frontier/runtime/workspace-state.ps1')
     . ([scriptblock]::Create($stateFunction.Extent.Text))

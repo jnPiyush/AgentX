@@ -18,7 +18,7 @@
       "split": "dev",
       "query": "Get-ApproxTokenCount",
       "agent": "engineer",
-      "files": [".frontier/runtime/agentic-runner.ps1"],
+      "files": [".frontier/runtime/agentic-runner-models.ps1"],
       "symbols": ["Get-ApproxTokenCount"]
     },
     {
@@ -42,7 +42,7 @@
       "split": "held-out",
       "query": "New-RunnerRepositoryContextMessage",
       "agent": "engineer",
-      "files": [".frontier/runtime/agentic-runner.ps1"],
+      "files": [".frontier/runtime/agentic-runner-agents.ps1"],
       "symbols": ["New-RunnerRepositoryContextMessage"]
     },
     {
@@ -66,7 +66,7 @@
       "split": "held-out",
       "query": "Get-RunnerTokenBudget",
       "agent": "engineer",
-      "files": [".frontier/runtime/agentic-runner.ps1"],
+      "files": [".frontier/runtime/agentic-runner-usage.ps1"],
       "symbols": ["Get-RunnerTokenBudget"]
     },
     {
@@ -74,7 +74,7 @@
       "split": "held-out",
       "query": "retrieve bounded source pointers from the cached repository graph before broad searches",
       "agent": "engineer",
-      "files": [".frontier/runtime/agentic-runner.ps1"],
+      "files": [".frontier/runtime/agentic-runner-tools.ps1"],
       "symbols": ["Get-ToolSchemaList"]
     },
     {
@@ -82,7 +82,7 @@
       "split": "held-out",
       "query": "RunnerRepositoryContextRefresh",
       "agent": "engineer",
-      "files": [".frontier/runtime/agentic-runner.ps1"],
+      "files": [".frontier/runtime/agentic-runner-agents.ps1"],
       "symbols": ["Start-RunnerRepositoryContextRefresh"]
     },
     {

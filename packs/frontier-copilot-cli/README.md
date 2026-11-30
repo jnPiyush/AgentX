@@ -121,6 +121,7 @@ your-project/
         frontier-cli.ps1
         cli/                   # CLI command modules loaded by frontier-cli.ps1
         agentic-runner.ps1
+        agentic-runner-*.ps1   # Runner modules dot-sourced by agentic-runner.ps1
         local-issue-manager.ps1
         local-issue-manager.sh
   AGENTS.md                    # Agent routing map

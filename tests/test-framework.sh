@@ -135,10 +135,15 @@ PROBE_LITERAL=false
 [[ "$PROBE_OUTPUT" == *"[FAIL]"* ]] && PROBE_LITERAL=true
 assert_true "$PROBE_LITERAL" "assert_file_contains matches quoted patterns literally"
 
-# Agentic runner checks
-assert_file_contains ".frontier/runtime/agentic-runner.ps1" "Invoke-AgenticLoop" "Agentic runner has main loop function"
-assert_file_contains ".frontier/runtime/agentic-runner.ps1" "file_read" "Agentic runner has file_read tool"
-assert_file_contains ".frontier/runtime/agentic-runner.ps1" "Copilot" "Agentic runner supports Copilot API"
+# Agentic runner checks (the entry plus its agentic-runner-*.ps1 modules)
+assert_runner_contains() {
+  local found=false
+  grep -qF -- "$1" "$ROOT"/.frontier/runtime/agentic-runner*.ps1 && found=true
+  assert_true "$found" "$2"
+}
+assert_runner_contains "Invoke-AgenticLoop" "Agentic runner has main loop function"
+assert_runner_contains "file_read" "Agentic runner has file_read tool"
+assert_runner_contains "Copilot" "Agentic runner supports Copilot API"
 
 # --- 6. Skills ---------------------------------------------------------------
 echo ""

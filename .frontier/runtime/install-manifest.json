@@ -1,6 +1,6 @@
 {
   "version": "9.9.0",
-  "createdAt": "2026-11-30T16:19:03Z",
+  "createdAt": "2026-11-30T21:54:18Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -145,8 +145,103 @@
       "category": "cli"
     },
     {
+      "path": ".frontier/runtime/agentic-runner-agents.ps1",
+      "sha256": "515699c6456be2ff1b5273fb72cc624a717f9c90c57740a00e2dd4dafcd247b9",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-api.ps1",
+      "sha256": "de82d23e1c34c70b27d02a1318dee012f202c044d13b6eb488ca8ebf00fa0d9f",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-boundaries.ps1",
+      "sha256": "a66a07541adaa76e6f33183f4809e0c4016cb5fda5c8e0d7625622acf1546a65",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-clarification-loop.ps1",
+      "sha256": "eb499622d28f22c1ba83abd42421f80749e97380f9311153ede6d84807b19287",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-clarification.ps1",
+      "sha256": "4342f969b0f61caebb5b1a73248459182f5ac61bc19828c6effdae877c45ca18",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-claude-code.ps1",
+      "sha256": "c026ee7a16fcc536bd37d8c7f86bcbc1b8aff05f6bdc59e808089ad10907c756",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-core.ps1",
+      "sha256": "0dd9903a1d0c1e8adfa6a2029d02c6d5133a11894de4e2646164be9bae0bbc5e",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-hydrafusion.ps1",
+      "sha256": "9400ef572a429730e9c1386f4f5c7b0775cb7d4dd06efd406d00ececcc855ad0",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-learnings.ps1",
+      "sha256": "32b494e05a2406a31757a6a34148867d84534943c31cc39d8b03bb810d6fe9ac",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-llm.ps1",
+      "sha256": "517e441dd6c4a436899d8a26919925161a2f3aa2402874679f64c6e7aea50674",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-loop-state.ps1",
+      "sha256": "13c78580fac43b2ba421ba6635c32f2b5073cb995279d5b44a5ce64d3f5d609c",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-loop.ps1",
+      "sha256": "0a4909dceda666a6f6b8d3a83f4eb6dd75ce488e245513f8ad15f07a43e3c394",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-models.ps1",
+      "sha256": "730bbf6cab4b702020f395e34c0fb68f8fb6ce0f17e60208b65f3bd2876677b7",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-providers.ps1",
+      "sha256": "37fc89b9d1b2b890fb17af72d9630432dfedef2c7c88b0f6ac199aef7acad18a",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-self-review.ps1",
+      "sha256": "172935fdc589aa4e8473c505b134b826ce44f13b532c1bfad3d79638f7b28a2b",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-session-summary.ps1",
+      "sha256": "59ef812fbcde1455ff132f7ae542d3146ee1ca2b6199b91fe1a8b052d7a60d98",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-sessions.ps1",
+      "sha256": "2aabbb50f19404dc3606861ee361ff145f7b4152ef6724f06532aa9dc12a6255",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-tools.ps1",
+      "sha256": "d9dc0c3349180b0b17b97213558d7c8547d268c1cd8c83ce9d60fd6d2b839ec1",
+      "category": "cli"
+    },
+    {
+      "path": ".frontier/runtime/agentic-runner-usage.ps1",
+      "sha256": "3a4fc5ff29901e3a4384a0e5a293215d9f90d74cca3abcdded28bca02362c2b9",
+      "category": "cli"
+    },
+    {
       "path": ".frontier/runtime/agentic-runner.ps1",
-      "sha256": "6d76db30beeb53bc89c66e52ab384875c20ce784d45a202865e79c2957c18f29",
+      "sha256": "33f0689a2f469c2a25c8b9b284061970d595569e69e84b77def393408499c1a1",
       "category": "cli"
     },
     {
@@ -401,12 +496,12 @@
     },
     {
       "path": ".frontier/runtime/mcp-server/package-lock.json",
-      "sha256": "700c33f98b5bedbbc0b4503b0fa0b9d8561097ea07391bd67b5a1ff3729a6181",
+      "sha256": "45f2bda1e264aad55ee23fd8cd6a01096f22782a6327d4bd3b4d65327c282e2a",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/mcp-server/package.json",
-      "sha256": "c5fe6055ebb40a623a14e411fd355191fa1c647376cfc9024e6992084ec67d7f",
+      "sha256": "75e1d5b8a9fe0d35c1ad2d7b12f0c5a5f92052fa94ca1da3ccef4900a7a19de8",
       "category": "config"
     },
     {
@@ -456,7 +551,7 @@
     },
     {
       "path": ".frontier/runtime/workspace-sandbox.ps1",
-      "sha256": "1ce2c92bd7ed96cd54d2c086454d5fa0f251c2b0f0ea11ff5aa74bcec538a9e8",
+      "sha256": "b3c07832c69ade821e098dcdfd6d55f5f4308f2e3296e5700e1ec15fb7b02d1e",
       "category": "cli"
     },
     {
@@ -1741,22 +1836,22 @@
     },
     {
       "path": "packs/frontier-copilot-cli/install.ps1",
-      "sha256": "7c76ea08b9e309e75e035b2ab67f330dfb4afd481620dae47e3681610016cc22",
+      "sha256": "4b9d883d944166caa1f599f28efcdbeb579392d99ad95c030826a6f8275430e4",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.sh",
-      "sha256": "6886bb77103917c81553e3ea93de240267bfb80a0d5b24c87bd4dc7dbdbbdb9d",
+      "sha256": "e5bd722374f6fe4a35d8f7a121bf7865b18672bdca5f57e1e08b26b3ed9395aa",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/manifest.json",
-      "sha256": "e42a2df0404de1bfed3c949cfcd56824a71b0f2cff3214e662d7e4aba8d02e1f",
+      "sha256": "3bd89e04e0c1de45acba1276f649248106a573007ba22034ed293e40a70c36c2",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/README.md",
-      "sha256": "b4c2235010fb9dc32c9d87d9af3aa877803ffbc6aaf629c91c0729dde6c6fea6",
+      "sha256": "1901c8b28e0f75968fad11873aa760884ffafee848ebbc3666500071e6c262ba",
       "category": "pack"
     },
     {
@@ -1846,7 +1941,7 @@
     },
     {
       "path": "scripts/install-manifest.ps1",
-      "sha256": "89e2e2be97edcb8282c52444855209b43c2abd015f1162a465b578f5eadfe128",
+      "sha256": "cc71b93fc9cac1e3620ddbd5749ff64712298d932f11ad5387d32b1aa886fe55",
       "category": "script"
     },
     {
@@ -1961,7 +2056,7 @@
     },
     {
       "path": "scripts/stamp-version.js",
-      "sha256": "9c479b0a1d09160a6de96cc36842da09f06f322aa669c4f647e7d60b3774f229",
+      "sha256": "307bdf3874533fb940e6f80d2eb6dc11bc3114cf50e9b2b09077ac83cca90076",
       "category": "script"
     },
     {

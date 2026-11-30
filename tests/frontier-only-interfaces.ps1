@@ -70,6 +70,7 @@ try {
         'scripts/validate-handoff.ps1', 'scripts/scan.ps1'
     )
     $paths += @(Get-ChildItem -LiteralPath (Join-Path $repo '.frontier/runtime/cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object { '.frontier/runtime/cli/' + $_.Name })
+    $paths += @(Get-ChildItem -LiteralPath (Join-Path $repo '.frontier/runtime') -Filter 'agentic-runner-*.ps1' -File | Sort-Object Name | ForEach-Object { '.frontier/runtime/' + $_.Name })
     foreach ($relative in $paths) {
         $tokens = $null; $errors = $null
         $syntax = [Management.Automation.Language.Parser]::ParseFile((Join-Path $repo $relative), [ref]$tokens, [ref]$errors)
