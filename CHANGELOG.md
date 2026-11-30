@@ -28,6 +28,20 @@
   its plan tasks, and other plan items and open issues are listed below. The
   quality loop history is now part of the Overview.
 
+## [9.9.0](https://github.com/jnPiyush/AgentX/compare/v9.8.1...v9.9.0) (2026-11-30)
+
+
+### Features
+
+* artifact-scoped quality loops and latency improvements ([#453](https://github.com/jnPiyush/AgentX/issues/453)) ([38fb931](https://github.com/jnPiyush/AgentX/commit/38fb931fe581405c75f66bcf79df8837f3b9ff87))
+* consolidate extension assets, adopt Frontier-HVE capabilities, and add offering plugin architecture ([#455](https://github.com/jnPiyush/AgentX/issues/455)) ([6daae50](https://github.com/jnPiyush/AgentX/commit/6daae50ba9e2c01e9b2b615b376e8c9a35a6a6a6))
+* modular CLI, Mission Control webview and task records (sprint 1) ([#465](https://github.com/jnPiyush/AgentX/issues/465)) ([f9da12f](https://github.com/jnPiyush/AgentX/commit/f9da12f59120485ced5d42efb16e78f54d3eddd4))
+
+
+### Bug Fixes
+
+* resolve CI failures for scoped loop policy ([#453](https://github.com/jnPiyush/AgentX/issues/453)) ([#454](https://github.com/jnPiyush/AgentX/issues/454)) ([85d093d](https://github.com/jnPiyush/AgentX/commit/85d093dae58be05cec42295b373b5ed55661001f))
+
 ## 9.8.1 - 2026-10-09
 
 ### Fixed
