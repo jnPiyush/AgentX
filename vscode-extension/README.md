@@ -4,11 +4,32 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.8.1-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.9.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
+
+## 9.9.0 - Prepared for Manual Publication
+
+This source version adds data-only offering plugins, session provenance,
+configured deliverable templates, skill-loadout budgets and context-load reports.
+Mission Control replaces the side-panel tree views with one webview, and durable
+task records arrive through `frontier task`.
+It also consolidates packaging and setup helpers and includes plugin-store,
+UTF-8 subprocess and model-discovery fixes. Marketplace availability is separate
+from the version shown above.
+
+Install the prepared package with **Extensions: Install from VSIX...**, select
+`agentx-9.9.0.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
+PowerShell 7.4+ must be available for the applicable runtime features.
+
+Known issues retained in this release: invalid harness-compliance baseline
+references can yield a false empty comparison; an initialization test can select
+the Windows WSL Bash stub; the mock audit flags two type-only references; and
+three skill-registry descriptions are stale. These are not repaired by packaging.
+Fresh end-to-end execution is not certified by a successful build.
+See the [manual release guide](../docs/guides/RELEASE-9.9.0.md) before publishing.
 
 ---
 
@@ -32,7 +53,7 @@ while preserving the repository as the system of record.
 | **Karpathy Guidelines (built-in)** | The `karpathy-guidelines` skill is auto-loaded for Engineer, Architect, Reviewer, Auto-Fix Reviewer, DevOps, Tester, and Data Scientist -- enforcing *think before coding*, surgical diffs, assumption audits, and goal-driven execution to block common LLM coding pitfalls at authoring and review time. |
 | **Workspace Setup Wizard** | Local-runtime-first setup with optional remote adapters for GitHub or Azure DevOps and configurable LLM adapters. |
 | **Mission Control** | One sidebar view plus a dashboard: what needs you, where the work is (task, plan, build, review, complete, sign-off), one next step with its command, the quality loop, open work, per-request chat telemetry, a graphify code map, and a Skills & packs page with plugin install and configuration. |
-| **50 Commands** | Workflow, loop management, knowledge compounding, AI evaluation, task bundles, bounded parallel delivery, and plugin management from the Command Palette. |
+| **53 Commands** | Workflow, loop management, knowledge compounding, AI evaluation, task bundles, bounded parallel delivery, and plugin management from the Command Palette. |
 | **Knowledge Compounding** | Ranked learnings, compound-loop visibility, learning-capture scaffolds, durable review-finding promotion, and agent-native review parity checks. |
 | **AI Evaluation** | Scaffold, run, and inspect AI evaluation contracts with rubric-based quality gates. |
 | **Task Bundles & Bounded Parallel** | Create, resolve, and promote scoped task bundles; run and reconcile bounded parallel delivery slices. |

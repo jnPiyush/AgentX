@@ -3,7 +3,7 @@
   <h1>Frontier Corp</h1>
   <p><strong>A fleet of Forward Deployed Engineers for Hypervelocity Engineering.</strong></p>
   <p>
-    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.8.1-b11f4b?style=for-the-badge" alt="Source version 9.8.1"></a>
+    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.9.0-b11f4b?style=for-the-badge" alt="Source version 9.9.0"></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx"><img src="https://img.shields.io/badge/VS_Code-Marketplace-0078d4?style=for-the-badge" alt="Visual Studio Marketplace"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-16a34a?style=for-the-badge" alt="Apache 2.0 License"></a>
     <a href="https://securityscorecards.dev/viewer/?uri=github.com/jnPiyush/AgentX"><img src="https://img.shields.io/ossf-scorecard/github.com/jnPiyush/AgentX?style=for-the-badge&amp;label=OpenSSF" alt="OpenSSF Scorecard"></a>
@@ -31,11 +31,25 @@ Frontier Corp builds and deploys specialized AI engineering teams inside the rep
 | Work tracking | Local mode, GitHub, or Azure DevOps |
 | Model adapters | GitHub Copilot, Claude Subscription/API, OpenAI API, and Claude Code through LiteLLM + Ollama |
 
-Source version and published package availability are separate. As checked on
-2026-10-06, the [Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
-serves extension 9.8.0, while [GitHub releases](https://github.com/jnPiyush/AgentX/releases)
-provide standalone assets through v9.6.0. The [feature inventory](docs/FEATURES.md)
-also includes Unreleased source improvements absent from the published 9.8.0 VSIX.
+Source version and published package availability are separate. Version **9.9.0**
+is prepared for manual publication; this README does not assert that it is
+available in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+or [GitHub releases](https://github.com/jnPiyush/AgentX/releases).
+See the [9.9.0 release guide](docs/guides/RELEASE-9.9.0.md) for installation,
+publication steps, verification limits and known issues.
+
+### New in 9.9.0
+
+- Data-only offering plugins with validation, digest confirmation, lifecycle
+  management and routing; plugin skills and templates join the native workflow.
+- Session provenance, configured templates, budgeted skill recommendations and
+  context-load reporting.
+- Mission Control as one webview (Overview, Workflow, Telemetry, Visuals, Skills
+  & packs, Setup), a modular CLI and durable task records through `frontier task`.
+- Consolidated extension packaging and setup helpers, plus plugin-store,
+  UTF-8 subprocess and model-discovery reliability fixes.
+
+See the [changelog](CHANGELOG.md#990---2026-11-30) for details.
 
 ### The core idea
 

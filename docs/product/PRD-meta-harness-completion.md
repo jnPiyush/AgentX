@@ -37,8 +37,8 @@ it too complecate to understand and follow"
 
 | ID | Evidence | Source |
 | --- | --- | --- |
-| EV-1 | C01-C41 dispositions, 8 mandatory constraints, current owners, rejected alternatives | `docs/execution/plans/EXEC-PLAN-meta-harness-adoption.md` (main checkout) |
-| EV-2 | P1-P8 scope, exits, rollbacks, dependency view, non-imports, verification boundaries | `docs/execution/plans/EXEC-PLAN-meta-harness-adoption-phases.md` (main checkout) |
+| EV-1 | C01-C41 dispositions, 8 mandatory constraints, rejected alternatives | `docs/execution/plans/EXEC-PLAN-meta-harness-adoption.md` |
+| EV-2 | P0-P8 scope, exits, rollbacks, dependency view, non-imports, verification boundaries, current owners | `docs/execution/plans/EXEC-PLAN-meta-harness-adoption-phases.md` |
 | EV-3 | P1 and C21 delivered; review r2 approved 86/100 with 0 HIGH/MEDIUM; suites authored, not run; open: default `-MaxTokens`, CI registration, MCP `build()` test, binder errors | `docs/execution/plans/EXEC-PLAN-meta-harness-p1-p3.md` |
 | EV-4 | Carried LOW findings: a linked record is reported as `internal`; the store scan parses every record | `.aria/asks/20261127-1601-adopt-meta-harness-concepts/build/review.md` |
 | EV-5 | No suite is registered in CI; the MCP `build()` boundary is exercised only in the ask folder | `.aria/evaluations/input/20261127T231442Z-p0-scores.json` |

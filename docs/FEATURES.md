@@ -8,11 +8,12 @@ description: Source inventory of Frontier agents, workflows, context, quality co
 Frontier is a repository-aware AI engineering platform for planning, designing,
 implementing, reviewing and delivering software.
 
-This inventory was checked on **2026-10-06** against source commit
-[`ba376c5b`](https://github.com/jnPiyush/AgentX/commit/ba376c5ba18dbf3dff45de9edb6a73b4e8387ca4).
-It includes the workspace, graph-context, loop-optimization and reviewed
-blueprint improvements. It describes the source implementation, not a claim
+Release metadata and contribution counts were checked on **2026-11-30** for
+the **9.9.0** manual-publication candidate, based on source commit
+[`f9da12f5`](https://github.com/jnPiyush/AgentX/commit/f9da12f59120485ced5d42efb16e78f54d3eddd4).
+This is a source inventory, not a fresh end-to-end certification or a claim
 that every feature is present in an already installed Marketplace package.
+See the [release guide](guides/RELEASE-9.9.0.md) for known issues and checks.
 
 | Component | Count |
 | --- | ---: |
@@ -20,8 +21,18 @@ that every feature is present in an already installed Marketplace package.
 | User-facing agent roles | 15 |
 | Internal specialists | 11 |
 | Skills | 134 |
-| VS Code commands | 52 |
-| MCP tools | 24 |
+| VS Code commands | 53 |
+| MCP tools | 29 |
+
+### 9.9.0 additions
+
+- Data-only offering plugin packages with a global store, manifest validation,
+  digest approval, lifecycle management and prompt routing.
+- Plugin skill and deliverable-template integration.
+- Session provenance, configured templates, skill-loadout budgeting and
+  context-load reporting through native CLI and MCP surfaces.
+- Module/prototype scrub guards and recorded loop-recovery advice.
+- Mission Control webview, the modular CLI and durable task records.
 
 ## 1. Specialized AI engineering agents
 
