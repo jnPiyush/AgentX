@@ -205,56 +205,10 @@ Placed here because the template has no AI section; applies to FR-029, FR-036 an
 
 ### Acceptance Criteria
 
-- AC-001: For each read-only command on the technical design's golden list, stdout, stderr and exit code after the split equal the 68c23364 baseline byte for byte in the same throwaway workspace, masking only fields the design declares volatile.
-- AC-002: `.frontier/runtime/frontier-cli.ps1` keeps its path and has <= 500 lines; every new module has <= 500 lines; `frontier.ps1 <command>` invocations are unchanged.
-- AC-003: The function names defined across entry point and modules equal the baseline set, each defined once; any removal has a recorded decision.
-- AC-004: New modules are listed in the install manifest, extension bundling, pack manifest and pre-commit validator lists; strict install-manifest verification exits 0.
-- AC-005: The code map is one ASCII Markdown page of <= 150 lines, one link away from `README.md` or `docs/README.md`; every relative link resolves.
-- AC-006: Every top-level folder and runtime entry point (launcher, CLI modules, runner, MCP server, extension) has a one-line purpose and its path.
-- AC-007: Every command printed by `frontier help` maps to its implementing file; a check comparing the two lists exits 0.
-- AC-008: Each split file keeps its entry path; entry and modules have <= 500 lines or a recorded exception; function-set parity as in AC-003.
-- AC-009: Read-only outputs stay identical as in AC-001; for the MCP server, tool names, descriptions and input schemas are byte-identical.
-- AC-010: The report prints its counting rule, the count and list of files over 500 lines and the delta to a committed baseline; it exits 0 and never blocks a loop (C26 advisory).
-- AC-011: By default the `frontier-sidebar` container shows Mission Control, Templates and Skills, and not Work or Status (Q2 decides whether a way back exists); the command count stays <= 52.
-- AC-012: With a task bound to a plan, the view shows task id and title, each stage with status and acceptance, plan status, loop status and exactly one next action, equal to `frontier task show` (JSON) and `frontier loop status` for the same workspace.
-- AC-013: Each EV-9 fact (overview, open issues, pending clarification or plan approval, version, mode, workspace, GitHub MCP, ADO MCP, LLM adapter, Azure skills) is reachable within one click from Mission Control, or its removal is a recorded user decision.
-- AC-014: Fixtures for no task, pending data, a failing source and a plan edited after acceptance render the empty, loading, error and stale states with one action each and a screenshot each; the stale action names reconcile.
-- AC-015: Opening, refreshing and hiding the view leave task records, loop state and settings byte-identical and send no chat message and run no check.
-- AC-016: While hidden or disposed, the view performs no data reads or refreshes over a 60 s observation (debug log or test spy); watched paths stay inside the resolved state folder.
-- AC-017: Links open only files inside the workspace or resolved state; `..` paths and symlink targets are refused with a visible message.
-- AC-018: Each feature shows exactly one C09 state equal to its feature record; the section starts collapsed and adds no view or tab.
-- AC-019: Other tasks equal the open tasks of `frontier task list`; loadout total and budget equal the latest recommend-skills receipt; both sections start collapsed.
-- AC-020: The action runs only after a click and confirmation and passes the current revision; on a mismatch it shows the stale-revision error and changes nothing.
-- AC-021: A user-approved decision record lists all 52 commands and 13 settings with keep, merge, hide or remove and a reason; `package.json` matches it.
-- AC-022: On the branch, the P0 inventory verifies against e11ce155 (`--verify` exits 0); the register lists C01-C41 once each with layer, disposition, phase, status and evidence link, and lists the C41 blindspots.
-- AC-023: A reviewed decision record fixes schema versions, compatibility and import policy for task, feature, lifecycle, skill and evaluation records, plus a per-host capability baseline.
-- AC-024: Each upstream file proposed for verbatim reuse has an ownership, notice and permission record; files under an UNLICENSED declaration stay blocked until cleared, or a no-verbatim-reuse decision is recorded.
-- AC-025: The default `-MaxTokens` equals the Q1 decision; with it, karpathy-guidelines is not deferred as `exceeds-budget` for the reference prompts; `docs/FEATURES.md` and the script synopsis state the same number.
-- AC-026: CI runs `tests/task-records-behavior.ps1`, `tests/skill-accounting-behavior.ps1`, `tests/meta-harness-inventory-behavior.js` and the adoption tests; a CI log on the branch shows each executed with its result.
-- AC-027: The test asserts that show, list and where build, and that a mutating action, an unknown key, a bad id and a request starting with `-`, U+2013 or whitespace throw.
-- AC-028: A flag without a value, a repeated flag and an ambiguous flag exit 2 with the JSON usage error under `-Json`; a linked record yields `record-invalid` in show, mutations, list and provenance; human `list` output contains no control characters from record errors.
-- AC-029: With more records than the cap, at most the cap is parsed and the overflow count is reported.
-- AC-030: Editing a check without an approved amendment is rejected and amendments keep history; test-class checks never run in a loop iteration or review; provenance reports feature receipts as verified, not-exercised, failed or unavailable.
-- AC-031: Circular retries, a suspect baseline, repeated rules, the attempt cap and 3 consecutive failed command receipts each enter pending-human state; only a supported user decision resumes; cancelled or unknown outcomes are not failures; post-cap retries are rejected.
-- AC-032: Recovery receipts carry output fingerprint, tool outcome, file digests and baseline identity; an empty changed-path list alone never proves baseline equality.
-- AC-033: A worker's scope is one approved feature; parent, task and session IDs and the actual model or `unknown` are recorded; pre-existing dirty files are byte-identical afterwards; no commit is made without authority.
-- AC-034: Delegates draw from one budget; an extension records scope and expiry; an exhausted budget pauses for a human.
-- AC-035: Promoting an unselected or stale candidate fails; shared Git configuration is unchanged; nothing is pushed or merged automatically.
-- AC-036: Unsafe or malformed candidates are rejected; changing admitted content invalidates admission; existing skills are never silently removed; admission receipts appear in provenance.
-- AC-037: The report separates instructions, skills, agents and MCP declarations and lists duplicates and growth; unknown host visibility shows `partial`, never zero.
-- AC-038: Pairs use identical generator settings over >= 5 approved tasks; the configurable gate starts at >= 10 pp lift, < 20% overhead, micro wins or ties >= 3/5 and worst loss <= 1; generator, judge, model and task hashes are kept.
-- AC-039: An explicit preference overrides an inferred one; inspect, reset and disable work; no hidden expertise label is stored.
-- AC-040: A generated skill stays staged until a reviewed promotion; duplicates merge with history.
-- AC-041: Observation is off by default; unique calls count once; an absent model or cost is `unknown`; disabling releases watchers and restores only owned settings; retention is bounded.
-- AC-042: Invalid stages, cycles, conflicts and unauthorized overlays are rejected; the selected lifecycle version is digest-bound; rework beyond its cap pauses.
-- AC-043: Each preset routes to existing role agents with their tool and write boundaries; specialists stay discoverable.
-- AC-044: Concept, symbol and impact views cite current source; curated overlays survive a refresh.
-- AC-045: Missing required evidence blocks qualification instead of being averaged away; council records show actual invocations; tests stay separate.
-- AC-046: Existing deliverables are never overwritten; structure, origin and license provenance validate; prototypes render all promised screens, with browser and axe evidence collected under consent.
-- AC-047: Each supported host has versioned protocol fixtures and a consented live smoke check; unsupported events are omitted with diagnostics; no ask-to-allow downgrade.
-- AC-048: Manifests record task, model, effort and permissions; repeated runs report variance and failures; ranking is quality first; no imported score becomes Frontier evidence.
-- AC-049: The install manifest is regenerated from the release snapshot and verifies; upgrade, disable and uninstall checks pass under user-consented release checks; package, command, state and documentation identities agree.
-- AC-050: Import runs as a dry run first with backups and a conflict report; imported records are labelled history, never fresh receipts.
+AC-001 to AC-050 are listed in
+[PRD-meta-harness-completion-acceptance.md](PRD-meta-harness-completion-acceptance.md). They sit in a
+separate file so that each file stays within the docs token budget, and their IDs are unchanged.
+AC-051 onward are part of the non-functional requirements below.
 
 <!-- hve-section: nonfunctional -->
 ## Non-Functional Requirements
