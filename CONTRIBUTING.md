@@ -126,7 +126,7 @@ scripts: edit their sources, never the output.
 | `packs/` | Installable packs: core, Copilot CLI, Power Platform builder |
 | [scripts/](scripts/) | Validators, scoring, install manifest, provenance and task-record scripts |
 | `tests/` | Behaviour tests (`*-behavior.ps1`, `*-behavior.js`, `*.test.cjs`) and the framework checks |
-| [docs/](docs/) | Guides, artifacts (PRD, ADR, specs, reviews, learnings), execution plans and UX |
+| [docs/](docs/) | Guides, artifacts (PRD, ADR, specs, reviews, learnings), execution plans, UX and `archive/` for completed plans |
 | [evaluation/](evaluation/) | Rubrics, evaluation datasets and baselines |
 | `memories/` | Curated conventions, decisions and pitfalls read by `frontier lessons`; `memories/session/` stays local |
 | `prompts/` | Reference prompts; `dream-consolidation.md` is read by `scripts/dream.ps1` |

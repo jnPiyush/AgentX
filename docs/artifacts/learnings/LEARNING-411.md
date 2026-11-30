@@ -76,5 +76,5 @@ auto-promoted to `memories/conventions.md` and may be referenced in
 
 ## Related
 
-- Plan: `docs/execution/plans/EXEC-PLAN-release-9.8.0.md`
+- Plan: `docs/archive/plans/EXEC-PLAN-release-9.8.0.md`
 - Other LEARNING(s): `LEARNING-428-loop-cost.md`

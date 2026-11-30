@@ -23,7 +23,7 @@ observations: 3
   substitute for that approval, and tagging early would bypass release preflight.
 
 Evidence: PR 439 CI runs 37995035783, 37995035810 and 37995035687;
-`docs/execution/plans/EXEC-PLAN-release-9.8.1.md`;
+`docs/archive/plans/EXEC-PLAN-release-9.8.1.md`;
 `build/release-9.8.1-blockers.json`; `build/release-9.8.1-audits.json`.
 
 ## PR 450 Follow-Up
