@@ -2,12 +2,7 @@ import { strict as assert } from 'assert';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import * as vscode from 'vscode';
-import {
-  collectSkillEntries,
-  groupSkillsByCategory,
-  SkillTreeItem,
-} from '../../views/skillTreeProviderInternals';
+import { collectSkillEntries } from '../../views/skillTreeProviderInternals';
 import { clearRegistryCache } from '../../utils/registryLoader';
 
 // ---------------------------------------------------------------------------
@@ -174,124 +169,5 @@ describe('collectSkillEntries', () => {
       assert.ok(result[0].description.includes('Filesystem description'),
         'should fall back when registry JSON is malformed');
     });
-  });
-});
-
-// ---------------------------------------------------------------------------
-// groupSkillsByCategory
-// ---------------------------------------------------------------------------
-
-describe('groupSkillsByCategory', () => {
-  it('returns empty array for empty input', () => {
-    const result = groupSkillsByCategory([]);
-    assert.deepEqual(result, []);
-  });
-
-  it('creates one category item per unique category', () => {
-    const entries = [
-      { name: 'Testing', category: 'development', description: 'Tests', filePath: '/p1', relativePath: 'r1' },
-      { name: 'Security', category: 'architecture', description: 'Sec', filePath: '/p2', relativePath: 'r2' },
-      { name: 'Error Handling', category: 'development', description: 'Errors', filePath: '/p3', relativePath: 'r3' },
-    ];
-
-    const result = groupSkillsByCategory(entries);
-
-    assert.equal(result.length, 2, 'should create one item per category');
-    const labels = result.map((i) => i.label);
-    assert.ok(labels.includes('Architecture'));
-    assert.ok(labels.includes('Development'));
-  });
-
-  it('category items are collapsed by default', () => {
-    const entries = [
-      { name: 'Testing', category: 'development', description: '', filePath: '/p', relativePath: 'r' },
-    ];
-
-    const result = groupSkillsByCategory(entries);
-    assert.equal(
-      result[0].collapsibleState,
-      vscode.TreeItemCollapsibleState.Collapsed,
-    );
-  });
-
-  it('category item description shows child count', () => {
-    const entries = [
-      { name: 'Testing', category: 'development', description: '', filePath: '/p1', relativePath: 'r1' },
-      { name: 'Error Handling', category: 'development', description: '', filePath: '/p2', relativePath: 'r2' },
-    ];
-
-    const result = groupSkillsByCategory(entries);
-    assert.equal(result[0].description, '2', 'category description should show count');
-  });
-
-  it('skill children have open-file command', () => {
-    const entries = [
-      { name: 'Testing', category: 'development', description: '', filePath: '/skill/SKILL.md', relativePath: 'r' },
-    ];
-
-    const result = groupSkillsByCategory(entries);
-    const child = result[0].children?.[0];
-    assert.ok(child, 'should have child items');
-    assert.equal(child.command?.command, 'vscode.open');
-    assert.ok(
-      (child.command?.arguments?.[0] as vscode.Uri).fsPath.includes('SKILL.md'),
-    );
-  });
-
-  it('uses unknown category label for unregistered categories', () => {
-    const entries = [
-      { name: 'Fancy Skill', category: 'fancy-new-category', description: '', filePath: '/p', relativePath: 'r' },
-    ];
-
-    const result = groupSkillsByCategory(entries);
-    assert.equal(result[0].label, 'Fancy New Category', 'should title-case unknown categories');
-  });
-});
-
-// ---------------------------------------------------------------------------
-// SkillTreeItem static factories
-// ---------------------------------------------------------------------------
-
-describe('SkillTreeItem', () => {
-  it('info() creates a non-collapsible info item', () => {
-    const item = SkillTreeItem.info('No skills found', 'hint text');
-    assert.equal(item.collapsibleState, vscode.TreeItemCollapsibleState.None);
-    assert.equal(item.label, 'No skills found');
-    assert.equal(item.description, 'hint text');
-    assert.equal(item.contextValue, 'skillInfo');
-  });
-
-  it('skill() creates a leaf item with vscode.open command', () => {
-    const entry = {
-      name: 'Python',
-      category: 'languages',
-      description: 'Python best practices',
-      filePath: '/path/to/SKILL.md',
-      relativePath: '.github/skills/languages/python/SKILL.md',
-    };
-    const item = SkillTreeItem.skill(entry);
-    assert.equal(item.collapsibleState, vscode.TreeItemCollapsibleState.None);
-    assert.equal(item.contextValue, 'skill');
-    assert.equal(item.command?.command, 'vscode.open');
-  });
-
-  it('skill() truncates long descriptions to 60 chars', () => {
-    const longDesc = 'A'.repeat(80);
-    const entry = {
-      name: 'Long Skill', category: 'dev', description: longDesc,
-      filePath: '/p', relativePath: 'r',
-    };
-    const item = SkillTreeItem.skill(entry);
-    assert.ok((item.description as string).length <= 60);
-    assert.ok((item.description as string).endsWith('...'));
-  });
-
-  it('category() creates a collapsed item with children', () => {
-    const children = [SkillTreeItem.info('child1'), SkillTreeItem.info('child2')];
-    const cat = SkillTreeItem.category('Development', 'code', children, 2);
-    assert.equal(cat.collapsibleState, vscode.TreeItemCollapsibleState.Collapsed);
-    assert.equal(cat.children?.length, 2);
-    assert.equal(cat.contextValue, 'skillCategory');
-    assert.equal(cat.description, '2');
   });
 });

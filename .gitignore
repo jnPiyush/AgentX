@@ -85,3 +85,6 @@ build/
 
 # Copilot telemetry export: full chat content, large
 .aria/runs/copilot-otel.jsonl
+
+# Session-scoped memory logs stay local; memories/*.md remain tracked
+memories/session/

@@ -96,8 +96,7 @@
 | Component | Grade | Notes |
 |-----------|-------|-------|
 | Extension core (extension.ts) | A | Clean activation, command registration |
-| Agent Tree View | A | Reads .agent.md frontmatter |
-| Template Tree View | A | Lists templates |
+| Mission Control webview | A- | One sidebar view and six dashboard pages replace the agent, skill and template tree views |
 | Workflow command | A- | Workflow entrypoint is stable; workflow visualization now lives in commands and chat guidance rather than a dedicated tree view |
 | Chat participant | B | Functional but context loading could be more selective |
 | Harness state utilities | B | File-backed harness state and loop gating are active, but the richer evidence model remains partial |
