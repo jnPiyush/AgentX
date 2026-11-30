@@ -1,6 +1,6 @@
 {
-  "version": "9.8.1",
-  "createdAt": "2026-11-29T22:18:41Z",
+  "version": "9.9.0",
+  "createdAt": "2026-11-30T16:19:03Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -396,17 +396,17 @@
     },
     {
       "path": ".frontier/runtime/mcp-server/index.js",
-      "sha256": "979bc7eb9867b83844577c428607c611de2f25a3c8f90600a9c1abcfa6b9bd76",
+      "sha256": "56c22c64131265e14cf2dab254a0e441ecf3d56e11576181b27ee4d0f356e0a9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/mcp-server/package-lock.json",
-      "sha256": "bd4cc5d17f11f4b52bceeb49af967e92d75a64d3e53add2946f8408c88b608bb",
+      "sha256": "700c33f98b5bedbbc0b4503b0fa0b9d8561097ea07391bd67b5a1ff3729a6181",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/mcp-server/package.json",
-      "sha256": "78317f20c61666266a2ddb46cc0fc63f705ce433a18c66de549b5eb6229a1417",
+      "sha256": "c5fe6055ebb40a623a14e411fd355191fa1c647376cfc9024e6992084ec67d7f",
       "category": "config"
     },
     {
@@ -1736,32 +1736,32 @@
     },
     {
       "path": "packs/frontier-copilot-cli/install-user.ps1",
-      "sha256": "687f1160a422b273de62cc74f2339ca6af535c76282662ba663d04b9752adc71",
+      "sha256": "2aeb3f41bb57ccacf1ee63d8b57eef1d8580d974cb604d6c7144955dc73472d5",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.ps1",
-      "sha256": "e54b3ad4a16f1b42044c6b67a402fafcbc6572202144435e75bcffe553af023b",
+      "sha256": "7c76ea08b9e309e75e035b2ab67f330dfb4afd481620dae47e3681610016cc22",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.sh",
-      "sha256": "9ae911ca63fa5ec4a1f90f64ab4f401f7be224497b6745312a54dd4560fd59db",
+      "sha256": "6886bb77103917c81553e3ea93de240267bfb80a0d5b24c87bd4dc7dbdbbdb9d",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/manifest.json",
-      "sha256": "2d7d3c306950c2c632ce66d799fb46436477f0f12d5c9bfde89e04ecf48bfa3f",
+      "sha256": "e42a2df0404de1bfed3c949cfcd56824a71b0f2cff3214e662d7e4aba8d02e1f",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/README.md",
-      "sha256": "57c4554037c1d41aba9f3a090fa362dd247213e8278de168cf62492a02a5c3fa",
+      "sha256": "b4c2235010fb9dc32c9d87d9af3aa877803ffbc6aaf629c91c0729dde6c6fea6",
       "category": "pack"
     },
     {
       "path": "packs/frontier-core/manifest.json",
-      "sha256": "d2c5e4d16437850f90058df9428a0cca2e8804d5929bc66ed53b2de7399774f0",
+      "sha256": "0a4446e38356a48163073bbdbcbebfb35c3ecb89e834b7c1995c467068d7a790",
       "category": "pack"
     },
     {
@@ -1852,6 +1852,11 @@
     {
       "path": "scripts/land.ps1",
       "sha256": "bf26a2e982559e05924b8201959bdaadcafacfbdc8b9b4183934fe34fafe014a",
+      "category": "script"
+    },
+    {
+      "path": "scripts/meta-harness-inventory.js",
+      "sha256": "ccb0adac3f8839e51261ef9e190b893cde2f749bf0993a051de13a09c935e631",
       "category": "script"
     },
     {

@@ -321,6 +321,9 @@ jobs:
       - name: Version Stamper Behavior
         run: node tests/stamp-version-behavior.js
 
+      - name: Meta Harness Inventory Behavior
+        run: node tests/meta-harness-inventory-behavior.js
+
       - name: WhatsApp Companion Quality Gate
         working-directory: companions/whatsapp
         run: |

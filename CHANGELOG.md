@@ -2,20 +2,23 @@
 
 ## Unreleased
 
-### Changed
+## 9.9.0 - 2026-11-30
 
-- `.frontier/runtime/frontier-cli.ps1` is now a short entry point that loads 36
-  modules from `.frontier/runtime/cli/`, each at most 500 lines. A golden check
-  confirms that read-only commands give the same output as the single file did.
-- Mission Control is a single webview with a sidebar (needs you, journey, next
-  step, loop meter) and a dashboard with six pages: Overview, Workflow,
-  Telemetry, Visuals, Skills & packs, and Setup. It replaces the old tree views
-  in the side panel.
-- CONTRIBUTING.md has a Repository Map that names every folder, entry point and
-  CLI module.
+Prepared for manual publication; this entry does not assert Marketplace availability.
 
 ### Added
 
+- Data-only offering plugins with manifest validation, digest confirmation,
+  a global store, lifecycle commands, deterministic routing, reproducible
+  archives and an author kit. Plugin skills and templates integrate with
+  skill recommendations and deliverable provenance.
+- Session provenance inspection, configured deliverable templates, budgeted
+  skill recommendations and context-load reporting through CLI and MCP.
+- Optional module-size and prototype scrub guards, plus bounded loop recovery
+  advice recorded on failed iterations.
+- Durable task records through `frontier task`, a `tasks` provenance component,
+  the read-only MCP `frontier_task` tool, and skill budgets counted on full
+  skill bodies by default (`recommend-skills -Basis full`).
 - Telemetry page: for each request, turns, tool calls, failures, files and skills
   read, and estimated tokens. It reads Copilot Chat's local transcripts, stores
   nothing, and the token figures are estimates.
@@ -27,6 +30,41 @@
 - Workflow page: the request's stages and their progress. Each stage opens into
   its plan tasks, and other plan items and open issues are listed below. The
   quality loop history is now part of the Overview.
+
+### Changed
+
+- `.frontier/runtime/frontier-cli.ps1` is now a short entry point that loads 36
+  modules from `.frontier/runtime/cli/`, each at most 500 lines. A golden check
+  confirms that read-only commands give the same output as the single file did.
+- Mission Control is a single webview with a sidebar (needs you, journey, next
+  step, loop meter) and a dashboard with six pages: Overview, Workflow,
+  Telemetry, Visuals, Skills & packs, and Setup. It replaces the old tree views
+  in the side panel.
+- CONTRIBUTING.md has a Repository Map that names every folder, entry point and
+  CLI module.
+- Stop tracking generated extension compatibility documents; regenerate them
+  from canonical sources during packaging.
+- Consolidate extension asset rewriting, contribution discovery, adapter setup,
+  provider-secret handling and learnings display helpers.
+
+### Fixed
+
+- Avoid PowerShell common-parameter and variable-name collisions in plugin
+  installation; safely enumerate plugin entries during reconciliation.
+- Preserve UTF-8 subprocess input/output and handle empty HydraFusion audit
+  collections without StrictMode failures.
+- Bound model discovery by the intent-classifier timeout and honor cancellation.
+
+### Known limitations
+
+- The harness-compliance script can silently treat an invalid baseline as an
+  empty comparison; release preparation does not rely on that result.
+- The initialization test's bare `bash` command can select the Windows WSL stub;
+  use Git Bash first on PATH for that test.
+- The mock audit misclassifies two type-only VS Code references, and three
+  skill-registry descriptions remain behind their source frontmatter.
+- Fresh runtime, integration and manual extension smoke tests are not implied
+  by packaging success. See the [manual release guide](docs/guides/RELEASE-9.9.0.md).
 
 ## 9.8.1 - 2026-10-09
 
