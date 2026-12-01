@@ -1,6 +1,6 @@
 {
   "version": "9.9.0",
-  "createdAt": "2026-12-01T21:19:30Z",
+  "createdAt": "2026-12-01T22:23:40Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -496,12 +496,12 @@
     },
     {
       "path": ".frontier/runtime/mcp-server/package-lock.json",
-      "sha256": "45f2bda1e264aad55ee23fd8cd6a01096f22782a6327d4bd3b4d65327c282e2a",
+      "sha256": "3b11502aca52c29c55efbb43b3bdbd38c3203f911fe11d755fb2b01c4ef9f94b",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/mcp-server/package.json",
-      "sha256": "75e1d5b8a9fe0d35c1ad2d7b12f0c5a5f92052fa94ca1da3ccef4900a7a19de8",
+      "sha256": "a3099b3a3c97339056a611f84b5da2f1d1f19f66c73f693f823a63976da972c7",
       "category": "config"
     },
     {

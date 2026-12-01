@@ -80,9 +80,9 @@ Assert-FileContains "packs/frontier-core/manifest.json" "scripts/score-code-qual
 Assert-FileContains "packs/frontier-core/manifest.json" "evaluation/rubrics/code-quality.md" "Core pack declares code-quality rubric"
 $mcpPackage = Get-Content (Join-Path $script:root ".frontier/runtime/mcp-server/package.json") -Raw | ConvertFrom-Json -AsHashtable
 $mcpLock = Get-Content (Join-Path $script:root ".frontier/runtime/mcp-server/package-lock.json") -Raw | ConvertFrom-Json -AsHashtable
-Assert-True ($mcpPackage.overrides['fast-uri'] -eq '3.1.8') "MCP runtime pins the patched fast-uri release"
+Assert-True ($mcpPackage.overrides['fast-uri'] -eq '3.1.9') "MCP runtime pins the patched fast-uri release"
 Assert-True ($mcpLock.packages['node_modules/fast-uri'].version -eq $mcpPackage.overrides['fast-uri']) "MCP lock resolves the selected patched fast-uri version"
-Assert-True ($mcpLock.packages['node_modules/ip-address'].version -eq '10.7.2') "MCP lock resolves the patched ip-address release"
+Assert-True ($mcpLock.packages['node_modules/ip-address'].version -eq '10.7.6') "MCP lock resolves the patched ip-address release"
 Assert-FileNotContains ".frontier/runtime/mcp-server/package-lock.json" "pkgs\.visualstudio\.com|ms-feed-" "MCP lock contains no private registry URLs"
 Assert-FileContains ".frontier/runtime/mcp-server/index.js" "one approved feature-level review iteration" "MCP completion metadata describes the feature-level review"
 Assert-FileNotContains "scripts/stamp-version.js" "docs/GUIDE\.md" "version stamper preserves version-independent installation guidance"

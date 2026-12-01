@@ -87,11 +87,11 @@ jobs:
       - name: Check Secrets in Code
         run: |
           echo "Scanning for hardcoded secrets..."
-          secret_pattern="(password|api[_-]?key|secret|token|private[_-]?key)[[:space:]]*=[[:space:]]*[\"']"
-          if git diff HEAD~1..HEAD | grep -iE "$secret_pattern"; then
-            echo "[FAIL] BLOCKED: Potential secrets detected in commit"
-            echo "Detected patterns:"
-            git diff HEAD~1..HEAD | grep -iE "$secret_pattern" || true
+          # Only added lines can introduce a secret, and an empty string is not a value.
+          secret_pattern="(password|api[_-]?key|secret|token|private[_-]?key)[[:space:]]*=[[:space:]]*[\"'][^\"']"
+          added_lines=$(git diff HEAD~1..HEAD | grep -E '^\+' | grep -vE '^\+\+\+' || true)
+          if printf '%s\n' "$added_lines" | grep -iE "$secret_pattern"; then
+            echo "[FAIL] BLOCKED: Potential secrets detected in commit (matching lines above)"
             exit 1
           fi
           echo "[PASS] No secrets detected"
