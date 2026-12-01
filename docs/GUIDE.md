@@ -260,7 +260,7 @@ Frontier supports three host surfaces. Pick the one that matches how you work.
 
 ### 1. VS Code extension (default)
 
-Install the Frontier extension. It contributes all 26 agents, 134 skills and the
+Install the Frontier extension. It contributes all 26 agents, 63 skills and the
 instruction files directly to the host without copying those framework trees
 into your workspace. Initialization still writes workspace configuration,
 state and terminal launchers.
@@ -1215,5 +1215,5 @@ DEBUG=1 ./validate-handoff.sh 123 engineer  # Debug mode
 | Resource | Description |
 |----------|-------------|
 | [AGENTS.md](../AGENTS.md) | Agent roles, workflow, classification rules |
-| [Skills.md](../Skills.md) | 62 production skills index + workflow scenarios |
+| [Skills.md](../Skills.md) | 63 production skills index + workflow scenarios |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute to Frontier |

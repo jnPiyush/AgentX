@@ -135,16 +135,6 @@ Required release artifact: red-team report covering each row of the threat model
 
 ---
 
-## Skills to Load Alongside
-
-| Need | Skill |
-|------|-------|
-| Quality measurement (incl. safety scores) | `ai-evaluation` |
-| Prompt-level guardrail wording | `prompt-engineering` |
-| Tool argument hardening | `tool-use-and-function-calling` |
-| RAG-specific injection points | `rag-pipelines` |
-| Tracing blocks and reasons | `agent-observability` |
-
 ## References
 
 - OWASP Top 10 for LLM Applications (2025)

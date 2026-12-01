@@ -102,5 +102,4 @@ When a vague requirement is found:
 
 - [PRD SKILL.md](../SKILL.md)
 - [PRD Template](../../../../templates/PRD-TEMPLATE.md)
-- [AI Evaluation skill](../../../ai-systems/ai-evaluation/SKILL.md)
 - [Testing skill](../../../development/testing/SKILL.md)

@@ -130,16 +130,6 @@ For Anthropic models, `thinking` blocks precede the answer -- select `text` bloc
 
 ---
 
-## Skills to Load Alongside
-
-| Need | Skill |
-|------|-------|
-| Prompt design fundamentals | `prompt-engineering` |
-| Cost / latency monitoring | `agent-observability` |
-| Selecting a model per task | `llm-gateway-and-routing` |
-| Quality measurement | `ai-evaluation` |
-| Multi-step planning architectures | `multi-agent-orchestration` |
-
 ## References
 
 - OpenAI GPT-6 guide: https://developers.openai.com/api/docs/guides/latest-model

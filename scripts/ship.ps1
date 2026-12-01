@@ -127,7 +127,7 @@ $steps = @(
     },
     @{
         name = 'test'; agent = 'tester';
-        run  = { Write-Host "[ship] Test: invoking tester agent gate (agent-browser is the default surface for UI-bearing changes; see browser-automation skill)" -ForegroundColor Cyan
+        run  = { Write-Host "[ship] Test: invoking tester agent gate (agent-browser is the default surface for UI-bearing changes)" -ForegroundColor Cyan
                   $code = Invoke-Frontier -Args @('validate',[string]$Issue,'tester')
                   return ($code -eq 0 ? 0 : 1) }
         gate = { $true }
@@ -228,7 +228,7 @@ if ($Parallel) {
                             $gateOk = ($code -eq 0)
                         }
                         'test' {
-                            Write-Host '[ship] Test: invoking tester agent gate (agent-browser is the default surface for UI-bearing changes; see browser-automation skill)' -ForegroundColor Cyan
+                            Write-Host '[ship] Test: invoking tester agent gate (agent-browser is the default surface for UI-bearing changes)' -ForegroundColor Cyan
                             $code = Invoke-ShipFrontier -Args @('validate', [string]$issue, 'tester')
                             $gateOk = ($code -eq 0)
                         }

@@ -5,9 +5,7 @@ applyTo: '**/*.cs, **/*.csx'
 
 # C# / .NET Instructions
 
-> Auto-loads when editing C# files. For comprehensive standards, load the skill.
-
-**Skill**: [.github/skills/languages/csharp/SKILL.md](../skills/languages/csharp/SKILL.md)
+> Auto-loads when editing C# files.
 
 ## Key Rules
 

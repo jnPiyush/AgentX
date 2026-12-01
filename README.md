@@ -23,7 +23,7 @@ Frontier Corp builds and deploys specialized AI engineering teams inside the rep
 | What you get | Current source |
 |:-------------|:----------------|
 | Frontier FDEs | **26 total**: 15 visible roles and 11 internal specialists |
-| Production knowledge | **134 skills** across architecture, AI, data, development, design, testing, infrastructure, low-code, and domain consulting |
+| Production knowledge | **63 skills** across architecture, AI, data, development, design, low-code, and domain consulting |
 | Reusable delivery assets | **15 templates**, **24 reusable prompt templates**, and **7 root instruction files**, plus scoped instruction sets |
 | Quality discipline | **Artifact-scoped evidenced iterations** (`1/2/3/5` after applicability), fresh verification, independent review, scrub, and completion gates |
 | Durable artifacts | PRDs, ADRs, specs, UX prototypes, plans, reviews, learnings, issue state, and memory stored in the repository |
@@ -145,21 +145,19 @@ Frontier GitHub Ops FDE, Frontier ADO Ops FDE, Frontier ADO Planning FDE, Fronti
 
 ---
 
-## 134 Production Skills
+## 63 Production Skills
 
 Skills are compact, versioned knowledge packages that load only when the task needs them. Each `SKILL.md` can include scripts, references, and assets.
 
 | Area | Examples |
 |:-----|:---------|
-| **AI systems** | Agent Framework, Foundry SDK, LangGraph, RAG, evaluation, safety, observability, memory, routing, voice agents |
-| **Architecture** | API design, security, database, performance, cost analysis, infrastructure governance, low-code vs pro-code |
-| **Development** | Testing, error handling, debugging, configuration, type safety, code review, prose anti-slop editing, worktrees, verification |
-| **Data and analytics** | Fabric, Databricks, Cosmos DB, Power BI, forecasting, data analysis |
-| **Design** | UX/UI, accessibility, prototype craft, anti-slop, content design, visual regression |
-| **Infrastructure** | Azure, Bicep, Terraform, containers, GitHub Actions, YAML pipelines, release management |
+| **AI systems** | Agent Framework, Foundry SDK, safety, memory |
+| **Architecture** | API design, security, cost analysis, infrastructure governance, low-code vs pro-code |
+| **Development** | Testing, debugging, code review, prose anti-slop editing |
+| **Data and analytics** | Fabric, Power BI, forecasting |
+| **Design** | UX/UI, prototype craft, anti-slop |
 | **Low-code** | Dataverse schema, canvas/model-driven apps, Power Automate, Power Pages, PCF, security roles, PAC CLI |
-| **Languages** | C, C++, C#, Python, Go, Rust, React, Blazor, PostgreSQL, SQL Server |
-| **Consulting domains** | Financial services, audit, tax, legal, oil and gas, CLM, corporate governance |
+| **Consulting domains** | Financial services, audit, tax, legal, oil and gas |
 
 The executable skill gate scores specification, discoverability, decision support, actionability, safety, maintainability, and efficiency. Existing debt remains visible; changed skills cannot regress.
 
@@ -325,7 +323,7 @@ Evaluate three deployment options for this service and create an ADR with the tr
 | `docs/execution/` | Living plans, progress, contracts, evidence (created on use) |
 | [vscode-extension/](vscode-extension/) | Extension source, tests, package, bundled runtime |
 | [packs/](packs/) | Optional distribution packs |
-| [evaluation/](evaluation/) | Datasets, rubrics, baselines, SkillOpt artifacts |
+| [evaluation/](evaluation/) | Datasets, rubrics and baselines |
 
 ---
 

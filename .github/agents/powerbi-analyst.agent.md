@@ -182,8 +182,6 @@ Update Status to `In Review` in GitHub Projects.
 |--------|-------|
 | Power BI reports & DAX | [Power BI](../skills/data/powerbi/SKILL.md) |
 | Fabric data sources | [Fabric Analytics](../skills/data/fabric-analytics/SKILL.md) |
-| Data analysis & prep | [Data Analysis](../skills/data/data-analysis/SKILL.md) |
-| Database design | [Database](../skills/architecture/database/SKILL.md) |
 | Documentation | [Documentation](../skills/development/documentation/SKILL.md) |
 | Security (RLS, credentials) | [Security](../skills/architecture/security/SKILL.md) |
 

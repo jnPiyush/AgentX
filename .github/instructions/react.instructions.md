@@ -5,9 +5,7 @@ applyTo: '**/*.tsx, **/*.jsx, **/components/**, **/hooks/**'
 
 # React / TypeScript Instructions
 
-> Auto-loads when editing React files. For comprehensive standards, load the skill.
-
-**Skill**: [.github/skills/languages/react/SKILL.md](../skills/languages/react/SKILL.md)
+> Auto-loads when editing React files.
 
 ## Key Rules
 

@@ -208,13 +208,6 @@ const bundledMarkdownRewrites = [
         ],
     },
     {
-        relativePath: path.join('skills', 'ai-systems', 'prompt-engineering', 'SKILL.md'),
-        replacements: [
-            ['(../../../../.github/agents/', '(../../../agents/'],
-            ['(../../../../.github/instructions/', '(../../../instructions/'],
-        ],
-    },
-    {
         relativePath: path.join('skills', 'development', 'skill-creator', 'SKILL.md'),
         replacements: [
             ['(../../../../evaluation/rubrics/skill-quality.md)', '(../../../evaluation/rubrics/skill-quality.md)'],
@@ -222,12 +215,6 @@ const bundledMarkdownRewrites = [
     },
     {
         relativePath: path.join('skills', 'development', 'code-review', 'SKILL.md'),
-        replacements: [
-            ['(../../../../evaluation/', '(../../../evaluation/'],
-        ],
-    },
-    {
-        relativePath: path.join('skills', 'ai-systems', 'ai-evaluation', 'SKILL.md'),
         replacements: [
             ['(../../../../evaluation/', '(../../../evaluation/'],
         ],
@@ -260,18 +247,6 @@ const bundledMarkdownRewrites = [
         relativePath: path.join('agents', 'reviewer.agent.md'),
         replacements: [
             ['(../../evaluation/', '(../evaluation/'],
-        ],
-    },
-    {
-        relativePath: path.join('skills', 'development', 'browser-automation', 'SKILL.md'),
-        replacements: [
-            ['(../../../../docs/', '(../../../docs/'],
-        ],
-    },
-    {
-        relativePath: path.join('skills', 'development', 'browser-automation', 'references', 'wcag-validation.md'),
-        replacements: [
-            ['(../../../../../docs/', '(../../../../docs/'],
         ],
     },
     {

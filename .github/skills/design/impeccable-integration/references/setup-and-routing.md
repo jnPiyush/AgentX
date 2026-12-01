@@ -44,7 +44,7 @@ a layout communicates.
 Design language undefined for this target app?
 |
 +-- Yes, and the user supplied a reference (URL, screenshot, deck)?
-|   -> Run brand-spec-extraction first, then codify into PRODUCT.md + DESIGN.md
+|   -> Derive a brand spec from it, then codify into PRODUCT.md + DESIGN.md
 |
 +-- Yes, and no reference exists?
 |   -> Run the 6-axis clarification form, pick a direction, THEN codify
@@ -59,8 +59,7 @@ Design language undefined for this target app?
     -> Record DEGRADED with a reason, fall back to Frontier-only checks
 ```
 
-MUST read [Brand Spec Extraction](../../brand-spec-extraction/SKILL.md) when a
-reference exists, and [Design System Reasoning](../../design-system-reasoning/SKILL.md)
+MUST read [Design System Reasoning](../../design-system-reasoning/SKILL.md)
 for the clarification form, posture and archetype selection.
 
 When both a drift finding and a judgement concern are open, fix the drift

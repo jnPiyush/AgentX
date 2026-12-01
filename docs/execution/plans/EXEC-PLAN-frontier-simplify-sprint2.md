@@ -1,12 +1,12 @@
 ---
-title: Execution Plan - Frontier Simplification Sprints 2 and 3
-description: Slim the repository - remove dead extension code, keep session logs local, map the remaining folders, then split the runner, archive finished plans, group tests, retire unused skills and trim token overages, using meta_harness main-frontier-hve as the structural reference.
+title: Execution Plan - Frontier Simplification Sprints 2 to 4
+description: Slim the repository - remove dead extension code, keep session logs local, map the remaining folders, split the runner, archive finished plans, group tests, cut skills current models already cover, evaluate once per feature and keep only fast commit checks, using meta_harness main-frontier-hve as the structural reference.
 ---
 
-# Execution Plan: Frontier Simplification - Sprints 2 and 3
+# Execution Plan: Frontier Simplification - Sprints 2 to 4
 
-Status: Sprint 2 built (2026-11-30). Sprint 3 in progress on branch
-`chore/slim-repo`: proposals 1, 2, 3, 5 and 6 below; proposal 4 is out of scope.
+Status: Sprints 2 and 3 built (2026-11-30). Sprint 4 (2026-12-01) on branch
+`chore/slim-repo`: F16 done; F17, F18 and the rest of F15 in progress.
 
 ## Purpose / Big Picture
 
@@ -57,8 +57,18 @@ remaining folders; larger moves are planned below for a decision.
   skill (the closest description overlap is 0.39, between the two Cowork
   creators, which are separate features with their own prompts and tests), and
   31 of the 37 are used by templates, prompts, packs, the runtime, tests or other
-  skills. No skill was retired; the table is under Artifacts and Notes.
+  skills. No skill was retired. Superseded by F16.
 - [ ] F15 (proposal 6) Bring the documents over their token budgets back under.
+- [x] F16 (sprint 4) 71 skills removed (134 -> 63) whose content current models
+  already know: languages, infrastructure, testing, document formats, generic
+  practices and generic AI-system topics. Agents, prompts, instructions, kept
+  skills, Skills.md, README and pack counts, the registry, the extension's
+  chat-skill contributions, the bundle rules and the install manifest follow;
+  the skillopt research pilot left `evaluation/`.
+- [ ] F17 (sprint 4) One quality loop per feature: review once when the feature
+  is done, no per-commit consumption, no per-class minimum iterations.
+- [ ] F18 (sprint 4) Fast commits: pre-commit keeps secrets, large files,
+  blocked commands and the loop gate; process and format checks run in CI.
 
 ## Decision Log
 
@@ -94,6 +104,15 @@ remaining folders; larger moves are planned below for a decision.
   instruction loads it, and another skill covers it. Nine local sessions are too
   few to prove a shipped skill unused, so the third condition decides; no skill
   met it. Usage measured across installations would be the evidence to revisit.
+- 2026-12-01: User direction for sprint 4: remove skills current models already
+  cover, make the harness faster, and evaluate once per feature instead of per
+  task. F16 keeps a skill only when it carries Frontier workflow or contracts
+  (iterative loop, scrub, code review, token budgets, skill and Cowork
+  creators), specialised platform formats (Power Platform, Fabric, Power BI),
+  bundled tooling that tests or the runtime use, domain packs an agent loads,
+  or a place in the meta_harness admitted or imported set. Accessibility,
+  content design and code hygiene were also rejected by the meta_harness paired
+  evaluation.
 
 ## Plan of Work
 
@@ -106,8 +125,11 @@ Done in sprint 2: F8, F9 and F10 above. Sprint 3 order: 3 (F11), 1 (F12),
 3. Archive completed plans (release 9.6.2, 9.8.0, 9.8.1). Done (F11).
 4. Move the optional companions to their own repositories. Out of scope.
 5. Audit the 134 skills against usage and retire unused ones. Audited (F14);
-   none met the retirement rule.
+   none met the retirement rule. Sprint 4 removed 71 by the F16 rule.
 6. Trim the 98 documents over their token budgets, starting with `docs/GUIDE.md`.
+
+Sprint 4 order: F16 (skills), F17 (feature-level loop), F18 (commit checks), the
+rest of F15, then one pull request to master with sprint 3.
 
 ## Validation and Acceptance
 
@@ -132,49 +154,15 @@ resolve, and no living file names an old test path),
   the removed modules were small next to the total, so the CI thresholds (80/73)
   keep their margin. CI confirms on the pull request.
 
-### F14 skill audit
+### F16 skills kept and removed
 
-Skills never read in the indexed sessions and not referenced by an agent, with
-the closest other skill by description-word overlap (Jaccard) and what else
-names them (approximate, by name match; package and install-manifest
-registration excluded).
-
-| Skill | Closest skill (overlap) | Named by |
-|-------|--------------------------|----------|
-| `ai-systems/agent-memory-systems` | ai-systems/cognitive-architecture (0.18) | skills x2 |
-| `ai-systems/agent-observability` | ai-systems/ai-agent-development (0.11) | skills x9 |
-| `ai-systems/ai-safety-and-red-teaming` | ai-systems/llm-gateway-and-routing (0.09) | skills x7 |
-| `ai-systems/anthropic-claude` | ai-systems/foundry-sdk (0.23) | skills x1 |
-| `ai-systems/cognitive-architecture` | ai-systems/agent-memory-systems (0.18) | pack, test, skills x4 |
-| `ai-systems/computer-use-and-browser-agents` | ai-systems/ai-agent-development (0.10) | skills x2 |
-| `ai-systems/foundry-sdk` | ai-systems/anthropic-claude (0.23) | registration only |
-| `ai-systems/langgraph` | ai-systems/ai-agent-development (0.14) | template, skills x6 |
-| `ai-systems/llm-gateway-and-routing` | ai-systems/voice-agents (0.09) | skills x2 |
-| `ai-systems/mcp-apps-development` | ai-systems/mcp-server-development (0.12) | pack, template |
-| `ai-systems/mcp-server-development` | ai-systems/ai-agent-development (0.21) | pack, template, skills x3 |
-| `ai-systems/multi-agent-orchestration` | ai-systems/ai-agent-development (0.15) | skills x4 |
-| `ai-systems/prompt-versioning` | ai-systems/model-drift-management (0.13) | skills x2 |
-| `ai-systems/reasoning-models` | ai-systems/prompt-engineering (0.11) | skills x2 |
-| `ai-systems/synthetic-data-generation` | ai-systems/model-fine-tuning (0.12) | registration only |
-| `ai-systems/tool-use-and-function-calling` | ai-systems/mcp-server-development (0.12) | skills x4 |
-| `ai-systems/vector-databases` | ai-systems/rag-pipelines (0.12) | skills x1 |
-| `ai-systems/voice-agents` | ai-systems/ai-agent-development (0.11) | registration only |
-| `architecture/cost-analysis` | design/visual-regression (0.06) | pack, test, skills x3 |
-| `architecture/infra-governance` | design/accessibility (0.09) | pack, test, skills x2 |
-| `data/cosmos-db` | development/type-safety (0.09) | registration only |
-| `development/code-hygiene` | development/scrub (0.24) | runtime, skills x4 |
-| `development/cowork-plugin-creator` | development/cowork-skill-creator (0.39) | prompt, test |
-| `development/cowork-skill-creator` | development/cowork-plugin-creator (0.39) | prompt, test, skills x1 |
-| `development/dependency-management` | development/configuration (0.10) | pack |
-| `development/dispatching-parallel-agents` | ai-systems/ai-agent-development (0.07) | registration only |
-| `development/experimentation-loop` | development/git-worktrees (0.09) | skills x2 |
-| `development/no-ai-slop` | development/scrub (0.08) | pack, test |
-| `development/skill-creator` | development/cowork-skill-creator (0.16) | pack, test |
-| `development/strategic-compaction` | ai-systems/langgraph (0.07) | registration only |
-| `development/type-safety` | development/logging-monitoring (0.16) | pack |
-| `document/pdf` | document/docx (0.24) | agent, extension, runtime, template, test, skills x6 (the word "pdf", not the skill path) |
-| `domain/clm` | domain/corporate-governance (0.24) | pack, skills x6 |
-| `domain/corporate-governance` | domain/clm (0.24) | pack, skills x1 |
-| `languages/postgresql` | languages/sql-server (0.26) | pack, script, template, test, skills x11 |
-| `languages/rust` | languages/go (0.24) | pack, runtime, skills x3 |
-| `languages/sql-server` | languages/postgresql (0.26) | pack, skills x1 |
+| Category | Kept | Removed |
+|----------|------|---------|
+| ai-systems | 10: agent dev, cognitive architecture, Foundry SDK and Azure Foundry, MCP servers and apps, reasoning models, AI safety, agent memory, iterative retrieval | 20 generic topics (RAG, prompts, drift, evaluation, LangGraph, gateways, vector DBs, voice, tool use, observability and others) |
+| architecture | 6: core principles, security, API design, cost analysis, infra governance, low-code vs pro-code | database, performance |
+| data | 4: Fabric analytics, data agents, forecasting, Power BI | Cosmos DB, Databricks, data analysis |
+| design | 9: impeccable, design-system reasoning, anti-slop, UX/UI, prototype craft and audit, working prototypes, frontend UI, heuristics | accessibility, content design, visual regression, brand-spec extraction |
+| development | 13: iterative loop, scrub, code review, testing, documentation, code optimization, Karpathy guidelines, debugging, prose anti-slop, token optimizer, skill and Cowork creators | 13 generic practices (configuration, error handling, logging, type safety, dependencies, git worktrees and others) |
+| domain | 5: oil and gas, financial services, audit, tax, legal | CLM, corporate governance |
+| low-code, diagrams, operations, product | 13 Power Platform, diagram-as-code, YAML pipelines, PRD | GitHub Actions, release management, version control, remote Git |
+| languages, infrastructure, testing, document | none | all 23 |

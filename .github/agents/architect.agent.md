@@ -292,9 +292,6 @@ Update Status to `Ready` in GitHub Projects.
 | System design patterns | [Core Principles](../skills/architecture/core-principles/SKILL.md) |
 | Low-code vs pro-code platform selection | [Low-Code vs Pro-Code](../skills/architecture/low-code-vs-pro-code/SKILL.md) |
 | GenAI agent architecture | [AI Agent Development](../skills/ai-systems/ai-agent-development/SKILL.md) |
-| LLM evaluation and quality gates | [AI Evaluation](../skills/ai-systems/ai-evaluation/SKILL.md) |
-| RAG and retrieval patterns | [RAG Pipelines](../skills/ai-systems/rag-pipelines/SKILL.md) |
-| Model drift and change management | [Model Drift Management](../skills/ai-systems/model-drift-management/SKILL.md) |
 | Security architecture | [Security](../skills/architecture/security/SKILL.md) |
 
 ## Enforcement Gates

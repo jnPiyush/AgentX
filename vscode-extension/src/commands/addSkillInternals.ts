@@ -10,11 +10,9 @@ const CATEGORY_OPTIONS = [
   'development',
   'diagrams',
   'domain',
-  'infrastructure',
-  'languages',
+  'low-code',
   'operations',
   'product',
-  'testing',
 ];
 
 export async function promptSkillDetails(): Promise<SkillScaffoldDetails | undefined> {

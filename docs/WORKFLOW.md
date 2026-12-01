@@ -225,7 +225,7 @@ Triggers (any one of these makes the review UI-bearing):
 
 Required evidence for UI-bearing reviews:
 
-- at least one screenshot per primary route or component state, captured via the [`browser-automation`](../.github/skills/development/browser-automation/SKILL.md) skill against the running build
+- at least one screenshot per primary route or component state, captured through the agent browser against the running build
 - an axe-core or equivalent automated accessibility scan with results recorded in the review doc
 - at least one scripted interaction (click / type / keyboard navigation) per primary user task in the contract
 - the Originality row in the [REVIEW-TEMPLATE weighted scoring](../.github/templates/REVIEW-TEMPLATE.md#14-decision) is graded, not skipped

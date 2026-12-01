@@ -182,7 +182,6 @@ Before issuing the final decision, verify with fresh eyes:
 | Plan regression cases after auto-fixes | [Testing](../skills/development/testing/SKILL.md) |
 | Security blocking criteria | [Security](../skills/architecture/security/SKILL.md) |
 | GenAI implementation review | [AI Agent Development](../skills/ai-systems/ai-agent-development/SKILL.md) |
-| LLM evaluation quality | [AI Evaluation](../skills/ai-systems/ai-evaluation/SKILL.md) |
 
 ## Enforcement Gates
 

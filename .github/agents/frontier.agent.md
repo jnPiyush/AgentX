@@ -279,7 +279,6 @@ Before completing any routing decision, verify:
 |------|-------|
 | Routing and workflow quality checks | [Code Review](../skills/development/code-review/SKILL.md) |
 | Iterative loop enforcement | [Iterative Loop](../skills/development/iterative-loop/SKILL.md) |
-| Safety and escalation behavior | [Error Handling](../skills/development/error-handling/SKILL.md) |
 
 ## Error Recovery
 

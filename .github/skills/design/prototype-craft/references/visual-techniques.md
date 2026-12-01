@@ -5,7 +5,7 @@ description: 'Conditional palette, typography, elevation, motion and component r
 # Visual Techniques and Component Patterns
 
 MUST read before applying these techniques. The target `DESIGN.md`, product
-posture, [accessibility](../../accessibility/SKILL.md) and
+posture, WCAG 2.1 AA and
 [anti-slop](../../anti-slop/SKILL.md) override every example. Fonts, viewport
 scaling, glass, gradients and 12-16px card radii are demonstrations, not defaults
 or exceptions to target rules. Reject conflicting techniques; do not waive user

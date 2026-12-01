@@ -209,4 +209,3 @@ design decision, not a substitute for one.
 
 - [Cost Analysis](../cost-analysis/SKILL.md) -- IG-09 requires a cost envelope
 - [Security](../security/SKILL.md) -- application-layer controls
-- [Terraform](../../infrastructure/terraform/SKILL.md) | [Bicep](../../infrastructure/bicep/SKILL.md)

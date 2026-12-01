@@ -414,8 +414,7 @@ Assert-True ($LASTEXITCODE -eq 0 -and @($prototypeAuditScore.skills)[0].blockers
 Assert-FileExists ".github/skills/ai-systems/cognitive-architecture/SKILL.md" "Cognitive Architecture skill"
 Assert-FileExists ".github/skills/ai-systems/cognitive-architecture/scripts/scaffold-cognitive.py" "Cognitive scaffold script"
 Assert-FileExists ".github/instructions/typescript.instructions.md" "TypeScript instruction file"
-Assert-FileExists ".github/skills/infrastructure/terraform/SKILL.md" "Terraform skill"
-Assert-FileExists ".github/skills/infrastructure/bicep/SKILL.md" "Bicep skill"
+Assert-FileExists ".github/skills/architecture/infra-governance/SKILL.md" "Infrastructure governance skill"
 
 # Verify enterprise validation
 Assert-FileExists "scripts/validate-frontmatter.ps1" "Frontmatter validation script"

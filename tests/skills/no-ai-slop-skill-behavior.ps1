@@ -29,7 +29,7 @@ Assert-True ($skill -match 'd30eddb9e04562234f2070b5ee63ca4649d9a05e') 'skill pi
 Assert-True ($skill -match 'Detect.*do not rewrite or score') 'Detect mode reports evidence without rewriting or scoring'
 Assert-True ($skill -match 'Never infer authorship') 'skill forbids unsupported AI-authorship claims'
 Assert-True ($skill -match 'minimum effective edit') 'skill preserves voice through bounded edits'
-Assert-True ($skill -match 'design/content-design.*product UI') 'skill distinguishes general prose from UI content design'
+Assert-True ($skill -match 'general prose, including product UI') 'skill covers product UI strings as general prose'
 Assert-True ($skill -match 'design/anti-slop.*visual design') 'skill distinguishes general prose from visual anti-slop review'
 Assert-True ($skill -match 'development/scrub.*generated code') 'skill distinguishes general prose from code scrub'
 Assert-True ($skill -match 'review signals, not blind replacements') 'skill treats flagged language as contextual evidence'
@@ -117,7 +117,7 @@ if ($bash) {
             Assert-True ((Get-Content -LiteralPath (Join-Path $bashInstallTarget '.frontier/runtime/legal/LICENSE') -Raw) -match 'Apache License') 'Bash-installed pack contains the Frontier Apache license'
             Assert-True (Test-Path -LiteralPath (Join-Path $bashInstallTarget '.frontier/runtime/legal/NOTICE')) 'Bash-installed pack contains repository NOTICE'
         }
-        Assert-True ($bashOutput -match 'Skills\s+: 134 across 14 categories') 'Bash installer reports the current skill inventory'
+        Assert-True ($bashOutput -match 'Skills\s+: 63 across 10 categories') 'Bash installer reports the current skill inventory'
         Assert-True ($bashOutput -match 'Prompts\s+: 24 reference templates') 'Bash installer reports the current prompt inventory'
     } finally {
         Remove-Item -LiteralPath $bashInstallerCopy -Force -ErrorAction SilentlyContinue

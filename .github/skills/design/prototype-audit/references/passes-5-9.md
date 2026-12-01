@@ -55,16 +55,13 @@ Check list:
 - Each of Nielsen H1-H10 inspected against the top 3-5 user tasks
 - Every finding scored on the 0-4 severity rubric
 - No severity 3 (major) or 4 (catastrophic) finding left unfixed without an explicit accepted waiver
-- Content failures (vague errors, missing empty states, jargon) cross-checked against
-  [Content Design](../../content-design/SKILL.md), which MUST be read for this check
+- No content failures: vague errors, missing empty states or jargon
 
 Auto-fix recipes: defer to the heuristic-specific patterns in
 [Usability Heuristics](../../usability-heuristics/SKILL.md). This audit only
 enforces that the inspection was run and scored, not how each fix is implemented.
 
 ## Pass 8: Visual regression (optional, recommended)
-
-MUST read [Visual Regression](../../visual-regression/SKILL.md).
 
 Skip only when the prototype is a single throwaway HTML file with no iteration planned.
 

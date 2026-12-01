@@ -145,10 +145,7 @@ Consolidation:
 
 | Need | Skill |
 |------|-------|
-| Vector store choice for memory | `vector-databases` |
-| Token-budget shaping | `context-management` |
 | Cognitive architecture (RAG vs memory) | `cognitive-architecture` |
-| Telemetry on memory hits / misses | `agent-observability` |
 | Privacy guardrails | `ai-safety-and-red-teaming` |
 
 ## References

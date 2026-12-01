@@ -6,8 +6,7 @@ alwaysApply: false
 
 # C# / .NET (Frontier)
 
-Canonical: `.github/instructions/csharp.instructions.md` and
-`.github/skills/languages/csharp/SKILL.md` -- read through
+Canonical: `.github/instructions/csharp.instructions.md` -- read through
 `pwsh -NoProfile -File .frontier/runtime/frontier.ps1 cursor read <canonical-path>`.
 
 - Nullable reference types enabled; async/await end to end (no `.Result`).

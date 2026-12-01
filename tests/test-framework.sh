@@ -158,8 +158,7 @@ assert_file_exists ".github/skills/ai-systems/cognitive-architecture/scripts/sca
 
 # Instructions
 assert_file_exists ".github/instructions/typescript.instructions.md" "TypeScript instruction file"
-assert_file_exists ".github/skills/infrastructure/terraform/SKILL.md"       "Terraform skill"
-assert_file_exists ".github/skills/infrastructure/bicep/SKILL.md"           "Bicep skill"
+assert_file_exists ".github/skills/architecture/infra-governance/SKILL.md" "Infrastructure governance skill"
 
 # Schemas
 assert_file_exists "scripts/validate-frontmatter.ps1"                    "Frontmatter validation script"

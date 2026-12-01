@@ -6,7 +6,7 @@ description: 'Conditional framework, responsive layout and file structure recipe
 
 MUST read when choosing framework, breakpoints, file layout or screen archetype.
 Apply only choices supported by target `DESIGN.md`, product posture,
-[accessibility](../../accessibility/SKILL.md) and
+WCAG 2.1 AA and
 [anti-slop](../../anti-slop/SKILL.md). The preserved examples do not authorize
 network use, default fonts, viewport-scaled type, decorative heroes, fabricated
 testimonials or metrics. Use approved dependencies and honest placeholders.

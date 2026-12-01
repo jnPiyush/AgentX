@@ -338,7 +338,7 @@ These are implementation anchors, not claims that every adoption criterion is me
 | Guided interaction | [.frontier/runtime/guided-interaction.ps1](../../../.frontier/runtime/guided-interaction.ps1) and [.github/AGENT-PROTOCOL.md](../../../.github/AGENT-PROTOCOL.md) |
 | Work/status presentation | `vscode-extension/src/views/workTreeProvider.ts` and `statusTreeProvider.ts` (replaced in PR #465 by [missionControlProvider.ts](../../../vscode-extension/src/views/missionControlProvider.ts)) |
 | Skill ranking/context budgets | [scripts/recommend-skills.ps1](../../../scripts/recommend-skills.ps1) and [scripts/token-counter.ps1](../../../scripts/token-counter.ps1) |
-| Skill scoring/evaluation precedent | [scripts/score-skill.ps1](../../../scripts/score-skill.ps1) and [evaluation/skillopt/agentx_scrub/run_skillopt_pilot.py](../../../evaluation/skillopt/agentx_scrub/run_skillopt_pilot.py) |
+| Skill scoring/evaluation precedent | [scripts/score-skill.ps1](../../../scripts/score-skill.ps1) |
 | Plugins, templates and provenance | [scripts/plugins.ps1](../../../scripts/plugins.ps1), [scripts/templates.ps1](../../../scripts/templates.ps1), [scripts/provenance.ps1](../../../scripts/provenance.ps1) |
 | Graph knowledge/retrieval | [.frontier/runtime/repository-context.ps1](../../../.frontier/runtime/repository-context.ps1) and [.frontier/runtime/repository-retrieval.ps1](../../../.frontier/runtime/repository-retrieval.ps1) |
 | Bounded parallel delivery | [vscode-extension/src/parallel/parallelDeliveryEngine.ts](../../../vscode-extension/src/parallel/parallelDeliveryEngine.ts) |

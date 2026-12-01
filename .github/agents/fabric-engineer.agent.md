@@ -91,7 +91,7 @@ agents:
 - Always load [Fabric Analytics](../skills/data/fabric-analytics/SKILL.md).
 - Load [Fabric Data Agent](../skills/data/fabric-data-agent/SKILL.md) for conversational analytics.
 - Load [Fabric Forecasting](../skills/data/fabric-forecasting/SKILL.md) for time-series pipelines, then consult Data Scientist on algorithms and evaluation.
-- Load database, security, testing, or documentation skills when the active slice needs them.
+- Load security, testing, or documentation skills when the active slice needs them.
 
 ### 2. Discover Sources
 

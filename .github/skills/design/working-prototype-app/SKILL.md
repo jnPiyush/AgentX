@@ -168,7 +168,7 @@ A catch-all `<Route path="*">` is mandatory. Prototypes routinely have broken li
 
 - `npm run build` succeeds with zero TypeScript errors and zero Vite warnings.
 - `npm run dev` serves the prototype with hot reload; routes navigate correctly.
-- axe-core run on each route (use the `accessibility` skill and `prototype-audit` checklist).
+- axe-core run on each route (use the `prototype-audit` checklist).
 - Lighthouse on the production preview reports Performance >= 85 and Accessibility >= 95.
 - Touch every route plus an invented path to confirm the 404 page renders.
 
@@ -179,12 +179,10 @@ A catch-all `<Route path="*">` is mandatory. Prototypes routinely have broken li
 - All prototype content lives in `src/data/`.
 - Debounced localStorage hook in place wherever state must survive a reload.
 - Routing covers every screen plus a `*` 404 fallback.
-- `prototype-audit` passes all six audit passes.
+- `prototype-audit` passes every audit pass (0-9).
 
 ## Skills to Compose With
 
 - `design/design-system-reasoning` for tokens and theme selection.
 - `design/prototype-craft` for visual polish and motion recipes.
-- `design/accessibility` for WCAG checklist applied to each route.
-- `design/prototype-audit` to run the mechanical 6-pass audit.
-- `languages/react` and `languages/typescript` for component-level depth.
+- `design/prototype-audit` to run the mechanical audit, including WCAG 2.1 AA per route.

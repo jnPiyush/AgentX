@@ -166,6 +166,5 @@ After fixes:
 
 ## Related Skills
 
-- [Code Hygiene](../code-hygiene/SKILL.md) -- broader cleanup discipline including dead code and over-engineering
 - [Code Review](../code-review/SKILL.md) -- behavioral review that runs alongside scrub
 - [Karpathy Guidelines](../karpathy-guidelines/SKILL.md) -- the underlying behavioral contract that prevents slop in the first place

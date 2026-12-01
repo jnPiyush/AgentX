@@ -305,7 +305,7 @@ foreach ($s in $skillsList) {
         }
     }
 
-    if ($queryTokens.Count -eq 0 -and $s.name -in @('karpathy-guidelines', 'iterative-loop', 'scrub', 'code-review', 'verification-before-completion')) {
+    if ($queryTokens.Count -eq 0 -and $s.name -in @('karpathy-guidelines', 'iterative-loop', 'scrub', 'code-review')) {
         $relevance += 20
     }
 

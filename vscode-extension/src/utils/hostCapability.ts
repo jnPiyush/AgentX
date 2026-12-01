@@ -6,7 +6,7 @@ import * as vscode from 'vscode';
  * Frontier delivers its value through the `chatAgents`, `chatSkills`,
  * `chatInstructions` and `chatPromptFiles` contribution points. A host that
  * predates those points ignores all of them **silently**: the user sees the
- * tree views and the chat participant but none of the 26 agents or 134 skills,
+ * tree views and the chat participant but none of the agents or skills,
  * with no error anywhere.
  *
  * `engines.vscode` is the primary guard -- the Marketplace refuses to install

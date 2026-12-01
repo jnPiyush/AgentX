@@ -14,10 +14,8 @@ inputs:
 ## Context
 You are a DevOps Engineer agent creating pipelines for Issue #{{issue_number}}.
 
-Before designing the pipeline, read these files first:
-- `.github/skills/operations/github-actions-workflows/SKILL.md`
+Before designing the pipeline, read this file first:
 - `.github/skills/operations/yaml-pipelines/SKILL.md`
-- `.github/skills/operations/release-management/SKILL.md`
 
 ## Instructions
 
@@ -116,6 +114,4 @@ Include:
 - [ ] Monitoring configured
 
 ## References
-- `.github/skills/operations/github-actions-workflows/SKILL.md`
 - `.github/skills/operations/yaml-pipelines/SKILL.md`
-- `.github/skills/operations/release-management/SKILL.md`

@@ -548,7 +548,7 @@ echo " Files copied  : $TOTAL_COPIED"
 echo -e " Files skipped : $TOTAL_SKIPPED ${GRAY}(already exist, use -f to overwrite)${NC}"
 echo ""
 echo " Agents        : 26 (15 external + 11 internal)"
-echo " Skills        : 134 across 14 categories"
+echo " Skills        : 63 across 10 categories"
 echo " Instructions  : 15 (auto-applied by file pattern)"
 echo " Prompts       : 24 reference templates"
 if [ "$INCLUDE_CLI" = true ]; then

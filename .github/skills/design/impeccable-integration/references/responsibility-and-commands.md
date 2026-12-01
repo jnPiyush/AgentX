@@ -23,10 +23,9 @@ similar-sounding command.
 | Visual-regression baselines | **Frontier** | Impeccable has live mode, not snapshot diffing |
 | Waivers and rationale capture | **Frontier** | One waiver system, see below |
 
-MUST read [Accessibility](../../accessibility/SKILL.md) for WCAG AA,
-[Usability Heuristics](../../usability-heuristics/SKILL.md) for Nielsen scoring
-and [Visual Regression](../../visual-regression/SKILL.md) for baselines when
-performing those separate checks. The detector does not replace them.
+MUST read [Usability Heuristics](../../usability-heuristics/SKILL.md) for Nielsen
+scoring. WCAG AA and visual-regression baselines remain separate Frontier
+checks. The detector does not replace them.
 
 ## Waivers: Frontier protocol is authoritative
 

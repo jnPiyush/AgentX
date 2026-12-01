@@ -147,4 +147,3 @@ Totals containing an open question are **lower bounds**, and the report says so.
 
 - [Infra Governance](../infra-governance/SKILL.md) -- rule IG-09 requires a cost envelope for billable components
 - [Architecture Core Principles](../core-principles/SKILL.md)
-- [Performance & Scalability](../performance/SKILL.md) -- sizing inputs feed the envelopes

@@ -122,10 +122,10 @@ finally {
 
 $currentDocs = @(
     'AGENTS.md', 'README.md', 'docs/QUALITY_SCORE.md', 'vscode-extension/README.md',
-    'packs/frontier-copilot-cli/install.ps1'
+    'packs/frontier-copilot-cli/install.ps1', 'plugin.json'
 )
 $staleCurrentDocs = @($currentDocs | Where-Object {
-    (Get-Content (Join-Path $repoRoot $_) -Raw) -match '128 skills|128 production|132 skills|132 production|Skills\s+: 13[02] across|Architecture \| 6'
+    (Get-Content (Join-Path $repoRoot $_) -Raw) -match '128 skills|128 production|132 skills|132 production|134 skills|134 production|Skills\s+: 13[024] across|14 categories'
     })
 Assert-True ($staleCurrentDocs.Count -eq 0) 'current source documentation and installer contain no stale skill inventory counts'
 

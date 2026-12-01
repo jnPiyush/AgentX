@@ -70,7 +70,7 @@ Score every finding on this exact scale. Average scores per heuristic, not per f
 2. Walk each task through the prototype twice: once as a first-time user, once as an experienced user.
 3. For each heuristic, log: heuristic number, location (page + selector or screenshot), observed behavior, expected behavior, severity (0-4), recommended fix.
 4. Aggregate findings: heuristic-level counts, severity histogram, blocking findings (severity 3 and 4).
-5. Cross-check: any finding scored 3+ that is not also a `design/accessibility` issue must be filed against this skill specifically.
+5. Cross-check: any finding scored 3+ that is not also a WCAG 2.1 AA (accessibility) issue must be filed against this skill specifically.
 
 ## Inspection Prompts by Heuristic
 
@@ -176,7 +176,5 @@ Release gate: any S3 or S4 finding blocks release until fixed or explicitly acce
 
 ## Skills to Compose With
 
-- `design/accessibility` -- distinct concern, may overlap on form errors and feedback
-- `design/content-design` -- H2, H9, H10 share microcopy patterns
 - `design/prototype-audit` -- this skill is Pass 7 of that audit
 - `design/ux-ui-design` -- structural design context

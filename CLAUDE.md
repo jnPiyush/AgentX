@@ -25,7 +25,7 @@ edit these paths:
 | `*.cs`, `*.csx` | `.github/instructions/csharp.instructions.md` |
 | `*.ts` (backend) | `.github/instructions/typescript.instructions.md` |
 | `*.tsx`, `*.jsx`, `components/`, `hooks/` | `.github/instructions/react.instructions.md` |
-| `*.tf`, `*.bicep`, `*.razor`, `*.sql`, `*.yml`, `api/`, `**/ux/**` | the matching skill listed in `Skills.md` |
+| `*.yml`, `api/`, `**/ux/**` | the matching skill listed in `Skills.md` |
 
 Agent definitions live in `.github/agents/` and templates in `.github/templates/`;
 load only the active agent's file.

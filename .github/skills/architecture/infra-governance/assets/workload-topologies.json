@@ -47,7 +47,7 @@
       "governanceNotes": [
         "The search index is usually an always-on floor - price it first, it often dominates.",
         "Model endpoint keys must come from the secret store, never inline (IG-02).",
-        "Pair with the rag-pipelines and ai-evaluation skills for retrieval quality gates."
+        "Gate retrieval quality with an evaluation set before release."
       ],
       "whenNotToUse": "Corpora small enough to fit in a prompt, where an index adds cost and no accuracy."
     },

@@ -78,8 +78,6 @@ Task: [setup tracing/detect drift/configure alerts/analyze costs]
 
 ### 1. AgentOps Tracing Setup
 
-Load skills: [Model Drift](../../skills/ai-systems/model-drift-management/SKILL.md), [Data Drift](../../skills/ai-systems/data-drift-strategy/SKILL.md)
-
 Configure OpenTelemetry instrumentation:
 
 | Trace Component | What to Capture | Why |

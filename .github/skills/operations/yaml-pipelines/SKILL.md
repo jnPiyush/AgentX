@@ -51,7 +51,7 @@ compatibility:
 
 ```
 Is your code hosted on GitHub?
-+- YES -> Use GitHub Actions (see ../github-actions-workflows/SKILL.md)
++- YES -> Use GitHub Actions
 +- NO
 | +- Using Azure DevOps for work items & repos?
 | | - YES -> Use Azure Pipelines
@@ -336,10 +336,7 @@ Multi-stage pipelines split CI and CD into discrete, gated stages.
 
 ## Related Skills
 
-- [GitHub Actions & Workflows](../github-actions-workflows/SKILL.md) - GitHub-native CI/CD
-- [Release Management](../release-management/SKILL.md) - Versioning, changelogs, release flows
 - [Security](../../architecture/security/SKILL.md) - Application security practices
-- [Remote Git Operations](../remote-git-operations/SKILL.md) - Branch strategies and git workflows
 
 ## Resources
 

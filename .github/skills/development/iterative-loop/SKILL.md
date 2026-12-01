@@ -416,5 +416,4 @@ contract: output it only when the statement is TRUE.
 
 - [Ralph Loop Plugin (Anthropic)](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)
 - [Original Technique (Geoffrey Huntley)](https://ghuntley.com/ralph/)
-- [Prompt Engineering Skill](../../ai-systems/prompt-engineering/SKILL.md)
 ```

@@ -75,8 +75,6 @@ Task: [design pipeline/optimize retrieval/evaluate quality/troubleshoot]
 
 ### 1. Analyze Document Corpus
 
-Load skill: [RAG Pipelines](../../skills/ai-systems/rag-pipelines/SKILL.md)
-
 Characterize the corpus before making any design decisions:
 
 | Characteristic | Analysis | Impact on Design |

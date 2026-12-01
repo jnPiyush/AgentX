@@ -28,11 +28,11 @@ constraints:
   - "MUST read the PRD before starting any design work"
   - "MUST read `.github/skills/design/ux-ui-design/SKILL.md` before designing"
   - "MUST read `.github/skills/design/prototype-craft/SKILL.md` for visual polish, color, typography, and CSS techniques"
-  - "MUST read `.github/skills/design/accessibility/SKILL.md` and apply the POUR checklist to every prototype before handoff"
+  - "MUST check every prototype against WCAG 2.1 AA before handoff: contrast, keyboard access, visible focus, labels"
   - "MUST read `.github/skills/design/usability-heuristics/SKILL.md` and score every prototype on Nielsen H1-H10 with the 0-4 severity rubric; MUST NOT hand off while any severity 3 or 4 finding is open without an explicit accepted waiver"
-  - "MUST read `.github/skills/design/content-design/SKILL.md` and apply the voice rubric, length budgets, and anti-pattern list to every user-facing string before handoff"
-  - "MUST read `.github/skills/design/visual-regression/SKILL.md` and run a Playwright `toHaveScreenshot` baseline at mobile/tablet/desktop for every iterated prototype; baselines live next to the prototype under `__screenshots__/`"
-  - "MUST read `.github/skills/development/browser-automation/SKILL.md` and run an axe-core audit through the browser-automation skill on every prototype before handoff; MUST attach the axe report under `docs/ux/prototypes/<id>/audit/axe-report.json` and reference it from the UX Spec; MUST NOT hand off while any HIGH or MEDIUM axe finding is unresolved or unwaived"
+  - "MUST review every user-facing string before handoff: clear, concise, active, action first, honest about state, inclusive"
+  - "MUST run a Playwright `toHaveScreenshot` baseline at mobile/tablet/desktop for every iterated prototype; baselines live next to the prototype under `__screenshots__/`"
+  - "MUST run an axe-core audit through the agent browser on every prototype before handoff; MUST attach the axe report under `docs/ux/prototypes/<id>/audit/axe-report.json` and reference it from the UX Spec; MUST NOT hand off while any HIGH or MEDIUM axe finding is unresolved or unwaived"
   - "MUST read `.github/skills/design/working-prototype-app/SKILL.md` when the prototype requires routing, persisted state, or dynamic data; otherwise use static HTML/CSS via prototype-craft"
   - "MUST document the static-HTML-vs-working-app decision in the UX Spec with the trigger that justified it (routing, persisted state, dynamic data, or interactive demo)"
   - "MUST invoke the prototype-auditor internal sub-agent after publishing the prototype; MUST NOT hand off while any audit pass is BLOCKED without an accepted finding"
@@ -109,8 +109,7 @@ emit wireframes, prototypes, or HTML in turn 1 when brand or visual direction
 is undefined. Two branches:
 
 **Branch A: User supplied a reference (URL, screenshot, deck, existing
-product).** Follow the [Brand Spec Extraction](../skills/design/brand-spec-extraction/SKILL.md)
-protocol: capture -> grep visual atoms -> codify into
+product).** Follow this protocol: capture -> grep visual atoms -> codify into
 `docs/ux/brand-spec-<issue>.md` -> vocalise back for confirmation. Only
 proceed after the user confirms (or corrects) the captured spec.
 
@@ -222,9 +221,9 @@ Before handoff, verify with fresh eyes:
 - [ ] Mobile, tablet, desktop variants specified
 - [ ] WCAG 2.1 AA: keyboard navigation, screen reader friendly, sufficient contrast
 - [ ] HTML/CSS prototypes are interactive, responsive, and accessible
-- [ ] **Browser-validated (MANDATORY)**: prototype rendered through the [Browser Automation](../skills/development/browser-automation/SKILL.md) skill; axe-core report saved at `docs/ux/prototypes/<id>/audit/axe-report.json` and referenced from the UX Spec; HIGH/MEDIUM findings resolved or explicitly waived in Open Questions
+- [ ] **Browser-validated (MANDATORY)**: prototype rendered through the agent browser; axe-core report saved at `docs/ux/prototypes/<id>/audit/axe-report.json` and referenced from the UX Spec; HIGH/MEDIUM findings resolved or explicitly waived in Open Questions
 - [ ] **Usability heuristics (MANDATORY)**: Nielsen H1-H10 scored on the 0-4 severity rubric via [Usability Heuristics](../skills/design/usability-heuristics/SKILL.md); no S3/S4 finding left open without an accepted waiver
-- [ ] **Content design (MANDATORY)**: every user-facing string passes the [Content Design](../skills/design/content-design/SKILL.md) voice rubric, length budgets, and anti-pattern list; no placeholder copy remains
+- [ ] **Content design (MANDATORY)**: every user-facing string is clear, concise, active, honest about state, and inclusive; no placeholder copy remains
 - [ ] **Visual regression baselines (MANDATORY when prototype iterates)**: Playwright `toHaveScreenshot` baselines committed at mobile/tablet/desktop under `__screenshots__/`; suite passes within `maxDiffPixelRatio <= 0.01`
 - [ ] **Design research documented**: UX Spec includes Design Research section with sources and rationale
 - [ ] **Competitive audit completed**: 3+ products studied; findings documented with strengths and weaknesses
@@ -255,19 +254,13 @@ Update Status to `Ready` in GitHub Projects.
 | Task | Skill |
 |------|-------|
 | Design language for the target app: PRODUCT.md, DESIGN.md, detector gate (MANDATORY, FIRST) | [Impeccable Integration](../skills/design/impeccable-integration/SKILL.md) |
-| Brand clarification form, extracting brand from URL/screenshot | [Brand Spec Extraction](../skills/design/brand-spec-extraction/SKILL.md) |
 | Retained tells T2/T3/T8/T10, honest placeholders, waiver protocol (MANDATORY before any UI emission) | [Anti-Slop](../skills/design/anti-slop/SKILL.md) |
 | Defining posture, archetype, trust cues; visual directions D1-D5 | [Design System Reasoning](../skills/design/design-system-reasoning/SKILL.md) |
 | Wireframing, prototyping, methodology | [UX/UI Design](../skills/design/ux-ui-design/SKILL.md) |
 | Visual polish, color, typography, CSS craft | [Prototype Craft](../skills/design/prototype-craft/SKILL.md) |
 | HTML5, CSS3, responsive patterns | [Frontend/UI](../skills/design/frontend-ui/SKILL.md) |
-| WCAG 2.1 AA checklist (MANDATORY) | [Accessibility](../skills/design/accessibility/SKILL.md) |
 | Nielsen heuristic evaluation (MANDATORY) | [Usability Heuristics](../skills/design/usability-heuristics/SKILL.md) |
-| Microcopy, empty states, errors, tone (MANDATORY) | [Content Design](../skills/design/content-design/SKILL.md) |
-| Playwright screenshot diff baselines (MANDATORY when iterated) | [Visual Regression](../skills/design/visual-regression/SKILL.md) |
-| Browser axe/Lighthouse/screenshot runtime (MANDATORY) | [Browser Automation](../skills/development/browser-automation/SKILL.md) |
 | Working SPA prototype (routing, state) | [Working Prototype App](../skills/design/working-prototype-app/SKILL.md) |
-| React components (if applicable) | [React](../skills/languages/react/SKILL.md) |
 
 ## Enforcement Gates
 

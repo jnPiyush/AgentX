@@ -36,7 +36,7 @@ compatibility:
 
 - The code is already minimal and clear -- stop; do not code-golf for its own sake
 - Correctness or behavior is in doubt -- fix and test first, optimize second
-- Hot-path performance tuning -- use [Performance](../../architecture/performance/SKILL.md); fewer lines != faster
+- Hot-path performance tuning -- fewer lines != faster
 - Public API or library surface others depend on -- shrinking the surface is a breaking change, not an optimization
 
 ## Where This Fits Among Sibling Skills
@@ -44,7 +44,6 @@ compatibility:
 | Skill | Job | This skill differs by |
 |-------|-----|------------------------|
 | [scrub](../scrub/SKILL.md) | Remove *presentation* slop (comment rot, filler, dead code) | Transforms *logic* into a tighter shape, not just cleanup |
-| [code-hygiene](../code-hygiene/SKILL.md) | *Detect and report* over-engineering | *Rewrites* the code to its minimal form |
 | [karpathy-guidelines](../karpathy-guidelines/SKILL.md) | Behavioral rules (simplicity, surgical changes) | Applies those rules as a concrete transformation loop |
 | [core-principles](../../architecture/core-principles/SKILL.md) | SOLID / DRY / KISS / YAGNI theory | Operational catalogue + metrics to act on them |
 
@@ -219,7 +218,5 @@ public decimal Total(Order? order) {
 ## Related Skills
 
 - [scrub](../scrub/SKILL.md) -- strip presentation slop before optimizing logic
-- [code-hygiene](../code-hygiene/SKILL.md) -- detect over-engineering to target
 - [karpathy-guidelines](../karpathy-guidelines/SKILL.md) -- the behavioral contract behind minimalism
 - [core-principles](../../architecture/core-principles/SKILL.md) -- SOLID / DRY / KISS / YAGNI foundations
-- [performance](../../architecture/performance/SKILL.md) -- when the goal is speed, not line count

@@ -37,7 +37,8 @@ $promptFiles = @(Get-ChildItem -LiteralPath $promptRoot -Filter '*.prompt.md' -F
 $bundleAgentRoot = Join-Path $repoRoot 'vscode-extension/.github/frontier/agents'
 $bundleAgentFiles = @(Get-ChildItem -LiteralPath $bundleAgentRoot -Filter '*.agent.md' -File -Recurse)
 Assert-True ($agentFiles.Count -eq 26) 'Compatibility keeps all 26 agent paths'
-Assert-True ($skillFiles.Count -eq 134) 'Compatibility keeps all 134 skill paths'
+$registeredSkills = (Get-Content -LiteralPath (Join-Path $repoRoot '.github/registries/skills.json') -Raw | ConvertFrom-Json).totalCount
+Assert-True ($skillFiles.Count -eq $registeredSkills) 'Compatibility keeps every registered skill path'
 Assert-True ($promptFiles.Count -eq 24) 'Compatibility keeps all 24 prompt paths'
 Assert-True ($bundleAgentFiles.Count -eq $agentFiles.Count) 'Extension bundles every canonical agent'
 $agentFrontmatter = @($agentFiles | ForEach-Object { Get-Frontmatter $_.FullName })
@@ -191,7 +192,7 @@ Assert-True ($policyCli -match "'policy-hook'") 'Zero-copy CLI exposes policy ho
 $bundledCli = Get-Content -LiteralPath (Join-Path $repoRoot 'vscode-extension/.github/frontier/.frontier/runtime/frontier-cli.ps1') -Raw -Encoding utf8
 Assert-True ($bundledCli -match "'policy-hook'") 'Extension bundles the zero-copy policy command'
 
-foreach ($skillName in @('code-review','core-principles','iterative-loop','karpathy-guidelines','prd','prompt-engineering','scrub','ux-ui-design','verification-before-completion')) {
+foreach ($skillName in @('code-review','core-principles','iterative-loop','karpathy-guidelines','prd','scrub','ux-ui-design')) {
     $file = $skillFiles | Where-Object { $_.Directory.Name -eq $skillName } | Select-Object -First 1
     Assert-True ((Get-PropertyValue (Get-Frontmatter $file.FullName) 'user-invocable') -eq $false) "$skillName is background knowledge"
 }
@@ -204,10 +205,8 @@ $rubric = Get-Content -LiteralPath (Join-Path $repoRoot 'evaluation/rubrics/skil
 Assert-True ($scorer -match "'Differentiation'") 'Skill scorer rewards differentiation'
 Assert-True ($rubric -match '\| Differentiation \|') 'Skill rubric documents differentiation'
 $agentDevelopment = Get-Content -LiteralPath (Join-Path $skillRoot 'ai-systems/ai-agent-development/SKILL.md') -Raw -Encoding utf8
-$contextManagement = Get-Content -LiteralPath (Join-Path $skillRoot 'ai-systems/context-management/SKILL.md') -Raw -Encoding utf8
 Assert-True ($agentDevelopment -notmatch 'Top Production Models') 'Agent guidance avoids fixed model catalog'
 Assert-True ($agentDevelopment -match 'Capability Class') 'Agent guidance selects capability class'
-Assert-True ($contextManagement -notmatch 'Budget by Model') 'Context limits resolve at runtime'
 
 Write-Host "Results: $passed passed, $failed failed"
 exit $(if ($failed -eq 0) { 0 } else { 1 })

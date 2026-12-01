@@ -1,6 +1,6 @@
 {
   "version": "9.9.0",
-  "createdAt": "2026-11-30T23:42:26Z",
+  "createdAt": "2026-12-01T18:36:50Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -116,17 +116,17 @@
     },
     {
       "path": ".cursor/rules/csharp.mdc",
-      "sha256": "9658d15e4fc31771ca89a374f048137997ba2d76165726b865a95f33ef5a7efd",
+      "sha256": "3b25f108c261ce05dec6b435989c906fff32b547e673a0c58050f91239b02c10",
       "category": "instruction"
     },
     {
       "path": ".cursor/rules/python.mdc",
-      "sha256": "2b5acd8cd04fe9e9853b26d18edd0dcd7f48c1021172ccebc906c5807373e4ce",
+      "sha256": "f3887cd0c49628571bb86341685a333205062cca66650321b50eda6719c9c0b2",
       "category": "instruction"
     },
     {
       "path": ".cursor/rules/react.mdc",
-      "sha256": "bb72c0b72928aa29ab83eb3928797b5c8ed0e6851b73fccbb3b6afa3c5b7923b",
+      "sha256": "3136aa60293463636855ced168d760a738599232bb62e535b60012aa9a5dadc1",
       "category": "instruction"
     },
     {
@@ -406,7 +406,7 @@
     },
     {
       "path": ".frontier/runtime/cli/sprint.ps1",
-      "sha256": "df6c870d9878183458fa338958f873d26e73e78e880094b1ebc23179b3ce0d27",
+      "sha256": "bb41fe2c80728a38d62af9b8d7dd83a951c663c0dab6efa32b0510d2c1f846a1",
       "category": "cli"
     },
     {
@@ -566,7 +566,7 @@
     },
     {
       "path": ".github/agents/architect.agent.md",
-      "sha256": "d982cd1df531cac464fc991db97a5958f8854fec57324f8c29125ec9c49e61e6",
+      "sha256": "55b92f707e25d4f8331293ecfba2593f536faedca638f3d3e17e39c82df65e95",
       "category": "agent"
     },
     {
@@ -576,27 +576,27 @@
     },
     {
       "path": ".github/agents/data-scientist.agent.md",
-      "sha256": "647c416a50d60a5b4e233b2c5c9b0fe208824452bc372752058bf392db8711db",
+      "sha256": "8ca1ba7585af2b0a5054e09a531f6135a28154d00981c195c56a2bacc935a6a6",
       "category": "agent"
     },
     {
       "path": ".github/agents/devops.agent.md",
-      "sha256": "d4991fe661a503c960d23f935491ac12be454feca9092639230f2a2280156a45",
+      "sha256": "86625c3670f83da2d4c674d0c35411109dc2f930c48b4c2a7cd0e50414cf2e7b",
       "category": "agent"
     },
     {
       "path": ".github/agents/engineer.agent.md",
-      "sha256": "a22b9ea1e0ccd06a5fa5783e55eba4c8e744431a996eb229df3b4f6fb8b47f5e",
+      "sha256": "dd47dab3af3eadac31882619262acbf5ccc77556df31728c310256677dee3647",
       "category": "agent"
     },
     {
       "path": ".github/agents/fabric-engineer.agent.md",
-      "sha256": "62dea616e290acffb8313bff34c89427349d9b7304000c91f70a88abd0cd2f9b",
+      "sha256": "95668632eae6781ad173a626b698f87fd8e4d25edf37d4cc1cc8c5cea13ac30e",
       "category": "agent"
     },
     {
       "path": ".github/agents/frontier.agent.md",
-      "sha256": "aae49322d8a525b63cea2452041ea4d33714e713e8f362d71ecf8e29626d88a1",
+      "sha256": "c5495cc11410de379366d63731e8b8f16c747789e30ce4bd65a0e30774c3ebf9",
       "category": "agent"
     },
     {
@@ -611,7 +611,7 @@
     },
     {
       "path": ".github/agents/internal/architecture-reviewer.agent.md",
-      "sha256": "3eff1cdf86f861ac0e84360b300acb367b9c4e1127c6132a43d728b48d0297e4",
+      "sha256": "18321145dc073357fa453821468564fe1d41ab1208be36b9fc892418a8d2ce11",
       "category": "agent"
     },
     {
@@ -621,12 +621,12 @@
     },
     {
       "path": ".github/agents/internal/eval-specialist.agent.md",
-      "sha256": "986f25b85e64ff2e37fcfdc5febc6e35a73e08ff8c9a3d721bf2f385b55c663e",
+      "sha256": "1e7119de5caa83d7ced7e32cdf4907cf3e9c5992d31518b7d9fa7eb5010446d4",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/functional-reviewer.agent.md",
-      "sha256": "937d8c468f2f90ee654c3ee28207cb22906413fa3920fc66af6e4ee1e54ee84a",
+      "sha256": "be87333b191048e50aa234ed29372650e1a15cefa52262bd9d1fbb38a378663e",
       "category": "agent"
     },
     {
@@ -636,22 +636,22 @@
     },
     {
       "path": ".github/agents/internal/ops-monitor.agent.md",
-      "sha256": "745c9e31c4bbdf770452dfe3d8406f560dc713e02761639f36900a3b68c826f5",
+      "sha256": "9333448cc0cdd45926067c9e96571846e1c0cd79bb4e6a0ab55d914cece33e00",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/prompt-engineer.agent.md",
-      "sha256": "9a898294214d62f1ddc24fb3de7b918d9a1e216a74a4cfaab365b58765412f41",
+      "sha256": "22a0bdfc1b1c5e0e97667f3c2d9aa4be5449dc188c46292bebb61459c6d237d4",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/prototype-auditor.agent.md",
-      "sha256": "a981add19df719346e9693f11daf9f0e661dfbab42f7b655ae6e0d3790a30d76",
+      "sha256": "b19e0de67202fa9585c40475292d032c09a30c39ed659bb2a468802ddb3ac62a",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/rag-specialist.agent.md",
-      "sha256": "b3f4e4ab3a0c7de47fb16f1c75e93e75128c11adba1160cd1d62440317eab755",
+      "sha256": "5b99cd8d18b13c03082c68a0f55a0d4c26e4898cd1d570cb1688759c2e4e4c7a",
       "category": "agent"
     },
     {
@@ -661,7 +661,7 @@
     },
     {
       "path": ".github/agents/powerbi-analyst.agent.md",
-      "sha256": "8aab2337a4851710402346d287196e2d78caa2744a48c8769507eac9cf8adbf3",
+      "sha256": "acf8c025ae3b1e8c5068c22aec5f6b505188f640242ba10bc8b526f7d573827e",
       "category": "agent"
     },
     {
@@ -671,22 +671,22 @@
     },
     {
       "path": ".github/agents/reviewer-auto.agent.md",
-      "sha256": "088854b066443c56b744316798f6bb42e3f9606188549b7a6769943ee9a6ff7c",
+      "sha256": "0fd830fe0ce970d3b2139109dd6dd59ff145a02718a23bd12a0fb33b532dda50",
       "category": "agent"
     },
     {
       "path": ".github/agents/reviewer.agent.md",
-      "sha256": "4853412061bd912bad21564bfd2f159b7d8bb99aa500f4c202911e612d6c0c7d",
+      "sha256": "2d7f55ab230dcd3ca7cded4ad590309cc7aea875c6f7af32b4fb024710c7bf23",
       "category": "agent"
     },
     {
       "path": ".github/agents/tester.agent.md",
-      "sha256": "3a9b7fe5f038c27f132c759ce9c710cab39ac0b67c9074e36cd1c61507616eb5",
+      "sha256": "802256295d10258f0531fe0a1af40b2708221b0ca6e54debbd8515a34b8c1bdf",
       "category": "agent"
     },
     {
       "path": ".github/agents/ux-designer.agent.md",
-      "sha256": "494c5da71f0998a03368802b1f8493f17c6d1f425cefdca12a40f8b759ab4b8c",
+      "sha256": "521ea6ce5272daa30c708ea022ec0792a0fe6c0a2ed578cfc8ccef8c9c064e96",
       "category": "agent"
     },
     {
@@ -746,7 +746,7 @@
     },
     {
       "path": ".github/instructions/csharp.instructions.md",
-      "sha256": "babb8545b98966a4f187b995c1f2f6235d653797f3e3fc9eda8e6f5bd1abb6dd",
+      "sha256": "62940c7898a358eb7985e68ac4642629f147303f37a2eea3a126d1c35efb812f",
       "category": "instruction"
     },
     {
@@ -761,12 +761,12 @@
     },
     {
       "path": ".github/instructions/python.instructions.md",
-      "sha256": "29e3d66c285e9ee99ad3cd206adad2ae6040337832d909985202a1175bebd236",
+      "sha256": "e6e51737f2005db6d05920c40d337f1e187ab6c2642444bf4de6ab56dbafe46e",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/react.instructions.md",
-      "sha256": "dfd2d9c59f2f3719012a6541088e95160e15af86f54e6e2879d7889e46c1ef50",
+      "sha256": "75b01e94be0a8b19661ebac06872ad2793f2b9b2244719d3c0956406a6b176f2",
       "category": "instruction"
     },
     {
@@ -846,7 +846,7 @@
     },
     {
       "path": ".github/prompts/devops.prompt.md",
-      "sha256": "59f5f5013571c9079741e95e773aeb27ca160be26c7b89ddc370bfa5669de877",
+      "sha256": "2f6fb95130ac0cede8b26873189d6065d28ba195a4ec36e104b0ec57e4663b80",
       "category": "prompt"
     },
     {
@@ -906,12 +906,12 @@
     },
     {
       "path": ".github/registries/skills.json",
-      "sha256": "dd27692c87aa0e5a8afdb5f7fbe518e8c4e075388b820620a54d966140cf3d73",
+      "sha256": "28b9c31219b094d99f6d5ba685481321e7bf1a0b24510bb1b3cdc2bdbcbb35d6",
       "category": "registry"
     },
     {
       "path": ".github/registries/templates.json",
-      "sha256": "12ded8a4031e34facc9fedcdeb933bd209e349cc5dc328803902312538958992",
+      "sha256": "9c8f29e65d7db193eb2a75a98e7511529efa7e13c71aa6615f661cb05c4da04b",
       "category": "registry"
     },
     {
@@ -961,12 +961,7 @@
     },
     {
       "path": ".github/skills/ai-systems/agent-memory-systems/SKILL.md",
-      "sha256": "7a52e8a2b48598bae68890d8351b0ad1c4db34017dd80c0ac0fa54b46fb66869",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/agent-observability/SKILL.md",
-      "sha256": "448b3387b41094ff0618351dc197debc5e40ce295e2dd9c79636a73527c2fc35",
+      "sha256": "4280decd190ebd9e8a16592c781bb3a7c8f154cc959690ece612a87512eaad70",
       "category": "skill"
     },
     {
@@ -985,18 +980,8 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/ai-systems/ai-evaluation/SKILL.md",
-      "sha256": "14064236e8c99a4951fe95e77923323208d571ce5b80be8af1d20efb9fba3615",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/ai-systems/ai-safety-and-red-teaming/SKILL.md",
-      "sha256": "550bb5f5eef455687257fe039f0a3527ccacb7d72fd28f75dbe7d6bc0c7c5f51",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/anthropic-claude/SKILL.md",
-      "sha256": "1592f425ec348081703d4e65f2449aabb05a5e3200bac876caf23e6c35972909",
+      "sha256": "5fa49bb5167af1d671484dc9c2847e0859f35c5f5e205039a870de02df659923",
       "category": "skill"
     },
     {
@@ -1010,48 +995,13 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/ai-systems/computer-use-and-browser-agents/SKILL.md",
-      "sha256": "a4c374eb26113d72e49068a0ea23cf7c9e03c28bc3f38cf817a664b42aa96d5f",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/context-management/SKILL.md",
-      "sha256": "e111ee18404eb4a9a6f6cebfbb7063a94314481c7033a9afef927e414bf15ef7",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/data-drift-strategy/SKILL.md",
-      "sha256": "b67d9bd09533c0a25f4ba0e384d989d2a7f972ddf7e3043587999e9ce7ed4b29",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/feedback-loops/SKILL.md",
-      "sha256": "cd1fee088dad3f2a9dfcf416bdd8bedc4c20498a2f953b2dd5351ef188edfe13",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/ai-systems/foundry-sdk/SKILL.md",
-      "sha256": "c1a951fa7b63e74f2cff759e7a05f9cad39d546ae740e5efd932cb75c91ca1d6",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/genaiops/SKILL.md",
-      "sha256": "28dc067ae71db41ee516f7d644ad08192ae86bdfd216cba27f1a579ab8a72641",
+      "sha256": "434ef50fddf411891b1057741c83dd74c4fb4915c62106b370ce25fb78697321",
       "category": "skill"
     },
     {
       "path": ".github/skills/ai-systems/iterative-retrieval/SKILL.md",
-      "sha256": "d4902cb2e3b9faeb26f2520017775f9b8a69a9389904cebcdd838e88c2a048e4",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/langgraph/SKILL.md",
-      "sha256": "43dfbbf23fc7373c66e0914a22d4323489ec39cee7941ec5bd084d9f59b652c8",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/llm-gateway-and-routing/SKILL.md",
-      "sha256": "16a9c08ec364435b656b454f1abbba05c56e353b02fb392d460d279b5b1d8704",
+      "sha256": "43b4e96f0ec6d564f1cd8e9d5fc638809f95b606a9d75b14a4b4d63d5573c4e4",
       "category": "skill"
     },
     {
@@ -1065,58 +1015,8 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/ai-systems/model-drift-management/SKILL.md",
-      "sha256": "f556981565524145bb8ecf9e0c7b1ff2377f25d34b8ff2f9f19a2bf6985eaed8",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/model-fine-tuning/SKILL.md",
-      "sha256": "15859f1f0c22775b4cf67ff330a60cb65e2372b8679bd16554334cca4ead5e9e",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/multi-agent-orchestration/SKILL.md",
-      "sha256": "a8d72a9a16005db72113b3fa6573937dfb5d535751fa4b346d1c19f9ae073d54",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/prompt-engineering/SKILL.md",
-      "sha256": "867ea88f403afc4964a1536f50866f437d305b766de6f70c7d517b4853b46b38",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/prompt-versioning/SKILL.md",
-      "sha256": "a1cdc45226e3b4675b1251989dbc2dfe40f7d38501a06504320611465c778c70",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/rag-pipelines/SKILL.md",
-      "sha256": "66550c4c9beed6e420b63c812490ec470a688593225b26549b4ec24605bef42d",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/ai-systems/reasoning-models/SKILL.md",
-      "sha256": "b2b8a7842b58c9372a170b4fe8944582f3aa264f0cf051fa1e38947f50e714ed",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/synthetic-data-generation/SKILL.md",
-      "sha256": "43de87e8fa7ea1a4a32a7021ea4071e8261703eb2cdb6e553b198b564dcbb6e6",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/tool-use-and-function-calling/SKILL.md",
-      "sha256": "bd31d36b189b6625d682b6906fe808fc7f88683f0bbc7cb1e798f7ff9dee6248",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/vector-databases/SKILL.md",
-      "sha256": "d0dcb94ddb30f0c3b114b464437a8e411d35d9089df00f77d394c2010513760e",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/ai-systems/voice-agents/SKILL.md",
-      "sha256": "fd659f683062b9286c87e069f3318f77b1101aafba5cf741445de49d99024dd0",
+      "sha256": "508ede0e2d6b9784126da2f51b505adaa2cac953868be791fd35471d6835b625",
       "category": "skill"
     },
     {
@@ -1136,12 +1036,7 @@
     },
     {
       "path": ".github/skills/architecture/cost-analysis/SKILL.md",
-      "sha256": "327737f26c01618911d74a0456da08f24462ef13317690547480cce6f5d65aa7",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/architecture/database/SKILL.md",
-      "sha256": "a17731fd1376b18d6ccfefcb4be56ae2183559e39c0140a63862e442cda05201",
+      "sha256": "cb8a67edaa8cc335fbc14a6d33ae424e5b2adaa7a61473e4b009b558071f495a",
       "category": "skill"
     },
     {
@@ -1156,22 +1051,12 @@
     },
     {
       "path": ".github/skills/architecture/infra-governance/SKILL.md",
-      "sha256": "9c62a71f9e6344a4b7429db105c79995183425abd829f9b062f9a5a756b2cb04",
+      "sha256": "1edb43573c34188f5bf17fa728a115a221425b9ba47576a2354cf9f48e86e903",
       "category": "skill"
     },
     {
       "path": ".github/skills/architecture/low-code-vs-pro-code/SKILL.md",
-      "sha256": "f0bb1c8cde7795b3e84bd3c5511d0803b0aef2d35110cc65ec9ce18a33b2a852",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/architecture/performance/scripts/run-benchmark.ps1",
-      "sha256": "ac2f3b4f7e8fe0bce6fcc23847f09e3ce829e841ab915d9ff2a6d03e478f4ed9",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/architecture/performance/SKILL.md",
-      "sha256": "8713d70bd050ece70ccaa3ee910f836a4c34a5be52c409c9ba295a4886b22828",
+      "sha256": "c641190b64897288480a6f587bd89b4d2863b0f6204877cfa420ed5cf4877423",
       "category": "skill"
     },
     {
@@ -1186,22 +1071,7 @@
     },
     {
       "path": ".github/skills/architecture/security/SKILL.md",
-      "sha256": "44a4c59b928c79aa77de4f001fca96e5567faeb5d8649b641519e1e9af4e0346",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/data/cosmos-db/SKILL.md",
-      "sha256": "bf62aebed17a4b84862cb88ab48f445faae05ace08cb8decb6f1e8f0bb8b0d5f",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/data/data-analysis/SKILL.md",
-      "sha256": "085962bbb9a9648dc21dacf613b5ec124add18cae31f9b81e3d3a27a70d85fbd",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/data/databricks/SKILL.md",
-      "sha256": "e5d06453d1e2013ac4203dd5ce7fe8d62fb99568fd0bb2c4dfc4c23317e1a649",
+      "sha256": "72f903f7529087af34d020b6371aeabb9a0ef473b692a2ed84c3bd4950373ad8",
       "category": "skill"
     },
     {
@@ -1225,23 +1095,8 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/design/accessibility/SKILL.md",
-      "sha256": "c70c28c3613a1c7ec56a8b59d3cbb99b606cea3042f4e5a9cc11a92d4cdc1a05",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/design/anti-slop/SKILL.md",
-      "sha256": "9ebc934bf155ce83644d71be165caa126ed23285252b5f0ddb06f0c850d40aee",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/design/brand-spec-extraction/SKILL.md",
-      "sha256": "7f21b95eba04b13f7a38866454aae5e3c52d31c5713c1b0aa6a528a219e75512",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/design/content-design/SKILL.md",
-      "sha256": "3ee9f113f6b3776d1de897ff04d008a923403800785548900f6b344f9f3d2945",
+      "sha256": "a559c0386c16d6cd16a52f02781f0072e0676ebefeca9787f0b89618ef8fed35",
       "category": "skill"
     },
     {
@@ -1251,7 +1106,7 @@
     },
     {
       "path": ".github/skills/design/design-system-reasoning/SKILL.md",
-      "sha256": "9d512dd631f87acca920d922e72115ca413c477e232f6885fba1a6a62fa5bc10",
+      "sha256": "9c14c8530ed42d6541a47958ef528d6f909e5fb6709991695b6da87edf7d1530",
       "category": "skill"
     },
     {
@@ -1266,47 +1121,32 @@
     },
     {
       "path": ".github/skills/design/prototype-audit/SKILL.md",
-      "sha256": "5acf569e712773b956c7ce48a5612fd80aca2cee1e0a487dd3f4ec3ed248494c",
+      "sha256": "6669a54a63ab287280fdadad2b6c37c670b31358d6fa772ed0b8a3a7961c1ac0",
       "category": "skill"
     },
     {
       "path": ".github/skills/design/prototype-craft/SKILL.md",
-      "sha256": "82a814e4ec0de0859a34ff7d21ef48f105185f923651a1ca05421b756bb8ab70",
+      "sha256": "d8f324b8b1c8eca5ffccb0ddcb250940e5bdc8960c6161cbef192785b2e0faaf",
       "category": "skill"
     },
     {
       "path": ".github/skills/design/usability-heuristics/SKILL.md",
-      "sha256": "a56372e2fd2b778891279d166158465930559d6754cef18b8062cf76dd41bbbe",
+      "sha256": "b979fb402c6f99ab8c3e68fb7764ea09d6bea1f683b62c99a5c1fd2cb75785b4",
       "category": "skill"
     },
     {
       "path": ".github/skills/design/ux-ui-design/SKILL.md",
-      "sha256": "b37b54fafcc46ff8c24326d78c3b19b293d741c7112958e81413a2a8610cc1e8",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/design/visual-regression/SKILL.md",
-      "sha256": "7032a12b203e31ee3eeae5c42e4a003cf11523ed3936490388c63f9ef8738d61",
+      "sha256": "3ea8dbb7a634e24975541e3bd5b739e6ef6af914d22bae2943f498aa5855746b",
       "category": "skill"
     },
     {
       "path": ".github/skills/design/working-prototype-app/SKILL.md",
-      "sha256": "a51913e7132970ebd3727680cbaad604f1c7edeaf4011e2ba472d74403dde19a",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/browser-automation/SKILL.md",
-      "sha256": "744fb40e8547b6ba8f6841580058574a94efa8b5642db8b03354f7f4ba26e561",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/code-hygiene/SKILL.md",
-      "sha256": "dbf4ef7df732bf51ef428e4aff0104010430522f2224bcc751424480013be912",
+      "sha256": "17b86de727555bf1a462c3751c357840aa8db412cd2416da57f948eb36fef8a9",
       "category": "skill"
     },
     {
       "path": ".github/skills/development/code-optimization/SKILL.md",
-      "sha256": "028f90d0cc65234d3a13ff3bc7bea35f46b4ed6846b334932b4ed5aa80a28990",
+      "sha256": "70aadc7804327ed038386e823fe23f6caaeb967ac1e0ff809d5a186782b6c970",
       "category": "skill"
     },
     {
@@ -1317,11 +1157,6 @@
     {
       "path": ".github/skills/development/code-review/SKILL.md",
       "sha256": "e2339b3830cc8c304bdc406fc925f0cc4b88fc9850dcbbad6010331091ddc799",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/configuration/SKILL.md",
-      "sha256": "0a772ebb077acfe37be6fea0c507dc074690f4e15d9c01fb26855c6fd8b45c74",
       "category": "skill"
     },
     {
@@ -1345,73 +1180,33 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/development/dependency-management/scripts/audit-deps.ps1",
-      "sha256": "fd5b55dd87692f70b905fb768f37e8ea2c00e93ba27d275a4f991d6edf757a15",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/development/dependency-management/SKILL.md",
-      "sha256": "d1d9d03130fa576834eb01bc8ca96b1bf64f95a40443ec60462f72058f1f0134",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/dispatching-parallel-agents/SKILL.md",
-      "sha256": "b40a1ab3a8c81ba9f3f0b8c26fb4a9d4263e6fdedc28816c0ba667ee78823bdf",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/development/documentation/SKILL.md",
-      "sha256": "b08d4d2d5b9092b98e3004426b206720ae3df12c92e255ad4e89f2e4666af9e4",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/error-handling/SKILL.md",
-      "sha256": "79d1db88f32dbccb4a0a04fdc756fd34a3a313bddd034dd9f0f3de59b02b3dad",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/experimentation-loop/SKILL.md",
-      "sha256": "c07654bdbe204876776045ab75da7657c41674985bfc27e7fdd5326c82e3d11e",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/finishing-a-development-branch/SKILL.md",
-      "sha256": "0ed36f5311e8cb855ecb8100e1b6977367e8aec137f7d3bcc0df2af44a938994",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/git-worktrees/SKILL.md",
-      "sha256": "e250278d5e9b1d773c0ab640d7eb6121b1bcbba1497b1420009f297d0556dca1",
+      "sha256": "2e53a10a5e185eb5da7aa0ac50dd806e5c878bf93ea23d66c2c3e6fcbef8ef82",
       "category": "skill"
     },
     {
       "path": ".github/skills/development/iterative-loop/SKILL.md",
-      "sha256": "4c4a4c7429c59d957e9266d51bc033831d6da18e6c4f90831dd1dd0b73ed3a15",
+      "sha256": "c7116b6909e9542b64bc28bf5ac2d3648fd5b1719b53ae3424dfe24907a64535",
       "category": "skill"
     },
     {
       "path": ".github/skills/development/karpathy-guidelines/SKILL.md",
-      "sha256": "7561470e5fde850205cc2a1cc476bae87e7c0b636439af79077ae31cfcc8f685",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/logging-monitoring/SKILL.md",
-      "sha256": "32842fe73a9b3f3839f65563521521c905b519f8400392e5038bd8ca947eef62",
+      "sha256": "4560b8288796773b8a5c2b688213929638d5229dc298d96273749d624454b331",
       "category": "skill"
     },
     {
       "path": ".github/skills/development/no-ai-slop/SKILL.md",
-      "sha256": "581d5f10adc372fb25dc2d0bc9cd4d7c813daef1a0b0c254c6311584d6fe3059",
+      "sha256": "4a71bd397ab468e7776b84cb2740aa36da64e6adce56b7077796c56d464ef694",
       "category": "skill"
     },
     {
       "path": ".github/skills/development/scrub/SKILL.md",
-      "sha256": "0a7205c1777ab84d6a5b3744f3bb5f79872a0be324498639fdfc25baa6e0df29",
+      "sha256": "ba317e1b01103c748166d8ac27674127c5541568fa6458b7f533652f88f69e7d",
       "category": "skill"
     },
     {
       "path": ".github/skills/development/skill-creator/scripts/init-skill.ps1",
-      "sha256": "01a97938b71e92a188d040b1202fe6fd301806b9338abfeb8cf580da9c61df81",
+      "sha256": "496f84e56e4cfbd2f1cac308f18b942f88f73f170a72b7e922606cb661462589",
       "category": "script"
     },
     {
@@ -1420,13 +1215,8 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/development/strategic-compaction/SKILL.md",
-      "sha256": "f55269cb46fe49e7a28a3f9ce0a498889ba3268420fd1ca1d475b1135e5fdba1",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/development/systematic-debugging/SKILL.md",
-      "sha256": "fc17b8b4d9519fbe37afdafc3d66355adf5963ed28decdab124d096995bd3f34",
+      "sha256": "1cc162d8b99d602209219cac4df8ef5990711eb692164bbc103e49b5e569a19f",
       "category": "skill"
     },
     {
@@ -1441,7 +1231,7 @@
     },
     {
       "path": ".github/skills/development/testing/SKILL.md",
-      "sha256": "4b09adca36520be52bc7acaa4c72cbd0393d79c52758892ca6b91dd36af6ebbf",
+      "sha256": "7871b9507308b3405fb5d1072ae78c4c34ce76bc2c35cb7c0c443e3b354d75c7",
       "category": "skill"
     },
     {
@@ -1450,48 +1240,13 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/development/type-safety/SKILL.md",
-      "sha256": "af4c02bb6a483bf7cc107b4fbe0afdf2cb7a887a2fee4444804b3e25fa05af0c",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/development/verification-before-completion/SKILL.md",
-      "sha256": "b6e9250baaef779bd6b3462d5061cd3a8d882a22888113d12c810cae2f5417b8",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/diagrams/diagram-as-code/SKILL.md",
       "sha256": "0c2d1b0ecc0cf99f55afbfd441ffdaa50e565d8fd11a3301e3eb9530711e04a8",
       "category": "skill"
     },
     {
-      "path": ".github/skills/document/docx/SKILL.md",
-      "sha256": "7f019fddbd8baec12a340a785e2504719979d17208b3e76470181727b459b93e",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/document/pdf/SKILL.md",
-      "sha256": "4ae40fa9c3140e6c6e90ac454d6b9be32dd8318f062b78b2924678e2889a50fd",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/document/pptx/SKILL.md",
-      "sha256": "c8a3fb230fa6eec503932d464a3ca69da182ce47e9a4859064aca3be7a3154d8",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/domain/audit-assurance/SKILL.md",
       "sha256": "58d629b83168fabd3ee9c4d60e27ecafe46a7919d4ab712c6dbe4edb556eab95",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/domain/clm/SKILL.md",
-      "sha256": "c2d91160db07da91fd08919f2b349dac2c24a3a82dff7770971448b0ef4436ad",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/domain/corporate-governance/SKILL.md",
-      "sha256": "916f996741d85a423c16996702b30406c5bd66da97de840be460ca93a084e92c",
       "category": "skill"
     },
     {
@@ -1512,91 +1267,6 @@
     {
       "path": ".github/skills/domain/tax/SKILL.md",
       "sha256": "fdeffebdc70c81188d0eb67cad9b3a00273dff59db5018c3722dc9a9ba12ffa9",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/infrastructure/azure/SKILL.md",
-      "sha256": "94c047a9db7b4e109db4aedc1cc17d5ddee54797370cc08c3719ab85f438b99e",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/infrastructure/bicep/SKILL.md",
-      "sha256": "0983537c69b9ef6cb1cbf4eb63c28bf74aa4490000430adc1748d48e727f9005",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/infrastructure/containerization/scripts/generate-compose.ps1",
-      "sha256": "a033a00a50d2d9c10a2af9769166d994e8fafe147cce5ac85a9744ce921cefe4",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/infrastructure/containerization/scripts/generate-dockerfile.ps1",
-      "sha256": "cab6b924e10b41ff79f9020555b5fe0d844dd895923cbccbd56537c0d633afba",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/infrastructure/containerization/SKILL.md",
-      "sha256": "11360de31fefc9a3ae398b6ed6a84e891a8d4c5240edddc2be78fd3aacbac531",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/infrastructure/terraform/SKILL.md",
-      "sha256": "a91abf29e8a7e9b6e5c80ff7374bbe0961c372ec3c5f0beec951ba7438c46559",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/blazor/SKILL.md",
-      "sha256": "4f308aed10212e531cf77c57589725a3acd9d7cdfef061ce3ebbc26267d13eee",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/c/SKILL.md",
-      "sha256": "ca017ae3222791dc3cd26d3e2be9198355b0223473c33a35916d7abd433f6a02",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/cpp/SKILL.md",
-      "sha256": "3c52479a990fc36fa4eef24507a108872bc197d20621357d843558f7ee2efe9e",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/csharp/scripts/scaffold-solution.ps1",
-      "sha256": "c07df37dc75e756ea7dd052bf1353b74b15a77f9e77c451b27334b558bb5e2ea",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/languages/csharp/SKILL.md",
-      "sha256": "1ca3e5b022da0071af8e1d880f0a1e0ea9a41057d1761066af595936f64a79e9",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/go/SKILL.md",
-      "sha256": "fb365a0a76024e5fb3e21810d84771ddae02aa33c8ba62468e55c1c1bbadedcc",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/postgresql/SKILL.md",
-      "sha256": "b962680a368aeae74c052191c24af7c4efb50b2c1fd1eaaf784008ec1e0865a3",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/python/SKILL.md",
-      "sha256": "03ae8b5ad9a6cf41fd260d8ae98eb98e98880feeb22fbed473b13be2b95ad583",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/react/SKILL.md",
-      "sha256": "1d818f2a01176a69be3830215fb4049b5c48a24d55a56125c16561ba338b2c5b",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/rust/SKILL.md",
-      "sha256": "7961c66ce2d69b52495075b8b6fb224e6d56741acd22146a205abd26fb421dd6",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/languages/sql-server/SKILL.md",
-      "sha256": "6ad3d421afde076c2adaea077e2732ed45094edb04a06aa6604d2bc049a18dc1",
       "category": "skill"
     },
     {
@@ -1665,83 +1335,13 @@
       "category": "skill"
     },
     {
-      "path": ".github/skills/operations/github-actions-workflows/scripts/validate-workflows.ps1",
-      "sha256": "a5cd0624f60d56e99c0bbc8194d45b2427a142eb9ae4e17d24f7d7ae76e67d0d",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/operations/github-actions-workflows/SKILL.md",
-      "sha256": "d5c0b7b38f30b6386e2d4f7a0230465a90a6b6e2b692a4943a3cbc8d3848b073",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/operations/release-management/scripts/generate-changelog.ps1",
-      "sha256": "07276f88a7c98ab334b626cc9408c6a3373c618b7f95fad74c5ed0829682360f",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/operations/release-management/scripts/version-bump.ps1",
-      "sha256": "0337f3cc08b094dee11c872f1e051f4bb8fef077dfd024750e9f0800b1fee295",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/operations/release-management/SKILL.md",
-      "sha256": "70d4c999b83b7f03b33a92c09f1a08b68d3a0cb97b0c9af4a6fdf7d00f2a56ee",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/operations/remote-git-operations/SKILL.md",
-      "sha256": "070ec8633cc3943e98520b29d168b648fc7226e402c0ab07a79503f8208632d3",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/operations/version-control/scripts/setup-hooks.ps1",
-      "sha256": "acb3c9de96daf1a66f8bc5d653a338d6986b249cbcaf52a12bc8b1ff3164cc26",
-      "category": "script"
-    },
-    {
-      "path": ".github/skills/operations/version-control/SKILL.md",
-      "sha256": "b73e01ca87eece81e955fd3de1658e5c870056d6293ba8b1a61a51f547082f0c",
-      "category": "skill"
-    },
-    {
       "path": ".github/skills/operations/yaml-pipelines/SKILL.md",
-      "sha256": "d6c0440ca833feba516875ea6184a3165d376feff94b2d56af155a608d323c09",
+      "sha256": "36bd776d7b085e5953826fa7bddf10006bd3203b0ffb12d9b00f8f08e58e6add",
       "category": "skill"
     },
     {
       "path": ".github/skills/product/prd/SKILL.md",
       "sha256": "6654b4fdb773264c0b1f8453c7417840b02e71fad2238e4ae33f0729e0fe4bc9",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/testing/e2e-testing/SKILL.md",
-      "sha256": "2ac87e21403deffa9c4aaa72da4f2a360f4ef4635a6d27a96396159cda170468",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/testing/integration-testing/SKILL.md",
-      "sha256": "dd8422e292c766510e383140962bb4d7e87775555b35c55641ba9771a2b8aa11",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/testing/performance-testing/SKILL.md",
-      "sha256": "19b87b3ffdf07d194d08194ca0a422c88592bb8b5f3fc24384314e1253141b51",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/testing/production-readiness/SKILL.md",
-      "sha256": "43838e4c3c15bd2bc3843baf32697a03c34694f5b19eca3bb7c017b51cc42110",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/testing/security-testing/SKILL.md",
-      "sha256": "508af9255b0dc330864bc2bd3dcb8b51a74b5d1aca93cdb5f02701e4c4238947",
-      "category": "skill"
-    },
-    {
-      "path": ".github/skills/testing/test-automation/SKILL.md",
-      "sha256": "c6477e24f9eb2f276ba2303523c6921a65824e13831b740d34a88f5455e682b9",
       "category": "skill"
     },
     {
@@ -1766,7 +1366,7 @@
     },
     {
       "path": ".github/templates/DESIGN-SYSTEM-TEMPLATE.md",
-      "sha256": "ae38968e57a5f6587eddd848194c99e29b47971e4f760abe80736b7c0be99606",
+      "sha256": "38bd4d4dd7c9184bf1faa1b14a741015fab5f3f604caa69a67f05a20dd209024",
       "category": "template"
     },
     {
@@ -1826,7 +1426,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "6487a343ede0172463fb367c8f9758dcbf0031332d9b4408aacdd4405385d135",
+      "sha256": "87b292f2008f0527255bb2e7c346fb13044da37cb9920c8c7b3b65e675f7950b",
       "category": "doc"
     },
     {
@@ -1836,22 +1436,22 @@
     },
     {
       "path": "packs/frontier-copilot-cli/install.ps1",
-      "sha256": "4b9d883d944166caa1f599f28efcdbeb579392d99ad95c030826a6f8275430e4",
+      "sha256": "176991b3b28a3c1d2bb03328d666344a41949c8ff544451f4902b874127503e4",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.sh",
-      "sha256": "e5bd722374f6fe4a35d8f7a121bf7865b18672bdca5f57e1e08b26b3ed9395aa",
+      "sha256": "7b178b7019b72a05e1c096bcf8ef24215cdb105ea48b0c9ae4226c7b2ea3cdcc",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/manifest.json",
-      "sha256": "3bd89e04e0c1de45acba1276f649248106a573007ba22034ed293e40a70c36c2",
+      "sha256": "494f6d0c8438abf4307791ce149424a2b914bf58dddd02429138f1e404de00a8",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/README.md",
-      "sha256": "1901c8b28e0f75968fad11873aa760884ffafee848ebbc3666500071e6c262ba",
+      "sha256": "ee0e7cba253b4f30348682ddd39d05ed0e951a8acdb98f5b11864b076cf17440",
       "category": "pack"
     },
     {
@@ -1926,7 +1526,7 @@
     },
     {
       "path": "scripts/export-portable-skill.ps1",
-      "sha256": "829249387c5142a1c4bfcac62950cb6fe9647303b0d7bb5037d46f2f6fb45776",
+      "sha256": "1162a5651b2f49caa5df132cca8c5c466e7057182925277cc8adbd8ba056b6ca",
       "category": "script"
     },
     {
@@ -1991,7 +1591,7 @@
     },
     {
       "path": "scripts/recommend-skills.ps1",
-      "sha256": "631aae8bb0ab60f4d2506d143bae87cacf136cc05424333ec6500f57b085a8c8",
+      "sha256": "a93fa2e402dfaaf5a8057ad40a3975212cdc36a333922eee9395d3d23c32ec99",
       "category": "script"
     },
     {
@@ -2046,7 +1646,7 @@
     },
     {
       "path": "scripts/ship.ps1",
-      "sha256": "ef088efbbd85122fc920405d228f412284aaa8c1c2456e2ef839526f70df01db",
+      "sha256": "9487dbc58c5c3460f6589d220cfc7dc0d720f6131ff4f30b75f280e2f750798a",
       "category": "script"
     },
     {
@@ -2106,7 +1706,7 @@
     },
     {
       "path": "scripts/validate-references.ps1",
-      "sha256": "ab483373ba744a166b8a4661c329b2f8920f157fffb5132a6c289cf4f82ef0ef",
+      "sha256": "e5df2c36e0bb982e32185d2ec12bacd3bf1ea0425a5f6d3755adf77894a62497",
       "category": "script"
     },
     {
@@ -2116,7 +1716,7 @@
     },
     {
       "path": "Skills.md",
-      "sha256": "eb168ee5a0d55a743a3a0fd43ef146c8f3b22630fba2d5d8aca0212727ee4179",
+      "sha256": "0fe29720029169a32a1ea22d79b077e8beecb2d3b6cbe1c121c1efd0b841e625",
       "category": "doc"
     }
   ]

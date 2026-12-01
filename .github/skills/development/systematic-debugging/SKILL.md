@@ -76,7 +76,7 @@ Goal: Test, do not guess.
 - Form one specific hypothesis from Phase 1: "If I change X, the test will pass for reason Y."
 - Predict what will happen before you change anything
 - Make the smallest change that tests the hypothesis
-- Run the verification command (see [Verification Before Completion](../verification-before-completion/SKILL.md))
+- Run the verification command; check its exit code and output
 - If the prediction was wrong, return to Phase 1 with the new evidence. Do not patch.
 
 The three-failed-fixes rule: if three Phase-3 hypotheses in a row fail, you are in the wrong subsystem. Return to Phase 1 and broaden the search.
@@ -131,12 +131,10 @@ Before claiming the bug is fixed:
 - [ ] Pattern analysis was performed (or explicitly skipped with reason)
 - [ ] The hypothesis that succeeded is documented
 - [ ] The fix is the minimum change that validates the hypothesis
-- [ ] The verification gate (verification-before-completion) was run
+- [ ] The verification command was run
 - [ ] If three or more attempts failed before this fix, the issue records why the earlier attempts were wrong
 
 ## See Also
 
-- [Verification Before Completion](../verification-before-completion/SKILL.md)
-- [Error Handling](../error-handling/SKILL.md)
 - [Karpathy Guidelines](../karpathy-guidelines/SKILL.md)
 - [Iterative Loop](../iterative-loop/SKILL.md)

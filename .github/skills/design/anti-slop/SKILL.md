@@ -158,9 +158,8 @@ Symptom: "Welcome aboard!", "Awesome!", "Oops, something went wrong!",
 exclamation marks throughout, em-dashes joining every clause, and the
 phrase "in seconds" or "with a single click" used multiple times.
 
-Replacement: see `design/content-design/SKILL.md`. Sentence case, no
-exclamation marks in production microcopy, errors say what happened and
-what to do next.
+Replacement: sentence case, no exclamation marks in production
+microcopy, errors say what happened and what to do next.
 
 ### T10. Emoji-prefixed section headings in product UI
 
@@ -250,7 +249,6 @@ Before declaring an anti-slop pass complete:
 
 - `.github/skills/design/design-system-reasoning/SKILL.md` -- selecting a direction so anti-slop has a positive target to aim at.
 - `.github/skills/design/design-system-reasoning/references/visual-directions.md` -- concrete direction palettes to replace defaults.
-- `.github/skills/design/content-design/SKILL.md` -- microcopy rules referenced by T9.
 - `.github/skills/design/prototype-audit/SKILL.md` -- Pass 9 invokes this skill.
 - `.github/skills/design/impeccable-integration/SKILL.md` -- Pass 0 detector that covers the delegated tells.
 - `.github/templates/DESIGN-SYSTEM-TEMPLATE.md` Section 9 -- project-specific anti-patterns.

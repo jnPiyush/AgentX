@@ -78,7 +78,6 @@ Task: [design/evaluate/test/iterate]
 - Scan `prompts/` directory for existing prompt files
 - Read current prompt structure, variables, and patterns
 - Identify gaps, anti-patterns, or improvement opportunities
-- Load skill: [Prompt Engineering](../../skills/ai-systems/prompt-engineering/SKILL.md)
 
 ### 2. Design Prompts
 

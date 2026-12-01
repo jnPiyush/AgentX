@@ -5,7 +5,7 @@ description: 'Conditional motion recipes with reduced-motion handling for HTML/C
 # Animation Recipes
 
 MUST read before adding motion. Target `DESIGN.md`, product posture,
-[accessibility](../../accessibility/SKILL.md) and
+WCAG 2.1 AA and
 [anti-slop](../../anti-slop/SKILL.md) override these examples.
 
 > Companion to [Prototype Craft](../SKILL.md). A short library of motion patterns for HTML/CSS or React + Framer Motion prototypes. Every recipe requires a reduced-motion guard so honoring `prefers-reduced-motion: reduce` is the default, not an afterthought.
@@ -145,7 +145,7 @@ const reduce = useReducedMotion();
 />
 ```
 
-Pair with `AnimatePresence` and a focus trap. The focus trap is non-negotiable; see [accessibility](../../accessibility/SKILL.md).
+Pair with `AnimatePresence` and a focus trap. The focus trap is non-negotiable.
 
 ## Recipe 7: Number count-up
 
