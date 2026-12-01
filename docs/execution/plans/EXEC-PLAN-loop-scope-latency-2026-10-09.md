@@ -74,7 +74,7 @@ Outcomes & Retrospective current during implementation.
 - Observation: Existing scope tests concern affected-test selection and evidence,
   not whether an operation needs a loop. Reuse them where suitable, but add
   applicability cases to the existing parity and policy test surfaces.
-  Evidence: `tests/loop-scope-behavior.ps1` and `tests/loop-parity-behavior.ps1`.
+  Evidence: `tests/loop/loop-scope-behavior.ps1` and `tests/loop/loop-parity-behavior.ps1`.
 - Observation: Seven fresh-process samples measured medians of 348.5 ms for a
   PowerShell no-op and 609.1 ms for Frontier version on this Windows machine.
   Evidence: previous assessment terminal output; no live-provider timings taken.
@@ -299,10 +299,10 @@ Run from the repository root after implementation, selecting the narrowest check
 for each slice and expanding for the shared-policy and distribution boundaries:
 
 ```powershell
-pwsh tests/loop-parity-behavior.ps1
-pwsh tests/loop-scope-behavior.ps1
-pwsh tests/loop-rollback-behavior.ps1
-pwsh tests/agentic-runner-behavior.ps1
+pwsh tests/loop/loop-parity-behavior.ps1
+pwsh tests/loop/loop-scope-behavior.ps1
+pwsh tests/loop/loop-rollback-behavior.ps1
+pwsh tests/runtime/agentic-runner-behavior.ps1
 pwsh scripts/validate-frontmatter.ps1
 pwsh scripts/validate-references.ps1
 pwsh scripts/check-harness-compliance.ps1

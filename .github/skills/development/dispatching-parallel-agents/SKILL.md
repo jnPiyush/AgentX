@@ -20,7 +20,7 @@ Load this skill when:
 ## Prerequisites
 
 - Knowledge of whether the work is read-only or write-bearing
-- A bounded concurrency primitive available (e.g. `tests/bounded-parallel-behavior.ps1`, language-native parallel runner, or `Start-ThreadJob` with a throttle)
+- A bounded concurrency primitive (`tests/runtime/bounded-parallel-behavior.ps1`, a language-native parallel runner, or `Start-ThreadJob` with a throttle)
 - A structured return contract for each subagent (JSON / Markdown section with a stable schema) -- free-form prose is hard to merge
 
 ## Rationalization Table
@@ -115,7 +115,7 @@ Output contract: each slice writes to a named output file under `docs/execution/
 
 ## Reference Infrastructure In This Repo
 
-- `tests/bounded-parallel-behavior.ps1` exercises the bounded-parallel primitive used by Frontier runners; read it to understand the throttle and failure semantics.
+- `tests/runtime/bounded-parallel-behavior.ps1` exercises the bounded-parallel primitive Frontier runners use; read it for the throttle and failure semantics.
 - `scripts/model-council.ps1` is the canonical council fan-out for review / ADR / eval phases; reuse it instead of rolling a bespoke parallel dispatcher.
 - `.frontier/runtime/agentic-runner.ps1` supports sequential subagent invocation; wrap it in `ForEach-Object -Parallel` only when the Safe / Unsafe rules above clear the work.
 

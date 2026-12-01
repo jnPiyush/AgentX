@@ -342,8 +342,8 @@ Commands (repo root, PowerShell 7 absolute path `C:\Program Files\PowerShell\7\p
 
 - `pwsh -File scripts/token-counter.ps1 -Action context -Json`
 - `pwsh -File scripts/score-stage-gate.ps1 Plan -Stage requirements -Path <prd> -Json`
-- `pwsh -File tests/token-budget-behavior.ps1`, `tests/stage-gate-behavior.ps1`,
-  `tests/diagnose-behavior.ps1`, `tests/agentic-runner-behavior.ps1`,
+- `pwsh -File tests/harness/token-budget-behavior.ps1`, `tests/loop/stage-gate-behavior.ps1`,
+  `tests/runtime/diagnose-behavior.ps1`, `tests/runtime/agentic-runner-behavior.ps1`,
   `tests/test-framework.ps1`, `scripts/validate-frontmatter.ps1`,
   `scripts/validate-references.ps1`
 - `node vscode-extension/scripts/copy-assets.js` then extension unit tests

@@ -187,11 +187,11 @@ parity were checked in round 1.
 
 Round 2 focused tests (run during implementation, at the user's request to fix
 all findings), final state after two independent review rounds (4 MEDIUM/2 LOW, then 2 MEDIUM) were fixed:
-`tests/repository-context-behavior.ps1` 196 passed;
-`tests/repository-context-integration.ps1` 52 passed (including a real detached
-first build and a Git-subfolder workspace); `tests/repository-context-hooks.test.cjs`
+`tests/repository-context/repository-context-behavior.ps1` 196 passed;
+`tests/repository-context/repository-context-integration.ps1` 52 passed (including a real detached
+first build and a Git-subfolder workspace); `tests/repository-context/repository-context-hooks.test.cjs`
 4 passed; MCP `npm test` 12 passed plus smoke; extension compile, eslint on
-changed files and the mocha suite 1112 passing; `tests/agentic-runner-behavior.ps1`
+changed files and the mocha suite 1112 passing; `tests/runtime/agentic-runner-behavior.ps1`
 569/571 with two failures in Architect collaborator parsing that predate this
 work (HEAD `architect.agent.md` lists `Frontier TPM`, the test expects
 `Frontier Product FDE`). Live provider calls were not made; fixture evidence is

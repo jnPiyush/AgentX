@@ -111,9 +111,9 @@ Feature checks (non-test, throwaway workspaces) from the Frontier root:
 `pwsh -NoProfile -File .aria/asks/20261127-1601-adopt-meta-harness-concepts/verify/acN.ps1`
 for N = 1..9; `ac9.ps1 -Manifest` adds the strict install-manifest check.
 Regression suites (run only after loop completion with user consent):
-`pwsh -NoProfile -File tests/task-records-behavior.ps1`,
-`pwsh -NoProfile -File tests/skill-accounting-behavior.ps1`,
-`node --test tests/frontier-hve-adoption.test.cjs tests/plugin-architecture.test.cjs`.
+`pwsh -NoProfile -File tests/runtime/task-records-behavior.ps1`,
+`pwsh -NoProfile -File tests/skills/skill-accounting-behavior.ps1`,
+`node --test tests/harness/frontier-hve-adoption.test.cjs tests/skills/plugin-architecture.test.cjs`.
 
 ## Validation and Acceptance
 

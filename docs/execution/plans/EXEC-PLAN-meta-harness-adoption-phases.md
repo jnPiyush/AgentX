@@ -10,7 +10,7 @@ introduction apply to every phase below.
 ## Progress
 
 - 2026-11-30: The P0 upstream inventory (`scripts/meta-harness-inventory.js`,
-  `tests/meta-harness-inventory-behavior.js` and
+  `tests/harness/meta-harness-inventory-behavior.js` and
   `docs/execution/plans/meta-harness-inventory.json`) is part of the 9.9.0
   release change set on branch `chore/release-9.9.0`.
 - 2026-11-30: The P1-P3 foundation increment (P1 and the C21 part of P3) was built on
@@ -86,7 +86,7 @@ results, never Frontier admission or ranking evidence. Directories that mix
 research and production assets (`tools/skills/`, `tools/observe/`, `hooks/` and
 the agent folders) use explicit file lists, so a new file there after a re-pin is
 unmapped and fails closed; single-purpose directories use prefixes.
-[Regression cases](../../../tests/meta-harness-inventory-behavior.js)
+[Regression cases](../../../tests/harness/meta-harness-inventory-behavior.js)
 build throwaway fixture repositories without network access; like other suites
 they run only after loop completion with user consent. This does not install
 plugins or add Mission Control views. Remaining P0 work includes schema/host
@@ -318,7 +318,7 @@ disposition, not copied file count or a passing narrow mock suite. Research-only
 concepts are complete when their reproducible experiment and limitations exist;
 excluded mechanisms are complete when the compatible alternative is documented.
 
-- Validation command: `node tests/meta-harness-inventory-behavior.js` (P0 regression
+- Validation command: `node tests/harness/meta-harness-inventory-behavior.js` (P0 regression
   cases; only after loop completion with user consent)
 - Validation command: `pwsh -NoProfile -File scripts/check-harness-compliance.ps1 -BaseRef master`
 

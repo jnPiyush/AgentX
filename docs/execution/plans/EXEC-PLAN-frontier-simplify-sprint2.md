@@ -45,7 +45,13 @@ remaining folders; larger moves are planned below for a decision.
   install-manifest generator and manifest, the version stamper, the pre-commit
   blocked-command exclusion, tests that read the runner source, and the
   repository-context evaluation queries.
-- [ ] F13 (proposal 2) Group `tests/` by area.
+- [x] F13 (proposal 2) The 67 tests in `tests/` now sit in six area folders:
+  `runtime/`, `loop/`, `repository-context/`, `skills/`, `install/` and
+  `harness/`; `test-framework.ps1` and `test-framework.sh` stay at the root and
+  the hydrafusion fixtures moved beside their test. Each moved test resolves the
+  repository root two levels up; CI workflows, the Azure pipeline, the
+  structure suite, the parallel-agents skill and the living docs name the new
+  paths.
 - [ ] F14 (proposal 5) Retire skills that no session read, no agent or
   instruction loads, and another skill covers.
 - [ ] F15 (proposal 6) Bring the documents over their token budgets back under.
@@ -73,9 +79,13 @@ remaining folders; larger moves are planned below for a decision.
   `Invoke-AgenticLoop` alone is 935 lines; splitting that function needs code
   edits, which this move rules out, so it is tracked as TD-019.
 - 2026-11-30: The pre-commit blocked-command exclusion is anchored to the runtime
-  runner files, so `tests/agentic-runner-behavior.ps1` is still scanned, and 14
+  runner files, so `tests/runtime/agentic-runner-behavior.ps1` is still scanned, and 14
   decorative separator comments were removed so the hook stays under 500 lines
   (TD-020 tracks a real split).
+- 2026-11-30: Tests are grouped by the code they exercise. Completed records in
+  `docs/artifacts/` and `EXEC-PLAN-frontier-hve-adoption.md` (which predates the
+  six-section plan format) keep their old test paths, except two links that
+  reference validation checks.
 
 ## Plan of Work
 
@@ -99,6 +109,8 @@ map rows, references).
 Validation command: `npx eslint src --ext ts` and `npx tsc -p ./ --noEmit` in `vscode-extension/`.
 Validation command: `pwsh -NoProfile -File .aria/asks/20261128-0026-complete-features-simplify-ui-code/build/slim/check-runner-split.ps1`
 and `check-runner-functions.ps1` in the same folder (runner split proofs), plus
+`check-tests-move.ps1` (each moved test's root, helper, fixture and require paths
+resolve, and no living file names an old test path),
 `pwsh scripts/install-manifest.ps1 -Action verify -Strict` and
 `node scripts/copy-assets.js --check` in `vscode-extension/`.
 

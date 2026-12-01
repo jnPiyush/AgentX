@@ -47,7 +47,7 @@ stages:
         pwsh: true
         targetType: inline
         script: |
-          ./tests/skill-rubric-behavior.ps1
+          ./tests/skills/skill-rubric-behavior.ps1
           ./scripts/validate-skill.ps1
           $targetBranch = "$env:SYSTEM_PULLREQUEST_TARGETBRANCH" -replace '^refs/heads/', ''
           $base = if ($targetBranch) { "origin/$targetBranch" } else { 'origin/master' }

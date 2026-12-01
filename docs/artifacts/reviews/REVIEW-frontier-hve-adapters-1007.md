@@ -87,7 +87,7 @@ while reducing the responsibilities in one runtime entry point.
 | AC2: Root-relative asset resolution is preserved | [setup.js](../../../.frontier/runtime/adapters/cursor/setup.js); source root and bundled seed root |
 | AC3: Protocol decisions and setup behavior remain unchanged | [protocol.js](../../../.frontier/runtime/adapters/cursor/protocol.js); all 13 original function declarations compared with baseline |
 | AC4: Both delivery paths include every extracted module | [VSIX inventory](../../../vscode-extension/scripts/copy-assets.js) and [portable inventory generator](../../../scripts/install-manifest.ps1) |
-| AC5: Regression coverage includes relocated module loading | [existing Cursor suite](../../../tests/cursor-integration.test.cjs), with one added test covering portable and extension-style layouts; VSIX membership checked separately by bundle parity |
+| AC5: Regression coverage includes relocated module loading | [existing Cursor suite](../../../tests/install/cursor-integration.test.cjs), with one added test covering portable and extension-style layouts; VSIX membership checked separately by bundle parity |
 | AC6: No capability, dependency or authorization-policy changes | Scoped diff and independent review; no new host support or releases. The user separately authorized commit and push on 2026-10-08. |
 
 The entry point owns CLI dispatch and process I/O. Setup owns configuration,
@@ -126,8 +126,8 @@ includes all staged changes in its review scope. The earlier completed evidence
 is preserved under `build/frontier-adapter-mcp-evidence-1008`; no hook was bypassed.
 
 Tests are authored/inspected, not run during the loop. After successful loop
-completion, offer `node --test tests/cursor-integration.test.cjs
-tests/cursor-mcp-launcher.test.cjs` as a separate consent-gated check. Live Cursor,
+completion, offer `node --test tests/install/cursor-integration.test.cjs
+tests/install/cursor-mcp-launcher.test.cjs` as a separate consent-gated check. Live Cursor,
 Claude Code and Codex behavior, coverage and production readiness are not certified.
 An existing empty-catch diagnostic in the manifest generator was not changed.
 

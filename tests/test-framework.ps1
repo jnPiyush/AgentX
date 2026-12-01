@@ -95,7 +95,7 @@ Assert-FileContains "scripts/stamp-version.js" "stampMcpPackage\(targetVersion\)
 Assert-FileContains "scripts/stamp-version.js" "landing page release version" "version stamper updates the public landing page"
 Assert-FileContains "scripts/stamp-version.js" "install-user\.ps1" "version stamper updates user-level PowerShell installer"
 Assert-FileContains "scripts/stamp-version.js" "install-user\.sh" "version stamper updates user-level bash installer"
-$stampVersionOutput = & node (Join-Path $script:root "tests/stamp-version-behavior.js") 2>&1
+$stampVersionOutput = & node (Join-Path $script:root "tests/install/stamp-version-behavior.js") 2>&1
 Assert-True ($LASTEXITCODE -eq 0) "version stamper supports LF and CRLF package locks"
 if ($LASTEXITCODE -ne 0) {
  $stampVersionOutput | ForEach-Object { Write-Host "   $_" -ForegroundColor DarkGray }
@@ -115,7 +115,7 @@ Assert-FileNotContains ".github/workflows/auto-release.yml" "outputs\.version_ch
 Assert-FileContains ".github/workflows/quality-gates.yml" "MCP Runtime Test and Audit" "PR quality gates exercise the release MCP suite"
 Assert-FileContains ".github/workflows/publish-marketplace.yml" "VSIX identity mismatch" "Marketplace publish validates VSIX manifest identity"
 Assert-FileContains ".github/workflows/publish-marketplace.yml" 'VSIX_FILE="agentx-\$\{EXPECTED_VERSION\}\.vsix"' "Marketplace publish selects the exact versioned VSIX"
-Assert-FileContains ".github/workflows/quality-gates.yml" "node tests/stamp-version-behavior.js" "PR quality gates run version stamper regression coverage"
+Assert-FileContains ".github/workflows/quality-gates.yml" "node tests/install/stamp-version-behavior.js" "PR quality gates run version stamper regression coverage"
 Assert-FileContains ".github/workflows/weekly-status.yml" "steps\.tokens\.outcome" "weekly status reports canonical token-check outcome"
 Assert-FileContains ".github/workflows/weekly-status.yml" "continue-on-error: true" "weekly status continues after token violations to generate the report"
 Assert-FileContains "packs/frontier-power-platform-builder/templates/SOLUTION-MANIFEST-TEMPLATE.md" '```xml' "Power Platform solution manifest uses a fenced XML block"
@@ -224,53 +224,53 @@ Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "SetUnixFileMode" "Hoo
 Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "GroupExecute" "Hook installer verifies group executable permission"
 Assert-FileContains ".frontier/runtime/cli/git-hooks.ps1" "OtherExecute" "Hook installer verifies other executable permission"
 Assert-True ($agenticRunnerSource -match "Copilot") "Agentic runner supports Copilot API"
-Assert-FileExists "tests/provider-behavior.ps1" "Provider behavior test script"
-Assert-FileExists "tests/task-bundle-behavior.ps1" "Task bundle behavior test script"
-Assert-FileExists "tests/bounded-parallel-behavior.ps1" "Bounded parallel behavior test script"
-Assert-FileExists "tests/harness-audit-behavior.ps1" "Harness audit behavior test script"
-Assert-FileExists "tests/agentic-runner-behavior.ps1" "Agentic runner behavior test script"
-Assert-FileExists "tests/sprint-discover-behavior.ps1" "Sprint/discover behavior test script"
-Assert-FileExists "tests/loop-parity-behavior.ps1" "Loop parity behavior test script"
-Assert-FileExists "tests/pre-commit-gate-behavior.ps1" "Pre-commit gate behavior test script"
-Assert-FileExists "tests/skill-rubric-behavior.ps1" "Skill rubric behavior test script"
-Assert-FileExists "tests/code-quality-rubric-behavior.ps1" "Code-quality rubric behavior test script"
-Assert-FileExists "tests/ai-agent-scaffold-behavior.ps1" "AI agent scaffold behavior test script"
-Assert-FileExists "tests/customization-modernization-behavior.ps1" "Customization modernization behavior test script"
-Assert-FileExists "tests/policy-hook-behavior.ps1" "Policy hook behavior test script"
-Assert-FileExists "tests/token-budget-behavior.ps1" "Token budget behavior test script"
-Assert-FileExists "tests/token-budget-ci-behavior.ps1" "Token budget CI execution test script"
-Assert-FileExists "tests/model-route-behavior.ps1" "Model route behavior test script"
-Assert-FileExists "tests/budget-behavior.ps1" "Budget behavior test script"
-Assert-FileExists "tests/copilot-host-compatibility-behavior.ps1" "Copilot host compatibility behavior test script"
-Assert-FileExists "tests/harness-distribution-behavior.ps1" "Harness distribution behavior test script"
-Assert-FileExists "tests/installer-license-behavior.ps1" "Installer license behavior test script"
+Assert-FileExists "tests/runtime/provider-behavior.ps1" "Provider behavior test script"
+Assert-FileExists "tests/runtime/task-bundle-behavior.ps1" "Task bundle behavior test script"
+Assert-FileExists "tests/runtime/bounded-parallel-behavior.ps1" "Bounded parallel behavior test script"
+Assert-FileExists "tests/harness/harness-audit-behavior.ps1" "Harness audit behavior test script"
+Assert-FileExists "tests/runtime/agentic-runner-behavior.ps1" "Agentic runner behavior test script"
+Assert-FileExists "tests/runtime/sprint-discover-behavior.ps1" "Sprint/discover behavior test script"
+Assert-FileExists "tests/loop/loop-parity-behavior.ps1" "Loop parity behavior test script"
+Assert-FileExists "tests/loop/pre-commit-gate-behavior.ps1" "Pre-commit gate behavior test script"
+Assert-FileExists "tests/skills/skill-rubric-behavior.ps1" "Skill rubric behavior test script"
+Assert-FileExists "tests/loop/code-quality-rubric-behavior.ps1" "Code-quality rubric behavior test script"
+Assert-FileExists "tests/harness/ai-agent-scaffold-behavior.ps1" "AI agent scaffold behavior test script"
+Assert-FileExists "tests/install/customization-modernization-behavior.ps1" "Customization modernization behavior test script"
+Assert-FileExists "tests/loop/policy-hook-behavior.ps1" "Policy hook behavior test script"
+Assert-FileExists "tests/harness/token-budget-behavior.ps1" "Token budget behavior test script"
+Assert-FileExists "tests/harness/token-budget-ci-behavior.ps1" "Token budget CI execution test script"
+Assert-FileExists "tests/runtime/model-route-behavior.ps1" "Model route behavior test script"
+Assert-FileExists "tests/harness/budget-behavior.ps1" "Budget behavior test script"
+Assert-FileExists "tests/install/copilot-host-compatibility-behavior.ps1" "Copilot host compatibility behavior test script"
+Assert-FileExists "tests/install/harness-distribution-behavior.ps1" "Harness distribution behavior test script"
+Assert-FileExists "tests/install/installer-license-behavior.ps1" "Installer license behavior test script"
 
-$providerBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/provider-behavior.ps1") 2>&1
+$providerBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/runtime/provider-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $providerBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Provider CLI behavior tests pass"
 
-$taskBundleBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/task-bundle-behavior.ps1") 2>&1
+$taskBundleBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/runtime/task-bundle-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $taskBundleBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Task bundle CLI behavior tests pass"
 
-$boundedParallelBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/bounded-parallel-behavior.ps1") 2>&1
+$boundedParallelBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/runtime/bounded-parallel-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $boundedParallelBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Bounded parallel CLI behavior tests pass"
 
-$harnessAuditBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/harness-audit-behavior.ps1") 2>&1
+$harnessAuditBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/harness/harness-audit-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $harnessAuditBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Harness audit CLI behavior tests pass"
 
 $agenticRunnerBehaviorTempFile = [System.IO.Path]::GetTempFileName()
-& pwsh -NoProfile -File (Join-Path $script:root "tests/agentic-runner-behavior.ps1") *> $agenticRunnerBehaviorTempFile
+& pwsh -NoProfile -File (Join-Path $script:root "tests/runtime/agentic-runner-behavior.ps1") *> $agenticRunnerBehaviorTempFile
 $agenticRunnerBehaviorExitCode = $LASTEXITCODE
 if ($agenticRunnerBehaviorExitCode -ne 0) {
     Get-Content $agenticRunnerBehaviorTempFile | Write-Host
@@ -278,95 +278,95 @@ if ($agenticRunnerBehaviorExitCode -ne 0) {
 Remove-Item $agenticRunnerBehaviorTempFile -ErrorAction SilentlyContinue
 Assert-True ($agenticRunnerBehaviorExitCode -eq 0) "Agentic runner behavior tests pass"
 
-$sprintDiscoverBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/sprint-discover-behavior.ps1") 2>&1
+$sprintDiscoverBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/runtime/sprint-discover-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $sprintDiscoverBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Sprint/discover CLI behavior tests pass"
 
-$loopParityBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/loop-parity-behavior.ps1") 2>&1
+$loopParityBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/loop/loop-parity-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $loopParityBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Loop parity behavior tests pass"
 
-$preCommitGateBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/pre-commit-gate-behavior.ps1") 2>&1
+$preCommitGateBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/loop/pre-commit-gate-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $preCommitGateBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Pre-commit gate behavior tests pass"
 
-$tokenBudgetBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/token-budget-behavior.ps1") 2>&1
+$tokenBudgetBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/harness/token-budget-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $tokenBudgetBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Token budget behavior tests pass"
 
-$tokenCiResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/token-budget-ci-behavior.ps1") 2>&1
+$tokenCiResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/harness/token-budget-ci-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) { Write-Host $tokenCiResult }
 Assert-True ($LASTEXITCODE -eq 0) "Token budget CI execution tests pass"
 
-$modelRouteBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/model-route-behavior.ps1") 2>&1
+$modelRouteBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/runtime/model-route-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $modelRouteBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Model route behavior tests pass"
 
-$budgetBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/budget-behavior.ps1") 2>&1
+$budgetBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/harness/budget-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $budgetBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Budget behavior tests pass"
 
-$skillRubricBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/skill-rubric-behavior.ps1") 2>&1
+$skillRubricBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/skills/skill-rubric-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $skillRubricBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Skill rubric behavior tests pass"
 
-$codeQualityRubricResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/code-quality-rubric-behavior.ps1") 2>&1
+$codeQualityRubricResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/loop/code-quality-rubric-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $codeQualityRubricResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Code-quality rubric behavior tests pass"
 
-$noAiSlopResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/no-ai-slop-skill-behavior.ps1") 2>&1
+$noAiSlopResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/skills/no-ai-slop-skill-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $noAiSlopResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "No AI Slop skill behavior tests pass"
 
-$aiAgentScaffoldResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/ai-agent-scaffold-behavior.ps1") 2>&1
+$aiAgentScaffoldResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/harness/ai-agent-scaffold-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $aiAgentScaffoldResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "AI agent scaffold behavior tests pass"
 
-$customizationModernizationResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/customization-modernization-behavior.ps1") 2>&1
+$customizationModernizationResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/install/customization-modernization-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $customizationModernizationResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Customization modernization behavior tests pass"
 
-$policyHookBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/policy-hook-behavior.ps1") 2>&1
+$policyHookBehaviorResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/loop/policy-hook-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $policyHookBehaviorResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Policy hook behavior tests pass"
 
-$copilotHostCompatibilityResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/copilot-host-compatibility-behavior.ps1") 2>&1
+$copilotHostCompatibilityResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/install/copilot-host-compatibility-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $copilotHostCompatibilityResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Copilot host compatibility behavior tests pass"
 
-$harnessDistributionResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/harness-distribution-behavior.ps1") 2>&1
+$harnessDistributionResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/install/harness-distribution-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $harnessDistributionResult
 }
 Assert-True ($LASTEXITCODE -eq 0) "Harness distribution behavior tests pass"
 
-$installerLicenseResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/installer-license-behavior.ps1") 2>&1
+$installerLicenseResult = & pwsh -NoProfile -File (Join-Path $script:root "tests/install/installer-license-behavior.ps1") 2>&1
 if ($LASTEXITCODE -ne 0) {
  Write-Host $installerLicenseResult
 }

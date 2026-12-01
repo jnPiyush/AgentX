@@ -1,6 +1,6 @@
 {
   "version": "9.9.0",
-  "createdAt": "2026-11-30T21:54:18Z",
+  "createdAt": "2026-11-30T23:42:26Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -1356,7 +1356,7 @@
     },
     {
       "path": ".github/skills/development/dispatching-parallel-agents/SKILL.md",
-      "sha256": "db2081c4e20f3e1f44a93739b953e24010ddf50d60e047de11f654c213092f5b",
+      "sha256": "b40a1ab3a8c81ba9f3f0b8c26fb4a9d4263e6fdedc28816c0ba667ee78823bdf",
       "category": "skill"
     },
     {
