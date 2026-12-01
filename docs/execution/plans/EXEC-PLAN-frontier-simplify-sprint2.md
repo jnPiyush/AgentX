@@ -52,8 +52,12 @@ remaining folders; larger moves are planned below for a decision.
   repository root two levels up; CI workflows, the Azure pipeline, the
   structure suite, the parallel-agents skill and the living docs name the new
   paths.
-- [ ] F14 (proposal 5) Retire skills that no session read, no agent or
-  instruction loads, and another skill covers.
+- [x] F14 (proposal 5) Audited the 134 skills. 37 were never read in the 9
+  indexed sessions and no agent references them, but none is covered by another
+  skill (the closest description overlap is 0.39, between the two Cowork
+  creators, which are separate features with their own prompts and tests), and
+  31 of the 37 are used by templates, prompts, packs, the runtime, tests or other
+  skills. No skill was retired; the table is under Artifacts and Notes.
 - [ ] F15 (proposal 6) Bring the documents over their token budgets back under.
 
 ## Decision Log
@@ -86,6 +90,10 @@ remaining folders; larger moves are planned below for a decision.
   `docs/artifacts/` and `EXEC-PLAN-frontier-hve-adoption.md` (which predates the
   six-section plan format) keep their old test paths, except two links that
   reference validation checks.
+- 2026-11-30: A skill is retired only when no session read it, no agent or
+  instruction loads it, and another skill covers it. Nine local sessions are too
+  few to prove a shipped skill unused, so the third condition decides; no skill
+  met it. Usage measured across installations would be the evidence to revisit.
 
 ## Plan of Work
 
@@ -94,10 +102,11 @@ Done in sprint 2: F8, F9 and F10 above. Sprint 3 order: 3 (F11), 1 (F12),
 
 1. Split `.frontier/runtime/agentic-runner.ps1` (5,729 lines, 262 KB) into
    modules behind the same entry point. Done (F12).
-2. Group the 76 files in `tests/` by area, updating CI and runner paths.
+2. Group the 76 files in `tests/` by area, updating CI and runner paths. Done (F13).
 3. Archive completed plans (release 9.6.2, 9.8.0, 9.8.1). Done (F11).
 4. Move the optional companions to their own repositories. Out of scope.
-5. Audit the 134 skills against usage and retire unused ones.
+5. Audit the 134 skills against usage and retire unused ones. Audited (F14);
+   none met the retirement rule.
 6. Trim the 98 documents over their token budgets, starting with `docs/GUIDE.md`.
 
 ## Validation and Acceptance
@@ -122,3 +131,50 @@ resolve, and no living file names an old test path),
 - Extension coverage before the change was 86.08% lines and 77.33% branches;
   the removed modules were small next to the total, so the CI thresholds (80/73)
   keep their margin. CI confirms on the pull request.
+
+### F14 skill audit
+
+Skills never read in the indexed sessions and not referenced by an agent, with
+the closest other skill by description-word overlap (Jaccard) and what else
+names them (approximate, by name match; package and install-manifest
+registration excluded).
+
+| Skill | Closest skill (overlap) | Named by |
+|-------|--------------------------|----------|
+| `ai-systems/agent-memory-systems` | ai-systems/cognitive-architecture (0.18) | skills x2 |
+| `ai-systems/agent-observability` | ai-systems/ai-agent-development (0.11) | skills x9 |
+| `ai-systems/ai-safety-and-red-teaming` | ai-systems/llm-gateway-and-routing (0.09) | skills x7 |
+| `ai-systems/anthropic-claude` | ai-systems/foundry-sdk (0.23) | skills x1 |
+| `ai-systems/cognitive-architecture` | ai-systems/agent-memory-systems (0.18) | pack, test, skills x4 |
+| `ai-systems/computer-use-and-browser-agents` | ai-systems/ai-agent-development (0.10) | skills x2 |
+| `ai-systems/foundry-sdk` | ai-systems/anthropic-claude (0.23) | registration only |
+| `ai-systems/langgraph` | ai-systems/ai-agent-development (0.14) | template, skills x6 |
+| `ai-systems/llm-gateway-and-routing` | ai-systems/voice-agents (0.09) | skills x2 |
+| `ai-systems/mcp-apps-development` | ai-systems/mcp-server-development (0.12) | pack, template |
+| `ai-systems/mcp-server-development` | ai-systems/ai-agent-development (0.21) | pack, template, skills x3 |
+| `ai-systems/multi-agent-orchestration` | ai-systems/ai-agent-development (0.15) | skills x4 |
+| `ai-systems/prompt-versioning` | ai-systems/model-drift-management (0.13) | skills x2 |
+| `ai-systems/reasoning-models` | ai-systems/prompt-engineering (0.11) | skills x2 |
+| `ai-systems/synthetic-data-generation` | ai-systems/model-fine-tuning (0.12) | registration only |
+| `ai-systems/tool-use-and-function-calling` | ai-systems/mcp-server-development (0.12) | skills x4 |
+| `ai-systems/vector-databases` | ai-systems/rag-pipelines (0.12) | skills x1 |
+| `ai-systems/voice-agents` | ai-systems/ai-agent-development (0.11) | registration only |
+| `architecture/cost-analysis` | design/visual-regression (0.06) | pack, test, skills x3 |
+| `architecture/infra-governance` | design/accessibility (0.09) | pack, test, skills x2 |
+| `data/cosmos-db` | development/type-safety (0.09) | registration only |
+| `development/code-hygiene` | development/scrub (0.24) | runtime, skills x4 |
+| `development/cowork-plugin-creator` | development/cowork-skill-creator (0.39) | prompt, test |
+| `development/cowork-skill-creator` | development/cowork-plugin-creator (0.39) | prompt, test, skills x1 |
+| `development/dependency-management` | development/configuration (0.10) | pack |
+| `development/dispatching-parallel-agents` | ai-systems/ai-agent-development (0.07) | registration only |
+| `development/experimentation-loop` | development/git-worktrees (0.09) | skills x2 |
+| `development/no-ai-slop` | development/scrub (0.08) | pack, test |
+| `development/skill-creator` | development/cowork-skill-creator (0.16) | pack, test |
+| `development/strategic-compaction` | ai-systems/langgraph (0.07) | registration only |
+| `development/type-safety` | development/logging-monitoring (0.16) | pack |
+| `document/pdf` | document/docx (0.24) | agent, extension, runtime, template, test, skills x6 (the word "pdf", not the skill path) |
+| `domain/clm` | domain/corporate-governance (0.24) | pack, skills x6 |
+| `domain/corporate-governance` | domain/clm (0.24) | pack, skills x1 |
+| `languages/postgresql` | languages/sql-server (0.26) | pack, script, template, test, skills x11 |
+| `languages/rust` | languages/go (0.24) | pack, runtime, skills x3 |
+| `languages/sql-server` | languages/postgresql (0.26) | pack, skills x1 |
