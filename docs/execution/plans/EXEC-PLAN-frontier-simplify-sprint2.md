@@ -6,7 +6,7 @@ description: Slim the repository - remove dead extension code, keep session logs
 # Execution Plan: Frontier Simplification - Sprints 2 to 4
 
 Status: Sprints 2 and 3 built (2026-11-30). Sprint 4 (2026-12-01) on branch
-`chore/slim-repo`: F16 and F17 done; F18 and the rest of F15 in progress.
+`chore/slim-repo`: F16 and F17 done; F18 and the rest of F15 deferred.
 
 ## Purpose / Big Picture
 
@@ -59,6 +59,8 @@ remaining folders; larger moves are planned below for a decision.
   31 of the 37 are used by templates, prompts, packs, the runtime, tests or other
   skills. No skill was retired. Superseded by F16.
 - [ ] F15 (proposal 6) Bring the documents over their token budgets back under.
+  F16 cut the overages from 98 to 48; the token gate blocks any increase, and the
+  rest is deferred.
 - [x] F16 (sprint 4) 71 skills removed (134 -> 63) whose content current models
   already know: languages, infrastructure, testing, document formats, generic
   practices and generic AI-system topics. Agents, prompts, instructions, kept
@@ -71,6 +73,7 @@ remaining folders; larger moves are planned below for a decision.
   and the commit gate reuses the code-quality validation from `loop complete`.
 - [ ] F18 (sprint 4) Fast commits: pre-commit keeps secrets, large files,
   blocked commands and the loop gate; process and format checks run in CI.
+  Deferred: see the 2026-12-01 decision.
 
 ## Decision Log
 
@@ -120,6 +123,12 @@ remaining folders; larger moves are planned below for a decision.
   hooks rely on it to stop one approval from covering later work. The CLI task
   classifier stays because it still selects the high-risk security focus and the
   boundary review hint; only the minimums it fed are removed.
+- 2026-12-01: F18 is deferred. A docs-only commit runs the hook in about 10 s,
+  most of it PowerShell start-up for the batched scrub and loop gate; the other
+  checks are shell greps, and the C# and Python format checks run only when such
+  files are staged. Moving checks to CI would weaken local enforcement for little
+  gain. F17 already removed the slow part: the gate no longer re-runs the
+  code-quality evaluator (up to 90 s per call).
 
 ## Plan of Work
 

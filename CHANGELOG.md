@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Changed
+
+- The quality loop evaluates once per feature: one approved review iteration is
+  the minimum for every task, plain iterations record evidence without running
+  checks, the non-test preflight runs on the review iteration and at
+  `loop complete`, and the commit gate reuses the completion code-quality
+  validation.
+
+### Removed
+
+- 71 generic skills that current models already cover (134 -> 63 skills in 10
+  categories) and the `evaluation/skillopt/` research pilot.
+
 ## 9.9.0 - 2026-11-30
 
 Prepared for manual publication; this entry does not assert Marketplace availability.
