@@ -17,7 +17,7 @@ accepted; callers must use the advertised Frontier names.
 | `frontier_workspace` | `workspace-state info` | Report source, runtime, selected state and host-enforcement boundary |
 | `frontier_loop_start` | `loop start -p "<task>" [-i <issue>]` | Open the mandatory quality loop before any edit |
 | `frontier_loop_iterate` | `loop iterate -s "..." [-e <evidence>]` | Record an iteration |
-| `frontier_loop_complete` | `loop complete -s "..." [-e <evidence>]` | Close the loop (risk-based minimum 1/2/3/5 iterations, final approved reviewer verdict, zero HIGH/MEDIUM) |
+| `frontier_loop_complete` | `loop complete -s "..." [-e <evidence>]` | Close the loop (one approved feature-level review, final approved reviewer verdict, zero HIGH/MEDIUM) |
 | `frontier_loop_status` | `loop status` | Report current loop state |
 | `frontier_loop_prepare` | `loop preflight\|review-packet\|reviewer-check\|timing --json` | Prepare non-test evidence, scope-aware review and calling-host diagnostics; never approve work or run suites |
 | `frontier_ready` | `ready` | Priority-sorted ready queue |

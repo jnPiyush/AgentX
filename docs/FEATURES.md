@@ -87,7 +87,7 @@ See the [release guide](guides/RELEASE-9.9.0.md) for known issues and checks.
 
 ## 6. Quality-loop engineering
 
-- Risk-based minimum iterations.
+- Feature-level evaluation: one approved review per feature.
 - Evidence-backed implementation and verification cycles.
 - Independent review with structured findings and quality scoring.
 - Blocking HIGH/MEDIUM correctness findings.

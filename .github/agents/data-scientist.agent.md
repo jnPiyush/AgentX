@@ -40,7 +40,7 @@ constraints:
   - "MUST use the Frontier Evaluation FDE for evaluation framework design and execution"
   - "MUST use the Frontier Observability FDE for monitoring and drift detection"
   - "MUST use the Frontier RAG FDE for retrieval-augmented generation pipeline design and implementation"
-  - "MUST use the output scorer; only covered mutations require the iterative quality loop and risk-based minimum from AGENT-PROTOCOL.md"
+  - "MUST use the output scorer; only covered mutations require the iterative quality loop and feature-level review from AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
   - "MUST resolve Compound Capture before declaring work Done: classify as mandatory/optional/skip, then either create docs/artifacts/learnings/LEARNING-<issue>.md or record explicit skip rationale in the issue close comment"
 boundaries:

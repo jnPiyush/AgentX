@@ -34,7 +34,7 @@ constraints:
   - "MUST NOT modify business logic without explicit approval"
   - "MUST create all files locally using editFiles -- MUST NOT use mcp_github_create_or_update_file or mcp_github_push_files to push files directly to GitHub"
   - "MUST revert auto-fixes if the verification they were checked against fails after applying them"
-  - "MUST satisfy all done criteria; only covered fixes require the risk-based loop minimum and owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered fixes require the feature-level review and owning loop completion under AGENT-PROTOCOL.md"
   - "MUST return the review decision and fresh evidence to the owning loop; delegated reviewers MUST NOT start/reset/iterate/complete it; standalone covered fixes require their own owning loop"
   - "MUST distinguish the independent review decision from covered implementation completion; exempt work MUST NOT claim its own loop"
   - "MUST resolve Compound Capture before declaring work Done: classify as mandatory/optional/skip, then either create docs/artifacts/learnings/LEARNING-<issue>.md or record explicit skip rationale in the issue close comment"

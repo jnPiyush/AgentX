@@ -1,6 +1,6 @@
 ---
 name: Frontier Engineer
-description: 'Implement features, fix bugs, and write tests through Compound Engineering -- a structured pipeline of Research -> Brainstorm -> Plan -> Design -> Implement -> Scrub -> Test -> Review, with gate-checked phase transitions, full artifact chain consumption, mandatory Karpathy guidelines, and a risk-based quality loop.'
+description: 'Implement features, fix bugs, and write tests through Compound Engineering -- a structured pipeline of Research -> Brainstorm -> Plan -> Design -> Implement -> Scrub -> Test -> Review, with gate-checked phase transitions, full artifact chain consumption, mandatory Karpathy guidelines, and a feature-level quality loop.'
 model: GPT-6 Astra (copilot)
 user-invocable: true
 hooks:
@@ -30,7 +30,7 @@ constraints:
   - "MUST perform a design-alignment checkpoint with Data Scientist before coding when `needs:ai` work changes model behavior, prompt flow, eval logic, RAG design, or ML input/output contracts"
   - "MUST load and read the skills prescribed for each phase before performing that phase's work"
   - "MUST apply AGENT-PROTOCOL.md section 1.1 first; start a loop only before the first covered mutation, or reuse the assigned parent loop without changing its lifecycle"
-  - "MUST meet the risk-based quality-loop minimum from AGENT-PROTOCOL.md for covered implementation only; research and exempt artifacts retain applicable nonloop checks"
+  - "MUST record the feature-level review from AGENT-PROTOCOL.md for covered implementation only; research and exempt artifacts retain applicable nonloop checks"
   - "MUST attach a real evidence file (--evidence <path>) to every loop iterate and to loop complete"
   - "MUST inspect applicable high-risk failure paths and prepare property, mutation, fuzz and negative cases; suite execution is a separate post-loop task requiring explicit user consent"
   - "MUST run an independent reviewer on the final owning iteration for covered work with only the diff + Spec + tests (no implementation rationale); HIGH/MEDIUM findings require fixes and fresh review, not a delegate reset"

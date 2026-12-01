@@ -45,8 +45,9 @@ file (in extension-only workspaces, inside the installed Frontier extension).
   cycle with `loop iterate -s "<summary>" -e <evidence>`. The final iteration carries an
   independent reviewer verdict (`--verdict approved --reviewer <id> --high 0
   --medium 0`); edits after it need a fresh review. Finish with
-  `loop complete -s "<summary>" -e <fresh-evidence>`. Minimum iterations:
-  standard 1, auto-fix 2, complex/orchestrated 3, high-risk 5.
+  `loop complete -s "<summary>" -e <fresh-evidence>`. Evaluation runs once per
+  feature: one approved review iteration is the minimum, and only review
+  iterations and `loop complete` run the non-test preflight.
 - Test suites MUST NOT run inside loop iterations or reviews. After successful
   loop completion, the owning agent MUST ask whether the user wants the suite
   run and wait for explicit approval. Declined or unanswered means not run,

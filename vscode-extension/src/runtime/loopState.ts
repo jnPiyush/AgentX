@@ -10,7 +10,7 @@
 // to the original extension reader and deterministically testable.
 //
 // SOURCE OF TRUTH: this logic must stay parity-aligned with the loop gate in
-// `.frontier/runtime/frontier-cli.ps1` (Get-LoopTaskClass / quality gate). It is a faithful
+// `.frontier/runtime/frontier-cli.ps1` (quality gate). It is a faithful
 // extraction of `utils/loopStateChecker.ts` with no behavior change.
 // ---------------------------------------------------------------------------
 
@@ -86,7 +86,6 @@ export interface LoopGateResult {
   readonly state: LoopState | null;
 }
 
-export type LoopTaskClass = 'complex-delivery' | 'standard' | 'auto-fix-review' | 'agent-x' | 'high-risk';
 export type LoopHealthKind = 'healthy' | 'checkpoint-due' | 'stale' | 'stuck';
 
 export type LoopOperation = 'read' | 'research' | 'review' | 'commit' | 'check' | 'mutate';
@@ -169,78 +168,17 @@ export interface LoopHealth {
 export const LOOP_STATE_REL = '.frontier/state/loop-state.json';
 export const LOOP_STALE_AFTER_MS = 8 * 60 * 60 * 1000;
 export const LOOP_STUCK_AFTER_MS = 90 * 60 * 1000;
-// Per-task-class minimum iterations. Must mirror frontier-cli.ps1
-// ($Script:LOOP_*_MIN_ITERATIONS).
-export const DEFAULT_STANDARD_MIN_ITERATIONS = 1;
-export const DEFAULT_AUTO_FIX_MIN_ITERATIONS = 2;
-export const DEFAULT_COMPLEX_MIN_ITERATIONS = 3;
-export const DEFAULT_AGENT_X_MIN_ITERATIONS = 3;
-export const DEFAULT_HIGH_RISK_MIN_ITERATIONS = 5;
+// One approved feature-level review is the minimum for every loop. Must mirror
+// frontier-cli.ps1 ($Script:LOOP_MIN_ITERATIONS).
+export const DEFAULT_MIN_ITERATIONS = 1;
 
 // ---------------------------------------------------------------------------
-// Task-class & iteration helpers
+// Iteration helpers
 // ---------------------------------------------------------------------------
-
-export function inferLoopTaskClass(state: Pick<LoopState, 'prompt' | 'completionCriteria' | 'role' | 'taskType' | 'taskClass'>): LoopTaskClass {
-  const explicitTaskClass = (state.taskClass ?? '').trim().toLowerCase();
-  if (explicitTaskClass === 'high-risk') { return 'high-risk'; }
-
-  const fingerprint = `${state.taskType ?? ''}\n${state.prompt ?? ''}\n${state.completionCriteria ?? ''}`.toLowerCase();
-
-  if (/\b(secur(?:ity|e|ed|ing)?|auth(?:entication|enticate(?:d|s)?|enticating|orization|orize(?:d|s)?|orizing)?|credential(?:s)?|password(?:s)?|passphrase(?:s)?|secret(?:s)?|jwt|oauth|oidc|api[- ]?key(?:s)?|cryptograph(?:y|ic|ically)?|encrypt(?:s|ed|ing|ion)?|decrypt(?:s|ed|ing|ion)?|cipher(?:s)?|payment(?:s)?|billing|financial|migrat(?:e|es|ed|ing|ion|ions)|database schema|production|releas(?:e|es|ed|ing)?|deploy(?:s|ed|ing|ment|ments)?|rollback(?:s)?|infrastructure|rbac|permission(?:s)?|compliance|privacy|pii|breaking change|hotfix(?:es)?)\b|\bsession[- ]?(handling|management|token|cookie|auth(?:entication|orization)?)\b/.test(fingerprint)) {
-    return 'high-risk';
-  }
-
-  if (explicitTaskClass === 'complex-delivery') { return 'complex-delivery'; }
-  if (explicitTaskClass === 'standard') { return 'standard'; }
-  if (explicitTaskClass === 'auto-fix-review') { return 'auto-fix-review'; }
-  if (explicitTaskClass === 'agent-x') { return 'agent-x'; }
-
-  const role = (state.role ?? '').trim().toLowerCase();
-  if (/^(auto-fix-reviewer|auto-fix|reviewer-auto)$/.test(role)) { return 'auto-fix-review'; }
-  if (/^(autonomous|frontier|frontier-auto|frontier orchestration fde|frontier e2e sdlc)$/.test(role)) { return 'agent-x'; }
-  if (/^(engineer|implementation)$/.test(role)) { return 'complex-delivery'; }
-
-  // Auto-fix and agent-x checks before the generic 'review' keyword so a prompt
-  // like 'Review code and apply safe fixes' resolves to auto-fix-review, not standard.
-  // Mirrors frontier-cli.ps1 Get-LoopTaskClass detection order.
-  if (/\b(auto-fix|auto fix|apply safe fix|apply.*fixes|reviewer.*fix|fix.*review)\b/.test(fingerprint)) {
-    return 'auto-fix-review';
-  }
-  if (/\b(autonomous|orchestrat|classify.*route)\b/.test(fingerprint)) {
-    return 'agent-x';
-  }
-
-  const standardPattern = /\b(bug|hotfix|regression|prd|product requirement|tech spec|technical spec|specification|adr|architecture doc|review|brainstorm|clarification|docs|documentation)\b/;
-  const complexPattern = /\b(implement|implementation|build|create|ship|refactor|feature|endpoint|component|screen|prototype|wireframe|ux|ui|frontend|backend|model|training|data science|evaluation pipeline|notebook|agent|workflow|all_tests_passing|coverage)\b/;
-
-  if (standardPattern.test(fingerprint)) {
-    return 'standard';
-  }
-
-  if (complexPattern.test(fingerprint)) {
-    return 'complex-delivery';
-  }
-
-  return 'standard';
-}
-
-export function getDefaultMinIterations(state: LoopState): number {
-  let baseMinimum: number;
-  switch (inferLoopTaskClass(state)) {
-    case 'high-risk': baseMinimum = DEFAULT_HIGH_RISK_MIN_ITERATIONS; break;
-    case 'complex-delivery': baseMinimum = DEFAULT_COMPLEX_MIN_ITERATIONS; break;
-    case 'auto-fix-review': baseMinimum = DEFAULT_AUTO_FIX_MIN_ITERATIONS; break;
-    case 'agent-x': baseMinimum = DEFAULT_AGENT_X_MIN_ITERATIONS; break;
-    default: baseMinimum = DEFAULT_STANDARD_MIN_ITERATIONS;
-  }
-  return baseMinimum;
-}
 
 export function getEffectiveMinIterations(state: LoopState): number {
-  const defaultMinimum = getDefaultMinIterations(state);
   const storedMinimum = typeof state.minIterations === 'number' && state.minIterations > 0 ? state.minIterations : 0;
-  return Math.max(storedMinimum, defaultMinimum);
+  return Math.max(storedMinimum, DEFAULT_MIN_ITERATIONS);
 }
 
 /** The most recent history entry carrying a structured reviewer record. */

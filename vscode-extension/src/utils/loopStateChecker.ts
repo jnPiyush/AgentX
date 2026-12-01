@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 //
 // Thin facade over the framework-free shared loop runtime (`../runtime`). The
-// gate logic, task-class inference, health checks, and status formatting now
+// gate logic, health checks, and status formatting now
 // live in the shared package so a future Node CLI can reuse them (SPEC-401).
 // This module keeps the extension's existing public surface unchanged and adds
 // the only extension-specific concern that does not belong in the shared

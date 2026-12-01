@@ -124,7 +124,7 @@ describe('registerLoopCommand', () => {
       assert.ok(fakeAgentx.runCli.calledWith('loop', sinon.match.array.deepEquals([
         'start', '-p', 'Implement harness', '-m', '10', '-c', 'IMPLEMENTATION_REVIEWED', '-i', '42',
       ])));
-      assert.ok(infoStub.calledWith('Iterative loop started with a risk-based minimum of 1 to 5 iterations.'));
+      assert.ok(infoStub.calledWith('Iterative loop started; one approved review completes the feature.'));
     });
 
     it('should pass required evidence to the direct loopIterate command', async () => {

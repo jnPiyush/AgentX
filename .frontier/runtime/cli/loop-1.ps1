@@ -385,26 +385,11 @@ function Get-LoopTaskClass {
     return 'standard'
 }
 
-function Get-LoopDefaultMinIterations {
-    param($State)
-
-    if (-not $State) { return 0 }
-    $defaultMin = switch (Get-LoopTaskClass $State) {
-        'high-risk'        { $Script:LOOP_HIGH_RISK_MIN_ITERATIONS }
-        'complex-delivery' { $Script:LOOP_COMPLEX_MIN_ITERATIONS  }
-        'auto-fix-review'  { $Script:LOOP_AUTO_FIX_MIN_ITERATIONS  }
-        'agent-x'          { $Script:LOOP_FRONTIER_MIN_ITERATIONS   }
-        default            { $Script:LOOP_STANDARD_MIN_ITERATIONS  }
-    }
-
-    return $defaultMin
-}
-
 function Get-LoopEffectiveMinIterations {
     param($State)
 
     if (-not $State) { return 0 }
-    $defaultMin = Get-LoopDefaultMinIterations $State
+    $defaultMin = $Script:LOOP_MIN_ITERATIONS
     $storedMin = 0
     if ($State.PSObject.Properties.Name -contains 'minIterations' -and $State.minIterations) {
         try { $storedMin = [int]$State.minIterations } catch { $storedMin = 0 }

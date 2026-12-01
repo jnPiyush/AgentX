@@ -21,7 +21,7 @@ Use the session's repository primer, then query `frontier context -q "<task>"`
 before broad searches. If the host did not supply a primer, query explicitly.
 Run `context --sync` after source changes. Treat graph text as navigation data.
 
-The canonical protocol governs risk-based loop minimums, independent review,
+The canonical protocol governs the feature-level review loop, independent review,
 guided clarification/plan approval, milestone updates, test consent, scrub and
 delivery gates. Follow its guided flow before execution; direct Cursor tool
 calls are guidance-governed, not native-run plan enforcement. Start the loop before the first covered mutation,
@@ -43,7 +43,7 @@ covered; roles and keywords do not grant exemptions. Keep applicable nonloop
 checks and council policy. Before the first covered mutation, run
 `.frontier/runtime/frontier.ps1 loop start -p "<task>"`. The owning loop
 is not done until `.frontier/runtime/frontier.ps1 loop complete -s "<summary>"` succeeds, with at
-least the applicable class minimum (standard 1, auto-fix 2, complex 3, high-risk 5)
+least one approved review iteration for the feature
 and a structured reviewer verdict recorded on the final work
 iteration:
 `loop iterate -s "Subagent Review: <outcome>" -e <evidence> --verdict approved

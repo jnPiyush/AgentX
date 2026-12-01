@@ -1536,14 +1536,8 @@ $minimumReviewState = [PSCustomObject]@{
     maxIterations = 20
 }
 Assert-Equal (Get-RunnerSelfReviewMinIteration -AgentName 'engineer' -Prompt 'test' -LoopState $minimumReviewState -MaxReviewerIterations 1) 1 'internal self-review stays independent from the external loop minimum'
-Assert-Equal (Get-LoopTaskClassFromState ([PSCustomObject]@{ role = 'engineer'; prompt = 'Fix bug in rendering'; completionCriteria = 'TASK_COMPLETE' })) 'complex-delivery' 'runner role-only legacy classification matches CLI and TypeScript'
-foreach ($role in @('frontier', 'frontier-auto', 'Frontier Orchestration FDE')) {
-    Assert-Equal (Get-LoopTaskClassFromState ([PSCustomObject]@{ role=$role; prompt='Fix a typo'; completionCriteria='TASK_COMPLETE' })) 'agent-x' "runner recognizes $role"
-}
-Assert-Equal (Get-LoopTaskClassFromState ([PSCustomObject]@{ prompt = 'Refine the agent prompt handling'; completionCriteria = 'TASK_COMPLETE' })) 'complex-delivery' 'runner agent vocabulary matches CLI and TypeScript'
-foreach ($highRiskPrompt in @('Implement password reset', 'Validate JWT claims', 'Add OAuth login', 'Rotate API keys', 'Encrypt customer records', 'Update session handling')) {
-    Assert-Equal (Get-LoopTaskClassFromState ([PSCustomObject]@{ taskClass = 'standard'; prompt = $highRiskPrompt; completionCriteria = 'TASK_COMPLETE' })) 'high-risk' "runner recognizes high-risk prompt variant: $highRiskPrompt"
-}
+Assert-Equal (Get-EffectiveLoopMinIterationCount $minimumReviewState) 5 'runner keeps a stored higher loop minimum'
+Assert-Equal (Get-EffectiveLoopMinIterationCount ([PSCustomObject]@{ prompt = 'Implement password reset'; taskClass = 'high-risk' })) 1 'runner uses the single feature-level minimum when none is stored'
 
 $minimumSyncRoot = Join-Path ([IO.Path]::GetTempPath()) ("agentx-runner-minimum-{0}" -f [guid]::NewGuid().ToString('N'))
 try {

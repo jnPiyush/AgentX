@@ -97,7 +97,7 @@ policy engine. Setup migrates unchanged PowerShell hook entries from earlier
 releases. It removes unmodified commands and rules that Frontier installed but no
 longer ships, and preserves edited ones.
 
-The canonical risk-based loop, independent review and post-loop test-consent
+The canonical feature-level loop, independent review and post-loop test-consent
 rules apply; Cursor no longer has a separate five-iteration minimum. These hooks
 are application-level controls, not an OS sandbox. Disabling hooks disables that
 host enforcement. Cursor's cloud-host hook support may differ; local protocol

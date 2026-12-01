@@ -107,12 +107,14 @@ Assert-Equal (Get-LoopTaskClass ([PSCustomObject]@{ role=''; taskClass=''; promp
 Write-Host ''
 Write-Host ' 4. Get-LoopIterationGuidance -- table shape' -ForegroundColor White
 
-foreach ($entry in @{ standard=1; 'auto-fix-review'=2; 'complex-delivery'=3; 'agent-x'=3; 'high-risk'=5 }.GetEnumerator()) {
-    $guidance = @(Get-LoopIterationGuidance $entry.Key)
-    Assert-Equal $guidance.Count $entry.Value "$($entry.Key) guidance matches its risk minimum"
-    Assert-Equal $guidance[0].n 1 "$($entry.Key) starts at iteration one"
-    Assert-Match $guidance[-1].focus 'Review|Decision' "$($entry.Key) ends with independent review"
+foreach ($taskClass in @('standard', 'auto-fix-review', 'complex-delivery', 'agent-x', 'high-risk')) {
+    $guidance = @(Get-LoopIterationGuidance $taskClass)
+    Assert-Equal $guidance.Count 1 "$taskClass guidance is one feature-level review iteration"
+    Assert-Equal $guidance[0].n 1 "$taskClass starts at iteration one"
+    Assert-Match $guidance[0].focus 'Independent Review' "$taskClass ends with independent review"
 }
+Assert-Match (@(Get-LoopIterationGuidance 'high-risk'))[0].focus 'security checks' 'high-risk review adds security checks'
+Assert-True ((@(Get-LoopIterationGuidance 'standard'))[0].focus -notmatch 'security') 'standard review does not add security checks'
 
 # ---------------------------------------------------------------------------
 # 5. loop rollback - happy path via CLI (requires a live active loop state)
@@ -147,7 +149,7 @@ try {
 
 Assert-Equal (Invoke-TestCli @('loop','start','-p','Fix a typo','-r','frontier')).ExitCode 0 'isolated loop starts'
 $startedState = Get-Content $loopStateFile -Raw | ConvertFrom-Json
-Assert-Equal $startedState.minIterations 3 'Frontier CLI start enforces three iterations'
+Assert-Equal $startedState.minIterations 1 'Frontier CLI start enforces one feature-level review iteration'
 foreach ($iteration in 1..5) {
     $evidencePath = Join-Path $workspaceRoot "evidence-$iteration.txt"
     Set-Content $evidencePath "Fresh fixture evidence $iteration"

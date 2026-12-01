@@ -388,7 +388,7 @@ try {
         taskClass = 'complex-delivery'
         reviewGate = 'structured'
         iteration = 3
-        minIterations = 3
+        minIterations = 1
         maxIterations = 20
         completionCriteria = 'TASK_COMPLETE'
         issueNumber = 401
@@ -738,7 +738,7 @@ try {
 $lowMaxWorkspace = New-IsolatedWorkspace
 try {
     Write-Host ''
-    Write-Host ' 8. Maximum iterations follow the risk-based floor' -ForegroundColor White
+    Write-Host ' 8. Maximum iterations follow the feature-level floor' -ForegroundColor White
     $lowMaxStart = Invoke-IsolatedAgentx -WorkspaceRoot $lowMaxWorkspace -Arguments @(
         'loop', 'start', '-p', 'Attempt a one-iteration loop', '--max', '1'
     )
@@ -746,37 +746,20 @@ try {
     Assert-Equal ([int](Read-LoopState $lowMaxWorkspace).minIterations) 1 'standard work stores a one-iteration minimum'
     Remove-Item -LiteralPath (Join-Path $lowMaxWorkspace '.frontier\state\loop-state.json') -Force
 
-    foreach ($highRiskPrompt in @(
-        'Deploy a production authentication migration',
-        'Migrate payments data',
-        'Rotate secrets before release',
-        'Review cryptographic permissions',
-        'Implement password reset',
-        'Validate JWT claims',
-        'Add OAuth login',
-        'Rotate API keys',
-        'Encrypt customer records',
-        'Update session handling'
-    )) {
-        $highRiskStart = Invoke-IsolatedAgentx -WorkspaceRoot $lowMaxWorkspace -Arguments @(
-            'loop', 'start', '-p', $highRiskPrompt, '--max', '4'
-        )
-        Assert-True ($highRiskStart.ExitCode -ne 0) "high-risk work rejects a maximum below five: $highRiskPrompt"
-        Assert-Match $highRiskStart.Output "--max must be at least 5 for task class 'high-risk'" "high-risk rejection explains the floor: $highRiskPrompt"
-        Assert-True (-not (Test-Path -LiteralPath (Join-Path $lowMaxWorkspace '.frontier\state\loop-state.json'))) "rejected high-risk loop writes no state: $highRiskPrompt"
-    }
-
-    $engineerRoleStart = Invoke-IsolatedAgentx -WorkspaceRoot $lowMaxWorkspace -Arguments @(
-        'loop', 'start', '-p', 'Fix bug in rendering', '-r', 'engineer', '--max', '2'
+    $highRiskStart = Invoke-IsolatedAgentx -WorkspaceRoot $lowMaxWorkspace -Arguments @(
+        'loop', 'start', '-p', 'Rotate secrets before release', '--max', '1'
     )
-    Assert-True ($engineerRoleStart.ExitCode -ne 0) 'engineer role preserves the complex three-iteration floor'
-    Assert-Match $engineerRoleStart.Output "--max must be at least 3 for task class 'complex-delivery'" 'engineer role classification matches the runtime floor'
+    Assert-Equal $highRiskStart.ExitCode 0 'high-risk work needs only the one feature-level review iteration'
+    Assert-Equal ([int](Read-LoopState $lowMaxWorkspace).minIterations) 1 'high-risk work stores the one-iteration minimum'
+    Assert-Equal ([string](Read-LoopState $lowMaxWorkspace).taskClass) 'high-risk' 'high-risk work is still classified for the boundary review hint'
+    Remove-Item -LiteralPath (Join-Path $lowMaxWorkspace '.frontier\state\loop-state.json') -Force
 
-    $agentTokenStart = Invoke-IsolatedAgentx -WorkspaceRoot $lowMaxWorkspace -Arguments @(
-        'loop', 'start', '-p', 'Refine the agent prompt handling', '--max', '2'
+    $zeroMaxStart = Invoke-IsolatedAgentx -WorkspaceRoot $lowMaxWorkspace -Arguments @(
+        'loop', 'start', '-p', 'Attempt a zero-iteration loop', '--max', '0'
     )
-    Assert-True ($agentTokenStart.ExitCode -ne 0) 'agent-related work classifies as complex delivery in the CLI'
-    Assert-Match $agentTokenStart.Output "--max must be at least 3 for task class 'complex-delivery'" 'CLI agent vocabulary matches the runner and TypeScript classifiers'
+    Assert-True ($zeroMaxStart.ExitCode -ne 0) 'a maximum below the single minimum is rejected'
+    Assert-Match $zeroMaxStart.Output '--max must be at least 1\.' 'rejection explains the one-iteration floor'
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $lowMaxWorkspace '.frontier\state\loop-state.json'))) 'rejected loop writes no state'
 
     $badBudget = Invoke-IsolatedAgentx -WorkspaceRoot $lowMaxWorkspace -Arguments @(
         'loop', 'start', '-p', 'Attempt invalid budget', '--budget', 'zero'
@@ -790,31 +773,29 @@ try {
 $statusMinimumWorkspace = New-IsolatedWorkspace
 try {
     Write-Host ''
-    Write-Host ' 8b. Status reports the recomputed effective minimum' -ForegroundColor White
+    Write-Host ' 8b. Status reports the effective minimum' -ForegroundColor White
     Start-ParityLoop -WorkspaceRoot $statusMinimumWorkspace -Prompt 'Implement a standard utility'
     $statePath = Join-Path $statusMinimumWorkspace '.frontier\state\loop-state.json'
-    $downgradedState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
-    $downgradedState.prompt = 'Rotate API keys'
-    $downgradedState.taskClass = 'standard'
-    $downgradedState.minIterations = 1
-    $downgradedState.iteration = 1
-    $downgradedState.history = @([PSCustomObject]@{
+    $storedState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+    $storedState.minIterations = 3
+    $storedState.iteration = 1
+    $storedState.history = @([PSCustomObject]@{
         iteration = 1
         timestamp = (Get-Date).ToUniversalTime().ToString('o')
-        summary = 'Initial risk validation'
+        summary = 'Initial validation'
         status = 'in-progress'
         outcome = 'pass'
     })
-    $downgradedState.lastIterationAt = (Get-Date).ToUniversalTime().ToString('o')
-    $downgradedState | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $statePath -Encoding utf8
+    $storedState.lastIterationAt = (Get-Date).ToUniversalTime().ToString('o')
+    $storedState | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $statePath -Encoding utf8
 
     $textStatus = Invoke-IsolatedAgentx -WorkspaceRoot $statusMinimumWorkspace -Arguments @('loop', 'status')
-    Assert-Match $textStatus.Output 'Minimum review iterations: 5' 'text status reports the recomputed high-risk minimum'
-    Assert-Match $textStatus.Output '1/5' 'text status readiness uses the recomputed high-risk minimum'
+    Assert-Match $textStatus.Output 'Minimum review iterations: 3' 'text status keeps a stored higher minimum'
+    Assert-Match $textStatus.Output '\(1/3\)' 'text status readiness uses the stored higher minimum'
 
     $jsonStatus = Invoke-IsolatedAgentx -WorkspaceRoot $statusMinimumWorkspace -Arguments @('loop', 'status', '--json')
     $jsonState = $jsonStatus.Stdout | ConvertFrom-Json
-    Assert-Equal ([int]$jsonState.minIterations) 5 'JSON status reports the recomputed high-risk minimum'
+    Assert-Equal ([int]$jsonState.minIterations) 3 'JSON status keeps a stored higher minimum'
 } finally {
     Remove-Item -LiteralPath $statusMinimumWorkspace -Recurse -Force -ErrorAction SilentlyContinue
 }

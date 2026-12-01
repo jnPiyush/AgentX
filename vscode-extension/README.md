@@ -608,7 +608,7 @@ listed below and 11 hidden specialists that remain parent-invocable.
 ### 9.0.0
 
 - Quality-loop approval now requires an attributable structured reviewer verdict with zero HIGH/MEDIUM findings on the final work iteration.
-- Commit-time gates enforce risk-based `1/2/3/5` iteration minimums, staged/worktree agreement, and post-commit loop consumption.
+- Commit-time gates enforce one approved feature-level review, staged/worktree agreement, and post-commit loop consumption.
 - Autonomous workspace tools reject traversal, alternate streams, credentials, protected gate paths, links, aliases, and hardlinks.
 - Autonomous shell execution and Claude-native tools remain disabled until an externally sandboxed adapter is available.
 - Regression suites cover review exhaustion, hook lifecycle, path controls, staged and untracked harness enforcement, and VS Code evidence forwarding.

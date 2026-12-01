@@ -112,7 +112,7 @@ export async function loopStart(agentx: FrontierContext): Promise<void> {
     const output = await agentx.runCli('loop', args);
     syncHarnessStart(agentx, prompt, criteria, issueStr);
     showLoopOutput('Loop Started', output, getHarnessDisplay(agentx));
-    vscode.window.showInformationMessage('Iterative loop started with a risk-based minimum of 1 to 5 iterations.');
+    vscode.window.showInformationMessage('Iterative loop started; one approved review completes the feature.');
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
     vscode.window.showErrorMessage(`Loop start failed: ${message}`);

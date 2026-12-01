@@ -34,7 +34,7 @@ constraints:
   - "MUST NOT create, update, delete, or execute resources in a live Fabric workspace unless the user supplies the target workspace/capacity and explicitly approves the operation"
   - "MUST report local-only validation honestly when no live Fabric runtime is available"
   - "MUST create files locally and MUST NOT push files directly through remote repository tools"
-  - "MUST satisfy all done criteria; only covered mutations require the risk-based loop minimum and successful owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered mutations require the feature-level review and successful owning loop completion under AGENT-PROTOCOL.md"
   - "MUST resolve Compound Capture before declaring Done"
 boundaries:
   can_modify:

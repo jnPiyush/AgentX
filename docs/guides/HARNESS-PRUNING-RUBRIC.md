@@ -33,7 +33,7 @@ Run a pruning evaluation when ANY of these triggers occur:
 
 | Layer | Component | Prune When | Preserve When |
 |-------|-----------|------------|---------------|
-| **Minimum iterations** | 5-iteration floor | First-pass approval rate > 85% across all roles | Any role still needs multiple passes to reach quality |
+| **Minimum iterations** | Pruned 2026-12 to one feature-level review iteration | - | Reintroduce a floor only if first-pass approval drops below 85% |
 | **Stall detection** | 3-failure pivot prompt | Models self-correct before hitting 3 consecutive failures | Stall events still occur in production runs |
 | **Evaluator verbosity** | Per-category verdict format | Model reliably produces granular feedback without explicit category prompts | Evaluator skips categories or gives vague verdicts without the structure |
 | **Calibration examples** | Inline few-shot examples in review prompt | Model correctly distinguishes PASS/FAIL without examples | Evaluator rubber-stamps or nitpicks without calibration |

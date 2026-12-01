@@ -129,5 +129,12 @@ $staleCurrentDocs = @($currentDocs | Where-Object {
     })
 Assert-True ($staleCurrentDocs.Count -eq 0) 'current source documentation and installer contain no stale skill inventory counts'
 
+$diskCategories = (Get-ChildItem -LiteralPath (Join-Path $repoRoot '.github/skills') -Directory | ForEach-Object Name | Sort-Object) -join ','
+$scaffoldSet = [regex]::Match((Get-Content (Join-Path $repoRoot '.github/skills/development/skill-creator/scripts/init-skill.ps1') -Raw), 'ValidateSet\(([^)]*)\)').Groups[1].Value
+$scaffoldCategories = (@([regex]::Matches($scaffoldSet, '"([^"]+)"') | ForEach-Object { $_.Groups[1].Value }) | Sort-Object) -join ','
+$pickerList = [regex]::Match((Get-Content (Join-Path $repoRoot 'vscode-extension/src/commands/addSkillInternals.ts') -Raw), 'CATEGORY_OPTIONS = \[([^\]]*)\]').Groups[1].Value
+$pickerCategories = (@([regex]::Matches($pickerList, "'([^']+)'") | ForEach-Object { $_.Groups[1].Value }) | Sort-Object) -join ','
+Assert-True ($scaffoldCategories -eq $diskCategories -and $pickerCategories -eq $diskCategories) 'skill scaffolder and Add Skill picker offer exactly the skill categories on disk'
+
 Write-Host "Results: $passed passed, $failed failed"
 exit $(if ($failed -eq 0) { 0 } else { 1 })

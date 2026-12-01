@@ -1,6 +1,6 @@
 {
   "version": "9.9.0",
-  "createdAt": "2026-12-01T18:36:50Z",
+  "createdAt": "2026-12-01T21:01:28Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -106,7 +106,7 @@
     },
     {
       "path": ".cursor/rules/000-frontier-core.mdc",
-      "sha256": "e6b780e14cb24177bd4b06911fd74d1602263b81d01bb01f95642a4125f44fc7",
+      "sha256": "b6b2a4329d07090dab17d818a4307d8a9eabaf2190ecf945d9fe47edac34d7a8",
       "category": "instruction"
     },
     {
@@ -176,7 +176,7 @@
     },
     {
       "path": ".frontier/runtime/agentic-runner-core.ps1",
-      "sha256": "0dd9903a1d0c1e8adfa6a2029d02c6d5133a11894de4e2646164be9bae0bbc5e",
+      "sha256": "b387a6aff39928ecc931efcef1eb2f16e3c0ade253afdc73a6a15baadd760736",
       "category": "cli"
     },
     {
@@ -196,7 +196,7 @@
     },
     {
       "path": ".frontier/runtime/agentic-runner-loop-state.ps1",
-      "sha256": "13c78580fac43b2ba421ba6635c32f2b5073cb995279d5b44a5ce64d3f5d609c",
+      "sha256": "83fb3d2f9c41bcd4e9b96e3de6129b74eaa04ee2ad9fa14493a97e0755645edb",
       "category": "cli"
     },
     {
@@ -356,27 +356,27 @@
     },
     {
       "path": ".frontier/runtime/cli/loop-1.ps1",
-      "sha256": "fc857ba442431c0d8ac1a3c58d2911f414a20e691b49b79a8116a571fc013be5",
+      "sha256": "f888f0e8a52d99005df9c0d1492bbf2efbba1cfc78663a7d70fc1b2bff958af9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-2.ps1",
-      "sha256": "ea21955226757f16ecf9fa86d1df859a4455be5c518dee57692285a94a1a7a55",
+      "sha256": "b266620617b1c2d0389e9b962d29555c5eae8253777e34c754d35d23605d45f0",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-3.ps1",
-      "sha256": "5ccdfb85f91049e42f6cc926cb6b6207591b079ff9f06da2e52f8eee803faa67",
+      "sha256": "cbc34d531f240978bcaae39ca1223f6a74935c8da933e9791caa411780ff3355",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-4.ps1",
-      "sha256": "67791d45d9ae8ed700b34980149bc3851b1052ab1974d2e730866a0c50735d2d",
+      "sha256": "e2d332ab874688b5a9807a5e7050a43854181a8dbbdfcd0d291b8ad7d15d7926",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-5.ps1",
-      "sha256": "8d366b3a09b22328018643619e157f26ccbf2a893c5cfa0eb3f45f0863d4a06b",
+      "sha256": "84176b55570a18a21ff224cba8b6f618e400a596592ac0304a3bad9f65472107",
       "category": "cli"
     },
     {
@@ -441,7 +441,7 @@
     },
     {
       "path": ".frontier/runtime/frontier-cli.ps1",
-      "sha256": "937966252f039696efb1130c87813d2b23585da0e6b9cef8dc203077108c7566",
+      "sha256": "1e6baafc1e62535b701c45d38a863c78dc7a42d145f3d56936104a228b399e5e",
       "category": "cli"
     },
     {
@@ -491,7 +491,7 @@
     },
     {
       "path": ".frontier/runtime/mcp-server/index.js",
-      "sha256": "56c22c64131265e14cf2dab254a0e441ecf3d56e11576181b27ee4d0f356e0a9",
+      "sha256": "3d1a74f55fa678c9bd3246be37a4b62c02311437f725470987bd919ba9cfc159",
       "category": "cli"
     },
     {
@@ -566,7 +566,7 @@
     },
     {
       "path": ".github/agents/architect.agent.md",
-      "sha256": "55b92f707e25d4f8331293ecfba2593f536faedca638f3d3e17e39c82df65e95",
+      "sha256": "4cfef5605442a98044abe689f685d366d754addf81078e93b294f646deaa9229",
       "category": "agent"
     },
     {
@@ -576,27 +576,27 @@
     },
     {
       "path": ".github/agents/data-scientist.agent.md",
-      "sha256": "8ca1ba7585af2b0a5054e09a531f6135a28154d00981c195c56a2bacc935a6a6",
+      "sha256": "c663e0d903c72e25e5184c4e156db5467635c677297f9e62042ef3fde27f8d17",
       "category": "agent"
     },
     {
       "path": ".github/agents/devops.agent.md",
-      "sha256": "86625c3670f83da2d4c674d0c35411109dc2f930c48b4c2a7cd0e50414cf2e7b",
+      "sha256": "ba1c4e5d303e66d30ad65ebd5197c398f4807e6b23773f2d5ac8dbb38fae0662",
       "category": "agent"
     },
     {
       "path": ".github/agents/engineer.agent.md",
-      "sha256": "dd47dab3af3eadac31882619262acbf5ccc77556df31728c310256677dee3647",
+      "sha256": "817577de0ff730061793ff3924a65409e4da9d546cec96adca819e4f9fffdfa4",
       "category": "agent"
     },
     {
       "path": ".github/agents/fabric-engineer.agent.md",
-      "sha256": "95668632eae6781ad173a626b698f87fd8e4d25edf37d4cc1cc8c5cea13ac30e",
+      "sha256": "ae9d13814931a09dc1ae501363b8470a5ca6e496e8cdf99bcb2647274ae339ee",
       "category": "agent"
     },
     {
       "path": ".github/agents/frontier.agent.md",
-      "sha256": "c5495cc11410de379366d63731e8b8f16c747789e30ce4bd65a0e30774c3ebf9",
+      "sha256": "4810173f9a66c206cfe408130a4fa595498da37e5493103d869208fa53898bfe",
       "category": "agent"
     },
     {
@@ -621,7 +621,7 @@
     },
     {
       "path": ".github/agents/internal/eval-specialist.agent.md",
-      "sha256": "1e7119de5caa83d7ced7e32cdf4907cf3e9c5992d31518b7d9fa7eb5010446d4",
+      "sha256": "b2a76269671f3aa9fa25a43fcd2317999370f138ef33d481f3ace99502d03980",
       "category": "agent"
     },
     {
@@ -636,12 +636,12 @@
     },
     {
       "path": ".github/agents/internal/ops-monitor.agent.md",
-      "sha256": "9333448cc0cdd45926067c9e96571846e1c0cd79bb4e6a0ab55d914cece33e00",
+      "sha256": "f7969b3a4115e8590cc82bfdd23e04a5786044531c009f9d59a880ef181edf62",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/prompt-engineer.agent.md",
-      "sha256": "22a0bdfc1b1c5e0e97667f3c2d9aa4be5449dc188c46292bebb61459c6d237d4",
+      "sha256": "046966f8a48b7d0c84f8a75eeed3c40f6fb7d94ef0a266299d5492bfc30c998e",
       "category": "agent"
     },
     {
@@ -656,22 +656,22 @@
     },
     {
       "path": ".github/agents/power-platform-builder.agent.md",
-      "sha256": "835b503897c31989c7f6a9d1437b2a47cc65128389b398e84284ca0379ae868a",
+      "sha256": "f495fc23c8055d95df940c217f158ade81f618f226635e4c74cf12b6bde84626",
       "category": "agent"
     },
     {
       "path": ".github/agents/powerbi-analyst.agent.md",
-      "sha256": "acf8c025ae3b1e8c5068c22aec5f6b505188f640242ba10bc8b526f7d573827e",
+      "sha256": "515fa13a2d56b43462017d4fe80c353bb982cad305498a438fec115cf0bd5a31",
       "category": "agent"
     },
     {
       "path": ".github/agents/product-manager.agent.md",
-      "sha256": "f8ca1413f94ac5d0a6738851b15a89b31ed8e8a82baa45af262160fbc289bf80",
+      "sha256": "1c5c936d4a5d97bd62b9d320f88f7b21fe2023d512416e51bba2e01ddb578b64",
       "category": "agent"
     },
     {
       "path": ".github/agents/reviewer-auto.agent.md",
-      "sha256": "0fd830fe0ce970d3b2139109dd6dd59ff145a02718a23bd12a0fb33b532dda50",
+      "sha256": "178c03dab465075e92bf81bb0d121e3bed3f97fcf5142d4b767c03fed67b1352",
       "category": "agent"
     },
     {
@@ -681,12 +681,12 @@
     },
     {
       "path": ".github/agents/tester.agent.md",
-      "sha256": "802256295d10258f0531fe0a1af40b2708221b0ca6e54debbd8515a34b8c1bdf",
+      "sha256": "cd85523f20ad7900174fccc620e1ec9fcc1dea095354157a09362903e9c2306c",
       "category": "agent"
     },
     {
       "path": ".github/agents/ux-designer.agent.md",
-      "sha256": "521ea6ce5272daa30c708ea022ec0792a0fe6c0a2ed578cfc8ccef8c9c064e96",
+      "sha256": "1572ee5130807c4512e21b158488d644e5bfe222d776954b786ffba77d96c27b",
       "category": "agent"
     },
     {
@@ -1211,7 +1211,7 @@
     },
     {
       "path": ".github/skills/development/skill-creator/SKILL.md",
-      "sha256": "849935101e7fd28f5b93ad2d5b017c04889e5f96ac3ebc85debd19e2fa303e9f",
+      "sha256": "612d31f31916403aa3c1ec11540a910ee8a394a26890c6c15e5c993c3be6f0e6",
       "category": "skill"
     },
     {
@@ -1421,7 +1421,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "6ebd62d9c8ba214b0b0e87be6da21039b89fc92d23892681599472e6f11a6cee",
+      "sha256": "063c6cbbf71f609a74a7cb50bd3a4389aca99ca6d11fc1153ebc20c486749b0b",
       "category": "doc"
     },
     {

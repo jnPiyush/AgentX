@@ -99,75 +99,12 @@ function Get-EffectiveLoopMinIterationCount {
 
     if (-not $State) { return 0 }
 
-    $taskClass = Get-LoopTaskClassFromState -State $State
-    $defaultMin = switch ($taskClass) {
-        'high-risk'        { $Script:DEFAULT_HIGH_RISK_LOOP_MIN_ITERATIONS }
-        'complex-delivery' { $Script:DEFAULT_COMPLEX_LOOP_MIN_ITERATIONS }
-        'auto-fix-review'  { $Script:DEFAULT_AUTO_FIX_LOOP_MIN_ITERATIONS }
-        'agent-x'          { $Script:DEFAULT_AGENT_X_LOOP_MIN_ITERATIONS }
-        default            { $Script:DEFAULT_STANDARD_LOOP_MIN_ITERATIONS }
-    }
-
     $storedMin = 0
     if (($State.PSObject.Properties.Name -contains 'minIterations') -and $State.minIterations) {
         try { $storedMin = [int]$State.minIterations } catch { $storedMin = 0 }
     }
 
-    return [Math]::Max($storedMin, $defaultMin)
-}
-
-function Get-LoopTaskClassFromState {
-    param($State)
-
-    if (-not $State) { return 'standard' }
-
-    $explicitTaskClass = ''
-    if ($State.PSObject.Properties.Name -contains 'taskClass' -and $State.taskClass) {
-        $explicitTaskClass = ([string]$State.taskClass).Trim().ToLowerInvariant()
-    }
-
-    if ($explicitTaskClass -eq 'high-risk') { return 'high-risk' }
-
-    $fingerprint = @(
-        if ($State.PSObject.Properties.Name -contains 'taskType') { [string]$State.taskType } else { '' }
-        if ($State.PSObject.Properties.Name -contains 'prompt') { [string]$State.prompt } else { '' }
-        if ($State.PSObject.Properties.Name -contains 'completionCriteria') { [string]$State.completionCriteria } else { '' }
-    ) -join "`n"
-    $normalized = $fingerprint.ToLowerInvariant()
-
-    if ($normalized -match '\b(secur(?:ity|e|ed|ing)?|auth(?:entication|enticate(?:d|s)?|enticating|orization|orize(?:d|s)?|orizing)?|credential(?:s)?|password(?:s)?|passphrase(?:s)?|secret(?:s)?|jwt|oauth|oidc|api[- ]?key(?:s)?|cryptograph(?:y|ic|ically)?|encrypt(?:s|ed|ing|ion)?|decrypt(?:s|ed|ing|ion)?|cipher(?:s)?|payment(?:s)?|billing|financial|migrat(?:e|es|ed|ing|ion|ions)|database schema|production|releas(?:e|es|ed|ing)?|deploy(?:s|ed|ing|ment|ments)?|rollback(?:s)?|infrastructure|rbac|permission(?:s)?|compliance|privacy|pii|breaking change|hotfix(?:es)?)\b|\bsession[- ]?(handling|management|token|cookie|auth(?:entication|orization)?)\b') {
-        return 'high-risk'
-    }
-
-    if ($explicitTaskClass -eq 'complex-delivery') { return 'complex-delivery' }
-    if ($explicitTaskClass -eq 'standard') { return 'standard' }
-    if ($explicitTaskClass -eq 'auto-fix-review') { return 'auto-fix-review' }
-    if ($explicitTaskClass -eq 'agent-x') { return 'agent-x' }
-
-    $role = if ($State.PSObject.Properties.Name -contains 'role') { ([string]$State.role).Trim().ToLowerInvariant() } else { '' }
-    switch -Regex ($role) {
-        '^(auto-fix-reviewer|auto-fix|reviewer-auto)$' { return 'auto-fix-review' }
-        '^(autonomous|frontier|frontier-auto|frontier orchestration fde|frontier e2e sdlc)$' { return 'agent-x' }
-        '^(engineer|implementation)$' { return 'complex-delivery' }
-    }
-
-    if ($normalized -match '\b(auto-fix|auto fix|apply safe fix|apply.*fixes|reviewer.*fix|fix.*review)\b') {
-        return 'auto-fix-review'
-    }
-
-    if ($normalized -match '\b(autonomous|orchestrat|classify.*route)\b') {
-        return 'agent-x'
-    }
-
-    if ($normalized -match '\b(bug|hotfix|regression|prd|product requirement|tech spec|technical spec|specification|adr|architecture doc|review|brainstorm|clarification|docs|documentation)\b') {
-        return 'standard'
-    }
-
-    if ($normalized -match '\b(implement|implementation|build|create|ship|refactor|feature|endpoint|component|screen|prototype|wireframe|ux|ui|frontend|backend|model|training|data science|evaluation pipeline|notebook|agent|workflow|all_tests_passing|coverage)\b') {
-        return 'complex-delivery'
-    }
-
-    return 'standard'
+    return [Math]::Max($storedMin, $Script:DEFAULT_LOOP_MIN_ITERATIONS)
 }
 
 function Get-RunnerSelfReviewMinIteration {
@@ -219,7 +156,7 @@ function Sync-AgenticLoopState {
             $minimumIterations = Get-EffectiveLoopMinIterationCount -State $state
             if ($effectiveIterations -lt $minimumIterations) {
                 # Preserve the actual number of passes. Inflating the counter here
-                # let a low self-review maximum fabricate the mandatory five
+                # let a low self-review maximum fabricate the stored minimum of
                 # quality iterations in durable state.
                 $state.iteration = $effectiveIterations
                 $state.active = $true

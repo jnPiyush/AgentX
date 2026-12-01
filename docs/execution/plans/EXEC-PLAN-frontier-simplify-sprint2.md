@@ -6,7 +6,7 @@ description: Slim the repository - remove dead extension code, keep session logs
 # Execution Plan: Frontier Simplification - Sprints 2 to 4
 
 Status: Sprints 2 and 3 built (2026-11-30). Sprint 4 (2026-12-01) on branch
-`chore/slim-repo`: F16 done; F17, F18 and the rest of F15 in progress.
+`chore/slim-repo`: F16 and F17 done; F18 and the rest of F15 in progress.
 
 ## Purpose / Big Picture
 
@@ -65,8 +65,10 @@ remaining folders; larger moves are planned below for a decision.
   skills, Skills.md, README and pack counts, the registry, the extension's
   chat-skill contributions, the bundle rules and the install manifest follow;
   the skillopt research pilot left `evaluation/`.
-- [ ] F17 (sprint 4) One quality loop per feature: review once when the feature
-  is done, no per-commit consumption, no per-class minimum iterations.
+- [x] F17 (sprint 4) One quality loop per feature: one approved review iteration is
+  the minimum for every task (the per-class 1/2/3/3/5 table and the duplicate
+  runner and extension classifiers are gone), plain iterations run no preflight,
+  and the commit gate reuses the code-quality validation from `loop complete`.
 - [ ] F18 (sprint 4) Fast commits: pre-commit keeps secrets, large files,
   blocked commands and the loop gate; process and format checks run in CI.
 
@@ -113,6 +115,11 @@ remaining folders; larger moves are planned below for a decision.
   or a place in the meta_harness admitted or imported set. Accessibility,
   content design and code hygiene were also rejected by the meta_harness paired
   evaluation.
+- 2026-12-01: F17 keeps per-commit loop consumption. The post-commit hook runs it
+  automatically, so it costs no agent step, and the extension handoff and agent
+  hooks rely on it to stop one approval from covering later work. The CLI task
+  classifier stays because it still selects the high-risk security focus and the
+  boundary review hint; only the minimums it fed are removed.
 
 ## Plan of Work
 

@@ -605,36 +605,6 @@ describe('checkHandoffGate', () => {
     assert.ok(gate.reason.includes('after the approved review'));
   });
 
-  it('uses the complex-task three-iteration default when minIterations is missing', () => {
-    const state = makeCompleteState({
-      iteration: 2,
-      history: [{ iteration: 2, timestamp: isoMinutesAgo(5), summary: 'Subagent Review', status: 'complete',
-        review: { verdict: 'approved', reviewer: 'test-reviewer', high: 0, medium: 0, low: 0 } }],
-    }) as Record<string, unknown>;
-    delete state.minIterations;
-    writeLoopState(wsRoot, state);
-
-    const gate = checkHandoffGate(wsRoot);
-    assert.equal(gate.allowed, false);
-    assert.ok(gate.reason.includes('2/3'));
-  });
-
-  it('does not let maxIterations lower the inferred risk-based floor', () => {
-    writeLoopState(wsRoot, makeCompleteState({
-      iteration: 1,
-      maxIterations: 1,
-      minIterations: 1,
-      history: [
-        { iteration: 1, timestamp: isoMinutesAgo(5), summary: 'Subagent Review', status: 'complete',
-          review: { verdict: 'approved', reviewer: 'test-reviewer', high: 0, medium: 0, low: 0 } },
-      ],
-    }));
-
-    const gate = checkHandoffGate(wsRoot);
-    assert.equal(gate.allowed, false);
-    assert.ok(gate.reason.includes('1/3'));
-  });
-
   it('blocks when a completed loop is stale', () => {
     writeLoopState(wsRoot, makeCompleteState({
       startedAt: '2025-01-01T00:00:00Z',
@@ -762,141 +732,27 @@ describe('getLoopStatusDisplay', () => {
     assert.ok(display.includes('minimum iterations met'));
   });
 
-  it('defaults complex delivery loops to three iterations when minIterations is missing', () => {
-    writeLoopState(wsRoot, {
-      active: true,
-      status: 'active',
-      prompt: 'Implement the workflow engine changes',
-      iteration: 2,
-      maxIterations: 10,
-      completionCriteria: 'ALL_TESTS_PASSING',
-      issueNumber: null,
-      startedAt: isoMinutesAgo(20),
-      lastIterationAt: isoMinutesAgo(5),
-      history: [{ iteration: 1, timestamp: isoMinutesAgo(10), summary: 'Started', status: 'iterated' }],
-    });
-
-    const display = getLoopStatusDisplay(wsRoot);
-    assert.ok(display.includes('2/3'));
-  });
-
-  it('defaults high-risk loops to five iterations when minIterations is missing', () => {
-    writeLoopState(wsRoot, {
-      active: true,
-      status: 'active',
-      prompt: 'Deploy a production authentication migration',
-      iteration: 4,
-      maxIterations: 10,
-      completionCriteria: 'ALL_TESTS_PASSING',
-      issueNumber: null,
-      startedAt: isoMinutesAgo(20),
-      lastIterationAt: isoMinutesAgo(5),
-      history: [{ iteration: 4, timestamp: isoMinutesAgo(5), summary: 'Security validation', status: 'iterated' }],
-    });
-
-    const display = getLoopStatusDisplay(wsRoot);
-    assert.ok(display.includes('4/5'));
-  });
-
-  it('does not allow an explicit standard class to downgrade a high-risk prompt', () => {
-    writeLoopState(wsRoot, {
-      active: true,
-      status: 'active',
-      taskClass: 'standard',
-      prompt: 'Deploy a production authentication migration',
-      iteration: 4,
-      minIterations: 1,
-      maxIterations: 10,
-      completionCriteria: 'ALL_TESTS_PASSING',
-      issueNumber: null,
-      startedAt: isoMinutesAgo(20),
-      lastIterationAt: isoMinutesAgo(5),
-      history: [{ iteration: 4, timestamp: isoMinutesAgo(5), summary: 'Security validation', status: 'iterated' }],
-    });
-
-    const display = getLoopStatusDisplay(wsRoot);
-    assert.ok(display.includes('4/5'));
-  });
-
-  for (const prompt of [
-    'Migrate payments data',
-    'Rotate secrets before release',
-    'Review cryptographic permissions',
-    'Implement password reset',
-    'Validate JWT claims',
-    'Add OAuth login',
-    'Rotate API keys',
-    'Encrypt customer records',
-    'Update session handling',
-  ]) {
-    it(`recognizes high-risk prompt variants: ${prompt}`, () => {
-      writeLoopState(wsRoot, {
+  for (const prompt of ['Implement the workflow engine changes', 'Deploy a production authentication migration']) {
+    it(`defaults every loop to one feature-level review iteration: ${prompt}`, () => {
+      const loop = (iteration: number) => ({
         active: true,
         status: 'active',
-        taskClass: 'standard',
         prompt,
-        iteration: 4,
-        minIterations: 1,
+        iteration,
         maxIterations: 10,
         completionCriteria: 'ALL_TESTS_PASSING',
         issueNumber: null,
         startedAt: isoMinutesAgo(20),
         lastIterationAt: isoMinutesAgo(5),
-        history: [{ iteration: 4, timestamp: isoMinutesAgo(5), summary: 'Risk validation', status: 'iterated' }],
+        history: [{ iteration, timestamp: isoMinutesAgo(5), summary: 'Validation', status: 'iterated' }],
       });
 
-      assert.ok(getLoopStatusDisplay(wsRoot).includes('4/5'));
+      writeLoopState(wsRoot, loop(0));
+      assert.ok(getLoopStatusDisplay(wsRoot).includes('(0/1 min)'));
+      writeLoopState(wsRoot, loop(1));
+      assert.ok(getLoopStatusDisplay(wsRoot).includes('minimum iterations met'));
     });
   }
-
-  it('uses role parity when a legacy state has no task class', () => {
-    writeLoopState(wsRoot, {
-      active: true,
-      status: 'active',
-      role: 'engineer',
-      prompt: 'Fix bug in rendering',
-      iteration: 2,
-      maxIterations: 10,
-      completionCriteria: 'ALL_TESTS_PASSING',
-      issueNumber: null,
-      startedAt: isoMinutesAgo(20),
-      lastIterationAt: isoMinutesAgo(5),
-      history: [{ iteration: 2, timestamp: isoMinutesAgo(5), summary: 'Implementation validation', status: 'iterated' }],
-    });
-
-    assert.ok(getLoopStatusDisplay(wsRoot).includes('2/3'));
-  });
-
-  for (const role of ['frontier', 'frontier-auto', 'Frontier Orchestration FDE']) {
-    it(`preserves the orchestrator floor for ${role}`, () => {
-      writeLoopState(wsRoot, makeActiveState({
-        role,
-        taskClass: undefined,
-        minIterations: undefined,
-        prompt: 'Fix a typo',
-        completionCriteria: 'TASK_COMPLETE',
-        iteration: 2,
-      }));
-      assert.ok(getLoopStatusDisplay(wsRoot).includes('2/3'));
-    });
-  }
-
-  it('classifies agent-related work as complex delivery for CLI parity', () => {
-    writeLoopState(wsRoot, {
-      active: true,
-      status: 'active',
-      prompt: 'Refine the agent prompt handling',
-      iteration: 2,
-      maxIterations: 10,
-      completionCriteria: 'ALL_TESTS_PASSING',
-      issueNumber: null,
-      startedAt: isoMinutesAgo(20),
-      lastIterationAt: isoMinutesAgo(5),
-      history: [{ iteration: 2, timestamp: isoMinutesAgo(5), summary: 'Implementation validation', status: 'iterated' }],
-    });
-
-    assert.ok(getLoopStatusDisplay(wsRoot).includes('2/3'));
-  });
 
   it('requests a fresh evidence checkpoint without resetting an aged active loop', () => {
     writeLoopState(wsRoot, makeActiveState({

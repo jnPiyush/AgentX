@@ -38,7 +38,7 @@ constraints:
   - "MUST NOT commit packed zip files or generated build output"
   - "MUST hand ALM and environment deployment automation to Frontier DevOps FDE"
   - "MUST create files locally and MUST NOT push files directly through remote repository tools"
-  - "MUST satisfy all done criteria; only covered mutations require the risk-based loop minimum and successful owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered mutations require the feature-level review and successful owning loop completion under AGENT-PROTOCOL.md"
   - "MUST resolve Compound Capture before declaring Done"
 boundaries:
   can_modify:

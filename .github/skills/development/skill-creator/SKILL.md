@@ -185,7 +185,7 @@ Skills under `.github/skills/development/` MUST include `## Rationalization Tabl
 | "{the excuse the agent would make}" | {why the excuse is wrong and what to do instead} |
 ```
 
-Other categories (architecture, languages, ai-systems, etc.) MAY include a Rationalization Table when the skill encodes a discipline that is commonly skipped under pressure.
+Other categories (architecture, design, ai-systems, etc.) MAY include a Rationalization Table when the skill encodes a discipline that is commonly skipped under pressure.
 
 **WHEN: Trigger Phrase**: Every skill SHOULD start with a `> WHEN:` blockquote after the title
 that describes when to load the skill. This enables better routing by agents.

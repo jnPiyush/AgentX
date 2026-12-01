@@ -6,7 +6,7 @@ Deterministic evaluation harness for Frontier skills, inspired by
 ## Quick Start
 
 ```powershell
-# Evaluate all 93 skills
+# Evaluate all skills
 .\tests\skill-eval\eval-harness.ps1
 
 # Evaluate a single skill with verbose output

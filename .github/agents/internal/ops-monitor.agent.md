@@ -32,7 +32,7 @@ constraints:
   - "MUST track cost and latency alongside quality metrics"
   - "MUST NOT fabricate monitoring data or drift signals"
   - "MUST NOT disable alerting without documenting the reason"
-  - "MUST satisfy all done criteria; only covered mutations require the risk-based loop minimum and successful owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered mutations require the feature-level review and successful owning loop completion under AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
 boundaries:
   can_modify:
