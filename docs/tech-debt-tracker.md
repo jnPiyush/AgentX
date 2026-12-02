@@ -38,6 +38,8 @@
 | TD-020 | Git Hooks | `.github/hooks/pre-commit` holds 15 checks in 498 lines; splitting it into sourced modules needs every hook installer to copy the modules too | The hook is close to the 500-line module limit and hard to review | v9.9.0 |
 | TD-021 | Meta-harness inventory | `scripts/meta-harness-inventory.js` and `docs/execution/plans/meta-harness-inventory.json` still map an import to `evaluation/skillopt/`, which F16 removed; both must change together so `--verify` keeps matching | The research inventory names a folder that no longer exists | v9.9.0 |
 | TD-022 | Quality loop | No behavior test covers recovery rules R1/R5 for a failed plain iteration, which now fingerprints files through `snapshotFingerprint` instead of a preflight | A regression in failed-checkpoint recovery advice would go unnoticed | v9.9.0 |
+| TD-023 | Dependencies | `cross-spawn` 7.0.6 (via `@modelcontextprotocol/sdk`) in `.frontier/runtime/mcp-server` and `vscode-extension` matches critical advisory GHSA-ghv9-86vm-4v8m (published 2026-12-01, fixed in 7.1.0, which the build network's registry did not yet serve) | npm audit fails the dependency scan and the extension step on master and PR branches until the override moves to 7.1.0 | v9.9.0 |
+| TD-024 | Quality loop | With a minimum of one iteration, `loop status` reports "Minimum iterations met" after a plain checkpoint even though `loop complete` still needs the approved review iteration | The status line can suggest completing before the review is recorded | v9.9.0 |
 
 ---
 

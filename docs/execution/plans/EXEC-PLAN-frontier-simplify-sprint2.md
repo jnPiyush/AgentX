@@ -123,6 +123,11 @@ remaining folders; larger moves are planned below for a decision.
   hooks rely on it to stop one approval from covering later work. The CLI task
   classifier stays because it still selects the high-risk security focus and the
   boundary review hint; only the minimums it fed are removed.
+- 2026-12-01: F17 keeps the JSON code-quality rubric for implementation changes.
+  It is now the single feature-level evaluation artifact: it is written once per
+  feature by the independent reviewer and validated at `loop complete`, and the
+  commit gate no longer re-validates it. Making it optional would leave code
+  changes with no scored review.
 - 2026-12-01: F18 is deferred. A docs-only commit runs the hook in about 10 s,
   most of it PowerShell start-up for the batched scrub and loop gate; the other
   checks are shell greps, and the C# and Python format checks run only when such
