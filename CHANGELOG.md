@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 9.9.1 - 2026-12-02
+
+Prepared for local packaging and tagging; this entry does not assert publication.
+
 ### Changed
 
 - Mission Control opens in the editor from the Frontier activity icon, without

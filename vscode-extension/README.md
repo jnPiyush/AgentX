@@ -4,15 +4,19 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.9.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.9.1-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
 
-## 9.9.0 - Prepared for Manual Publication
+## 9.9.1 - Prepared for Manual Publication
 
-This source version adds data-only offering plugins, session provenance,
+This patch adds chat-first next steps, artifact-backed Progress, automatic
+dashboard refresh and initialization fixes. The activity icon opens the editor
+dashboard, and seeded workspaces disable duplicate bundled agents locally.
+
+Version 9.9.0 introduced data-only offering plugins, session provenance,
 configured deliverable templates, skill-loadout budgets and context-load reports.
 Mission Control replaces the side-panel tree views with one webview, and durable
 task records arrive through `frontier task`.
@@ -21,7 +25,7 @@ UTF-8 subprocess and model-discovery fixes. Marketplace availability is separate
 from the version shown above.
 
 Install the prepared package with **Extensions: Install from VSIX...**, select
-`agentx-9.9.0.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
+`agentx-9.9.1.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
 PowerShell 7.4+ must be available for the applicable runtime features.
 
 Known issues retained in this release: invalid harness-compliance baseline
@@ -29,7 +33,7 @@ references can yield a false empty comparison; an initialization test can select
 the Windows WSL Bash stub; the mock audit flags two type-only references; and
 three skill-registry descriptions are stale. These are not repaired by packaging.
 Fresh end-to-end execution is not certified by a successful build.
-See the [manual release guide](../docs/guides/RELEASE-9.9.0.md) before publishing.
+See the [manual release guide](../docs/guides/RELEASE-9.9.1.md) before publishing.
 
 ---
 
