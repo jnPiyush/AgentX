@@ -88,3 +88,6 @@ build/
 
 # Session-scoped memory logs stay local; memories/*.md remain tracked
 memories/session/
+.next/
+.harness/
+.aria/
