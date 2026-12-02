@@ -53,11 +53,11 @@ export async function runInitializeCliCommand(
   const runtimeInitialized = hasRepositoryState(root) && !isPrivateFrontierState(root);
   if (!runtimeInitialized) {
     const choice = await vscode.window.showWarningMessage(
-      'Frontier local runtime is not initialized in this workspace. Run "Initialize Local Runtime" first?',
-      'Initialize Local Runtime',
+      'Frontier is not initialized in this workspace. Run "Initialize Workspace" first?',
+      'Initialize Workspace',
       'Cancel',
     );
-    if (choice !== 'Initialize Local Runtime') {
+    if (choice !== 'Initialize Workspace') {
       return;
     }
     await vscode.commands.executeCommand('frontier.initializeLocalRuntime');

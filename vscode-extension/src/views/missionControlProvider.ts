@@ -11,7 +11,7 @@ import { transcriptFolder } from './missionControlTelemetry';
 
 /** VS Code commands the webview may request; every other id is ignored. */
 export const MISSION_CONTROL_COMMANDS: ReadonlySet<string> = new Set([
- 'frontier.addAgent', 'frontier.addSkill', 'frontier.initializeLocalRuntime', 'frontier.runWorkflow',
+ 'frontier.addAgent', 'frontier.addSkill', 'frontier.initializeCli', 'frontier.initializeLocalRuntime', 'frontier.runWorkflow',
  'frontier.showPendingClarification', 'workbench.trust.manage',
 ]);
 

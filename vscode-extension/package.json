@@ -68,7 +68,7 @@
     "commands": [
       {
         "command": "frontier.initializeLocalRuntime",
-        "title": "Initialize Repository Support",
+        "title": "Initialize Workspace",
         "category": "Frontier",
         "icon": "$(plug)"
       },
@@ -1079,12 +1079,12 @@
           ],
           "default": "standard",
           "scope": "resource",
-          "description": "Optional repository footprint for Initialize Repository Support. Ordinary extension use stores state privately. Both explicit setup modes add terminal launchers; minimal mode never removes existing files."
+          "description": "Optional repository footprint for Initialize Workspace. Ordinary extension use stores state privately. Both explicit setup modes add terminal launchers; minimal mode never removes existing files."
         },
         "frontier.seedRepoLocalAssets": {
           "type": "boolean",
           "default": false,
-          "description": "When standard Initialize Repository Support runs, also copy bundled agents, skills, instructions, prompts, templates, schemas and supporting files into the workspace. Only needed for workspace-based discovery outside VS Code. Frontier terminal commands do not need it. Must remain false with minimal initialization."
+          "description": "When standard Initialize Workspace runs, also copy bundled agents, skills, instructions, prompts, templates, schemas and supporting files into the workspace. Only needed for workspace-based discovery outside VS Code. Frontier terminal commands do not need it. Must remain false with minimal initialization."
         },
         "frontier.cliAssetMode": {
           "type": "string",

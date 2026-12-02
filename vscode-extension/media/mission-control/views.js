@@ -107,16 +107,17 @@
     return h('div', { class: 'notice error', role: 'alert' }, icon('alert'), h('div', null, h('strong', null, label), h('span', { title: read.full }, read.short)));
   }
 
-  /** Why task and loop data are missing, with the one action that fixes it. */
+  /** Why task and loop data are missing, with the actions that fix it. */
   function unavailable(model, act) {
     const text = {
-      'no-workspace': ['Open a folder to see Mission Control.', null],
-      untrusted: ['Task and loop data come from the Frontier CLI, which runs only in a trusted workspace.', ['Manage workspace trust', 'workbench.trust.manage']],
-      'no-runtime': ['Task and loop data come from the Frontier CLI, which is not set up in this workspace yet.', ['Initialize Frontier', 'frontier.initializeLocalRuntime']],
+      'no-workspace': ['Open a folder to see Mission Control.', []],
+      untrusted: ['Backlog, plan and loop data come from the Frontier CLI, which runs only in a trusted workspace.', [['Manage workspace trust', 'workbench.trust.manage']]],
+      'no-runtime': ['Frontier is not initialized in this workspace yet. Initialize it to track the backlog, plan and quality loop here; add CLI support to use the agents from GitHub Copilot CLI.',
+        [['Initialize workspace', 'frontier.initializeLocalRuntime', 'primary'], ['Initialize CLI', 'frontier.initializeCli']]],
     }[model.availability];
     if (!text) return null;
     return h('div', { class: 'notice info' }, icon('info'), h('div', null, h('span', null, text[0]),
-      text[1] ? button(text[1][0], () => act('command', { id: text[1][1] }), { kind: 'link' }) : null));
+      text[1].length ? h('div', { class: 'actions' }, text[1].map(([label, id, kind]) => button(label, () => act('command', { id }), { kind: kind || 'link' }))) : null));
   }
 
   function nowCard(model) {

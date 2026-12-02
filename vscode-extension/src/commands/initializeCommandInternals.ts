@@ -34,10 +34,10 @@ export async function runInitializeLocalRuntimeCommand(
   agentx: FrontierContext,
 ): Promise<void> {
  if (!vscode.workspace.isTrusted) {
-  void vscode.window.showErrorMessage('Trust this workspace before initializing repository support.');
+  void vscode.window.showErrorMessage('Trust this workspace before initializing Frontier.');
   return;
  }
- const folder = await promptWorkspaceFolder('Frontier - Initialize Repository Support');
+ const folder = await promptWorkspaceFolder('Frontier - Initialize Workspace');
  if (!folder) {
   return;
  }
@@ -187,7 +187,7 @@ export async function runInitializeLocalRuntimeCommand(
     vscode.commands.executeCommand('setContext', 'frontier.githubConnected', agentx.githubConnected);
     vscode.commands.executeCommand('setContext', 'frontier.adoConnected', agentx.adoConnected);
 
-    vscode.window.showInformationMessage('Frontier: Repository support initialized. Private history, if any, was preserved.');
+    vscode.window.showInformationMessage('Frontier: Workspace initialized. Private history, if any, was preserved.');
 
     // Discover the repository once in the background so Frontier sessions start from the graph.
     startRepositoryDiscovery(agentx, root);

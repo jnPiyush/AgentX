@@ -23,6 +23,7 @@ import {
 import { getQualityStateDisplay } from './utils/loopStateChecker';
 import { readHarnessState } from './utils/harnessState';
 import { warnIfHostUnsupported } from './utils/hostCapability';
+import { maybePromptToInitialize } from './commands/initializePrompt';
 
 let frontierContext: FrontierContext;
 
@@ -65,6 +66,11 @@ export function activate(context: vscode.ExtensionContext) {
   void offerCliLinkRepair().catch(error => {
    const message = error instanceof Error ? error.message : String(error);
    void vscode.window.showWarningMessage(`Frontier CLI link check failed: ${message}`);
+  });
+ };
+ const offerInitialize = () => {
+  void maybePromptToInitialize(frontierContext).catch(error => {
+   console.error('Frontier initialize prompt failed:', error);
   });
  };
 
@@ -181,6 +187,7 @@ export function activate(context: vscode.ExtensionContext) {
     }
    });
    checkCliLinks();
+   offerInitialize();
   }, 500);
  };
 
@@ -217,6 +224,7 @@ export function activate(context: vscode.ExtensionContext) {
  // Set initial context flags
  void updateUiState();
  checkCliLinks();
+ offerInitialize();
 
  console.log('Frontier extension activated.');
 }

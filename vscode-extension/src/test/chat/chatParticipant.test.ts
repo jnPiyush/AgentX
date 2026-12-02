@@ -274,7 +274,7 @@ describe('chatParticipant', () => {
     }
 
     assert.deepEqual(executed, ['frontier.initializeLocalRuntime']);
-    assert.ok(response.getMarkdown().includes('Opened **Frontier: Initialize Local Runtime** for this workspace.'));
+    assert.ok(response.getMarkdown().includes('Opened **Frontier: Initialize Workspace** for this workspace.'));
   });
 
   it('launches Initialize Local Runtime for natural-language phrasings', async () => {
@@ -315,7 +315,7 @@ describe('chatParticipant', () => {
 
       assert.deepEqual(executed, ['frontier.initializeLocalRuntime'], `phrasing should match: ${prompt}`);
       assert.ok(
-        response.getMarkdown().includes('Opened **Frontier: Initialize Local Runtime** for this workspace.'),
+        response.getMarkdown().includes('Opened **Frontier: Initialize Workspace** for this workspace.'),
         `phrasing should produce launch message: ${prompt}`,
       );
     }
