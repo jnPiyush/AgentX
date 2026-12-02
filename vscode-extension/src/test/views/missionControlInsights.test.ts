@@ -3,6 +3,7 @@ import { strict as assert } from 'assert';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { buildMissionControlModel } from '../../views/missionControlModel';
 import { findGraphify, readGraph, summarizeGraph } from '../../views/missionControlGraph';
@@ -121,6 +122,9 @@ describe('Mission Control packs', () => {
 });
 
 describe('Mission Control insight actions', () => {
+  let sandbox: sinon.SinonSandbox;
+  beforeEach(() => { sandbox = sinon.createSandbox(); });
+  afterEach(() => { sandbox.restore(); });
   it('opens graph and telemetry files listed in the model only', () => {
     const graphFile = path.join('/w', '.frontier', 'state', 'graph', 'graph.json');
     const model = buildMissionControlModel({ availability: 'ready', workspace: { name: 'w', root: '/w' }, issues: [], setup: [], now: new Date(),
@@ -158,8 +162,9 @@ describe('Mission Control insight actions', () => {
     let handler: (message: unknown) => void = () => undefined;
     const webview = { cspSource: 'x', asWebviewUri: (uri: vscode.Uri) => uri, postMessage: async () => true, options: {}, html: '',
       onDidReceiveMessage: (listener: (message: unknown) => void) => { handler = listener; return { dispose: () => undefined }; } };
-    provider.resolveWebviewView({ webview, onDidDispose: () => undefined, onDidChangeVisibility: () => undefined, visible: true } as any);
-    handler({ type: 'ready', page: 'library' });
+    sandbox.stub(vscode.window, 'createWebviewPanel').returns({ webview, onDidDispose: () => ({ dispose: () => undefined }) } as any);
+    provider.openDashboard();
+    handler({ type: 'ready', page: 'overview' });
     for (let wait = 0; wait < 100 && !calls.some((call) => call.startsWith('loop status')); wait++) {await new Promise((resolve) => setTimeout(resolve, 5));}
     await new Promise((resolve) => setTimeout(resolve, 5));
     handler({ type: 'pluginAction', name: 'oracle', action: 'uninstall' });

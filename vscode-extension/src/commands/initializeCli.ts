@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { hasRepositoryState, isPrivateFrontierState } from '../utils/frontierPaths';
 import { FrontierContext } from '../frontierContext';
+import { disableBundledAgentsForSeededWorkspace } from './bundledAgents';
 import {
   COPILOT_CLI_ASSET_DIRS,
   COPILOT_CLI_ASSET_FILES,
@@ -116,6 +117,7 @@ export async function runInitializeCliCommand(
           });
           progress.report({ message: 'Finalizing...', increment: 10 });
           agentx.invalidateCache();
+          await disableBundledAgentsForSeededWorkspace(root);
 
           const summary = [
             result.linked.length > 0 ? `Linked: ${result.linked.join(', ')}` : '',
@@ -144,6 +146,7 @@ export async function runInitializeCliCommand(
         });
         progress.report({ message: 'Finalizing...', increment: 20 });
         agentx.invalidateCache();
+        await disableBundledAgentsForSeededWorkspace(root);
 
         const summary = [
           created.length > 0 ? `Added: ${created.join(', ')}` : '',

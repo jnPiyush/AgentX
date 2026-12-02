@@ -4,6 +4,16 @@
 
 ### Changed
 
+- Mission Control opens in the editor from the Frontier activity icon, without
+  a second sidebar dashboard. Its Progress tab shows the issue status board,
+  execution-plan checklist, quality loop and backlog.
+- Work without a CLI task record now offers Open chat and derives progress from
+  persisted issues, execution plans and loop state. Artifact changes refresh an
+  open dashboard automatically; chat transcripts are not used to invent progress.
+- Seeded workspaces disable bundled agent contributions at workspace scope to
+  avoid duplicate Frontier agent listings, including repair on activation.
+- Workspace setup is named Initialize Workspace and offers a one-time prompt
+  in trusted, uninitialized folders; Initialize CLI remains a separate action.
 - The quality loop evaluates once per feature: one approved review iteration is
   the minimum for every task, plain iterations record evidence without running
   checks, the non-test preflight runs on the review iteration and at

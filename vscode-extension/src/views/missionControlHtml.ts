@@ -2,8 +2,6 @@ import * as crypto from 'crypto';
 import * as vscode from 'vscode';
 import { Page } from './missionControlModel';
 
-export type MissionControlMode = 'sidebar' | 'dashboard';
-
 const SCRIPTS = ['ui.js', 'views.js', 'workflow.js', 'telemetry.js', 'visuals.js', 'packs.js', 'pages.js', 'app.js'];
 
 export function createNonce(): string {
@@ -11,7 +9,7 @@ export function createNonce(): string {
 }
 
 /** The webview shell: strict CSP (no inline script or style), local assets only, one nonce for the scripts. */
-export function renderMissionControlHtml(webview: vscode.Webview, mediaRoot: vscode.Uri, mode: MissionControlMode, page: Page, nonce = createNonce()): string {
+export function renderMissionControlHtml(webview: vscode.Webview, mediaRoot: vscode.Uri, page: Page, nonce = createNonce()): string {
  const asset = (name: string) => webview.asWebviewUri(vscode.Uri.joinPath(mediaRoot, name)).toString();
  const csp = [
   "default-src 'none'",
@@ -30,7 +28,7 @@ export function renderMissionControlHtml(webview: vscode.Webview, mediaRoot: vsc
   <link rel="stylesheet" href="${asset('app.css')}">
   <title>Mission Control</title>
 </head>
-<body data-mode="${mode}" data-page="${page}">
+<body data-mode="dashboard" data-page="${page}">
   <div id="app"></div>
   ${scripts}
 </body>

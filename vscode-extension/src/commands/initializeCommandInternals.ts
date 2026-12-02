@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { FrontierContext } from '../frontierContext';
+import { disableBundledAgentsForSeededWorkspace } from './bundledAgents';
 import {
   copyBundledRuntimeAssets,
   copyCopilotCliAssets,
@@ -182,6 +183,9 @@ export async function runInitializeLocalRuntimeCommand(
 
     progress.report({ message: 'Finalizing...', increment: 10 });
     agentx.invalidateCache();
+    if (seedRepoLocalAssets) {
+      await disableBundledAgentsForSeededWorkspace(root);
+    }
 
     vscode.commands.executeCommand('setContext', 'frontier.initialized', true);
     vscode.commands.executeCommand('setContext', 'frontier.githubConnected', agentx.githubConnected);

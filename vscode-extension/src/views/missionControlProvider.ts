@@ -3,16 +3,17 @@ import * as vscode from 'vscode';
 import { FrontierContext } from '../frontierContext';
 import { safeQuoteArg } from '../frontierContextInternals';
 import { MissionControlModel, Page, PAGES } from './missionControlModel';
-import { MissionControlMode, renderMissionControlHtml } from './missionControlHtml';
+import { renderMissionControlHtml } from './missionControlHtml';
 import { readMissionControlModel } from './missionControlSources';
 import { buildCodeGraph, installPlugin, installPluginFromFolder, setPlugin } from './missionControlActions';
 import { GRAPHIFY_INSTALL } from './missionControlGraph';
 import { transcriptFolder } from './missionControlTelemetry';
+import { resolveFrontierStatePath } from '../utils/frontierPaths';
 
 /** VS Code commands the webview may request; every other id is ignored. */
 export const MISSION_CONTROL_COMMANDS: ReadonlySet<string> = new Set([
  'frontier.addAgent', 'frontier.addSkill', 'frontier.initializeCli', 'frontier.initializeLocalRuntime', 'frontier.runWorkflow',
- 'frontier.showPendingClarification', 'workbench.trust.manage',
+ 'frontier.showPendingClarification', 'workbench.trust.manage', 'workbench.action.chat.open',
 ]);
 
 type Message = {
@@ -43,7 +44,7 @@ function isLocalAbsolute(file: string): boolean {
 export function collectOpenableFiles(model: MissionControlModel): Map<string, string> {
  const files = new Map<string, string>();
  const root = model.workspace?.root;
- const planPath = model.task?.ok ? model.task.value?.planPath : undefined;
+ const planPath = (model.task?.ok ? model.task.value?.planPath : undefined) ?? model.workflow?.planPath;
  const plan = root && planPath ? insideRoot(root, planPath) : undefined;
  if (planPath && plan) {files.set(planPath, plan);}
  for (const item of [...(model.library?.skills ?? []), ...(model.library?.templates ?? [])]) {files.set(item.path, item.path);}
@@ -60,9 +61,8 @@ export function collectOpenableFiles(model: MissionControlModel): Map<string, st
  return files;
 }
 
-/** Mission Control: the Frontier sidebar webview plus a dashboard panel, both fed by one read-only model. */
-export class MissionControlProvider implements vscode.WebviewViewProvider {
- private view?: vscode.WebviewView;
+/** Mission Control dashboard panel, fed by one read-only model. */
+export class MissionControlProvider {
  private panel?: vscode.WebviewPanel;
  private model?: MissionControlModel;
  private openable = new Map<string, string>();
@@ -72,18 +72,14 @@ export class MissionControlProvider implements vscode.WebviewViewProvider {
  private readAgain = false;
  private readonly visited = new Set<Page>();
  private sessionId?: string;
+ private artifactWatchers: vscode.Disposable[] = [];
+ private watchedRoots?: string;
+ private refreshTimer?: ReturnType<typeof setTimeout>;
 
  constructor(private readonly agentx: FrontierContext) {}
 
  private get mediaRoot(): vscode.Uri {
   return vscode.Uri.joinPath(this.agentx.extensionContext.extensionUri, 'media', 'mission-control');
- }
-
- resolveWebviewView(view: vscode.WebviewView): void {
-  this.view = view;
-  this.attach(view.webview, 'sidebar', 'overview');
-  view.onDidDispose(() => { this.view = undefined; });
-  view.onDidChangeVisibility(() => { if (view.visible) {this.refresh();} });
  }
 
  openDashboard(page: Page = 'overview'): void {
@@ -93,14 +89,25 @@ export class MissionControlProvider implements vscode.WebviewViewProvider {
    this.visit(page);
    return;
   }
-  this.panel = vscode.window.createWebviewPanel('frontierMissionControl', 'Mission Control', vscode.ViewColumn.One,
+  const panel = vscode.window.createWebviewPanel('frontierMissionControl', 'Mission Control', vscode.ViewColumn.One,
    { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [this.mediaRoot] });
-  this.panel.onDidDispose(() => { this.panel = undefined; });
-  this.attach(this.panel.webview, 'dashboard', page);
+  this.panel = panel;
+  this.bindArtifactWatchers();
+  const messages = this.attach(panel.webview, page);
+  panel.onDidDispose(() => {
+   messages.dispose();
+   if (this.panel === panel) {
+    this.panel = undefined;
+    this.disposeArtifactWatchers();
+    this.readAgain = false;
+   }
+  });
  }
 
  /** Re-read the workspace and update every open Mission Control surface; a request during a read runs once after it. */
  refresh(): void {
+  if (!this.panel) {return;}
+  this.bindArtifactWatchers();
   if (this.reading) {
    this.readAgain = true;
    return;
@@ -112,6 +119,45 @@ export class MissionControlProvider implements vscode.WebviewViewProvider {
     this.refresh();
    }
   });
+ }
+
+ private bindArtifactWatchers(): void {
+  const root = this.agentx.workspaceRoot;
+  const binding = root ? this.agentx.workspaceState?.inspect(root) : undefined;
+  const stateRoot = root ? binding?.stateRoot ?? resolveFrontierStatePath(root) : undefined;
+  const roots = JSON.stringify([root, stateRoot]);
+  if (roots === this.watchedRoots) {return;}
+  this.disposeArtifactWatchers();
+  this.watchedRoots = roots;
+  if (!root || !stateRoot) {return;}
+  const changed = () => {
+   if (!this.panel) {return;}
+   if (this.refreshTimer) {clearTimeout(this.refreshTimer);}
+   this.refreshTimer = setTimeout(() => {
+    this.refreshTimer = undefined;
+    this.refresh();
+   }, 250);
+  };
+  const patterns: [string, string][] = [
+   [root, '.frontier/issues/*.json'],
+   [root, 'docs/execution/plans/*.md'],
+   [stateRoot, 'issues/*.json'],
+   [stateRoot, 'state/{tasks/*.json,loop-state.json,pending-clarification.json,pending-setup.json}'],
+  ];
+  for (const [directory, pattern] of patterns) {
+   const watcher = vscode.workspace.createFileSystemWatcher(
+    new vscode.RelativePattern(vscode.Uri.file(directory), pattern));
+   this.artifactWatchers.push(watcher, watcher.onDidCreate(changed),
+    watcher.onDidChange(changed), watcher.onDidDelete(changed));
+  }
+ }
+
+ private disposeArtifactWatchers(): void {
+  if (this.refreshTimer) {clearTimeout(this.refreshTimer);}
+  this.refreshTimer = undefined;
+  for (const disposable of this.artifactWatchers) {disposable.dispose();}
+  this.artifactWatchers = [];
+  this.watchedRoots = undefined;
  }
 
  private async read(): Promise<void> {
@@ -127,18 +173,16 @@ export class MissionControlProvider implements vscode.WebviewViewProvider {
    });
    this.model = model;
    this.openable = collectOpenableFiles(model);
-   for (const webview of [this.view?.webview, this.panel?.webview]) {
-    if (webview) {void webview.postMessage({ type: 'model', model });}
-   }
+  if (this.panel) {void this.panel.webview.postMessage({ type: 'model', model });}
   } catch (error) {
    void vscode.window.showWarningMessage(`Mission Control could not read the workspace: ${error instanceof Error ? error.message : String(error)}`);
   }
  }
 
- private attach(webview: vscode.Webview, mode: MissionControlMode, page: Page): void {
+ private attach(webview: vscode.Webview, page: Page): vscode.Disposable {
   webview.options = { enableScripts: true, localResourceRoots: [this.mediaRoot] };
-  webview.html = renderMissionControlHtml(webview, this.mediaRoot, mode, page);
-  webview.onDidReceiveMessage((message: Message) => {
+  webview.html = renderMissionControlHtml(webview, this.mediaRoot, page);
+  return webview.onDidReceiveMessage((message: Message) => {
    this.handle(message, webview).catch((error: unknown) => {
     void vscode.window.showErrorMessage(`Mission Control action failed: ${error instanceof Error ? error.message : String(error)}`);
    });

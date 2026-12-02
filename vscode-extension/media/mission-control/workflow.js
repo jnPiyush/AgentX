@@ -80,13 +80,54 @@
       : h('p', { class: 'muted' }, 'No open issues.')], { count: model.work.issues.length });
   }
 
+  function statusBoard(model, act) {
+    const statuses = ['Backlog', 'Ready', 'In Progress', 'In Review', 'Validating', 'Done'];
+    const groups = statuses.map(label => ({ label, issues: [] }));
+    const other = { label: 'Other', issues: [] };
+    for (const issue of model.work.issues) {
+      const group = groups.find(item => item.label.toLowerCase() === (issue.status || '').trim().toLowerCase());
+      (group || other).issues.push(issue);
+    }
+    if (other.issues.length) groups.push(other);
+    return section('Issue status', h('div', { class: 'status-board' }, groups.map(group =>
+      h('section', { class: 'status-column', 'aria-label': group.label },
+        h('h3', null, group.label, h('span', { class: 'count' }, String(group.issues.length))),
+        group.issues.length ? h('ul', { class: 'rows' }, group.issues.map(issue => h('li', null,
+          h('span', { class: 'grow' }, `#${issue.number} ${issue.title}`),
+          group === other ? pill(issue.status || 'No status') : null,
+          button(`Open issue ${issue.number}`, () => act('openIssue', { number: issue.number }), { kind: 'icon', icon: 'chevron' }))))
+          : h('p', { class: 'muted' }, 'No issues.')))), { className: 'progress-board', count: model.work.issues.length });
+  }
+
+  function localPlan(workflow, act) {
+    if (!workflow) return section('Local execution plan', h('p', { class: 'muted' }, 'No local execution-plan checklist found.'));
+    const items = [...workflow.stages.flatMap(stage => stage.tasks), ...workflow.unplaced];
+    return section('Local execution plan', [
+      workflow.planPath ? button(workflow.planPath, () => act('openFile', { path: workflow.planPath }), { kind: 'link', icon: 'file' }) : null,
+      h('p', { class: 'muted' }, 'Progress from the persisted checklist; plan approval is not inferred.'),
+      workflow.planError ? h('div', { class: 'notice warn' }, workflow.planError) : null,
+      items.length ? [progressRow(items.filter(item => item.done).length, items.length, 'item'),
+        h('ul', { class: 'tasks local-plan-tasks' }, items.map(item => taskRow(item, workflow.planPath, act, false)))]
+        : h('p', { class: 'muted' }, 'No checklist items found.'),
+      workflow.truncated ? h('p', { class: 'muted note' }, `Only the first ${items.length} checklist items of the plan are listed.`) : null,
+    ]);
+  }
+
   /** Workflow page: what the request needs (stages and their tasks), how far it is, and the work around it. */
   function page(model, act, ui) {
     const task = model.task;
-    if (!task) return [V.unavailable(model, act), backlog(model, act)];
-    if (!task.ok) return [V.failure('Could not read tasks', task), backlog(model, act)];
-    if (!task.value) return [h('div', { class: 'empty' }, h('p', null, 'No task yet.'), V.nextStep(model, act)), backlog(model, act)];
-    return [request(task.value, model.workflow, act), stages(task.value, model.workflow, act, ui), backlog(model, act)];
+    const persisted = [statusBoard(model, act), V.loopMeter(model, act, false), backlog(model, act)];
+    if (!task) return [V.unavailable(model, act), ...persisted];
+    if (!task.ok) return [V.failure('Could not read tasks', task), ...persisted];
+    if (!task.value) {
+      const hasPlan = model.workflow && (model.workflow.planPath || model.workflow.planError || model.workflow.unplaced.length || model.workflow.stages.some(stage => stage.tasks.length));
+      const hasLoop = model.loop && (!model.loop.ok || model.loop.value.status !== 'none');
+      const empty = !hasPlan && !hasLoop && !model.work.issues.length && !model.work.pending;
+      return [empty ? h('div', { class: 'empty' }, h('p', null, 'No persisted progress yet. Describe the work in chat.'),
+        button('Open chat', () => act('command', { id: 'workbench.action.chat.open' }), { kind: 'primary', icon: 'chat' })) : null,
+      localPlan(model.workflow, act), ...persisted];
+    }
+    return [request(task.value, model.workflow, act), stages(task.value, model.workflow, act, ui), ...persisted];
   }
 
   root.mcWorkflow = { page };

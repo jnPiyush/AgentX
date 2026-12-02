@@ -178,6 +178,16 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 1px s
 .history > summary:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
 
 /* Workflow */
+.progress-board { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.status-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; align-items: start; }
+.status-column { min-width: 0; border-top: 2px solid var(--border); padding-top: 8px; }
+.status-column h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .92em; }
+.status-column .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.status-column .rows li { flex-wrap: wrap; align-items: flex-start; }
+.status-column .grow, .local-plan-tasks .grow { overflow-wrap: anywhere; }
+.status-column .pill { white-space: normal; overflow-wrap: anywhere; max-width: 100%; margin-left: 0; }
+.local-plan-tasks { padding-left: 0; }
+.page-workflow > .block > .btn.link { align-self: flex-start; overflow-wrap: anywhere; text-align: left; min-width: 0; }
 .pill.info { border-color: var(--info); color: var(--info); }
 .progress-row { display: grid; grid-template-columns: minmax(150px, max-content) 1fr; gap: 10px; align-items: center; }
 .stage { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }

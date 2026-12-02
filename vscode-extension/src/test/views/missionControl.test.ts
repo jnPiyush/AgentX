@@ -83,7 +83,7 @@ describe('Mission Control data', () => {
   });
 
   it('computes exactly one next step for every state', () => {
-    assert.equal(computeNextAction({ ok: true, value: undefined }, loop(NO_LOOP)).label, 'Create a task');
+    assert.equal(computeNextAction({ ok: true, value: undefined }, loop(NO_LOOP)).label, 'Open chat');
     assert.match(String(computeNextAction(task('changed'), loop(NO_LOOP)).command), new RegExp(`-Id ${TASK_ID} -ExpectedRevision 4`));
     assert.equal(computeNextAction(describeCliError('task list', 'x'), loop(NO_LOOP)).label, 'Diagnose the CLI');
     assert.equal(computeNextAction(task('current'), loop(loopStatus(0, 1))).label, 'Record a loop iteration');
@@ -176,11 +176,11 @@ describe('Mission Control sources and provider', () => {
 
   it('serves a strict-CSP shell with a nonce on every script', () => {
     const webview = { cspSource: 'vscode-resource:', asWebviewUri: (uri: vscode.Uri) => uri } as any;
-    const html = renderMissionControlHtml(webview, vscode.Uri.file('/media'), 'sidebar', 'overview', 'abc123');
+    const html = renderMissionControlHtml(webview, vscode.Uri.file('/media'), 'overview', 'abc123');
     assert.match(html, /script-src 'nonce-abc123'/);
     assert.ok(!html.includes('unsafe-inline') && !html.includes('unsafe-eval'));
     assert.equal((html.match(/<script /g) || []).length, (html.match(/nonce="abc123"/g) || []).length);
-    assert.match(html, /data-mode="sidebar"/);
+    assert.match(html, /data-mode="dashboard"/);
   });
 
   it('runs only allow-listed commands requested by the webview', async () => {
@@ -189,12 +189,14 @@ describe('Mission Control sources and provider', () => {
     let handler: (message: unknown) => void = () => undefined;
     const webview = { cspSource: 'x', asWebviewUri: (uri: vscode.Uri) => uri, postMessage: async () => true, options: {}, html: '',
       onDidReceiveMessage: (listener: (message: unknown) => void) => { handler = listener; return { dispose: () => undefined }; } };
-    provider.resolveWebviewView({ webview, onDidDispose: () => undefined, onDidChangeVisibility: () => undefined, visible: true } as any);
+    sandbox.stub(vscode.window, 'createWebviewPanel').returns({ webview, onDidDispose: () => ({ dispose: () => undefined }) } as any);
+    provider.openDashboard();
     const execute = sandbox.stub(vscode.commands, 'executeCommand').resolves(undefined);
     handler({ type: 'command', id: 'workbench.action.terminal.sendSequence' });
     handler({ type: 'command', id: 'frontier.addSkill' });
+    handler({ type: 'command', id: 'workbench.action.chat.open', arguments: ['untrusted text'] });
     await new Promise((resolve) => setTimeout(resolve, 0));
-    assert.deepEqual(execute.getCalls().map((call) => call.args[0]), ['frontier.addSkill']);
+    assert.deepEqual(execute.getCalls().map((call) => call.args), [['frontier.addSkill'], ['workbench.action.chat.open']]);
     assert.ok(MISSION_CONTROL_COMMANDS.has('frontier.showPendingClarification'));
   });
 });

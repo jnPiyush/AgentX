@@ -52,7 +52,7 @@ while preserving the repository as the system of record.
 | **Copilot Chat Participant** | Native `@frontier` chat participant for triggering routines, brainstorm, learnings, and compound-loop inspection. |
 | **Karpathy Guidelines (built-in)** | The `karpathy-guidelines` skill is auto-loaded for Engineer, Architect, Reviewer, Auto-Fix Reviewer, DevOps, Tester, and Data Scientist -- enforcing *think before coding*, surgical diffs, assumption audits, and goal-driven execution to block common LLM coding pitfalls at authoring and review time. |
 | **Workspace Setup Wizard** | Local-runtime-first setup with optional remote adapters for GitHub or Azure DevOps and configurable LLM adapters. |
-| **Mission Control** | One sidebar view plus a dashboard: what needs you, where the work is (task, plan, build, review, complete, sign-off), one next step with its command, the quality loop, open work, per-request chat telemetry, a graphify code map, and a Skills & packs page with plugin install and configuration. |
+| **Mission Control** | An editor dashboard opened from the Frontier activity icon. Progress shows the issue status board, execution-plan checklist, quality loop and backlog. Without a CLI task record, Open chat continues the work using persisted artifacts; explicit task records remain supported. |
 | **53 Commands** | Workflow, loop management, knowledge compounding, AI evaluation, task bundles, bounded parallel delivery, and plugin management from the Command Palette. |
 | **Knowledge Compounding** | Ranked learnings, compound-loop visibility, learning-capture scaffolds, durable review-finding promotion, and agent-native review parity checks. |
 | **AI Evaluation** | Scaffold, run, and inspect AI evaluation contracts with rubric-based quality gates. |
@@ -89,13 +89,24 @@ To run Frontier successfully within VS Code:
 
 1. **Install** the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx).
 2. **Open** your target project workspace in VS Code.
-3. **Use Frontier** in a trusted workspace, for example `@frontier run engineer "Explain this codebase"`. Private workspace state is created on first use, not on folder open.
+3. **Use Frontier** in a trusted workspace, for example `@frontier run engineer "Explain this codebase"`. An uninitialized folder offers **Initialize Workspace**, **Not now**, or **Don't ask again**; private workspace state is created only after an explicit operation.
 4. **Optionally add a remote adapter** with `Frontier: Add Remote Adapter` or start it in chat with `@frontier connect github`, `@frontier connect ado`, `@frontier use local`, or `@frontier add remote adapter`.
 5. **Optionally switch the workspace LLM adapter** with `Frontier: Add LLM Adapter` or start it in chat with `@frontier switch llm`, `@frontier connect claude`, `@frontier connect claude local`, `@frontier connect openai`, or `@frontier use copilot`.
 6. **Select a role in Copilot Chat** and run the next step for that role, or select **Frontier Orchestration FDE** to orchestrate the full flow in one session.
 7. **Capture reusable outcomes** with `Frontier: Create Learning Capture` once review confirms the result should compound future work.
 
 ### Automatic Workspace State
+
+Mission Control refreshes while open when tracked plans, issues, task records
+or quality-loop artifacts change. It does not interpret arbitrary chat messages
+as completed work, and finding a plan does not imply its approval. Local plan
+fallback uses the newest readable execution plan with checklist items under
+`docs/execution/plans/`.
+
+**Initialize CLI** can seed workspace agent files. Once canonical Frontier agent
+copies are present, the extension sets workspace `frontier.useBundledAgents`
+to `false`; already-seeded trusted workspaces are repaired on activation. Global
+preferences and unrelated workspace agents are not changed.
 
 Only Frontier settings, commands, environment variables and credential namespaces
 are supported. AgentX/HVE aliases no longer activate these interfaces. See

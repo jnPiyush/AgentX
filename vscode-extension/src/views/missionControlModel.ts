@@ -1,4 +1,4 @@
-import { CliRead, LoopSnapshot, NextAction, TaskSnapshot, computeNextAction, hasApprovedReview } from './missionControlData';
+import { CliRead, LocalWorkSummary, LoopSnapshot, NextAction, TaskSnapshot, computeNextAction, hasApprovedReview } from './missionControlData';
 import { GraphModel } from './missionControlGraph';
 import { PacksModel } from './missionControlPacks';
 import { TelemetryModel } from './missionControlTelemetry';
@@ -89,17 +89,36 @@ function buildSteps(task: TaskSnapshot, loop: CliRead<LoopSnapshot> | undefined)
 }
 
 /** Six steps from task to sign-off; the first unfinished step is "current" unless an earlier step is blocked. */
-export function buildJourney(task: CliRead<TaskSnapshot | undefined> | undefined, loop: CliRead<LoopSnapshot> | undefined): JourneyStep[] {
+export function buildJourney(task: CliRead<TaskSnapshot | undefined> | undefined, loop: CliRead<LoopSnapshot> | undefined, work?: LocalWorkSummary): JourneyStep[] {
  const rest: Step[] = [['plan', 'Plan', 'todo', 'Bind a plan'], ['build', 'Build', 'todo', 'Build the stages in a quality loop'],
   ['review', 'Review', 'todo', 'Get an independent review'], ['complete', 'Complete', 'todo', 'Complete the loop'], ['signoff', 'Sign-off', 'todo', 'Sign off each stage']];
  const steps: Step[] = !task ? [] : !task.ok ? [['task', 'Task', 'blocked', 'Task records could not be read'], ...rest]
-  : !task.value ? [['task', 'Task', 'todo', 'Create a task to start'], ...rest] : buildSteps(task.value, loop);
+  : !task.value ? buildLocalSteps(loop, work) : buildSteps(task.value, loop);
  const blocked = steps.findIndex((step) => step[2] === 'blocked');
  const current = steps.findIndex((step) => step[2] !== 'done');
  return steps.map(([id, label, state, hint], index) => ({
   id, label, hint,
   state: blocked >= 0 ? (index < blocked ? state : index === blocked ? 'blocked' : 'todo') : index === current ? 'current' : state,
  }));
+}
+
+function buildLocalSteps(loop: CliRead<LoopSnapshot> | undefined, work?: LocalWorkSummary): Step[] {
+ const state = loop?.ok ? loop.value : undefined;
+ const complete = state?.status === 'complete';
+ const started = !!state?.active || complete;
+ const planned = !!work?.plan || started;
+ const built = complete || (state?.active ? state.iteration >= state.minIterations
+  : !!work?.plan && work.plan.done === work.plan.total && !work.plan.truncated);
+ const reviewed = complete || !!state && hasApprovedReview(state);
+ const rejected = !!state?.active && state.reviewIsLatest && !!state.lastReview && !reviewed;
+ return [
+  ['task', 'Request', planned || !!work?.issueCount ? 'done' : 'todo', work?.issueCount ? `${work.issueCount} open issue(s)` : started ? 'Work is tracked by the quality loop' : 'Describe the work in chat'],
+  ['plan', 'Plan', planned ? 'done' : 'todo', work?.plan ? 'Local execution plan found; approval is not inferred' : started ? 'Continue the work already in the quality loop' : 'Agree on a plan in chat'],
+  ['build', 'Build', built ? 'done' : 'todo', work?.plan ? `${work.plan.done} of ${work.plan.total}${work.plan.truncated ? '+' : ''} plan items done` : 'Continue the work in chat'],
+  ['review', 'Review', reviewed ? 'done' : rejected ? 'blocked' : 'todo', reviewed ? 'Approved with zero high and medium findings' : rejected ? 'Address the review findings in chat' : 'Get an independent review in chat'],
+  ['complete', 'Complete', complete ? 'done' : loop && !loop.ok ? 'blocked' : 'todo', loop && !loop.ok ? 'Loop status could not be read' : 'Complete the quality loop after approval'],
+  ['signoff', 'Sign-off', 'todo', 'Confirm sign-off in chat'],
+ ];
 }
 
 /** Things that need the user, most urgent first. */
@@ -131,6 +150,10 @@ export function buildNeeds(input: MissionControlInput): Need[] {
 
 export function buildMissionControlModel(input: MissionControlInput): MissionControlModel {
  const ready = input.availability === 'ready' && !!input.task && !!input.loop;
+ const planTasks = input.workflow ? [...input.workflow.unplaced, ...input.workflow.stages.flatMap((stage) => stage.tasks)] : [];
+ const work: LocalWorkSummary = { issueCount: input.issues.length, plan: planTasks.length ? {
+  total: planTasks.length, done: planTasks.filter((task) => task.done).length, truncated: input.workflow?.truncated,
+ } : undefined };
  const needs = ready ? buildNeeds(input) : input.pending ? buildNeeds({ ...input, task: undefined, loop: undefined }) : [];
  const loopActive = !!input.loop?.ok && input.loop.value.active;
  const status = input.availability !== 'ready' ? { key: 'idle' as const, label: UNAVAILABLE_STATUS[input.availability] }
@@ -145,8 +168,8 @@ export function buildMissionControlModel(input: MissionControlInput): MissionCon
   status,
   task: ready ? input.task : undefined,
   loop: ready ? input.loop : undefined,
-  journey: ready ? buildJourney(input.task, input.loop) : [],
-  next: ready && input.task && input.loop ? computeNextAction(input.task, input.loop) : { label: 'No action needed', why: 'Task and loop data are not available here.' },
+  journey: ready ? buildJourney(input.task, input.loop, work) : [],
+  next: ready && input.task && input.loop ? computeNextAction(input.task, input.loop, work) : { label: 'No action needed', why: 'Task and loop data are not available here.' },
   needs,
   work: { pending: input.pending, issues: input.issues },
   setup: input.setup,

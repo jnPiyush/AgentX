@@ -12,7 +12,7 @@ import { findGraphify, readGraph } from './missionControlGraph';
 import { buildMissionControlModel, Library, MissionControlModel, SetupFact, WorkIssue } from './missionControlModel';
 import { readPacks } from './missionControlPacks';
 import { readTelemetry } from './missionControlTelemetry';
-import { readWorkflow } from './missionControlWorkflow';
+import { readLocalWorkflow, readWorkflow } from './missionControlWorkflow';
 
 /** Which optional dashboard data to read; each is read only while its page is in use. */
 export interface ReadOptions {
@@ -133,7 +133,9 @@ export async function readMissionControlModel(agentx: FrontierContext, options: 
   pending: pending ? { agentName: pending.agentName, kind: pending.interaction?.kind } : undefined,
   issues,
   setup: readSetupFacts(root, agentx.githubConnected, agentx.adoConnected),
-  workflow: options.workflow && task?.ok && task.value ? readWorkflow(root, task.value) : undefined,
+  workflow: cliReady && task?.ok ? task.value
+   ? options.workflow ? readWorkflow(root, task.value) : undefined
+   : readLocalWorkflow(root) : undefined,
   library: options.library ? readLibrary(agentx) : undefined,
   telemetry,
   graph: options.graph ? readGraph(root, !!findGraphify()) : undefined,

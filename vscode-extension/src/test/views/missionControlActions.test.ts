@@ -23,7 +23,7 @@ function fakeContext(root: string, outputs: (command: string, args: string[]) =>
   const context = {
     workspaceRoot: root, githubConnected: false, adoConnected: false,
     extensionContext: { extensionPath: root, extensionUri: vscode.Uri.file(os.tmpdir()), storageUri: undefined },
-    workspaceState: { environment },
+    workspaceState: { environment, inspect: () => undefined },
     getPendingClarification: async () => undefined, hasCliRuntime: () => true, getCliCommand: () => "C:/it's/frontier.ps1",
     runCli: async (command: string, args: string[]) => { calls.push([command, ...args].join(' ')); return outputs(command, args); },
   } as any;
@@ -75,13 +75,21 @@ describe('Mission Control actions', () => {
   it('prepares commands in a terminal with the Frontier state environment, quoted, without Enter', async () => {
     const root = tempRoot();
     let environment: NodeJS.ProcessEnv = { FRONTIER_WORKSPACE_ROOT: root, FRONTIER_STATE_ROOT: '/private/a' };
-    const { context, calls } = fakeContext(root, cliOutputs, () => environment);
+    const { context, calls } = fakeContext(root, (command, args) => {
+      if (command !== 'task') {return cliOutputs(command, args);}
+      return args[0] === 'list'
+        ? JSON.stringify({ ok: true, tasks: [{ id: 'terminal-task', open: true }] })
+        : JSON.stringify({ ok: true, planStatus: 'changed', task: {
+          id: 'terminal-task', title: 'Terminal task', revision: 2, stages: [],
+        } });
+    }, () => environment);
     const sent: [string, boolean | undefined][] = [];
     const disposed = sinon.spy();
     const create = sandbox.stub(vscode.window, 'createTerminal').callsFake(() => ({ show: () => undefined, sendText: (text: string, enter?: boolean) => { sent.push([text, enter]); },
       exitStatus: undefined, dispose: disposed }) as any);
     const view = fakeWebview();
-    new MissionControlProvider(context).resolveWebviewView({ webview: view.webview, onDidDispose: () => undefined, onDidChangeVisibility: () => undefined, visible: true } as any);
+    sandbox.stub(vscode.window, 'createWebviewPanel').returns({ webview: view.webview, onDidDispose: () => ({ dispose: () => undefined }) } as any);
+    new MissionControlProvider(context).openDashboard();
     view.send({ type: 'installGraphify' });
     view.send({ type: 'installGraphify' });
     assert.equal(create.callCount, 1);

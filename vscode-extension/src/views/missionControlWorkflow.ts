@@ -12,6 +12,7 @@ export interface WorkflowStage {
 }
 export interface Workflow {
  readonly stages: readonly WorkflowStage[];
+ readonly planPath?: string;
  /** Checklist items that sit under no stage heading or stage list item. */
  readonly unplaced: readonly WorkflowTask[];
  /** True when the plan has more checklist items than are listed. */
@@ -115,7 +116,7 @@ function planFile(root: string, relative: string): string {
 }
 
 /** Stages of the task with the tasks its plan lists; the stages still show when the plan cannot be read. */
-export function readWorkflow(root: string, task: TaskSnapshot): Workflow {
+export function readWorkflow(root: string, task: Pick<TaskSnapshot, 'stages' | 'planPath'>): Workflow {
  const stagesOnly = (planError?: string): Workflow => ({ stages: task.stages.map((stage) => ({ ...stage, tasks: [] })), unplaced: [], planError });
  if (!task.planPath) {return stagesOnly();}
  try {
@@ -137,4 +138,30 @@ export function readWorkflow(root: string, task: TaskSnapshot): Workflow {
  } catch (error) {
   return stagesOnly(`The plan's tasks cannot be read: ${error instanceof Error ? error.message : String(error)}`);
  }
+}
+
+export function readLocalWorkflow(root: string): Workflow | undefined {
+ let candidates: { relative: string; modified: number }[];
+ try {
+  const directory = planFile(root, path.join('docs', 'execution', 'plans'));
+  candidates = fs.readdirSync(directory).filter((name) => /^EXEC-PLAN.*\.md$/i.test(name)).flatMap((name) => {
+   const relative = path.join('docs', 'execution', 'plans', name);
+   try {
+    const stat = fs.statSync(planFile(root, relative));
+    return stat.isFile() && stat.size <= PLAN_MAX_BYTES ? [{ relative, modified: stat.mtimeMs }] : [];
+   } catch {
+    return [];
+   }
+  });
+ } catch {
+  return undefined;
+ }
+ candidates.sort((left, right) => right.modified - left.modified || left.relative.localeCompare(right.relative));
+ for (const candidate of candidates) {
+  const workflow = readWorkflow(root, { stages: [], planPath: candidate.relative });
+  if (!workflow.planError && workflow.unplaced.length > 0) {
+   return { ...workflow, planPath: candidate.relative };
+  }
+ }
+ return undefined;
 }

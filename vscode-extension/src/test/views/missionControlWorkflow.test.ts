@@ -91,7 +91,8 @@ describe('Mission Control workflow', () => {
     let handler: (message: unknown) => void = () => undefined;
     const webview = { cspSource: 'x', asWebviewUri: (uri: vscode.Uri) => uri, postMessage: async () => true, options: {}, html: '',
       onDidReceiveMessage: (listener: (message: unknown) => void) => { handler = listener; return { dispose: () => undefined }; } };
-    new MissionControlProvider(context).resolveWebviewView({ webview, onDidDispose: () => undefined, onDidChangeVisibility: () => undefined, visible: true } as any);
+    sandbox.stub(vscode.window, 'createWebviewPanel').returns({ webview, onDidDispose: () => ({ dispose: () => undefined }) } as any);
+    new MissionControlProvider(context).openDashboard();
     const open = sandbox.stub(vscode.window, 'showTextDocument').resolves(undefined as any);
     handler({ type: 'ready' });
     for (let wait = 0; wait < 200 && !calls.includes('loop status'); wait++) {await new Promise((resolve) => setTimeout(resolve, 5));}
