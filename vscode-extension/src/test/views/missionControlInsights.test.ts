@@ -34,6 +34,15 @@ function writeTranscript(folder: string, id: string, root: string): string {
 }
 
 describe('Mission Control telemetry', () => {
+  it('counts current patch inputs as edits and includes their size once', async () => {
+    const root = tempRoot();
+    const file = path.join(root, 'patch.jsonl');
+    const input = 'p'.repeat(400);
+    fs.writeFileSync(file, [event('user.message', { content: 'Patch' }, '2026-12-02T10:00:00Z'),
+      event('tool.execution_start', { toolName: 'apply_patch', arguments: { input } }, '2026-12-02T10:00:01Z')].join('\n'));
+    const { requests } = await parseTranscript(file);
+    assert.deepEqual(requests[0].groups, [{ group: 'edits', calls: 1, tokens: 100 }]);
+  });
   it('splits a transcript into requests with tool groups, skills, files and failures', async () => {
     const root = tempRoot();
     const { requests, skipped } = await parseTranscript(writeTranscript(root, 'chat-1', root));
@@ -83,7 +92,7 @@ describe('Mission Control code graph', () => {
     assert.deepEqual(numeric.shown.map((node) => [node.id, node.degree]), [['0', 1], ['1', 1], ['2', 0]]);
   });
 
-  it('reports a missing or unreadable graph and finds graphify on PATH only', () => {
+  it('reports a missing or unreadable graph and finds graphify on PATH', () => {
     const root = tempRoot();
     assert.equal(readGraph(root, false).built, false);
     fs.mkdirSync(path.join(root, '.frontier', 'state', 'graph'), { recursive: true });
@@ -94,7 +103,20 @@ describe('Mission Control code graph', () => {
     const bin = tempRoot();
     fs.writeFileSync(path.join(bin, process.platform === 'win32' ? 'graphify.exe' : 'graphify'), '', 'utf8');
     assert.ok(findGraphify({ PATH: bin }));
-    assert.equal(findGraphify({ PATH: '' }), undefined);
+    assert.equal(findGraphify({ PATH: '', HOME: root, USERPROFILE: root }), undefined);
+  });
+
+  it('finds uv-managed graphify outside the extension startup PATH', () => {
+    const root = tempRoot();
+    const bin = path.join(root, '.local', 'bin');
+    fs.mkdirSync(bin, { recursive: true });
+    const file = path.join(bin, process.platform === 'win32' ? 'graphify.exe' : 'graphify');
+    fs.writeFileSync(file, '');
+    assert.equal(findGraphify({ PATH: '', HOME: root, USERPROFILE: root }), file);
+    assert.equal(findGraphify({ PATH: '', HOME: tempRoot(), USERPROFILE: tempRoot(), UV_TOOL_BIN_DIR: bin }), file);
+    fs.unlinkSync(file);
+    fs.mkdirSync(file);
+    assert.equal(findGraphify({ PATH: '', HOME: root, USERPROFILE: root }), undefined);
   });
 });
 

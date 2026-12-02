@@ -5,8 +5,7 @@ import { safeQuoteArg } from '../frontierContextInternals';
 import { MissionControlModel, Page, PAGES } from './missionControlModel';
 import { renderMissionControlHtml } from './missionControlHtml';
 import { readMissionControlModel } from './missionControlSources';
-import { buildCodeGraph, installPlugin, installPluginFromFolder, setPlugin } from './missionControlActions';
-import { GRAPHIFY_INSTALL } from './missionControlGraph';
+import { buildCodeGraph, installCodeGraph, installPlugin, installPluginFromFolder, setPlugin } from './missionControlActions';
 import { transcriptFolder } from './missionControlTelemetry';
 import { resolveFrontierStatePath } from '../utils/frontierPaths';
 
@@ -72,6 +71,7 @@ export class MissionControlProvider {
  private readAgain = false;
  private readonly visited = new Set<Page>();
  private sessionId?: string;
+ private selectedPlan?: string;
  private artifactWatchers: vscode.Disposable[] = [];
  private watchedRoots?: string;
  private refreshTimer?: ReturnType<typeof setTimeout>;
@@ -127,6 +127,7 @@ export class MissionControlProvider {
   const stateRoot = root ? binding?.stateRoot ?? resolveFrontierStatePath(root) : undefined;
   const roots = JSON.stringify([root, stateRoot]);
   if (roots === this.watchedRoots) {return;}
+  this.selectedPlan = undefined;
   this.disposeArtifactWatchers();
   this.watchedRoots = roots;
   if (!root || !stateRoot) {return;}
@@ -166,6 +167,7 @@ export class MissionControlProvider {
    const model = await readMissionControlModel(this.agentx, {
     library: skillsPage,
     workflow: !!this.panel && this.visited.has('workflow'),
+    planPath: this.selectedPlan,
     telemetry: this.panel && (this.visited.has('telemetry') || skillsPage)
      ? { folder: transcriptFolder(this.agentx.extensionContext.storageUri?.fsPath), sessionId: this.sessionId } : undefined,
     graph: !!this.panel && this.visited.has('visuals'),
@@ -238,11 +240,17 @@ export class MissionControlProvider {
      this.refresh();
     }
     return;
+    case 'selectPlan':
+     if (typeof message.path === 'string' && this.model?.workflow?.plans?.includes(message.path)) {
+      this.selectedPlan = message.path;
+      this.refresh();
+     }
+     return;
    case 'buildGraph':
     if (root && await buildCodeGraph(root)) {this.refresh();}
     return;
    case 'installGraphify':
-    this.prepareInTerminal(GRAPHIFY_INSTALL);
+    if (root && await installCodeGraph(root)) {this.refresh();}
     return;
    case 'pluginInstall': {
     const example = this.model?.packs?.examples.find((item) => item.path === message.path);

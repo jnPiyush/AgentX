@@ -168,6 +168,7 @@ describe('Mission Control artifact refresh', () => {
 
 describe('Mission Control chat-driven next step', () => {
  const approved = { verdict: 'approved', high: 0, medium: 0 };
+ const completedPlan = { stages: [], unplaced: [{ text: 'Implement', done: true, line: 1 }] };
 
  it('opens chat without manufacturing a task or a terminal command', () => {
   const empty = model();
@@ -188,13 +189,13 @@ describe('Mission Control chat-driven next step', () => {
   assert.equal(active.next.command, undefined);
  });
 
- it('advances through review, completion and sign-off from loop evidence', () => {
-  const review = model({ loop: loop(2) });
+ it('advances through review, completion and sign-off from task and loop evidence', () => {
+  const review = model({ loop: loop(2), workflow: completedPlan });
   assert.equal(current(review), 'review');
   assert.match(review.next.why, /independent review/i);
   const rejected = model({ loop: loop(2, { verdict: 'changes-requested', high: 1, medium: 0 }) });
   assert.equal(rejected.journey.find((step) => step.id === 'review')?.state, 'blocked');
-  const complete = model({ loop: loop(2, approved) });
+  const complete = model({ loop: loop(2, approved), workflow: completedPlan });
   assert.equal(current(complete), 'complete');
   assert.match(complete.next.why, /complete the quality loop/);
   const finished = model({ loop: loop(2, approved, 'complete') });
@@ -204,7 +205,7 @@ describe('Mission Control chat-driven next step', () => {
 
  it('does not treat a stale or nonzero-finding review as approval', () => {
   const stale = loop(3, approved);
-  assert.equal(current(model({ loop: { ok: true, value: { ...stale.value, reviewIsLatest: false } } })), 'review');
+  assert.equal(current(model({ loop: { ok: true, value: { ...stale.value, reviewIsLatest: false } }, workflow: completedPlan })), 'review');
   assert.equal(current(model({ loop: loop(2, { ...approved, medium: 1 }) })), 'review');
   assert.equal(current(model({ loop: loop(0, approved) })), 'build');
  });
@@ -221,7 +222,7 @@ describe('Mission Control chat-driven next step', () => {
   const built = model({ workflow: { ...workflow, unplaced: [{ ...workflow.unplaced[0], done: true }] } });
   assert.equal(current(built), 'review');
   assert.match(built.next.why, /independent review/);
-  assert.equal(current(model({ loop: loop(0), workflow: built.workflow })), 'build');
+  assert.equal(current(model({ loop: loop(0), workflow: built.workflow })), 'review');
   assert.equal(current(model({ workflow: { ...workflow, truncated: true,
    unplaced: [{ ...workflow.unplaced[0], done: true }] } })), 'build');
  });
@@ -275,7 +276,7 @@ describe('Mission Control local chat work sources', () => {
   return { agentx, calls };
  }
 
- it('selects the newest suitable plan and skips malformed, fenced and oversized files', () => {
+ it('offers suitable plans without selecting by modification time', () => {
   plan('EXEC-PLAN-old.md', '- [ ] Old work', 100);
   const newest = plan('EXEC-PLAN-new.md', '- [x] Design\n- [ ] Build', 200);
   plan('EXEC-PLAN-malformed.md', '- [] Invalid checkbox', 300);
@@ -283,8 +284,10 @@ describe('Mission Control local chat work sources', () => {
   plan('EXEC-PLAN-large.md', '- [ ] ' + 'x'.repeat(512 * 1024), 500);
   plan('other.md', '- [ ] Not an execution plan', 600);
   const workflow = readLocalWorkflow(root);
-  assert.equal(workflow?.planPath, path.relative(root, newest));
-  assert.deepEqual(workflow?.unplaced.map((task) => task.done), [true, false]);
+  assert.equal(workflow?.planPath, undefined);
+  assert.equal(workflow?.plans?.length, 2);
+  const selected = readLocalWorkflow(root, path.relative(root, newest));
+  assert.deepEqual(selected?.unplaced.map((task) => task.done), [true, false]);
  });
 
  it('returns no invented work for missing plans or malformed checklists', () => {

@@ -1,11 +1,54 @@
 import * as vscode from 'vscode';
+import { execFile } from 'child_process';
+import * as os from 'os';
+import * as path from 'path';
 import { FrontierContext } from '../frontierContext';
-import { buildGraph, findGraphify } from './missionControlGraph';
+import { buildGraph, findGraphify, findGraphTool, GRAPHIFY_PACKAGE } from './missionControlGraph';
 import { isUnchangedInstall, parsePluginReview, PLUGIN_ACTIONS } from './missionControlPacks';
 
 /** Mission Control actions that change state; each one runs only after an explicit, informed user choice. */
 
 let graphBuild: Promise<void> | undefined;
+let graphInstallation: Promise<boolean> | undefined;
+
+export async function installCodeGraph(root: string): Promise<boolean> {
+ if (!vscode.workspace.isTrusted) {throw new Error('Trust this workspace before installing graphify.');}
+ if (graphInstallation) {return graphInstallation;}
+ const install = async (): Promise<boolean> => {
+    if (findGraphify()) {return true;}
+    const uv = findGraphTool('uv');
+    const python = uv ? undefined : findGraphTool('python') ?? findGraphTool('python3') ?? findGraphTool('py');
+    if (!uv && !python) {throw new Error('Install Python or uv first, then refresh Visuals and install graphify.');}
+    const detail = `Download and install ${GRAPHIFY_PACKAGE} into your user tool directory.${uv ? '' : ' This also installs uv with Python pip --user.'} No administrator access is requested.`;
+    if (await vscode.window.showWarningMessage('Install graphify?', { modal: true, detail }, 'Install') !== 'Install') {return false;}
+    const env = { ...process.env, UV_TOOL_BIN_DIR: process.env.UV_TOOL_BIN_DIR || path.join(os.homedir(), '.local', 'bin') };
+   try {
+    await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: 'Installing graphify', cancellable: true }, async (_progress, token) => {
+     const controller = new AbortController();
+     const cancellation = token.onCancellationRequested(() => controller.abort());
+     const run = (file: string, args: string[]) => new Promise<void>((resolve, reject) => {
+      if (token.isCancellationRequested) {reject(new vscode.CancellationError()); return;}
+      execFile(file, args, { cwd: root, env, signal: controller.signal, timeout: 5 * 60 * 1000, windowsHide: true, maxBuffer: 4 * 1024 * 1024 },
+      (error, _stdout, stderr) => token.isCancellationRequested || controller.signal.aborted ? reject(new vscode.CancellationError())
+       : error ? reject(new Error(`graphify installation failed: ${String(stderr || error.message).trim().slice(-1200)}`)) : resolve());
+     });
+     try {
+      if (!uv && python) {await run(python, ['-m', 'pip', 'install', '--user', 'uv']);}
+      await run(uv ?? python!, [...(uv ? [] : ['-m', 'uv']), 'tool', 'install', GRAPHIFY_PACKAGE]);
+      if (token.isCancellationRequested) {throw new vscode.CancellationError();}
+      if (!findGraphify()) {throw new Error('Installation finished but graphify was not found. Check UV_TOOL_BIN_DIR and refresh Visuals.');}
+     } finally {cancellation.dispose();}
+    });
+   } catch (error) {
+    if (error instanceof vscode.CancellationError) {return false;}
+    throw error;
+   }
+    void vscode.window.showInformationMessage('graphify installed. You can now build the code graph.');
+    return true;
+ };
+ graphInstallation = install();
+ try {return await graphInstallation;} finally {graphInstallation = undefined;}
+}
 
 /** Inspect a plugin folder, show what it is and what it may use, and install only with that content hash confirmed. */
 export async function installPlugin(agentx: FrontierContext, root: string, source: string): Promise<boolean> {
@@ -42,6 +85,7 @@ export async function setPlugin(agentx: FrontierContext, root: string, name: str
 
 /** Build the graphify code graph with progress; one build at a time; without graphify, say how to install it. */
 export async function buildCodeGraph(root: string): Promise<boolean> {
+ if (!vscode.workspace.isTrusted) {throw new Error('Trust this workspace before building the graph.');}
  if (graphBuild) {
   void vscode.window.showInformationMessage('The code graph is already being built.');
   return false;
@@ -49,7 +93,7 @@ export async function buildCodeGraph(root: string): Promise<boolean> {
  const graphify = findGraphify();
  if (!graphify) {
   const name = process.platform === 'win32' ? 'graphify.exe' : 'graphify';
-  void vscode.window.showInformationMessage(`${name} is not on PATH. Use "Install graphify" on the Visuals page, then restart VS Code.`);
+    void vscode.window.showInformationMessage(`${name} was not found. Use "Install graphify" on the Visuals page, then refresh.`);
   return false;
  }
  graphBuild = buildGraph(graphify, root);

@@ -47,7 +47,7 @@
         workflow && workflow.planPath ? button(workflow.planPath, () => act('openFile', { path: workflow.planPath }), { kind: 'link', icon: 'file' }) : null,
         workflow && workflow.planError ? h('p', { class: 'muted' }, workflow.planError) : null,
         items.length ? h('p', { class: 'muted' }, `${items.filter(item => item.done).length} of ${items.length}${workflow.truncated ? '+' : ''} checklist items done. Approval is not inferred.`)
-          : h('p', { class: 'muted' }, 'No local execution-plan checklist found.'),
+          : h('p', { class: 'muted' }, workflow && workflow.plans && workflow.plans.length > 1 ? 'Select an execution plan on Progress.' : 'No local execution-plan checklist found.'),
         button('Open Progress', () => act('page', { page: 'workflow' }), { kind: 'link', icon: 'chevron' }),
       ]);
     }

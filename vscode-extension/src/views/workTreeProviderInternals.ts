@@ -16,6 +16,9 @@ export interface LocalIssue {
  readonly title?: string;
  readonly status?: string;
  readonly state?: string;
+ readonly body?: string;
+ readonly parent?: number;
+ readonly children?: readonly number[];
 }
 
 export function normalizeIssues(value: unknown): LocalIssue[] {
@@ -26,12 +29,20 @@ export function normalizeIssues(value: unknown): LocalIssue[] {
  return value
   .filter((issue): issue is Record<string, unknown> => !!issue && typeof issue === 'object')
   .filter((issue) => typeof issue.number === 'number')
-  .map((issue) => ({
+  .map((issue) => {
+   const metadata = typeof issue.body === 'string' ? issue.body.match(/^[ \t]*-[ \t]+Parent Issue:[ \t]*#([1-9]\d*)[ \t]*\r?$/im) : null;
+   const parent = typeof issue.parent === 'number' ? issue.parent
+    : typeof issue.parentNumber === 'number' ? issue.parentNumber : metadata ? Number(metadata[1]) : undefined;
+   return {
    number: typeof issue.number === 'number' ? issue.number : undefined,
    title: typeof issue.title === 'string' ? issue.title : undefined,
    status: typeof issue.status === 'string' ? issue.status : undefined,
    state: typeof issue.state === 'string' ? issue.state : undefined,
-  }))
+  ...(typeof issue.body === 'string' ? { body: issue.body } : {}),
+  ...(typeof parent === 'number' && Number.isSafeInteger(parent) && parent > 0 ? { parent } : {}),
+  ...(Array.isArray(issue.children) ? { children: issue.children.filter((child): child is number => typeof child === 'number') } : {}),
+    };
+    })
   .sort((left, right) => (left.number ?? 0) - (right.number ?? 0));
 }
 

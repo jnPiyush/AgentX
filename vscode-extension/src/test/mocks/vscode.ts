@@ -369,6 +369,13 @@ export function __clearMockModels(): void {
 // --- Additional Missing APIs (from lessons learned audit) ----------------
 
 // CancellationToken and related
+export class CancellationError extends Error {
+  constructor() {
+    super('Canceled');
+    this.name = 'Canceled';
+  }
+}
+
 export class CancellationTokenSource {
   token: CancellationToken;
   constructor() {

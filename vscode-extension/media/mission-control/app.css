@@ -28,6 +28,9 @@ code { font-family: var(--vscode-editor-font-family, monospace); }
 .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .spacer { flex: 1; }
 .loading { padding: 16px 12px; }
+.issue-detail { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+.issue-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.page-workflow select { max-width: 100%; min-width: 0; }
 .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .mc { display: flex; flex-direction: column; gap: 12px; padding: 10px 12px 16px; }
@@ -161,9 +164,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 1px s
 .group > summary:hover { color: var(--text); }
 .group > summary:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
 .group > summary .count { min-width: 16px; padding: 0 5px; border-radius: 8px; text-align: center; font-size: .85em; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); }
-.toolbar { display: flex; align-items: center; gap: 8px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .toolbar .icon { color: var(--muted); }
-.search { flex: 0 1 320px; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--vscode-input-border, var(--border)); background: var(--vscode-input-background); color: var(--vscode-input-foreground); }
+.search { flex: 0 1 320px; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--vscode-input-border, var(--border)); background: var(--vscode-input-background); color: var(--vscode-input-foreground); }
+.block > .search { flex: 0 0 auto; width: 100%; }
 .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .event { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .event:last-child { border-bottom: none; }

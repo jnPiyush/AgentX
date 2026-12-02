@@ -7,7 +7,7 @@ import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { TaskSnapshot } from '../../views/missionControlData';
 import { MissionControlProvider } from '../../views/missionControlProvider';
-import { parsePlanTasks, readWorkflow } from '../../views/missionControlWorkflow';
+import { parsePlanTasks, readLocalWorkflow, readWorkflow } from '../../views/missionControlWorkflow';
 
 const tempRoot = () => fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-mc-workflow-'));
 const PLAN = [
@@ -23,6 +23,31 @@ describe('Mission Control workflow', () => {
   let sandbox: sinon.SinonSandbox;
   beforeEach(() => { sandbox = sinon.createSandbox(); });
   afterEach(() => { sandbox.restore(); });
+
+  it('groups local checklist tasks by stage without requiring CLI stage records', () => {
+    const root = tempRoot();
+    const folder = path.join(root, 'docs', 'execution', 'plans');
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(path.join(folder, 'EXEC-PLAN-local.md'), '## Stage: Design\n- [x] Sketch\n## Build\n- [ ] Implement\n```\n## Fake\n- [ ] Ignore\n```');
+    const workflow = readLocalWorkflow(root)!;
+    assert.deepEqual(workflow.stages.map(stage => [stage.name, stage.status, stage.tasks[0].text]),
+      [['Design', 'done', 'Sketch'], ['Build', 'active', 'Implement']]);
+    assert.equal(workflow.unplaced.length, 0);
+  });
+
+  it('requires explicit selection for ambiguous plans regardless of modification time', () => {
+    const root = tempRoot();
+    const folder = path.join(root, 'docs', 'execution', 'plans');
+    fs.mkdirSync(folder, { recursive: true });
+    for (const name of ['a', 'b']) {fs.writeFileSync(path.join(folder, `EXEC-PLAN-${name}.md`), `## Build\n- [ ] ${name}`);}
+    const first = readLocalWorkflow(root)!;
+    assert.equal(first.planPath, undefined);
+    assert.equal(first.plans?.length, 2);
+    const chosen = first.plans![0];
+    fs.utimesSync(path.join(folder, 'EXEC-PLAN-b.md'), new Date(), new Date(Date.now() + 100000));
+    assert.equal(readLocalWorkflow(root, chosen)?.planPath, chosen);
+    assert.equal(readLocalWorkflow(root, '../outside.md')?.planError?.includes('cannot be read'), true);
+  });
 
   it('places checklist items under the stage a heading or list item names, skipping code', () => {
     const { byStage, unplaced } = parsePlanTasks(PLAN, ['design', 'build', 'sprint-build', 'test']);

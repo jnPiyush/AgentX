@@ -13,7 +13,11 @@ export const PAGES: readonly Page[] = ['overview', 'workflow', 'telemetry', 'vis
 export interface Need { readonly tone: Tone; readonly title: string; readonly detail: string; readonly page?: Page }
 export interface JourneyStep { readonly id: string; readonly label: string; readonly state: 'done' | 'current' | 'blocked' | 'todo'; readonly hint: string }
 export interface SetupFact { readonly label: string; readonly value: string; readonly tone?: Tone }
-export interface WorkIssue { readonly number: number; readonly title: string; readonly status?: string }
+export interface WorkIssue {
+ readonly number: number; readonly title: string; readonly status?: string; readonly state?: string;
+ readonly key?: string; readonly source?: 'local' | 'provider'; readonly body?: string;
+ readonly parent?: number; readonly children?: readonly number[];
+}
 export interface LibraryItem { readonly name: string; readonly group: string; readonly description?: string; readonly path: string }
 export interface Library { readonly skills: readonly LibraryItem[]; readonly templates: readonly LibraryItem[] }
 export interface Pending { readonly agentName?: string; readonly kind?: string }
@@ -107,8 +111,7 @@ function buildLocalSteps(loop: CliRead<LoopSnapshot> | undefined, work?: LocalWo
  const complete = state?.status === 'complete';
  const started = !!state?.active || complete;
  const planned = !!work?.plan || started;
- const built = complete || (state?.active ? state.iteration >= state.minIterations
-  : !!work?.plan && work.plan.done === work.plan.total && !work.plan.truncated);
+ const built = complete || !!work?.plan && work.plan.done === work.plan.total && !work.plan.truncated;
  const reviewed = complete || !!state && hasApprovedReview(state);
  const rejected = !!state?.active && state.reviewIsLatest && !!state.lastReview && !reviewed;
  return [
@@ -151,7 +154,7 @@ export function buildNeeds(input: MissionControlInput): Need[] {
 export function buildMissionControlModel(input: MissionControlInput): MissionControlModel {
  const ready = input.availability === 'ready' && !!input.task && !!input.loop;
  const planTasks = input.workflow ? [...input.workflow.unplaced, ...input.workflow.stages.flatMap((stage) => stage.tasks)] : [];
- const work: LocalWorkSummary = { issueCount: input.issues.length, plan: planTasks.length ? {
+ const work: LocalWorkSummary = { issueCount: input.issues.filter((issue) => issue.state?.toLowerCase() !== 'closed').length, plan: planTasks.length ? {
   total: planTasks.length, done: planTasks.filter((task) => task.done).length, truncated: input.workflow?.truncated,
  } : undefined };
  const needs = ready ? buildNeeds(input) : input.pending ? buildNeeds({ ...input, task: undefined, loop: undefined }) : [];
@@ -173,7 +176,7 @@ export function buildMissionControlModel(input: MissionControlInput): MissionCon
   needs,
   work: { pending: input.pending, issues: input.issues },
   setup: input.setup,
-  workflow: ready ? input.workflow : undefined,
+  workflow: ready || input.availability === 'no-runtime' ? input.workflow : undefined,
   library: input.library,
   telemetry: input.telemetry,
   graph: input.graph,

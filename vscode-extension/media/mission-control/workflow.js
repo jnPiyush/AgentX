@@ -69,15 +69,30 @@
   }
 
   /** Work that is not part of a stage: a pending answer and the open issues. */
-  function backlog(model, act) {
+  const issueKey = issue => issue.key || String(issue.number);
+  const openIssue = (issue, act) => button(`Open issue ${issue.number}`, () => act('local', { state: { issue: issueKey(issue) }, focus: '#issue-detail' }), { kind: 'icon', icon: 'chevron' });
+
+  function backlog(model, act, ui) {
     const pending = model.work.pending;
+    const issues = model.work.issues.filter(issue => (issue.state || '').toLowerCase() !== 'closed');
+    const selected = model.work.issues.find(issue => issueKey(issue) === ui.issue);
+    const children = selected ? model.work.issues.filter(issue => issue.source === selected.source &&
+      (issue.parent === selected.number || (selected.children || []).includes(issue.number))) : [];
+    const parent = selected && model.work.issues.find(issue => issue.source === selected.source && issue.number === selected.parent);
     return section('Backlog', [pending ? h('div', { class: 'notice warn' }, icon('chat'), h('div', null,
       h('strong', null, `${pending.kind === 'plan' ? 'Plan approval' : 'Clarification'} pending${pending.agentName ? ` for ${pending.agentName}` : ''}`),
       button('Show it', () => act('command', { id: 'frontier.showPendingClarification' }), { kind: 'link' }))) : null,
-    model.work.issues.length ? h('ul', { class: 'rows' }, model.work.issues.map(issue => h('li', null,
+    issues.length ? h('ul', { class: 'rows' }, issues.map(issue => h('li', null,
       h('span', { class: 'num' }, `#${issue.number}`), h('span', { class: 'grow' }, issue.title), issue.status ? pill(issue.status) : null,
-      button(`Open issue ${issue.number}`, () => act('openIssue', { number: issue.number }), { kind: 'icon', icon: 'chevron' }))))
-      : h('p', { class: 'muted' }, 'No open issues.')], { count: model.work.issues.length });
+      openIssue(issue, act)))) : h('p', { class: 'muted' }, 'No open issues.'),
+    selected ? h('div', { class: 'issue-detail' }, h('h3', { id: 'issue-detail', tabindex: '-1' }, `#${selected.number} ${selected.title}`),
+      h('p', { class: 'muted' }, `${selected.source || 'Issue'} record; ${selected.status || selected.state || 'open'}`),
+      h('p', { class: 'issue-body' }, selected.body || 'No description recorded.'),
+      parent ? button(`Parent: #${parent.number} ${parent.title}`, () => act('local', { state: { issue: issueKey(parent) }, focus: '#issue-detail' }), { kind: 'link' }) : null,
+      children.length ? [h('h4', null, 'Child issues'), h('ul', { class: 'rows' }, children.map(issue => h('li', null,
+        h('span', { class: 'grow' }, `#${issue.number} ${issue.title}`), openIssue(issue, act))))] : null,
+      button('Close details', () => act('local', { state: { issue: undefined } }), { kind: 'link' })) : null,
+    ], { count: issues.length });
   }
 
   function statusBoard(model, act) {
@@ -85,7 +100,8 @@
     const groups = statuses.map(label => ({ label, issues: [] }));
     const other = { label: 'Other', issues: [] };
     for (const issue of model.work.issues) {
-      const group = groups.find(item => item.label.toLowerCase() === (issue.status || '').trim().toLowerCase());
+      const status = (issue.state || '').toLowerCase() === 'closed' ? 'Done' : issue.status || '';
+      const group = groups.find(item => item.label.toLowerCase() === status.trim().toLowerCase());
       (group || other).issues.push(issue);
     }
     if (other.issues.length) groups.push(other);
@@ -95,20 +111,27 @@
         group.issues.length ? h('ul', { class: 'rows' }, group.issues.map(issue => h('li', null,
           h('span', { class: 'grow' }, `#${issue.number} ${issue.title}`),
           group === other ? pill(issue.status || 'No status') : null,
-          button(`Open issue ${issue.number}`, () => act('openIssue', { number: issue.number }), { kind: 'icon', icon: 'chevron' }))))
+          openIssue(issue, act))))
           : h('p', { class: 'muted' }, 'No issues.')))), { className: 'progress-board', count: model.work.issues.length });
   }
 
-  function localPlan(workflow, act) {
+  function localPlan(workflow, act, ui) {
     if (!workflow) return section('Local execution plan', h('p', { class: 'muted' }, 'No local execution-plan checklist found.'));
     const items = [...workflow.stages.flatMap(stage => stage.tasks), ...workflow.unplaced];
+    const picker = workflow.plans && workflow.plans.length > 1 ? h('select', { class: 'search', 'aria-label': 'Execution plan' },
+      !workflow.planPath ? h('option', { value: '', selected: true }, 'Select an execution plan') : null,
+      workflow.plans.map(path => h('option', { value: path, selected: path === workflow.planPath }, path))) : null;
+    if (picker) picker.addEventListener('change', () => act('selectPlan', { path: picker.value }));
+    const current = (workflow.stages.find(stage => stage.status === 'active') || {}).name;
     return section('Local execution plan', [
+      picker,
       workflow.planPath ? button(workflow.planPath, () => act('openFile', { path: workflow.planPath }), { kind: 'link', icon: 'file' }) : null,
       h('p', { class: 'muted' }, 'Progress from the persisted checklist; plan approval is not inferred.'),
       workflow.planError ? h('div', { class: 'notice warn' }, workflow.planError) : null,
       items.length ? [progressRow(items.filter(item => item.done).length, items.length, 'item'),
-        h('ul', { class: 'tasks local-plan-tasks' }, items.map(item => taskRow(item, workflow.planPath, act, false)))]
-        : h('p', { class: 'muted' }, 'No checklist items found.'),
+        workflow.stages.map((stage, index) => stageBlock(stage, index, current, workflow.planPath, act, ui)),
+        workflow.unplaced.length ? h('ul', { class: 'tasks local-plan-tasks' }, workflow.unplaced.map(item => taskRow(item, workflow.planPath, act, false))) : null]
+        : h('p', { class: 'muted' }, picker ? 'Select the plan for this request.' : 'No checklist items found.'),
       workflow.truncated ? h('p', { class: 'muted note' }, `Only the first ${items.length} checklist items of the plan are listed.`) : null,
     ]);
   }
@@ -116,16 +139,16 @@
   /** Workflow page: what the request needs (stages and their tasks), how far it is, and the work around it. */
   function page(model, act, ui) {
     const task = model.task;
-    const persisted = [statusBoard(model, act), V.loopMeter(model, act, false), backlog(model, act)];
-    if (!task) return [V.unavailable(model, act), ...persisted];
-    if (!task.ok) return [V.failure('Could not read tasks', task), ...persisted];
+    const persisted = [statusBoard(model, act), V.loopMeter(model, act, false), backlog(model, act, ui)];
+    if (!task) return [V.unavailable(model, act), model.workflow ? localPlan(model.workflow, act, ui) : null, ...persisted];
+    if (!task.ok) return [V.failure('Could not read tasks', task), model.workflow ? localPlan(model.workflow, act, ui) : null, ...persisted];
     if (!task.value) {
       const hasPlan = model.workflow && (model.workflow.planPath || model.workflow.planError || model.workflow.unplaced.length || model.workflow.stages.some(stage => stage.tasks.length));
       const hasLoop = model.loop && (!model.loop.ok || model.loop.value.status !== 'none');
       const empty = !hasPlan && !hasLoop && !model.work.issues.length && !model.work.pending;
       return [empty ? h('div', { class: 'empty' }, h('p', null, 'No persisted progress yet. Describe the work in chat.'),
         button('Open chat', () => act('command', { id: 'workbench.action.chat.open' }), { kind: 'primary', icon: 'chat' })) : null,
-      localPlan(model.workflow, act), ...persisted];
+      localPlan(model.workflow, act, ui), ...persisted];
     }
     return [request(task.value, model.workflow, act), stages(task.value, model.workflow, act, ui), ...persisted];
   }

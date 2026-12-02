@@ -13,6 +13,7 @@ export interface WorkflowStage {
 export interface Workflow {
  readonly stages: readonly WorkflowStage[];
  readonly planPath?: string;
+ readonly plans?: readonly string[];
  /** Checklist items that sit under no stage heading or stage list item. */
  readonly unplaced: readonly WorkflowTask[];
  /** True when the plan has more checklist items than are listed. */
@@ -34,6 +35,26 @@ const FENCE = /^[ \t]*(`{3,}(?![^`]*`)|~{3,})/;
 const LINE_BREAK = /\r\n|\r|\n/;
 
 const cache = new Map<string, { key: string; workflow: Workflow }>();
+
+function localStageNames(markdown: string): string[] {
+ const names = new Set<string>();
+ let fence: string | undefined;
+ for (const line of markdown.split(LINE_BREAK)) {
+  if (line.length > LINE_MAX) {continue;}
+  const mark = FENCE.exec(line)?.[1];
+  if (fence) {
+   if (mark && mark[0] === fence[0] && mark.length >= fence.length) {fence = undefined;}
+   continue;
+  }
+  if (mark) {fence = mark; continue;}
+  const heading = HEADING.exec(line);
+  if (heading && heading[1].length > 1 && heading[2] && names.size < 64) {
+   const name = plain(heading[2]).replace(/^stage\s*:?\s*/i, '').replace(/\s+#+$/, '').slice(0, TEXT_MAX);
+   if (name) {names.add(name);}
+  }
+ }
+ return [...names];
+}
 
 /** Markdown line text without link targets, code ticks or paired bold markers; identifiers such as __init__ stay. */
 function plain(text: string): string {
@@ -128,8 +149,18 @@ export function readWorkflow(root: string, task: Pick<TaskSnapshot, 'stages' | '
    const key = JSON.stringify([stat.mtimeMs, stat.size, task.stages]);
    const cached = cache.get(file);
    if (cached?.key === key) {return cached.workflow;}
-   const { byStage, unplaced, truncated } = parsePlanTasks(fs.readFileSync(fd, 'utf8'), task.stages.map((stage) => stage.name));
-   const workflow = { stages: task.stages.map((stage) => ({ ...stage, tasks: byStage.get(stage.name) ?? [] })), unplaced, truncated };
+    const markdown = fs.readFileSync(fd, 'utf8');
+    const inferred = task.stages.length === 0;
+    const stageRecords = inferred ? localStageNames(markdown).map((name) => ({ name, status: 'planned' })) : task.stages;
+    const { byStage, unplaced, truncated } = parsePlanTasks(markdown, stageRecords.map((stage) => stage.name));
+    let active = false;
+    const stages = stageRecords.map((stage) => {
+     const tasks = byStage.get(stage.name) ?? [];
+     const status = !inferred ? stage.status : tasks.length && tasks.every((item) => item.done) ? 'done'
+      : !active && tasks.length ? (active = true, 'active') : 'planned';
+     return { ...stage, status, tasks };
+    }).filter((stage) => !inferred || stage.tasks.length > 0);
+    const workflow = { stages, unplaced, truncated };
    cache.set(file, { key, workflow });
    return workflow;
   } finally {
@@ -140,7 +171,7 @@ export function readWorkflow(root: string, task: Pick<TaskSnapshot, 'stages' | '
  }
 }
 
-export function readLocalWorkflow(root: string): Workflow | undefined {
+export function readLocalWorkflow(root: string, preferredPath?: string): Workflow | undefined {
  let candidates: { relative: string; modified: number }[];
  try {
   const directory = planFile(root, path.join('docs', 'execution', 'plans'));
@@ -154,14 +185,23 @@ export function readLocalWorkflow(root: string): Workflow | undefined {
    }
   });
  } catch {
-  return undefined;
+    candidates = [];
  }
- candidates.sort((left, right) => right.modified - left.modified || left.relative.localeCompare(right.relative));
+ candidates.sort((left, right) => left.relative.localeCompare(right.relative));
+ const plans: string[] = [];
+ const workflows = new Map<string, Workflow>();
  for (const candidate of candidates) {
   const workflow = readWorkflow(root, { stages: [], planPath: candidate.relative });
-  if (!workflow.planError && workflow.unplaced.length > 0) {
-   return { ...workflow, planPath: candidate.relative };
+    if (!workflow.planError && (workflow.unplaced.length || workflow.stages.some((stage) => stage.tasks.length))) {
+     plans.push(candidate.relative);
+     workflows.set(candidate.relative, workflow);
   }
  }
- return undefined;
+ if (preferredPath) {
+    const bound = readWorkflow(root, { stages: [], planPath: preferredPath });
+    if (!plans.includes(preferredPath)) {plans.unshift(preferredPath);}
+    return { ...bound, planPath: preferredPath, plans };
+ }
+ if (plans.length === 1) {return { ...workflows.get(plans[0])!, planPath: plans[0], plans };}
+ return plans.length ? { stages: [], unplaced: [], plans } : undefined;
 }

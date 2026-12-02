@@ -96,7 +96,7 @@
     const pending = model.work.pending;
     return section('Work', h('div', { class: 'work-line' },
       h('span', null, icon('chat'), pending ? `${pending.kind === 'plan' ? 'Plan approval' : 'Clarification'} pending${pending.agentName ? ` (${pending.agentName})` : ''}` : 'No pending clarification'),
-      h('span', null, icon('list'), plural(model.work.issues.length, 'open issue')),
+      h('span', null, icon('list'), plural(model.work.issues.filter(issue => (issue.state || '').toLowerCase() !== 'closed').length, 'open issue')),
       button('Open Progress', () => act('openPage', { page: 'workflow' }), { kind: 'icon', icon: 'chevron' })));
   }
 

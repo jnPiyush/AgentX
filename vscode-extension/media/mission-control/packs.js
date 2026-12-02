@@ -72,6 +72,7 @@
 
   /** Skills & packs page: what this request used, the packs you have, then everything you could use. */
   function page(model, act, ui) {
+    if (!model.workspace) return root.mcViews.unavailable(model, act);
     return [h('div', { class: 'grid' }, skillsUsed(model, ui), plugins(model, act)), library(model, act, ui)];
   }
 

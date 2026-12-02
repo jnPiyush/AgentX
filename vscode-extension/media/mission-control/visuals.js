@@ -163,13 +163,14 @@
     graph.built ? button('Open graph.json', () => act('openFile', { path: graph.graphFile }), { icon: 'file' }) : null];
     const text = graph.built ? `${plural(graph.nodes, 'node')} and ${plural(graph.links, 'link')}, built ${ago(graph.builtAt, now)}. Showing the ${graph.shown.length} best-connected nodes.`
       : graph.installed ? 'No graph yet. Building reads the code only (no docs or media) and keeps graph.json in Frontier\'s state folder.'
-        : 'graphify maps files, symbols and their links into a graph. Install puts the command in a terminal for you to run, then restart VS Code.';
-    return section('Code graph', [h('div', { class: 'review-line' }, 'graphify ', pill(graph.installed ? 'on PATH' : 'not installed', graph.installed ? 'good' : 'warn')),
+        : 'graphify maps files, symbols and their links into a graph. Installation requires your confirmation and may also install uv.';
+    return section('Code graph', [h('div', { class: 'review-line' }, 'graphify ', pill(graph.installed ? 'available' : 'not found', graph.installed ? 'good' : 'warn')),
       h('p', { class: 'muted' }, text), graph.error ? h('div', { class: 'notice error' }, icon('alert'), h('div', null, graph.error)) : null, h('div', { class: 'actions' }, actions)]);
   }
 
   /** Visuals page: graph status and actions, the drawing with its legend, then a node panel and hub finder. */
   function page(model, act, ui) {
+    if (!model.workspace || model.availability === 'untrusted') return root.mcViews.unavailable(model, act);
     const graph = model.graph;
     if (!graph) return h('p', { class: 'muted loading', role: 'status' }, 'Looking for the code graph...');
     const now = Date.parse(model.generatedAt) || Date.now();

@@ -5,6 +5,7 @@ import * as vm from 'vm';
 import { describeCliError, parseLoopStatus } from '../../views/missionControlData';
 import { buildMissionControlModel, MissionControlInput, MissionControlModel } from '../../views/missionControlModel';
 import { collectOpenableFiles, MISSION_CONTROL_COMMANDS } from '../../views/missionControlProvider';
+import { normalizeIssues } from '../../views/workTreeProviderInternals';
 
 type Action = (type: string, data?: Record<string, unknown>) => void;
 type Child = RenderNode | string | number | boolean | null | undefined | Child[];
@@ -20,6 +21,9 @@ interface Renderer {
  mcViews: { PAGES: string[][]; workSummary: (model: MissionControlModel, act: Action) => RenderNode };
  mcWorkflow: { page: (model: MissionControlModel, act: Action, ui: object) => Child[] };
  mcPages: { dashboard: (model: MissionControlModel, act: Action, ui: object) => RenderNode };
+ mcTelemetry: { page: (model: MissionControlModel, act: Action, ui: object) => Child };
+ mcVisuals: { page: (model: MissionControlModel, act: Action, ui: object) => Child };
+ mcPacks: { page: (model: MissionControlModel, act: Action, ui: object) => Child };
 }
 
 function renderers(): Renderer {
@@ -41,7 +45,7 @@ function renderers(): Renderer {
  } };
  const context = vm.createContext(sandbox);
  const media = path.resolve(__dirname, '../../../media/mission-control');
- for (const file of ['views.js', 'workflow.js', 'pages.js']) {
+ for (const file of ['views.js', 'workflow.js', 'telemetry.js', 'visuals.js', 'packs.js', 'pages.js']) {
   vm.runInContext(fs.readFileSync(path.join(media, file), 'utf8'), context, { filename: file });
  }
  return sandbox as unknown as Renderer;
@@ -67,7 +71,7 @@ function model(overrides: Partial<MissionControlInput> = {}): MissionControlMode
 describe('Mission Control Progress', () => {
  const render = renderers();
  const ignore: Action = () => undefined;
- const page = (value: MissionControlModel, act = ignore) => render.mcWorkflow.page(value, act, {});
+ const page = (value: MissionControlModel, act = ignore, ui = {}) => render.mcWorkflow.page(value, act, ui);
  const section = (tree: Child, label: string) => nodes(tree).find(node => node.attrs['aria-label'] === label);
 
  it('labels the tab and sidebar link Progress while retaining the workflow page id', () => {
@@ -94,14 +98,56 @@ describe('Mission Control Progress', () => {
   assert.doesNotMatch(text(tree), /No persisted progress|No task yet/);
  });
 
- it('opens board issues using the existing issue action', () => {
+ it('opens board issue details locally without retrying a failed provider', () => {
   const calls: unknown[] = [];
   const tree = page(model({ issues: [{ number: 42, title: 'Persisted issue', status: 'Ready' }] }),
    (type, data) => calls.push({ type, ...data }));
   const button = nodes(section(tree, 'Issue status')).find(node => node.tag === 'button');
   assert.ok(button);
   (button.attrs.click as () => void)();
-  assert.equal(JSON.stringify(calls), JSON.stringify([{ type: 'openIssue', number: 42 }]));
+  assert.equal(JSON.stringify(calls), JSON.stringify([{ type: 'local', state: { issue: '42' }, focus: '#issue-detail' }]));
+ });
+
+ it('keeps closed work on Done and shows source-qualified descriptions and children', () => {
+  const local = normalizeIssues([
+   { number: 1, title: 'Local parent', body: 'Offline description' },
+   { number: 2, title: 'Closed child', state: 'closed', body: '## Task context\n- Parent Issue: #1\n' },
+  ]).map(issue => ({ ...issue, number: issue.number!, title: issue.title ?? '', source: 'local' as const, key: `local:${issue.number}` }));
+  const value = model({ issues: [
+   ...local,
+   { number: 1, key: 'provider:1', source: 'provider', title: 'Different provider record' },
+  ] });
+  const tree = page(value, ignore, { issue: 'local:1' });
+  assert.match(text(section(section(tree, 'Issue status'), 'Done')), /Closed child/);
+  assert.match(text(tree), /Offline description.*Child issues.*Closed child/);
+  const selected = nodes(tree).find(node => node.attrs.id === 'issue-detail');
+  assert.equal(text(selected), '#1 Local parent');
+ });
+
+ it('renders local stages as disclosures instead of flattening them', () => {
+  const tree = page(model({ workflow: { planPath: 'docs/plan.md', unplaced: [], stages: [
+   { name: 'Design', status: 'done', tasks: [{ text: 'Sketch', done: true, line: 2 }] },
+   { name: 'Build', status: 'active', tasks: [{ text: 'Implement', done: false, line: 4 }] },
+  ] } }));
+  assert.equal(nodes(tree).filter(node => node.tag === 'details').length, 2);
+  assert.match(text(tree), /1\. Design.*Sketch.*2\. Build.*Implement/);
+ });
+
+ it('renders trusted local stage tasks while CLI task and loop data remain unavailable', () => {
+  const tree = page(model({ availability: 'no-runtime', task: undefined, loop: undefined,
+   workspace: { root: '/workspace', name: 'workspace' }, workflow: { planPath: 'docs/plan.md', unplaced: [], stages: [
+    { name: 'Build', status: 'active', tasks: [{ text: 'Implement offline', done: false, line: 2 }] },
+   ] } }));
+  assert.match(text(section(tree, 'Local execution plan')), /Build.*Implement offline/);
+ });
+
+ it('shows workspace requirements instead of permanent optional-tab loading', () => {
+  const value = model({ availability: 'no-workspace' });
+  for (const renderer of [render.mcTelemetry, render.mcVisuals, render.mcPacks]) {
+   const tree = renderer.page(value, ignore, {});
+   assert.match(text(tree), /Open a folder/);
+   assert.doesNotMatch(text(tree), /Reading|Looking for/);
+  }
  });
 
  it('shows local checklist progress without task records or inferred approval and opens the source line', () => {

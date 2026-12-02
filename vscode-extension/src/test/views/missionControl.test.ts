@@ -8,9 +8,10 @@ import * as vscode from 'vscode';
 import { workspace } from '../mocks/vscode';
 import { computeNextAction, describeCliError, parseLoopStatus, pickOpenTaskId } from '../../views/missionControlData';
 import { buildJourney, buildMissionControlModel, buildNeeds } from '../../views/missionControlModel';
-import { readMissionControlModel } from '../../views/missionControlSources';
+import { readMissionControlModel, readOpenIssues } from '../../views/missionControlSources';
 import { collectOpenableFiles, MISSION_CONTROL_COMMANDS, MissionControlProvider } from '../../views/missionControlProvider';
 import { renderMissionControlHtml } from '../../views/missionControlHtml';
+import { normalizeIssues } from '../../views/workTreeProviderInternals';
 
 const TASK_ID = '20261128-0100-adopt-task-records';
 const TASK_LIST = JSON.stringify({ ok: true, tasks: [
@@ -35,6 +36,53 @@ function loopStatus(iteration: number, minIterations: number, review?: object, s
 const task = (planStatus: string, build = 'active') => ({ ok: true as const, value: { id: TASK_ID, title: 't', revision: 4, planStatus, planPath: 'docs/plan.md', planRevision: 2,
   stages: [{ name: 'design', status: 'done', acceptance: 'accepted' }, { name: 'build', status: build }] } });
 const loop = (output: string) => ({ ok: true as const, value: parseLoopStatus(output) });
+
+describe('Mission Control repair contracts', () => {
+  it('does not mark Build done merely because an active loop reached its minimum', () => {
+    const journey = buildJourney({ ok: true, value: undefined }, loop(loopStatus(1, 1)),
+      { issueCount: 0, plan: { total: 3, done: 0 } });
+    assert.equal(journey.find(step => step.id === 'build')?.state, 'current');
+  });
+
+  it('preserves closed board records and source identity without changing open-list defaults', async () => {
+    const root = createRoot();
+    const { context } = createContext(root, { 'issue list': JSON.stringify([
+      { number: 1, title: 'Closed', state: 'closed', status: 'Done', body: 'Completed body' },
+      { number: 2, title: 'Open', state: 'open', parent: 1 },
+    ]) });
+    assert.deepEqual((await readOpenIssues(context, root, true)).map(issue => issue.number), [2]);
+    const board = await readOpenIssues(context, root, true, true);
+    assert.equal(board[0].key, 'provider:1');
+    assert.equal(board[0].body, 'Completed body');
+    assert.equal(board[1].parent, 1);
+  });
+
+  it('reads trusted local stage tasks without a CLI and retains persisted body hierarchy', async () => {
+    const root = createRoot();
+    const directory = path.join(root, 'docs', 'execution', 'plans');
+    fs.mkdirSync(directory, { recursive: true });
+    fs.writeFileSync(path.join(directory, 'EXEC-PLAN-local.md'), '## Design\n- [x] Sketch\n## Build\n- [ ] Implement\n');
+    fs.writeFileSync(path.join(root, '.frontier', 'issues', '2.json'), JSON.stringify({ number: 2, title: 'Child', body: '## Task context\n- Parent Issue: #1\n' }));
+    const { context, calls } = createContext(root, {}, false);
+    const model = await readMissionControlModel(context, { library: false, workflow: true });
+    assert.equal(model.availability, 'no-runtime');
+    assert.equal(model.task, undefined);
+    assert.equal(model.loop, undefined);
+    assert.deepEqual(model.workflow?.stages.map(stage => stage.name), ['Design', 'Build']);
+    assert.equal(model.work.issues[0].parent, 1);
+    assert.equal(model.work.issues[0].key, 'local:2');
+    assert.deepEqual(calls, []);
+  });
+
+  it('does not infer parents from arbitrary issue mentions and prefers explicit relationships', () => {
+    const records = normalizeIssues([
+      { number: 1, body: 'Discuss #8 and Parent Issue: #9 in prose.' },
+      { number: 2, parent: 4, body: '- Parent Issue: #3\n' },
+    ]);
+    assert.equal(records[0].parent, undefined);
+    assert.equal(records[1].parent, 4);
+  });
+});
 
 function createRoot(): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-mission-control-'));

@@ -33,7 +33,7 @@ export interface TelemetryModel {
 const GROUP_OF: Record<string, ToolGroup> = {
  read_file: 'reads', read_notebook_cell_output: 'reads', view_image: 'images', screenshot_page: 'images',
  grep_search: 'searches', file_search: 'searches', semantic_search: 'searches', list_dir: 'searches', vscode_listCodeUsages: 'searches', github_text_search: 'searches',
- replace_string_in_file: 'edits', multi_replace_string_in_file: 'edits', create_file: 'edits', edit_notebook_file: 'edits', vscode_renameSymbol: 'edits',
+ apply_patch: 'edits', replace_string_in_file: 'edits', multi_replace_string_in_file: 'edits', create_file: 'edits', edit_notebook_file: 'edits', vscode_renameSymbol: 'edits',
  run_in_terminal: 'commands', execution_subagent: 'commands', send_to_terminal: 'commands', get_terminal_output: 'commands', create_and_run_task: 'commands',
  runSubagent: 'subagents', fetch_webpage: 'web', open_browser_page: 'web', navigate_page: 'web', read_page: 'web', vscode_askQuestions: 'questions',
 };
@@ -72,7 +72,7 @@ function fileChars(filePath: string, args: Json): number {
 }
 
 function argumentChars(args: Json): number {
- return ['command', 'query', 'prompt', 'oldString', 'newString', 'content', 'code', 'url'].reduce((sum, key) => sum + text(args[key]).length, 0)
+ return ['command', 'query', 'prompt', 'oldString', 'newString', 'content', 'input', 'code', 'url'].reduce((sum, key) => sum + text(args[key]).length, 0)
   + (Array.isArray(args.replacements) ? JSON.stringify(args.replacements).length : 0);
 }
 
