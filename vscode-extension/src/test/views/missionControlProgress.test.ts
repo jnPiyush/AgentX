@@ -52,13 +52,13 @@ function renderers(): Renderer {
 }
 
 function nodes(child: Child): RenderNode[] {
- if (Array.isArray(child)) return child.flatMap(nodes);
+ if (Array.isArray(child)) { return child.flatMap(nodes); }
  return child && typeof child === 'object' ? [child, ...child.children.flatMap(nodes)] : [];
 }
 
 function text(child: Child): string {
- if (Array.isArray(child)) return child.map(text).join(' ');
- if (child && typeof child === 'object') return text(child.children);
+ if (Array.isArray(child)) { return child.map(text).join(' '); }
+ if (child && typeof child === 'object') { return text(child.children); }
  return child === undefined || child === null || child === false ? '' : String(child);
 }
 
@@ -92,7 +92,7 @@ describe('Mission Control Progress', () => {
    { number: 8, title: 'Unspecified', status: '' }, { number: 9, title: 'Normalized', status: ' in progress ' }] }));
   const board = section(tree, 'Issue status');
   assert.ok(board);
-  for (const issue of issues) assert.match(text(section(board, issue.status)), new RegExp(issue.title));
+  for (const issue of issues) { assert.match(text(section(board, issue.status)), new RegExp(issue.title)); }
   assert.match(text(section(board, 'In Progress')), /Normalized/);
   assert.match(text(section(board, 'Other')), /Paused.*Unspecified.*No status/);
   assert.doesNotMatch(text(tree), /No persisted progress|No task yet/);

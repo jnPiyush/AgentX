@@ -15,10 +15,9 @@ export async function disableBundledAgentsForSeededWorkspace(
       ['engineer.agent.md', 'Frontier Engineer'],
     ];
     for (const [file, name] of identities) {
-      const agentPath = path.join(root, '.github', 'agents', file);
-      if (!fs.existsSync(agentPath) || !fs.statSync(agentPath).isFile()) { return; }
-      const header = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/
-        .exec(fs.readFileSync(agentPath, 'utf8'))?.[1];
+      const content = readFileIfPresent(path.join(root, '.github', 'agents', file));
+      if (content === undefined) { return; }
+      const header = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content)?.[1];
       const identity = header?.match(/^name:\s*([^\r\n]+)$/m)?.[1].trim();
       if (identity !== name && identity !== `'${name}'` && identity !== `"${name}"`) {
         return;
@@ -30,5 +29,18 @@ export async function disableBundledAgentsForSeededWorkspace(
     await configuration.update('useBundledAgents', false, vscode.ConfigurationTarget.Workspace);
   } catch (error) {
     console.error('Frontier bundled agent configuration failed:', error);
+  }
+}
+
+// Check the type and read through one handle, so the file cannot change between the two.
+function readFileIfPresent(filePath: string): string | undefined {
+  let fd: number | undefined;
+  try {
+    fd = fs.openSync(filePath, fs.constants.O_RDONLY | (fs.constants.O_NONBLOCK ?? 0));
+    return fs.fstatSync(fd).isFile() ? fs.readFileSync(fd, 'utf8') : undefined;
+  } catch {
+    return undefined;
+  } finally {
+    if (fd !== undefined) { fs.closeSync(fd); }
   }
 }
