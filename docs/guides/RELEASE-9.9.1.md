@@ -1,7 +1,7 @@
 # Frontier 9.9.1
 
 This patch packages the Mission Control and workspace-initialization fixes in
-the [changelog](../../CHANGELOG.md). Local packaging and tagging do not publish
+the [changelog](https://github.com/jnPiyush/AgentX/blob/master/CHANGELOG.md). Local packaging and tagging do not publish
 to the Marketplace or create a GitHub release.
 
 ## Install
