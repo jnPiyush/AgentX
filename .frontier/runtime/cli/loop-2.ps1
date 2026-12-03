@@ -29,46 +29,14 @@ function Test-LoopHasSubagentReviewIteration {
 }
 
 function Get-LoopIterationGuidance {
-    # Returns an ordered array of [n, focus, gate] objects for a given task class.
-    # Used by 'loop start' (print the full table) and 'loop status' (show current-iteration focus).
+    # One feature-level evaluation: extra iterations are cheap checkpoints, and the
+    # review iteration runs the non-test preflight. High-risk work adds security checks.
     param([string]$TaskClass)
 
-    switch ($TaskClass) {
-        'high-risk' {
-            return @(
-                [PSCustomObject]@{ n=1; focus='Make it Work: satisfy the in-scope Spec/ADR/PRD acceptance criteria';     gate='Every in-scope criterion maps to a code path; feature functional' }
-                [PSCustomObject]@{ n=2; focus='Make it Right: inspect edge cases + lint + non-test checks';              gate='Changed-surface non-test checks pass' }
-                [PSCustomObject]@{ n=3; focus='Make it Secure: SAST + secrets + dependencies + applicable threat checks'; gate='Zero high/critical findings' }
-                [PSCustomObject]@{ n=4; focus='Adversarial review: inspect failure paths and prepare test cases';       gate='Risks reviewed; test suites deferred for user consent' }
-                [PSCustomObject]@{ n=5; focus='Independent Review + non-test final evidence';                            gate='Zero HIGH/MEDIUM; after completion ask whether to run suites' }
-            )
-        }
-        'complex-delivery' {
-            return @(
-                [PSCustomObject]@{ n=1; focus='Make it Work: satisfy the in-scope Spec/ADR/PRD acceptance criteria'; gate='Every in-scope criterion maps to a code path; feature functional' }
-                [PSCustomObject]@{ n=2; focus='Make it Right: inspect edge cases + lint + non-test checks';          gate='Changed-surface non-test checks pass' }
-                [PSCustomObject]@{ n=3; focus='Independent Review + non-test final evidence';                         gate='Zero HIGH/MEDIUM; after completion ask whether to run suites' }
-            )
-        }
-        'auto-fix-review' {
-            return @(
-                [PSCustomObject]@{ n=1; focus='Review findings + apply safe fixes + verify the changed surface'; gate='Safe fixes hold on the changed surface' }
-                [PSCustomObject]@{ n=2; focus='Independent decision + non-test final evidence';        gate='Zero HIGH/MEDIUM; after completion ask whether to run suites' }
-            )
-        }
-        'agent-x' {
-            return @(
-                [PSCustomObject]@{ n=1; focus='Classify + execute the bounded specialist phase';        gate='Scope and specialist deliverables addressed' }
-                [PSCustomObject]@{ n=2; focus='Validate role boundaries, handoffs, and changed surfaces'; gate='Required checks and alignments pass' }
-                [PSCustomObject]@{ n=3; focus='Independent Review + final evidence + Compound Capture';  gate='Zero HIGH/MEDIUM; completion evidence present' }
-            )
-        }
-        default {
-            return @(
-                [PSCustomObject]@{ n=1; focus='Deliver + verify + independent review'; gate='Scope addressed; evidence present; zero HIGH/MEDIUM' }
-            )
-        }
-    }
+    $focus = if ($TaskClass -eq 'high-risk') {
+        'Deliver the feature + non-test and security checks (SAST, secrets, dependencies) + Independent Review'
+    } else { 'Deliver the feature + non-test checks + Independent Review' }
+    return @([PSCustomObject]@{ n = 1; focus = $focus; gate = 'Scope addressed; non-test final evidence present; zero HIGH/MEDIUM; after completion ask whether to run suites' })
 }
 
 function Get-LoopStateHealth {

@@ -29,8 +29,8 @@ refresh old evidence or invent scores. Details: `.github/AGENT-PROTOCOL.md`
   repository conventions override general knowledge. Skip that for plain
   questions and research.
 - Language instructions load automatically by file pattern. For other file types,
-  pick the matching skill from `Skills.md` (Terraform, Bicep, Blazor, SQL, YAML
-  pipelines, API design, UX) instead of loading the whole index.
+  pick the matching skill from `Skills.md` (YAML pipelines, API design, UX)
+  instead of loading the whole index.
 - Load only the active phase's skills; prefer `grep`/`read` of the exact section
   over whole-file reads.
 

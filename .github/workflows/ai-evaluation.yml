@@ -16,7 +16,7 @@ on:
       - 'vscode-extension/package*.json'
       - 'scripts/classify-issue.js'
       - 'scripts/run-ai-eval-sample.ps1'
-      - 'tests/ai-eval-gate-behavior.ps1'
+      - 'tests/harness/ai-eval-gate-behavior.ps1'
       - '.github/workflows/ai-evaluation.yml'
   push:
     branches: [master, main]
@@ -33,7 +33,7 @@ on:
       - 'vscode-extension/package*.json'
       - 'scripts/classify-issue.js'
       - 'scripts/run-ai-eval-sample.ps1'
-      - 'tests/ai-eval-gate-behavior.ps1'
+      - 'tests/harness/ai-eval-gate-behavior.ps1'
       - '.github/workflows/ai-evaluation.yml'
   workflow_dispatch:
 
@@ -61,7 +61,7 @@ jobs:
 
       - name: Verify threshold gate behavior
         shell: pwsh
-        run: ./tests/ai-eval-gate-behavior.ps1
+        run: ./tests/harness/ai-eval-gate-behavior.ps1
 
       - name: Run blocking evaluation
         shell: pwsh

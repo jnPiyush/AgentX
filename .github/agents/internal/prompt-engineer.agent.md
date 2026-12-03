@@ -31,7 +31,7 @@ constraints:
   - "MUST version prompts with semantic naming (v1, v2) and track changes"
   - "MUST NOT fabricate evaluation scores or benchmark results"
   - "MUST NOT deploy prompts without passing quality gates"
-  - "MUST satisfy all done criteria; only covered mutations require the risk-based loop minimum and successful owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered mutations require the feature-level review and successful owning loop completion under AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
 boundaries:
   can_modify:
@@ -78,7 +78,6 @@ Task: [design/evaluate/test/iterate]
 - Scan `prompts/` directory for existing prompt files
 - Read current prompt structure, variables, and patterns
 - Identify gaps, anti-patterns, or improvement opportunities
-- Load skill: [Prompt Engineering](../../skills/ai-systems/prompt-engineering/SKILL.md)
 
 ### 2. Design Prompts
 

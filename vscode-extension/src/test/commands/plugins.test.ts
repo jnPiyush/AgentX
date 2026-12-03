@@ -138,7 +138,7 @@ describe('runAddPluginCommand', () => {
       });
       await runAddPluginCommand(fakeContext, frontier);
       sinon.assert.notCalled(download);
-      assert.ok(String(warning.firstCall.args[0]).includes('Initialize Repository Support'));
+      assert.ok(String(warning.firstCall.args[0]).includes('Initialize Workspace'));
     } finally {
       registerFrontierStateDirectory(root);
       fs.rmSync(base, { recursive: true, force: true });

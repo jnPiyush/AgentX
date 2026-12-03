@@ -24,12 +24,10 @@ reviewer. Approval remains the reviewer's decision, not this skill's score.
 ## Skills to Compose With
 
 For applicable fixes, MUST read
-[browser automation](../../../development/browser-automation/SKILL.md) for axe,
-Lighthouse and Playwright; [working prototypes](../../working-prototype-app/SKILL.md)
-for route/build context; [craft](../../prototype-craft/SKILL.md) for contrast/motion;
-and [error handling](../../../development/error-handling/SKILL.md) for loop discipline.
-Pass recipes link accessibility (Pass 1), content (Passes 3/7), heuristics (Pass 7)
-and visual regression (Pass 8) ground truth.
+[working prototypes](../../working-prototype-app/SKILL.md) for route/build
+context and [craft](../../prototype-craft/SKILL.md) for contrast/motion.
+Pass recipes give accessibility (Pass 1), content (Passes 3/7), heuristics
+(Pass 7) and visual regression (Pass 8) ground truth.
 
 ## Report
 

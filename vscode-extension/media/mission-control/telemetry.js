@@ -64,6 +64,7 @@
 
   /** Telemetry page: pick a chat, see every request as a bar, then what one request did. */
   function page(model, act, ui) {
+    if (!model.workspace) return root.mcViews.unavailable(model, act);
     const telemetry = model.telemetry;
     if (!telemetry) return h('p', { class: 'muted loading', role: 'status' }, 'Reading chat transcripts...');
     const now = Date.parse(model.generatedAt) || Date.now();

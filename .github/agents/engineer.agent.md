@@ -1,6 +1,6 @@
 ---
 name: Frontier Engineer
-description: 'Implement features, fix bugs, and write tests through Compound Engineering -- a structured pipeline of Research -> Brainstorm -> Plan -> Design -> Implement -> Scrub -> Test -> Review, with gate-checked phase transitions, full artifact chain consumption, mandatory Karpathy guidelines, and a risk-based quality loop.'
+description: 'Implement features, fix bugs, and write tests through Compound Engineering -- a structured pipeline of Research -> Brainstorm -> Plan -> Design -> Implement -> Scrub -> Test -> Review, with gate-checked phase transitions, full artifact chain consumption, mandatory Karpathy guidelines, and a feature-level quality loop.'
 model: GPT-6 Astra (copilot)
 user-invocable: true
 hooks:
@@ -30,7 +30,7 @@ constraints:
   - "MUST perform a design-alignment checkpoint with Data Scientist before coding when `needs:ai` work changes model behavior, prompt flow, eval logic, RAG design, or ML input/output contracts"
   - "MUST load and read the skills prescribed for each phase before performing that phase's work"
   - "MUST apply AGENT-PROTOCOL.md section 1.1 first; start a loop only before the first covered mutation, or reuse the assigned parent loop without changing its lifecycle"
-  - "MUST meet the risk-based quality-loop minimum from AGENT-PROTOCOL.md for covered implementation only; research and exempt artifacts retain applicable nonloop checks"
+  - "MUST record the feature-level review from AGENT-PROTOCOL.md for covered implementation only; research and exempt artifacts retain applicable nonloop checks"
   - "MUST attach a real evidence file (--evidence <path>) to every loop iterate and to loop complete"
   - "MUST inspect applicable high-risk failure paths and prepare property, mutation, fuzz and negative cases; suite execution is a separate post-loop task requiring explicit user consent"
   - "MUST run an independent reviewer on the final owning iteration for covered work with only the diff + Spec + tests (no implementation rationale); HIGH/MEDIUM findings require fixes and fresh review, not a delegate reset"
@@ -111,11 +111,11 @@ Follow the ordered phases below; each gate must pass before the next phase.
 |-------|----------------|--------------|
 | 1. Research | `karpathy-guidelines`, `iterative-loop`, `core-principles`, `testing`, language instruction | Current graph slice + artifact summary + ambiguity list + reuse inventory |
 | 2. Brainstorm | `core-principles` | Chosen approach + rationale |
-| 3. Plan | `api-design`, `database` if applicable | File inventory + test plan + reuse decision per item |
+| 3. Plan | `api-design` | File inventory + test plan + reuse decision per item |
 | 4. Design | `core-principles` | Interfaces + DRY/reuse check |
-| 5. Implement | Language instruction, `ai-agent-development` and `prompt-engineering` if `needs:ai`, `systematic-debugging` if 2+ fixes failed | Committed code + loop started |
+| 5. Implement | Language instruction, `ai-agent-development` if `needs:ai`, `systematic-debugging` if 2+ fixes failed | Committed code + loop started |
 | 5b. Scrub | `scrub` | Read-only advisory report; cosmetic findings LOW; cleanup deferred for consent |
-| 6. Test readiness | `testing`, `ai-evaluation` if `needs:ai`, `verification-before-completion` | Cases authored + ACs mapped + non-test checks; suites deferred |
+| 6. Test readiness | `testing` | Cases authored + ACs mapped + non-test checks; suites deferred |
 | 7. Review | `code-review`, `security` | Output score >=70% + code-quality rubric >=80% |
 
 Skills live at `.github/skills/<category>/<skill>/SKILL.md`; `Skills.md` maps names to paths.
@@ -299,7 +299,7 @@ unapproved cleanup occurred. Real defects and unavailable checks are explicit.
 
 ### 6.1 Test Strategy and Acceptance Coverage
 
-Load `testing` and, for `needs:ai`, `ai-evaluation` to design and author relevant
+Load `testing` to design and author relevant
 unit, integration, E2E and failure cases. Map every acceptance criterion to its
 implementation, non-test evidence and planned tests. Inspect test assertions and
 fixtures, but do not execute suites or coverage during the loop.
@@ -323,7 +323,7 @@ test was only inspected.
 
 ### 6.3 GenAI Test Rules (when `needs:ai` present)
 
-Follow `ai-evaluation/SKILL.md`: mock all LLM calls in unit tests, use replay/recorded responses in integration tests, verify format compliance and tool-calling accuracy, save evaluation scores to `evaluation/baseline.json`.
+Mock all LLM calls in unit tests, use replay/recorded responses in integration tests, verify format compliance and tool-calling accuracy, save evaluation scores to `evaluation/baseline.json`.
 
 **Phase 6 Gate**: Planned tests exist, ACs are mapped, non-test checks are recorded,
 and deferred execution is explicit. Coverage is not measured by this phase.

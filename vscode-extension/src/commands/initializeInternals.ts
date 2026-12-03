@@ -58,7 +58,7 @@ const SEED_ROOT = path.join('.github', 'frontier', 'seed');
  *
  * Do NOT seed from the rest of the bundle: those copies are link-rewritten for
  * the extension's nested layout and produce dangling references in a workspace.
- * `tests/copilot-host-compatibility-behavior.ps1` guards this.
+ * `tests/install/copilot-host-compatibility-behavior.ps1` guards this.
  *
  * Host-owned files (workflows, ISSUE_TEMPLATE, CODEOWNERS, PULL_REQUEST_TEMPLATE,
  * LICENSE, NOTICE) are intentionally never seeded: they would collide with

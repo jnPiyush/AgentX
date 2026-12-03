@@ -110,9 +110,9 @@ function Get-LoopRecoveryAdvice {
         $action = 'Switch tool approach or inspect command flags before retrying.'
     } else {
         $sameSummaryAndFp = @($failedEntries | Where-Object {
-            ([string]$_.summary).Trim().ToLowerInvariant() -eq $normSummary -and
-            $_.PSObject.Properties['preflight'] -and $_.preflight -and
-            [string]$_.preflight.fingerprint -eq $currentFp
+            $priorFp = if ($_.PSObject.Properties['snapshotFingerprint']) { [string]$_.snapshotFingerprint }
+                elseif ($_.PSObject.Properties['preflight'] -and $_.preflight) { [string]$_.preflight.fingerprint } else { '' }
+            ([string]$_.summary).Trim().ToLowerInvariant() -eq $normSummary -and $priorFp -and $priorFp -eq $currentFp
         })
         $sameSummary = @($failedEntries | Where-Object {
             ([string]$_.summary).Trim().ToLowerInvariant() -eq $normSummary
@@ -254,25 +254,37 @@ function Invoke-LoopIterate {
         }
     }
 
-    . (Join-Path $Script:INSTALL_RUNTIME_DIR 'loop-engineering.ps1')
-    $engineering = Get-ActiveLoopEngineeringContext $state
-    $preflight = Invoke-LoopEngineeringPreflight $engineering -Delivery:($null -ne $reviewRecord)
-    Assert-LoopEngineeringStillCurrent $state
-    if (-not $preflight.passed -and ($outcome -eq 'pass' -or $reviewRecord)) {
-        throw "Current non-test preflight failed: $($preflight.artifactPath). A passing iteration or review cannot be recorded."
+    # Feature-level evaluation: only the review iteration runs the non-test preflight.
+    $preflight = $null
+    if ($reviewRecord) {
+        . (Join-Path $Script:INSTALL_RUNTIME_DIR 'loop-engineering.ps1')
+        $engineering = Get-ActiveLoopEngineeringContext $state
+        $preflight = Invoke-LoopEngineeringPreflight $engineering -Delivery
+        Assert-LoopEngineeringStillCurrent $state
+        if (-not $preflight.passed) {
+            throw "Current non-test preflight failed: $($preflight.artifactPath). A review cannot be recorded."
+        }
     }
-    if (-not $preflight.passed) { $outcome = 'fail' }
     $state.iteration = $next
     $state.lastIterationAt = Get-Timestamp
     $entry = [PSCustomObject]@{ iteration = $next; timestamp = Get-Timestamp; summary = $summary; status = 'in-progress'; outcome = $outcome }
-    $entry | Add-Member -NotePropertyName preflight -NotePropertyValue @{
-        path = $preflight.artifactPath; sha256 = $preflight.artifactSha256
-        fingerprint = $preflight.snapshot.fingerprint; passed = $preflight.passed
-        deliveryFingerprint = $preflight.snapshot.deliveryFingerprint
+    if ($preflight) {
+        $entry | Add-Member -NotePropertyName preflight -NotePropertyValue @{
+            path = $preflight.artifactPath; sha256 = $preflight.artifactSha256
+            fingerprint = $preflight.snapshot.fingerprint; passed = $preflight.passed
+            deliveryFingerprint = $preflight.snapshot.deliveryFingerprint
+        }
     }
     $recoveryAdvice = $null
     if ($outcome -eq 'fail') {
-        $recoveryAdvice = Get-LoopRecoveryAdvice -State $state -Summary $summary -Preflight $preflight
+        $recoveryInput = $preflight
+        if (-not $recoveryInput) {
+            # A failed checkpoint fingerprints the files without running checks, so R1 and R5 still apply.
+            . (Join-Path $Script:INSTALL_RUNTIME_DIR 'loop-engineering.ps1')
+            $recoveryInput = [PSCustomObject]@{ snapshot = Get-LoopEngineeringSnapshot (Get-ActiveLoopEngineeringContext $state) }
+            $entry | Add-Member -NotePropertyName snapshotFingerprint -NotePropertyValue ([string]$recoveryInput.snapshot.fingerprint)
+        }
+        $recoveryAdvice = Get-LoopRecoveryAdvice -State $state -Summary $summary -Preflight $recoveryInput
         $entry | Add-Member -NotePropertyName recoveryRule -NotePropertyValue $recoveryAdvice.rule
         $entry | Add-Member -NotePropertyName recoveryAction -NotePropertyValue $recoveryAdvice.action
     }
@@ -313,7 +325,11 @@ function Invoke-LoopIterate {
         Write-CliOutput "$($C.d)  Review: verdict=$($reviewRecord.verdict) reviewer=$($reviewRecord.reviewer) high=$($reviewRecord.high) medium=$($reviewRecord.medium) low=$($reviewRecord.low)$($C.n)"
     }
     if ($archivedPath) { Write-CliOutput "$($C.d)  Evidence archived to: $archivedPath$($C.n)" }
-    Write-CliOutput "  Preflight: $($preflight.executedCount) executed, $($preflight.reusedCount) reused; suites not run. $($preflight.artifactPath)"
+    if ($preflight) {
+        Write-CliOutput "  Preflight: $($preflight.executedCount) executed, $($preflight.reusedCount) reused; suites not run. $($preflight.artifactPath)"
+    } else {
+        Write-CliOutput "$($C.d)  Preflight: runs on the review iteration.$($C.n)"
+    }
 
     # Rollback suggestion and deterministic R0-R7 recovery advice when outcome=fail
     if ($outcome -eq 'fail') {
@@ -324,7 +340,7 @@ function Invoke-LoopIterate {
             }
         }
         $guidance = @(Get-LoopIterationGuidance (Get-LoopTaskClass $state))
-        if ($guidance.Count -gt 0 -and $next -ge ($guidance | Select-Object -Last 1).n) {
+        if ($reviewRecord -and $guidance.Count -gt 0) {
             $lastGate = ($guidance | Select-Object -Last 1).gate
             Write-CliOutput "$($C.y)  [WARN] Final/review iteration recorded as FAIL. Fix the findings then rollback:$($C.n)"
             Write-CliOutput "$($C.d)    frontier loop rollback -n <target> -r '<finding category>'$($C.n)"
@@ -385,6 +401,7 @@ function Invoke-LoopRollback {
     $guidance = @(Get-LoopIterationGuidance (Get-LoopTaskClass $state))
     if ($guidance.Count -gt 0) {
         $focus = $guidance | Where-Object { $_.n -eq $target } | Select-Object -First 1
+        if (-not $focus) { $focus = $guidance[-1] }
         if ($focus) {
             Write-CliOutput "$($C.w)  Resume focus (iteration $target):$($C.n) $($focus.focus)"
             Write-CliOutput "$($C.d)  Gate: $($focus.gate)$($C.n)"

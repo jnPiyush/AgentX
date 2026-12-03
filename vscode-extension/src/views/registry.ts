@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { FrontierContext } from '../frontierContext';
 import { MissionControlProvider } from './missionControlProvider';
+import { MissionControlLauncher } from './missionControlLauncher';
 
 const registeredSidebarViewIds = new Set<string>();
 
@@ -12,11 +13,12 @@ export function createSidebarProviders(agentx: FrontierContext): SidebarProvider
  return { missionControlProvider: new MissionControlProvider(agentx) };
 }
 
-/** The Frontier side panel is one Mission Control webview; its dashboard opens in an editor panel. */
 export function registerSidebarProviders(providers: SidebarProviders): vscode.Disposable[] {
+ const launcher = new MissionControlLauncher(() => providers.missionControlProvider.openDashboard());
  const disposables = [
-  vscode.window.registerWebviewViewProvider('frontier-work', providers.missionControlProvider, { webviewOptions: { retainContextWhenHidden: true } }),
+    vscode.window.registerWebviewViewProvider('frontier-work', launcher),
   vscode.commands.registerCommand('frontier.openMissionControl', () => providers.missionControlProvider.openDashboard()),
+    launcher,
  ];
  registeredSidebarViewIds.add('frontier-work');
  return disposables;

@@ -74,7 +74,7 @@ simplify.
 
 **Frontier wiring:** This rule reinforces the existing Implementation
 Discipline section in `AGENTS.md`. The
-[code-hygiene](../code-hygiene/SKILL.md) skill is the mechanical sweep that
+[scrub](../scrub/SKILL.md) skill is the mechanical sweep that
 detects violations after the fact - this skill prevents them up front.
 
 ## 3. Surgical Changes

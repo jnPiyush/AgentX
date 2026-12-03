@@ -26,10 +26,10 @@ reasoning:
   level: medium
 constraints:
   - "MUST read .github/skills/design/prototype-audit/SKILL.md before starting an audit"
-  - "MUST read .github/skills/design/accessibility/SKILL.md as ground truth for Pass 1"
+  - "MUST use WCAG 2.1 AA as ground truth for Pass 1: contrast, keyboard access, visible focus, labels"
   - "MUST read .github/skills/design/usability-heuristics/SKILL.md as ground truth for Pass 7"
-  - "MUST read .github/skills/design/content-design/SKILL.md when Pass 3 or Pass 7 flags copy issues"
-  - "MUST read .github/skills/design/visual-regression/SKILL.md when running Pass 8"
+  - "MUST check copy flagged by Pass 3 or Pass 7 for clear, concise, active, honest and inclusive wording"
+  - "MUST run Pass 8 as Playwright toHaveScreenshot diffs at mobile/tablet/desktop within maxDiffPixelRatio <= 0.01"
   - "MUST report all ten passes (0-9); mark missing prerequisites DEGRADED, not PASS; skip route execution for static HTML and visual regression only for a throwaway prototype with explicit rationale"
   - "MUST apply auto-fix recipes from the audit skill before raising a finding"
   - "MUST cap each pass at three fix cycles before marking BLOCKED"
@@ -59,7 +59,6 @@ tools:
   - usages
   - fetch
   - think
-  - browser-automation
 ---
 
 # Prototype Auditor Agent
@@ -81,14 +80,14 @@ The mechanics live in `design/prototype-audit/SKILL.md`. Read it first and repor
 all ten passes. Pass 0 is deterministic design-language conformance; retain raw
 `PASS`, `BLOCKED`, or `DEGRADED` evidence and continue remaining checks if unavailable.
 
-1. **Accessibility** -- axe-core + manual smoke against the `design/accessibility` checklist.
+1. **Accessibility** -- axe-core + manual smoke against the WCAG 2.1 AA checklist.
 2. **Performance** -- bundle size, Lighthouse, lazy images, font-display.
-3. **Content** -- no placeholder copy, no broken links, sequential headings, unique titles; cross-checked against `design/content-design`.
+3. **Content** -- no placeholder copy, no broken links, sequential headings, unique titles.
 4. **Responsive** -- 360 / 640 / 1024 / 1440 / 1920 px without horizontal scroll, 44x44 touch targets.
 5. **Routes** -- catch-all 404, unique route titles, deep-link support (skip for static HTML).
 6. **Build hygiene** -- zero errors/warnings on build and lint, no `console.log`, no secrets.
 7. **Usability heuristics** -- Nielsen H1-H10 inspected against the top user tasks, scored on the 0-4 severity rubric; severity 3 and 4 findings block release without a documented waiver. Ground truth: `design/usability-heuristics`.
-8. **Visual regression** -- Playwright `toHaveScreenshot` diffs at mobile / tablet / desktop within `maxDiffPixelRatio <= 0.01`. Ground truth: `design/visual-regression`.
+8. **Visual regression** -- Playwright `toHaveScreenshot` diffs at mobile / tablet / desktop within `maxDiffPixelRatio <= 0.01`.
 9. **Anti-slop critique** -- apply the in-house tells and honest-placeholder review;
   a deterministic detector does not replace visual or content judgment.
 
@@ -139,11 +138,8 @@ Report actual outcomes per pass, including unexecuted checks; do not prefill PAS
 ## Skills to Load
 
 - `design/usability-heuristics/SKILL.md`
-- `design/content-design/SKILL.md`
-- `design/visual-regression/SKILL.md`
 - `design/working-prototype-app/SKILL.md` (when auditing a working app)
 - `design/prototype-craft/SKILL.md` (when fixing visual issues)
-- `development/browser-automation/SKILL.md` (for axe, Lighthouse, and Playwright snapshots)
 
 ## Iterative Quality Loop (WHEN APPLICABLE)
 

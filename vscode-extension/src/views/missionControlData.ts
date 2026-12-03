@@ -54,7 +54,13 @@ export type CliRead<T> = { readonly ok: true; readonly value: T } | CliFailure;
 export interface NextAction {
  readonly label: string;
  readonly command?: string;
+ readonly action?: 'workbench.action.chat.open';
  readonly why: string;
+}
+
+export interface LocalWorkSummary {
+ readonly issueCount: number;
+ readonly plan?: { readonly total: number; readonly done: number; readonly truncated?: boolean };
 }
 
 type JsonObject = Record<string, unknown>;
@@ -173,15 +179,27 @@ export function hasApprovedReview(loop: LoopSnapshot): boolean {
 }
 
 /** Exactly one next step, derived from the task and loop reads; it is shown, never run. */
-export function computeNextAction(task: CliRead<TaskSnapshot | undefined>, loop: CliRead<LoopSnapshot>): NextAction {
+export function computeNextAction(task: CliRead<TaskSnapshot | undefined>, loop: CliRead<LoopSnapshot>, work?: LocalWorkSummary): NextAction {
  if (!task.ok) {
   return { label: 'Diagnose the CLI', command: 'frontier diagnose', why: 'Task records could not be read; the diagnosis names the cause.' };
  }
  if (!task.value) {
+  if (!loop.ok) {
+   return { label: 'Diagnose the CLI', command: 'frontier diagnose', why: 'Loop status could not be read; the diagnosis names the cause.' };
+  }
+  const state = loop.value;
+  const why = state.status === 'complete' ? 'The quality loop is complete. Continue in chat for sign-off.'
+   : state.active && state.iteration >= state.minIterations && hasApprovedReview(state) ? 'The latest review is approved. Continue in chat to complete the quality loop.'
+    : state.active && state.iteration >= state.minIterations ? 'An independent review is needed. Continue in chat to review the work.'
+     : state.active ? `Continue the work in chat; quality loop iteration ${state.iteration} is below the minimum of ${state.minIterations}.`
+      : work?.plan && work.plan.done === work.plan.total && !work.plan.truncated ? 'The execution plan checklist is done. Continue in chat for an independent review.'
+      : work?.plan ? `Continue the execution plan in chat (${work.plan.done} of ${work.plan.total}${work.plan.truncated ? '+' : ''} items done).`
+       : work?.issueCount ? `Continue in chat to plan the work for ${work.issueCount} open issue(s).`
+        : 'Describe the work in chat to get started.';
   return {
-   label: 'Create a task',
-   command: 'frontier task create -Title <title> -Request <request> -ExpectedRevision 0',
-   why: 'No open task was found in this workspace.',
+   label: 'Open chat',
+   action: 'workbench.action.chat.open',
+   why,
   };
  }
  if (task.value.planStatus === 'changed') {

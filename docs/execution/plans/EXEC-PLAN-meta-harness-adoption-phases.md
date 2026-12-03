@@ -10,7 +10,7 @@ introduction apply to every phase below.
 ## Progress
 
 - 2026-11-30: The P0 upstream inventory (`scripts/meta-harness-inventory.js`,
-  `tests/meta-harness-inventory-behavior.js` and
+  `tests/harness/meta-harness-inventory-behavior.js` and
   `docs/execution/plans/meta-harness-inventory.json`) is part of the 9.9.0
   release change set on branch `chore/release-9.9.0`.
 - 2026-11-30: The P1-P3 foundation increment (P1 and the C21 part of P3) was built on
@@ -86,7 +86,7 @@ results, never Frontier admission or ranking evidence. Directories that mix
 research and production assets (`tools/skills/`, `tools/observe/`, `hooks/` and
 the agent folders) use explicit file lists, so a new file there after a re-pin is
 unmapped and fails closed; single-purpose directories use prefixes.
-[Regression cases](../../../tests/meta-harness-inventory-behavior.js)
+[Regression cases](../../../tests/harness/meta-harness-inventory-behavior.js)
 build throwaway fixture repositories without network access; like other suites
 they run only after loop completion with user consent. This does not install
 plugins or add Mission Control views. Remaining P0 work includes schema/host
@@ -318,7 +318,7 @@ disposition, not copied file count or a passing narrow mock suite. Research-only
 concepts are complete when their reproducible experiment and limitations exist;
 excluded mechanisms are complete when the compatible alternative is documented.
 
-- Validation command: `node tests/meta-harness-inventory-behavior.js` (P0 regression
+- Validation command: `node tests/harness/meta-harness-inventory-behavior.js` (P0 regression
   cases; only after loop completion with user consent)
 - Validation command: `pwsh -NoProfile -File scripts/check-harness-compliance.ps1 -BaseRef master`
 
@@ -338,7 +338,7 @@ These are implementation anchors, not claims that every adoption criterion is me
 | Guided interaction | [.frontier/runtime/guided-interaction.ps1](../../../.frontier/runtime/guided-interaction.ps1) and [.github/AGENT-PROTOCOL.md](../../../.github/AGENT-PROTOCOL.md) |
 | Work/status presentation | `vscode-extension/src/views/workTreeProvider.ts` and `statusTreeProvider.ts` (replaced in PR #465 by [missionControlProvider.ts](../../../vscode-extension/src/views/missionControlProvider.ts)) |
 | Skill ranking/context budgets | [scripts/recommend-skills.ps1](../../../scripts/recommend-skills.ps1) and [scripts/token-counter.ps1](../../../scripts/token-counter.ps1) |
-| Skill scoring/evaluation precedent | [scripts/score-skill.ps1](../../../scripts/score-skill.ps1) and [evaluation/skillopt/agentx_scrub/run_skillopt_pilot.py](../../../evaluation/skillopt/agentx_scrub/run_skillopt_pilot.py) |
+| Skill scoring/evaluation precedent | [scripts/score-skill.ps1](../../../scripts/score-skill.ps1) |
 | Plugins, templates and provenance | [scripts/plugins.ps1](../../../scripts/plugins.ps1), [scripts/templates.ps1](../../../scripts/templates.ps1), [scripts/provenance.ps1](../../../scripts/provenance.ps1) |
 | Graph knowledge/retrieval | [.frontier/runtime/repository-context.ps1](../../../.frontier/runtime/repository-context.ps1) and [.frontier/runtime/repository-retrieval.ps1](../../../.frontier/runtime/repository-retrieval.ps1) |
 | Bounded parallel delivery | [vscode-extension/src/parallel/parallelDeliveryEngine.ts](../../../vscode-extension/src/parallel/parallelDeliveryEngine.ts) |

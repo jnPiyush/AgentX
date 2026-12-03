@@ -315,7 +315,7 @@ export function renderUsageGuidance(): string {
   return (
     '**Frontier** - Digital Force for Software Delivery\n\n'
     + 'Usage:\n'
-    + '- `@frontier initialize local runtime`\n'
+    + '- `@frontier initialize workspace`\n'
     + '- `@frontier add remote adapter`\n'
     + '- `@frontier add llm adapter`\n'
     + '- `@frontier add plugin`\n'
@@ -381,7 +381,7 @@ export async function tryHandleWorkspaceSetupRequest(
   if (matchesInitializeIntent(userText)) {
     try {
       await vscode.commands.executeCommand('frontier.initializeLocalRuntime');
-      response.markdown('Opened **Frontier: Initialize Local Runtime** for this workspace.');
+      response.markdown('Opened **Frontier: Initialize Workspace** for this workspace.');
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
       response.markdown(`**Frontier error:** ${message}`);

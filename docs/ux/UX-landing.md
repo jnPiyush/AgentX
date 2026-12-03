@@ -55,7 +55,7 @@ The obsolete `/v2` page redirects permanently to `/` so the public site has one 
 
 ## Content Rules
 
-- Use only verified counts: 26 agents, 15 visible roles, 130 skills, 5+ required passes.
+- Use only verified counts: 26 agents, 15 visible roles, 63 skills, 5+ required passes.
 - Do not claim adoption, install counts, speed, productivity multipliers, or customer logos.
 - Treat model names as adapter options, not guarantees of one provider.
 - Explain controls near autonomy claims.

@@ -41,7 +41,7 @@ immediate parse check and removed before further work. Successful and failed
 check records remain in the task evidence; neither failure was relabeled a pass.
 
 See the [reference review and acceptance mapping](../reviews/REVIEW-frontier-hve-adapters-1007.md)
-and the [layout regression case](../../../tests/cursor-integration.test.cjs).
+and the [layout regression case](../../../tests/install/cursor-integration.test.cjs).
 Runtime tests were not executed during the loop; static equivalence is not a
 substitute for consented behavioral verification.
 

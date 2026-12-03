@@ -77,6 +77,25 @@ const rootRuntimeFiles = [
     'frontier.sh',
     'frontier-cli.ps1',
     'agentic-runner.ps1',
+    'agentic-runner-core.ps1',
+    'agentic-runner-providers.ps1',
+    'agentic-runner-session-summary.ps1',
+    'agentic-runner-loop-state.ps1',
+    'agentic-runner-models.ps1',
+    'agentic-runner-usage.ps1',
+    'agentic-runner-tools.ps1',
+    'agentic-runner-api.ps1',
+    'agentic-runner-claude-code.ps1',
+    'agentic-runner-llm.ps1',
+    'agentic-runner-agents.ps1',
+    'agentic-runner-sessions.ps1',
+    'agentic-runner-boundaries.ps1',
+    'agentic-runner-clarification.ps1',
+    'agentic-runner-self-review.ps1',
+    'agentic-runner-clarification-loop.ps1',
+    'agentic-runner-learnings.ps1',
+    'agentic-runner-hydrafusion.ps1',
+    'agentic-runner-loop.ps1',
     'guided-interaction.ps1',
     'repository-context.ps1',
     'repository-symbols.ps1',
@@ -189,13 +208,6 @@ const bundledMarkdownRewrites = [
         ],
     },
     {
-        relativePath: path.join('skills', 'ai-systems', 'prompt-engineering', 'SKILL.md'),
-        replacements: [
-            ['(../../../../.github/agents/', '(../../../agents/'],
-            ['(../../../../.github/instructions/', '(../../../instructions/'],
-        ],
-    },
-    {
         relativePath: path.join('skills', 'development', 'skill-creator', 'SKILL.md'),
         replacements: [
             ['(../../../../evaluation/rubrics/skill-quality.md)', '(../../../evaluation/rubrics/skill-quality.md)'],
@@ -203,12 +215,6 @@ const bundledMarkdownRewrites = [
     },
     {
         relativePath: path.join('skills', 'development', 'code-review', 'SKILL.md'),
-        replacements: [
-            ['(../../../../evaluation/', '(../../../evaluation/'],
-        ],
-    },
-    {
-        relativePath: path.join('skills', 'ai-systems', 'ai-evaluation', 'SKILL.md'),
         replacements: [
             ['(../../../../evaluation/', '(../../../evaluation/'],
         ],
@@ -241,18 +247,6 @@ const bundledMarkdownRewrites = [
         relativePath: path.join('agents', 'reviewer.agent.md'),
         replacements: [
             ['(../../evaluation/', '(../evaluation/'],
-        ],
-    },
-    {
-        relativePath: path.join('skills', 'development', 'browser-automation', 'SKILL.md'),
-        replacements: [
-            ['(../../../../docs/', '(../../../docs/'],
-        ],
-    },
-    {
-        relativePath: path.join('skills', 'development', 'browser-automation', 'references', 'wcag-validation.md'),
-        replacements: [
-            ['(../../../../../docs/', '(../../../../docs/'],
         ],
     },
     {

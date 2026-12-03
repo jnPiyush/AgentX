@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
- Install Frontier Copilot CLI Plugin v9.9.0 into a workspace.
+ Install Frontier Copilot CLI Plugin v9.9.1 into a workspace.
 
 .DESCRIPTION
  Copies Frontier FDEs, skills, instructions, and prompts into a target workspace
@@ -83,6 +83,25 @@ $RuntimeBundleFiles = @(
  'frontier.sh',
  'frontier-cli.ps1',
  'agentic-runner.ps1',
+ 'agentic-runner-core.ps1',
+ 'agentic-runner-providers.ps1',
+ 'agentic-runner-session-summary.ps1',
+ 'agentic-runner-loop-state.ps1',
+ 'agentic-runner-models.ps1',
+ 'agentic-runner-usage.ps1',
+ 'agentic-runner-tools.ps1',
+ 'agentic-runner-api.ps1',
+ 'agentic-runner-claude-code.ps1',
+ 'agentic-runner-llm.ps1',
+ 'agentic-runner-agents.ps1',
+ 'agentic-runner-sessions.ps1',
+ 'agentic-runner-boundaries.ps1',
+ 'agentic-runner-clarification.ps1',
+ 'agentic-runner-self-review.ps1',
+ 'agentic-runner-clarification-loop.ps1',
+ 'agentic-runner-learnings.ps1',
+ 'agentic-runner-hydrafusion.ps1',
+ 'agentic-runner-loop.ps1',
  'guided-interaction.ps1',
  'repository-context.ps1',
  'repository-symbols.ps1',
@@ -436,7 +455,7 @@ function Initialize-WorkspaceCliState {
  }
 
  $version = [ordered]@{
-  version = '9.9.0'
+  version = '9.9.1'
   provider = 'local'
   mode = 'local'
   integration = 'local'
@@ -505,7 +524,7 @@ $Target = [System.IO.Path]::GetFullPath($Target)
 
 Write-Host ""
 Write-Host "============================================" -ForegroundColor Cyan
-Write-Host "| Frontier Copilot CLI Plugin v9.9.0        |" -ForegroundColor Cyan
+Write-Host "| Frontier Copilot CLI Plugin v9.9.1        |" -ForegroundColor Cyan
 Write-Host "| Standalone plugin for GitHub Copilot CLI |" -ForegroundColor Cyan
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
@@ -587,7 +606,7 @@ if (-not (Test-Path $versionDir)) {
 if ($PSCmdlet.ShouldProcess($versionFile, "Write version stamp")) {
  @{
   plugin = "frontier-copilot-cli"
-    version = "9.9.0"
+    version = "9.9.1"
   installedAt = (Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ")
   source = $Source
   includeCli = [bool]$IncludeCli
@@ -599,14 +618,14 @@ if ($PSCmdlet.ShouldProcess($versionFile, "Write version stamp")) {
 
 Write-Host ""
 Write-Host "============================================" -ForegroundColor Green
-Write-Host " Frontier Copilot CLI Plugin v9.9.0 installed" -ForegroundColor Green
+Write-Host " Frontier Copilot CLI Plugin v9.9.1 installed" -ForegroundColor Green
 Write-Host "============================================" -ForegroundColor Green
 Write-Host ""
 Write-Host " Files copied  : $totalCopied" -ForegroundColor White
 Write-Host " Files skipped : $totalSkipped (already exist, use -Force to overwrite)" -ForegroundColor DarkGray
 Write-Host ""
  Write-Host " Agents        : 26 (15 external + 11 internal)" -ForegroundColor White
- Write-Host " Skills        : 134 across 14 categories" -ForegroundColor White
+ Write-Host " Skills        : 63 across 10 categories" -ForegroundColor White
  Write-Host " Instructions  : 15 (auto-applied by file pattern)" -ForegroundColor White
  Write-Host " Prompts       : 24 reference templates" -ForegroundColor White
 if ($IncludeCli) {

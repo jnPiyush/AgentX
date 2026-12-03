@@ -8,7 +8,7 @@
 # modified; portable copies are written to -OutDir.
 #
 # Usage:
-#   .\scripts\export-portable-skill.ps1 -Path .github/skills/ai-systems/rag-pipelines/SKILL.md
+#   .\scripts\export-portable-skill.ps1 -Path .github/skills/development/iterative-loop/SKILL.md
 #   .\scripts\export-portable-skill.ps1 -Path .github/skills -OutDir dist/portable-skills
 #   .\scripts\export-portable-skill.ps1 -Path .github/agents/engineer.agent.md
 #Requires -Version 7.0

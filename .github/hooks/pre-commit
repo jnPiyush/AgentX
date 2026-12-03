@@ -132,7 +132,7 @@ fi
 echo -n "Checking for blocked commands... "
 BLOCKED_COMMANDS=("rm -rf" "git reset --hard" "git push --force" "DROP DATABASE" "DROP TABLE" "TRUNCATE" "format c:" "del /s" "rmdir /s")
 BLOCKED_FOUND=0
-CHANGED_CODE_FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -v '\.md$' | grep -v '\.test\.ts$' | grep -v '\.test\.js$' | grep -v '\.spec\.ts$' | grep -v '\.spec\.js$' | grep -v 'commandValidator' | grep -v '\.github/hooks/' | grep -v -E '^\.github/(frontier-security\.yml|security/allowed-commands\.json)$' | grep -v 'agentic-runner\.ps1' | grep -v 'install\.sh')
+CHANGED_CODE_FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -v '\.md$' | grep -v '\.test\.ts$' | grep -v '\.test\.js$' | grep -v '\.spec\.ts$' | grep -v '\.spec\.js$' | grep -v 'commandValidator' | grep -v '\.github/hooks/' | grep -v -E '^\.github/(frontier-security\.yml|security/allowed-commands\.json)$' | grep -v -E '^\.frontier/runtime/agentic-runner(-[a-z0-9-]+)?\.ps1$' | grep -v 'install\.sh')
 
 if [ -n "$CHANGED_CODE_FILES" ]; then
  for cmd in "${BLOCKED_COMMANDS[@]}"; do
@@ -154,14 +154,12 @@ fi
 # Summary
 echo ""
 
-# ---------------------------------------------------------------
 # Check 8: Quality loop enforcement
 # All source code commits require a completed, non-consumed loop.
 # - Active loop: block immediately (iteration in progress).
 # - No loop or non-complete: block when code files are staged.
 # - Consumed loop (committed without renewal): block for code changes.
 # - MANDATORY, NO SKIP: the loop iteration gate cannot be bypassed.
-# ---------------------------------------------------------------
 LOOP_STATE=".frontier/state/loop-state.json"
 LOOP_ACTIVE=""
 LOOP_STATUS=""
@@ -229,11 +227,9 @@ if [ $LOOP_GATE_EVALUATED -eq 1 ]; then
   fi
 fi
 
-# ---------------------------------------------------------------
 # Check 10: Learning capture file structure validation
 # Validates LEARNING-*.md files have required sections.
 # Catches incomplete compound capture artifacts before they land.
-# ---------------------------------------------------------------
 LEARNING_FILES=$(git diff --cached --name-only | grep '^docs/artifacts/learnings/LEARNING-.*\.md$')
 if [ -n "$LEARNING_FILES" ]; then
   for LEARNING_FILE in $LEARNING_FILES; do
@@ -258,11 +254,9 @@ if [ -n "$LEARNING_FILES" ]; then
   done
 fi
 
-# ---------------------------------------------------------------
 # Check 11: Compound Capture gate (HARD FAIL)
 # Approved review staged -> matching LEARNING-<issue>.md MUST also be staged,
 # OR commit message includes [skip-capture] token with rationale.
-# ---------------------------------------------------------------
 COMMIT_MSG_FILE=".git/COMMIT_EDITMSG"
 COMMIT_MSG_CONTENT=""
 if [ -f "$COMMIT_MSG_FILE" ]; then
@@ -297,13 +291,11 @@ if [ -n "$APPROVED_REVIEWS" ]; then
   done
 fi
 
-# ---------------------------------------------------------------
 # Check 12: Deliverable structure validation (pipeline phase compliance)
 # Validates key artifacts have required sections proving phases were completed.
 # PRD: must have Problem Statement / Goals / Requirements sections.
 # ADR: must evaluate at least 3 options.
 # UX spec: must have a corresponding prototype file.
-# ---------------------------------------------------------------
 
 # PRD structure check
 PRD_FILES=$(git diff --cached --name-only | grep '^docs/artifacts/prd/PRD-.*\.md$')
@@ -357,12 +349,10 @@ if [ -n "$UX_SPEC_FILES" ]; then
   done
 fi
 
-# ---------------------------------------------------------------
 # Check 13: Model Council gate (HARD FAIL, NO SKIP)
 # New ADR staged -> matching COUNCIL-*.md MUST also be staged.
 # Mandatory for PM, Architect, and complex work; there is no skip token.
 # The COUNCIL file must capture 3 diverse-model perspectives and a Synthesis section.
-# ---------------------------------------------------------------
 STAGED_ADRS=$(git diff --cached --name-only --diff-filter=A | grep '^docs/artifacts/adr/ADR-.*\.md$')
 if [ -n "$STAGED_ADRS" ]; then
   for ADR_FILE in $STAGED_ADRS; do
@@ -400,12 +390,10 @@ if [ -n "$STAGED_ADRS" ]; then
   done
 fi
 
-# ---------------------------------------------------------------
 # Check 14: Execution Plan gate (HARD FAIL)
 # Commits changing >= 8 code files MUST stage a matching EXEC-PLAN-*.md,
 # OR commit message includes [skip-plan] token.
 # Code file extensions: .ts .tsx .js .jsx .ps1 .py .cs .go .rs .tf .bicep .sql .java .rb .php
-# ---------------------------------------------------------------
 CODE_FILES_CHANGED=$(git diff --cached --name-only --diff-filter=ACMR | grep -cE '\.(ts|tsx|js|jsx|ps1|py|cs|go|rs|tf|bicep|sql|java|rb|php)$' 2>/dev/null || echo 0)
 if [ "$CODE_FILES_CHANGED" -ge 8 ] 2>/dev/null; then
   PLAN_STAGED=$(git diff --cached --name-only | grep '^docs/execution/plans/EXEC-PLAN-.*\.md$' | head -1)
@@ -426,12 +414,10 @@ if [ "$CODE_FILES_CHANGED" -ge 8 ] 2>/dev/null; then
   fi
 fi
 
-# ---------------------------------------------------------------
 # Check 15: Deslop scrub gate (HARD FAIL, NO SKIP)
 # Every file-changing commit MUST pass the deslop scrub. HIGH-severity
 # findings (comment-rot, obvious-restate, stale-byline) block the commit.
 # This gate is mandatory and has no skip token.
-# ---------------------------------------------------------------
 SCRUB_TARGETS=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js|jsx|mjs|cjs|ps1|psm1|cs|py|go|rs|java|kt|rb|cpp|c|h|swift|md|mdx|css|scss|html)$')
 if [ -n "$SCRUB_TARGETS" ]; then
  echo -n "Running deslop scrub gate... "

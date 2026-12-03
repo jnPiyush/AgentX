@@ -2,7 +2,7 @@
   "name": "agentx",
   "displayName": "Frontier - Hypervelocity Engineering",
   "description": "Frontier Corp deploys a fleet of specialized AI Forward Deployed Engineers that plan, build, review, test, and operate software through governed, evidence-backed workflows.",
-  "version": "9.9.0",
+  "version": "9.9.1",
   "publisher": "jnPiyush",
   "extensionKind": [
     "workspace",
@@ -68,7 +68,7 @@
     "commands": [
       {
         "command": "frontier.initializeLocalRuntime",
-        "title": "Initialize Repository Support",
+        "title": "Initialize Workspace",
         "category": "Frontier",
         "icon": "$(plug)"
       },
@@ -811,19 +811,10 @@
         "path": "./.github/frontier/skills/ai-systems/agent-memory-systems/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/ai-systems/agent-observability/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/ai-systems/ai-agent-development/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/ai-systems/ai-evaluation/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/ai-systems/ai-safety-and-red-teaming/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/anthropic-claude/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/ai-systems/azure-foundry/SKILL.md"
@@ -832,31 +823,10 @@
         "path": "./.github/frontier/skills/ai-systems/cognitive-architecture/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/ai-systems/computer-use-and-browser-agents/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/context-management/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/data-drift-strategy/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/feedback-loops/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/ai-systems/foundry-sdk/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/ai-systems/genaiops/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/ai-systems/iterative-retrieval/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/langgraph/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/llm-gateway-and-routing/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/ai-systems/mcp-apps-development/SKILL.md"
@@ -865,37 +835,7 @@
         "path": "./.github/frontier/skills/ai-systems/mcp-server-development/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/ai-systems/model-drift-management/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/model-fine-tuning/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/multi-agent-orchestration/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/prompt-engineering/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/prompt-versioning/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/rag-pipelines/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/ai-systems/reasoning-models/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/synthetic-data-generation/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/tool-use-and-function-calling/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/vector-databases/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/voice-agents/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/architecture/api-design/SKILL.md"
@@ -907,28 +847,13 @@
         "path": "./.github/frontier/skills/architecture/cost-analysis/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/architecture/database/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/architecture/infra-governance/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/architecture/low-code-vs-pro-code/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/architecture/performance/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/architecture/security/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/data/cosmos-db/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/data/data-analysis/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/data/databricks/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/data/fabric-analytics/SKILL.md"
@@ -943,16 +868,7 @@
         "path": "./.github/frontier/skills/data/powerbi/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/design/accessibility/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/design/anti-slop/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/design/brand-spec-extraction/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/design/content-design/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/design/design-system-reasoning/SKILL.md"
@@ -976,16 +892,7 @@
         "path": "./.github/frontier/skills/design/ux-ui-design/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/design/visual-regression/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/design/working-prototype-app/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/browser-automation/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/code-hygiene/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/development/code-optimization/SKILL.md"
@@ -994,43 +901,19 @@
         "path": "./.github/frontier/skills/development/code-review/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/development/configuration/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/development/cowork-plugin-creator/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/development/cowork-skill-creator/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/development/dependency-management/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/dispatching-parallel-agents/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/development/documentation/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/error-handling/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/experimentation-loop/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/finishing-a-development-branch/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/git-worktrees/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/development/iterative-loop/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/development/karpathy-guidelines/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/logging-monitoring/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/development/no-ai-slop/SKILL.md"
@@ -1042,9 +925,6 @@
         "path": "./.github/frontier/skills/development/skill-creator/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/development/strategic-compaction/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/development/systematic-debugging/SKILL.md"
       },
       {
@@ -1054,31 +934,10 @@
         "path": "./.github/frontier/skills/development/token-optimizer/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/development/type-safety/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/verification-before-completion/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/diagrams/diagram-as-code/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/document/docx/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/document/pdf/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/document/pptx/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/domain/audit-assurance/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/domain/clm/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/domain/corporate-governance/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/domain/financial-services/SKILL.md"
@@ -1091,48 +950,6 @@
       },
       {
         "path": "./.github/frontier/skills/domain/tax/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/infrastructure/azure/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/infrastructure/bicep/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/infrastructure/containerization/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/infrastructure/terraform/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/blazor/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/c/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/cpp/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/csharp/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/go/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/postgresql/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/python/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/react/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/rust/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/languages/sql-server/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/low-code/canvas-app-yaml/SKILL.md"
@@ -1174,40 +991,10 @@
         "path": "./.github/frontier/skills/low-code/solution-anatomy/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/operations/github-actions-workflows/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/operations/release-management/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/operations/remote-git-operations/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/operations/version-control/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/operations/yaml-pipelines/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/product/prd/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/testing/e2e-testing/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/testing/integration-testing/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/testing/performance-testing/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/testing/production-readiness/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/testing/security-testing/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/testing/test-automation/SKILL.md"
       }
     ],
     "configurationDefaults": {
@@ -1292,12 +1079,12 @@
           ],
           "default": "standard",
           "scope": "resource",
-          "description": "Optional repository footprint for Initialize Repository Support. Ordinary extension use stores state privately. Both explicit setup modes add terminal launchers; minimal mode never removes existing files."
+          "description": "Optional repository footprint for Initialize Workspace. Ordinary extension use stores state privately. Both explicit setup modes add terminal launchers; minimal mode never removes existing files."
         },
         "frontier.seedRepoLocalAssets": {
           "type": "boolean",
           "default": false,
-          "description": "When standard Initialize Repository Support runs, also copy bundled agents, skills, instructions, prompts, templates, schemas and supporting files into the workspace. Only needed for workspace-based discovery outside VS Code. Frontier terminal commands do not need it. Must remain false with minimal initialization."
+          "description": "When standard Initialize Workspace runs, also copy bundled agents, skills, instructions, prompts, templates, schemas and supporting files into the workspace. Only needed for workspace-based discovery outside VS Code. Frontier terminal commands do not need it. Must remain false with minimal initialization."
         },
         "frontier.cliAssetMode": {
           "type": "string",
@@ -1347,12 +1134,12 @@
   "overrides": {
     "diff": "8.0.3",
     "serialize-javascript": "^7.0.3",
-    "undici": "7.29.1",
+    "undici": "7.30.1",
     "flatted": "3.4.2",
-    "hono": "4.13.7",
-    "qs": "6.16.0",
-    "fast-uri": "3.1.8",
-    "ip-address": "10.7.2"
+    "hono": "4.13.21",
+    "qs": "6.17.1",
+    "fast-uri": "3.1.9",
+    "ip-address": "10.7.6"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.0",

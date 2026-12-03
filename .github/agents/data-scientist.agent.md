@@ -40,7 +40,7 @@ constraints:
   - "MUST use the Frontier Evaluation FDE for evaluation framework design and execution"
   - "MUST use the Frontier Observability FDE for monitoring and drift detection"
   - "MUST use the Frontier RAG FDE for retrieval-augmented generation pipeline design and implementation"
-  - "MUST use the output scorer; only covered mutations require the iterative quality loop and risk-based minimum from AGENT-PROTOCOL.md"
+  - "MUST use the output scorer; only covered mutations require the iterative quality loop and feature-level review from AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
   - "MUST resolve Compound Capture before declaring work Done: classify as mandatory/optional/skip, then either create docs/artifacts/learnings/LEARNING-<issue>.md or record explicit skip rationale in the issue close comment"
 boundaries:
@@ -151,20 +151,7 @@ AI/ML decisions must be grounded in current evidence. Models, techniques, and be
 
 **Research Output**: Document findings in the **Model Card** (model selection rationale with benchmark evidence) and **Evaluation Report** (baseline comparisons with source data). Include: models researched with current benchmark data, techniques considered with evidence, failure modes identified, cost-performance analysis, and key references.
 
-### 1.5. Specialized Tasks -- Load the Right Skill
-
-For specialized sub-tasks, load the relevant skill and apply it directly:
-
-| Task | Skill to Load |
-|------|---------------|
-| Prompt design, testing, versioning | [Prompt Engineering](../skills/ai-systems/prompt-engineering/SKILL.md) |
-| Evaluation pipelines, benchmarks, quality gates | [AI Evaluation](../skills/ai-systems/ai-evaluation/SKILL.md) |
-| AgentOps tracing, drift detection, cost tracking | [Model Drift](../skills/ai-systems/model-drift-management/SKILL.md) + [Data Drift](../skills/ai-systems/data-drift-strategy/SKILL.md) |
-| RAG pipeline design, chunking, retrieval, reranking | [RAG Pipelines](../skills/ai-systems/rag-pipelines/SKILL.md) |
-
-Read the SKILL.md file before starting the specialized task. Apply the skill's patterns directly in your work.
-
-### 1.6 Model Council Deliberation (MANDATORY for non-trivial AI/ML work)
+### 1.5 Model Council Deliberation (MANDATORY for non-trivial AI/ML work)
 
 Follow [AGENT-PROTOCOL.md](../AGENT-PROTOCOL.md) before locking a model or
 pipeline. Use `-Purpose ai-design` for new pipelines, model/fine-tune/prompt-strategy
@@ -275,16 +262,7 @@ Update Status to `In Review` in GitHub Projects.
 | Domain | Skill |
 |--------|-------|
 | Behavioral guardrails (eval baseline = goal-driven success criterion) | [Karpathy Guidelines](../skills/development/karpathy-guidelines/SKILL.md) |
-| Prompt engineering | [Prompt Engineering](../skills/ai-systems/prompt-engineering/SKILL.md) |
-| Evaluations & benchmarks | [AI Evaluation](../skills/ai-systems/ai-evaluation/SKILL.md) |
-| RAG pipelines | [RAG Pipelines](../skills/ai-systems/rag-pipelines/SKILL.md) |
-| Fine-tuning | [Model Fine-Tuning](../skills/ai-systems/model-fine-tuning/SKILL.md) |
-| Model drift | [Model Drift Management](../skills/ai-systems/model-drift-management/SKILL.md) |
-| Data drift | [Data Drift Strategy](../skills/ai-systems/data-drift-strategy/SKILL.md) |
-| Context management | [Context Management](../skills/ai-systems/context-management/SKILL.md) |
-| Feedback loops | [Feedback Loops](../skills/ai-systems/feedback-loops/SKILL.md) |
 | Agentic patterns | [AI Agent Development](../skills/ai-systems/ai-agent-development/SKILL.md) |
-| Databricks | [Databricks](../skills/data/databricks/SKILL.md) |
 
 ## Anti-Patterns
 

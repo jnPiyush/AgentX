@@ -58,10 +58,10 @@ Exclusions:
 - Acceptance (feature checks): AC1-AC9 scripts in the ask's `verify/` folder; CLI-level,
   throwaway workspaces; owner: implementing engineer.
 - Integration (behavior suites, process level through `pwsh -File`):
-  - RC1 `tests/task-records-behavior.ps1` (18 cases);
-  - RC2 `tests/skill-accounting-behavior.ps1` (fixture registry);
-  - RC3/RC4 `tests/frontier-hve-adoption.test.cjs` (provenance tasks states, parity list);
-  - RC5 `tests/plugin-architecture.test.cjs` (unchanged, must still pass).
+  - RC1 `tests/runtime/task-records-behavior.ps1` (18 cases);
+  - RC2 `tests/skills/skill-accounting-behavior.ps1` (fixture registry);
+  - RC3/RC4 `tests/harness/frontier-hve-adoption.test.cjs` (provenance tasks states, parity list);
+  - RC5 `tests/skills/plugin-architecture.test.cjs` (unchanged, must still pass).
   Owner: engineer; the maintainer decides when they run.
 - Unit: none; the scripts are thin CLIs and the suites exercise them end to end.
 - Review: independent code review against `evaluation/rubrics/code-quality.md`
@@ -86,9 +86,9 @@ Exclusions:
 <!-- hve-section: automation -->
 ## Automation and Execution
 - Suites, run from the branch root:
-  - `pwsh -NoProfile -File tests/task-records-behavior.ps1`
-  - `pwsh -NoProfile -File tests/skill-accounting-behavior.ps1`
-  - `node --test tests/frontier-hve-adoption.test.cjs tests/plugin-architecture.test.cjs`
+  - `pwsh -NoProfile -File tests/runtime/task-records-behavior.ps1`
+  - `pwsh -NoProfile -File tests/skills/skill-accounting-behavior.ps1`
+  - `node --test tests/harness/frontier-hve-adoption.test.cjs tests/skills/plugin-architecture.test.cjs`
 - Feature checks, run from the main checkout:
   `pwsh -NoProfile -File .aria/asks/20261127-1601-adopt-meta-harness-concepts/verify/acN.ps1`
   for N = 1..9; `ac9.ps1 -Manifest` adds the strict manifest check.
@@ -138,7 +138,7 @@ Exclusions:
   - a symlinked record reports `internal` on show;
   - the store scan parses every `*.json`;
   - MCP `build()` is covered only by ac9;
-  - scrub flags the comment wording at `tests/task-records-behavior.ps1:90`.
+  - scrub flags the comment wording at `tests/runtime/task-records-behavior.ps1:90`.
 
 <!-- hve-section: traceability -->
 ## Traceability and Evidence

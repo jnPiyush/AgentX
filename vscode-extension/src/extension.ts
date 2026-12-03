@@ -23,6 +23,8 @@ import {
 import { getQualityStateDisplay } from './utils/loopStateChecker';
 import { readHarnessState } from './utils/harnessState';
 import { warnIfHostUnsupported } from './utils/hostCapability';
+import { maybePromptToInitialize } from './commands/initializePrompt';
+import { disableBundledAgentsForSeededWorkspace } from './commands/bundledAgents';
 
 let frontierContext: FrontierContext;
 
@@ -67,6 +69,11 @@ export function activate(context: vscode.ExtensionContext) {
    void vscode.window.showWarningMessage(`Frontier CLI link check failed: ${message}`);
   });
  };
+ const offerInitialize = () => {
+  void maybePromptToInitialize(frontierContext).catch(error => {
+   console.error('Frontier initialize prompt failed:', error);
+  });
+ };
 
  const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
  statusBar.text = '$(hubot) Frontier';
@@ -79,6 +86,7 @@ export function activate(context: vscode.ExtensionContext) {
   try {
   const initialized = await frontierContext.checkInitialized();
   const root = frontierContext.workspaceRoot;
+  await disableBundledAgentsForSeededWorkspace(root);
   const qualityState = root ? getQualityStateDisplay(root) : 'No workspace';
   const harnessState = root ? readHarnessState(root) : undefined;
   const harnessActive = harnessState
@@ -181,6 +189,7 @@ export function activate(context: vscode.ExtensionContext) {
     }
    });
    checkCliLinks();
+   offerInitialize();
   }, 500);
  };
 
@@ -217,6 +226,7 @@ export function activate(context: vscode.ExtensionContext) {
  // Set initial context flags
  void updateUiState();
  checkCliLinks();
+ offerInitialize();
 
  console.log('Frontier extension activated.');
 }

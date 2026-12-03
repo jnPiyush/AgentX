@@ -49,11 +49,8 @@ $Script:STATE_FILE = Join-Path $FRONTIER_STATE_DIR 'state' 'agent-status.json'
 $Script:LOOP_STATE_FILE = Join-Path $FRONTIER_STATE_DIR 'state' 'loop-state.json'
 $Script:LOOP_STALE_AFTER_HOURS = 8
 $Script:LOOP_STUCK_AFTER_MINUTES = 90
-$Script:LOOP_STANDARD_MIN_ITERATIONS  = 1
-$Script:LOOP_AUTO_FIX_MIN_ITERATIONS  = 2
-$Script:LOOP_COMPLEX_MIN_ITERATIONS   = 3
-$Script:LOOP_FRONTIER_MIN_ITERATIONS = 3
-$Script:LOOP_HIGH_RISK_MIN_ITERATIONS = 5
+# Evaluation runs once per feature: one approved review iteration is the minimum for every task.
+$Script:LOOP_MIN_ITERATIONS = 1
 $Script:ISSUES_DIR = Join-Path $FRONTIER_STATE_DIR 'issues'
 $Script:TASK_BUNDLES_DIR = Join-Path $ROOT 'docs' 'execution' 'task-bundles'
 $Script:BOUNDED_PARALLEL_DIR = Join-Path $ROOT 'docs' 'execution' 'bounded-parallel'

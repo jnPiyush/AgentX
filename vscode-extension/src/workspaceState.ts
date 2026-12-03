@@ -132,7 +132,7 @@ export class WorkspaceState {
       }
       const settings = vscode.workspace.getConfiguration('frontier', vscode.Uri.file(canonical));
       if (!settings.get<boolean>('automaticWorkspaceState', true)) {
-        throw new Error('Automatic Frontier state is disabled. Run Initialize Repository Support to opt in.');
+        throw new Error('Automatic Frontier state is disabled. Run Frontier: Initialize Workspace to opt in.');
       }
       const storage = this.context.globalStorageUri;
       if (!storage || !['file', 'vscode-remote'].includes(storage.scheme)) {

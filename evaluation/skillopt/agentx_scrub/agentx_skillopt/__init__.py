@@ -1,1 +1,0 @@
-"""Frontier SkillOpt pilot adapters."""

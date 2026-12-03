@@ -7,7 +7,7 @@
 | Artifact | Count | Description |
 |----------|-------|-------------|
 | Agents | 26 | 15 external + 11 internal sub-agents |
-| Skills | 134 | Complete production code standards across 14 categories |
+| Skills | 63 | Complete production code standards across 10 categories |
 | Instructions | 15 | Auto-applied coding guidelines by file pattern (7 top-level + 8 nested ADO) |
 | Prompts | 24 | Reusable prompt templates |
 | Templates | 15 | PRD, ADR, Spec, UX, Review, Arch Review, Security Plan, Progress, Roadmap, Exec Plan, Contract, Evidence Summary, Backlog, Design System, Learning |
@@ -29,7 +29,7 @@ copilot plugin install jnPiyush/AgentX
 copilot plugin list
 ```
 
-This registers all 26 agents and 134 skills for every session without copying
+This registers all 26 agents and 63 skills for every session without copying
 anything into your workspace.
 
 > Direct repository, URL and local-path installs are deprecated by GitHub in
@@ -98,7 +98,7 @@ your-project/
       internal/
         github-ops.agent.md
         ...
-    skills/                    # 134 skills across 14 categories
+    skills/                    # 63 skills across 10 categories
       architecture/
       development/
       languages/
@@ -121,6 +121,7 @@ your-project/
         frontier-cli.ps1
         cli/                   # CLI command modules loaded by frontier-cli.ps1
         agentic-runner.ps1
+        agentic-runner-*.ps1   # Runner modules dot-sourced by agentic-runner.ps1
         local-issue-manager.ps1
         local-issue-manager.sh
   AGENTS.md                    # Agent routing map
@@ -211,7 +212,7 @@ rm -rf memories  # if starter memories were installed with CLI utilities
 ## Version
 
 - Plugin: `frontier-copilot-cli`
-- Version: `9.9.0`
+- Version: `9.9.1`
 - Publisher: jnPiyush
 - License: Apache-2.0
 - Third-party notices: See `NOTICE`, including the MIT-licensed

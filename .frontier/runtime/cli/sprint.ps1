@@ -174,14 +174,13 @@ function Invoke-SprintCmd {
                 }
             }
             'Hygiene' {
-                # Stage 4: Code hygiene sweep -- advisory. Identifies scope and points to the code-hygiene skill.
-                # Actual analysis is performed by an agent reading .github/skills/development/code-hygiene/SKILL.md.
+                # Stage 4: advisory hygiene sweep. Identifies scope; analysis runs through 'frontier scrub'.
                 Write-CliOutput "    Identifying code hygiene sweep scope..."
                 try {
                     $changedFiles = @(& git diff --name-only HEAD 2>$null | Where-Object { $_.Trim() } | Select-Object -Unique)
                     $fileCount = ($changedFiles | Measure-Object).Count
                     if ($fileCount -gt 0) {
-                        Write-CliOutput "    $($C.c)[INFO]$($C.n) Hygiene scope: $fileCount file(s) changed -- run 'code-hygiene' skill for analysis"
+                        Write-CliOutput "    $($C.c)[INFO]$($C.n) Hygiene scope: $fileCount file(s) changed -- run 'frontier scrub' for analysis"
                     } else {
                         Write-CliOutput "    $($C.c)[INFO]$($C.n) No uncommitted changes detected; hygiene sweep skipped"
                     }

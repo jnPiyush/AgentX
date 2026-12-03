@@ -28,7 +28,7 @@ requirements there cite these IDs; AC-051 onward stay with the non-functional re
 - AC-023: A reviewed decision record fixes schema versions, compatibility and import policy for task, feature, lifecycle, skill and evaluation records, plus a per-host capability baseline.
 - AC-024: Each upstream file proposed for verbatim reuse has an ownership, notice and permission record; files under an UNLICENSED declaration stay blocked until cleared, or a no-verbatim-reuse decision is recorded.
 - AC-025: The default `-MaxTokens` equals the Q1 decision; with it, karpathy-guidelines is not deferred as `exceeds-budget` for the reference prompts; `docs/FEATURES.md` and the script synopsis state the same number.
-- AC-026: CI runs `tests/task-records-behavior.ps1`, `tests/skill-accounting-behavior.ps1`, `tests/meta-harness-inventory-behavior.js` and the adoption tests; a CI log on the branch shows each executed with its result.
+- AC-026: CI runs `tests/runtime/task-records-behavior.ps1`, `tests/skills/skill-accounting-behavior.ps1`, `tests/harness/meta-harness-inventory-behavior.js` and the adoption tests; a CI log on the branch shows each executed with its result.
 - AC-027: The test asserts that show, list and where build, and that a mutating action, an unknown key, a bad id and a request starting with `-`, U+2013 or whitespace throw.
 - AC-028: A flag without a value, a repeated flag and an ambiguous flag exit 2 with the JSON usage error under `-Json`; a linked record yields `record-invalid` in show, mutations, list and provenance; human `list` output contains no control characters from record errors.
 - AC-029: With more records than the cap, at most the cap is parsed and the overflow count is reported.

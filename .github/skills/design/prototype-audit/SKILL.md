@@ -23,7 +23,7 @@ compatibility:
 - A live preview URL or a pinned project-local preview server over the build
    output (for example, `npm exec --offline -- serve`).
 - Issue number for the report filename.
-- The [accessibility checklist](../accessibility/SKILL.md) as ground truth for Pass 1.
+- WCAG 2.1 AA as ground truth for Pass 1.
 - `DESIGN.md` and the project-local Impeccable detector for Pass 0, when present.
 
 ## Prerequisites

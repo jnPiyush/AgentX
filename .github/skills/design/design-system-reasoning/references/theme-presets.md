@@ -266,4 +266,4 @@ Always include this once. Token consumers do not need to repeat it.
 - Components consume `--glass-bg` and `--glass-border` rather than hard-coding alpha values.
 - Gradients exist for hero zones only. Body surfaces stay flat.
 - Glow tokens are reserved for hover or active states. Do not glow idle surfaces.
-- All four presets pass WCAG 2.1 AA at body sizes against their own `--bg`. Verify with the accessibility skill before shipping a fifth preset.
+- All four presets pass WCAG 2.1 AA at body sizes against their own `--bg`. Verify WCAG AA contrast before shipping a fifth preset.

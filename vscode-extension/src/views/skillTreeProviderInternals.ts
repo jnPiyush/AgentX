@@ -1,4 +1,3 @@
-import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
 import { loadSkillsRegistry, resolveRegistryAssetPath } from '../utils/registryLoader';
@@ -9,81 +8,6 @@ export interface SkillEntry {
   readonly description: string;
   readonly filePath: string;
   readonly relativePath: string;
-}
-
-const CATEGORY_LABELS: Record<string, string> = {
-  'architecture': 'Architecture',
-  'development': 'Development',
-  'languages': 'Languages',
-  'operations': 'Operations',
-  'infrastructure': 'Infrastructure',
-  'data': 'Data',
-  'ai-systems': 'AI Systems',
-  'design': 'Design',
-  'testing': 'Testing',
-  'domain': 'Domain',
-};
-
-const CATEGORY_ICONS: Record<string, string> = {
-  'architecture': 'symbol-structure',
-  'development': 'code',
-  'languages': 'symbol-class',
-  'operations': 'server-process',
-  'infrastructure': 'cloud',
-  'data': 'database',
-  'ai-systems': 'hubot',
-  'design': 'paintcan',
-  'testing': 'beaker',
-  'domain': 'globe',
-};
-
-export class SkillTreeItem extends vscode.TreeItem {
-  children?: SkillTreeItem[];
-
-  constructor(
-    public readonly label: string,
-    public readonly collapsibleState: vscode.TreeItemCollapsibleState,
-  ) {
-    super(label, collapsibleState);
-  }
-
-  static info(label: string, description?: string): SkillTreeItem {
-    const item = new SkillTreeItem(label, vscode.TreeItemCollapsibleState.None);
-    item.iconPath = new vscode.ThemeIcon('info');
-    item.description = description;
-    item.contextValue = 'skillInfo';
-    return item;
-  }
-
-  static skill(entry: SkillEntry): SkillTreeItem {
-    const item = new SkillTreeItem(entry.name, vscode.TreeItemCollapsibleState.None);
-    item.iconPath = new vscode.ThemeIcon('book');
-    item.description = entry.description.length > 60
-      ? entry.description.substring(0, 57) + '...'
-      : entry.description;
-    item.tooltip = entry.description;
-    item.contextValue = 'skill';
-    item.command = {
-      command: 'vscode.open',
-      title: 'Open Skill',
-      arguments: [vscode.Uri.file(entry.filePath)],
-    };
-    return item;
-  }
-
-  static category(
-    label: string,
-    iconId: string,
-    children: SkillTreeItem[],
-    count: number,
-  ): SkillTreeItem {
-    const item = new SkillTreeItem(label, vscode.TreeItemCollapsibleState.Collapsed);
-    item.iconPath = new vscode.ThemeIcon(iconId);
-    item.children = children;
-    item.description = `${count}`;
-    item.contextValue = 'skillCategory';
-    return item;
-  }
 }
 
 function parseSkillDescription(filePath: string): string {
@@ -164,31 +88,6 @@ export function collectSkillEntries(
   }
 
   return entries.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
-}
-
-export function groupSkillsByCategory(entries: SkillEntry[]): SkillTreeItem[] {
-  const grouped = new Map<string, SkillEntry[]>();
-  for (const entry of entries) {
-    const list = grouped.get(entry.category) ?? [];
-    list.push(entry);
-    grouped.set(entry.category, list);
-  }
-
-  const items: SkillTreeItem[] = [];
-  const sortedCategories = [...grouped.keys()].sort();
-  for (const category of sortedCategories) {
-    const categoryEntries = grouped.get(category) ?? [];
-    const label = CATEGORY_LABELS[category] ?? toTitleCase(category);
-    const iconId = CATEGORY_ICONS[category] ?? 'folder';
-    const children = categoryEntries.map((e) => SkillTreeItem.skill(e));
-    items.push(SkillTreeItem.category(label, iconId, children, children.length));
-  }
-
-  return items;
-}
-
-export function createSkillTreeItem(entry: SkillEntry): SkillTreeItem {
-  return SkillTreeItem.skill(entry);
 }
 
 function collectSkillEntriesFromRegistry(

@@ -40,7 +40,7 @@ constraints:
   - "MUST conduct deep technology research before designing -- landscape scan, failure modes, benchmarks, security posture, long-term viability"
   - "MUST document research findings with sources in the ADR Context section"
   - "MUST run a lightweight requirement-fit validation with Product Manager before moving architecture work back to Ready; this checkpoint verifies PRD alignment, scope, and success metrics, not implementation details"
-  - "MUST iterate until ALL self-review done criteria pass and meet the risk-based minimum from AGENT-PROTOCOL.md"
+  - "MUST iterate until ALL self-review done criteria pass and record the feature-level review from AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
   - "MUST resolve Compound Capture before declaring work Done: classify as mandatory/optional/skip, then either create docs/artifacts/learnings/LEARNING-<issue>.md or record explicit skip rationale in the issue close comment"
 boundaries:
@@ -292,9 +292,6 @@ Update Status to `Ready` in GitHub Projects.
 | System design patterns | [Core Principles](../skills/architecture/core-principles/SKILL.md) |
 | Low-code vs pro-code platform selection | [Low-Code vs Pro-Code](../skills/architecture/low-code-vs-pro-code/SKILL.md) |
 | GenAI agent architecture | [AI Agent Development](../skills/ai-systems/ai-agent-development/SKILL.md) |
-| LLM evaluation and quality gates | [AI Evaluation](../skills/ai-systems/ai-evaluation/SKILL.md) |
-| RAG and retrieval patterns | [RAG Pipelines](../skills/ai-systems/rag-pipelines/SKILL.md) |
-| Model drift and change management | [Model Drift Management](../skills/ai-systems/model-drift-management/SKILL.md) |
 | Security architecture | [Security](../skills/architecture/security/SKILL.md) |
 
 ## Enforcement Gates

@@ -38,7 +38,7 @@ never through `impeccable ignores` alone.
 
 ## Pass 1: Accessibility
 
-MUST read [Accessibility](../../accessibility/SKILL.md) as ground truth.
+Ground truth: WCAG 2.1 AA.
 
 Tools: axe-core (CLI or playwright), manual keyboard pass, manual screen-reader smoke test.
 
@@ -89,7 +89,7 @@ Auto-fix recipes:
 
 ## Pass 3: Content
 
-MUST read [Content Design](../../content-design/SKILL.md) for the content cross-check.
+Content rule: plain, specific copy; errors say what happened and what to do next.
 
 Check list:
 

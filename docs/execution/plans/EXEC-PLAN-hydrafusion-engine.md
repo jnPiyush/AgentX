@@ -325,7 +325,7 @@ HydraFusion; CLI 1.0.84 rejects `--model hydrafusion` and 1.0.89 accepts it with
 tool names are ignored by the CLI, so an early real run could not edit files until
 aliases were added.
 
-`tests/hydrafusion-engine-behavior.ps1` (mock CLI) passed 54/54. The real
+`tests/runtime/hydrafusion-engine-behavior.ps1` (mock CLI) passed 54/54. The real
 end-to-end Engineer run created `src/greeting.ps1` with the Critique pattern
 (solver `gpt-5.6-luna`, critic `gpt-5.6-terra`), 0.68 AI credits, 25 seconds,
 no boundary violations. MCP tests passed 13/13.

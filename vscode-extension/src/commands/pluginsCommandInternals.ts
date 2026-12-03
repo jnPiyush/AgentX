@@ -545,7 +545,7 @@ export async function runAddPluginCommand(
  agentx.workspaceState.inspect(root, true);
  if (!hasRepositoryState(root) || isPrivateFrontierState(root)) {
   vscode.window.showWarningMessage(
-   'Repository plugins require Frontier: Initialize Repository Support. Private workspace state does not install repository plugins.',
+   'Repository plugins require Frontier: Initialize Workspace. Private workspace state does not install repository plugins.',
   );
   return;
  }

@@ -32,7 +32,7 @@ constraints:
   - "MUST track cost and latency alongside quality metrics"
   - "MUST NOT fabricate monitoring data or drift signals"
   - "MUST NOT disable alerting without documenting the reason"
-  - "MUST satisfy all done criteria; only covered mutations require the risk-based loop minimum and successful owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered mutations require the feature-level review and successful owning loop completion under AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
 boundaries:
   can_modify:
@@ -77,8 +77,6 @@ Task: [setup tracing/detect drift/configure alerts/analyze costs]
 ## Execution Steps
 
 ### 1. AgentOps Tracing Setup
-
-Load skills: [Model Drift](../../skills/ai-systems/model-drift-management/SKILL.md), [Data Drift](../../skills/ai-systems/data-drift-strategy/SKILL.md)
 
 Configure OpenTelemetry instrumentation:
 

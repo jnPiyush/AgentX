@@ -26,7 +26,7 @@ State the brand posture in three lines. No marketing copy.
 - Constraints: <e.g. "must read serious; no playful illustration; WCAG AA">
 
 If a brand-spec is extracted from an external source, link it:
-`docs/ux/brand-spec-{id}.md` (see brand-spec-extraction skill).
+`docs/ux/brand-spec-{id}.md`.
 
 ## 2. Color
 

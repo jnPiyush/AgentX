@@ -226,9 +226,9 @@ function Invoke-LoopStart {
     $role = Get-Flag @('-r', '--role') ''
     $includeExistingChanges = Test-Flag @('--include-existing-changes')
     $taskClass = Get-LoopTaskClass ([PSCustomObject]@{ prompt = $prompt; completionCriteria = $criteria; maxIterations = $max; role = $role })
-    $min = Get-LoopDefaultMinIterations ([PSCustomObject]@{ prompt = $prompt; completionCriteria = $criteria; taskClass = $taskClass; maxIterations = $max })
+    $min = $Script:LOOP_MIN_ITERATIONS
     if ($max -lt $min) {
-        Write-CliOutput "$($C.r)Error: --max must be at least $min for task class '$taskClass'.$($C.n)"
+        Write-CliOutput "$($C.r)Error: --max must be at least $min.$($C.n)"
         exit 1
     }
     $budgetRaw = Get-Flag @('-b', '--budget') ''

@@ -1,8 +1,8 @@
 'use strict';
-// Mission Control parts shared by the sidebar and the dashboard, built from the host's model.
+// Mission Control dashboard parts, built from the host's model.
 (function (root) {
   const { h, icon, button, plural, pill, section } = root.mcUi;
-  const PAGES = [['overview', 'Overview', 'home'], ['workflow', 'Workflow', 'map'],
+  const PAGES = [['overview', 'Overview', 'home'], ['workflow', 'Progress', 'map'],
     ['telemetry', 'Telemetry', 'pulse'], ['visuals', 'Visuals', 'graph'], ['library', 'Skills & packs', 'box'], ['setup', 'Setup', 'gear']];
   /** Plan approval state: label, tone, explanation. */
   const PLAN_TEXT = {
@@ -18,19 +18,15 @@
     return h('span', { class: `chip status-${model.status.key}`, role: 'status' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), model.status.label);
   }
 
-  /** Header with the status chip, the workspace, Refresh and (in the sidebar) Open dashboard. */
-  function header(model, act, mode) {
-    const sidebar = mode === 'sidebar';
+  function header(model, act) {
     const workspace = model.workspace ? h('span', { class: 'muted workspace', title: model.workspace.root }, model.workspace.name) : null;
     return h('header', { class: 'mc-header' },
       h('div', { class: 'title-row' },
-        h('h1', { class: sidebar ? 'sr-only' : undefined }, 'Mission Control'),
+        h('h1', null, 'Mission Control'),
         statusChip(model),
-        sidebar ? workspace : null,
         h('span', { class: 'spacer' }),
-        button('Refresh', () => act('refresh'), { kind: 'icon', icon: 'refresh', id: 'header-refresh' }),
-        sidebar ? button('Open dashboard', () => act('openPage', { page: 'overview' }), { kind: 'icon', icon: 'expand' }) : null),
-      sidebar ? null : workspace);
+        button('Refresh', () => act('refresh'), { kind: 'icon', icon: 'refresh', id: 'header-refresh' })),
+      workspace);
   }
 
   /** Things that need the user now, most urgent first; nothing when all is well. */
@@ -39,7 +35,7 @@
     return section('Needs you', h('ul', { class: 'needs' }, model.needs.map(need => h('li', { class: `need tone-${need.tone}` },
       icon(need.tone === 'info' ? 'info' : 'alert'),
       h('div', { class: 'need-text' }, h('strong', null, need.title), need.detail ? h('span', { class: compact ? 'clamp' : '' }, need.detail) : null),
-      need.page && (compact || need.page !== 'overview') ? button(`Open ${need.page}`, () => act('openPage', { page: need.page }), { kind: 'icon', icon: 'chevron' }) : null))),
+      need.page && (compact || need.page !== 'overview') ? button(`Open ${need.page === 'workflow' ? 'Progress' : need.page}`, () => act('openPage', { page: need.page }), { kind: 'icon', icon: 'chevron' }) : null))),
     { count: model.needs.length, className: 'needs-block' });
   }
 
@@ -65,9 +61,10 @@
   function nextStep(model, act) {
     const next = model.next;
     return section('Next step', h('div', { class: 'next-card' },
-      h('div', { class: 'next-title' }, icon(next.command ? 'play' : 'check'), h('strong', null, next.label)),
+      h('div', { class: 'next-title' }, icon(next.action ? 'chat' : next.command ? 'play' : 'check'), h('strong', null, next.label)),
       next.command ? h('code', { class: 'command' }, next.command) : null,
       h('p', { class: 'muted why' }, next.why),
+      next.action ? button('Open chat', () => act('command', { id: next.action }), { kind: 'primary', icon: 'chat' }) : null,
       next.command ? h('div', { class: 'actions' },
         button('Prepare in terminal', () => act('prepare'), { kind: 'primary', icon: 'terminal', title: 'Types the command into a Frontier terminal without running it' }),
         button('Copy', () => act('copy'), { icon: 'copy', title: 'Copy the command' })) : null));
@@ -99,24 +96,25 @@
     const pending = model.work.pending;
     return section('Work', h('div', { class: 'work-line' },
       h('span', null, icon('chat'), pending ? `${pending.kind === 'plan' ? 'Plan approval' : 'Clarification'} pending${pending.agentName ? ` (${pending.agentName})` : ''}` : 'No pending clarification'),
-      h('span', null, icon('list'), plural(model.work.issues.length, 'open issue')),
-      button('Open the workflow', () => act('openPage', { page: 'workflow' }), { kind: 'icon', icon: 'chevron' })));
+      h('span', null, icon('list'), plural(model.work.issues.filter(issue => (issue.state || '').toLowerCase() !== 'closed').length, 'open issue')),
+      button('Open Progress', () => act('openPage', { page: 'workflow' }), { kind: 'icon', icon: 'chevron' })));
   }
 
   function failure(label, read) {
     return h('div', { class: 'notice error', role: 'alert' }, icon('alert'), h('div', null, h('strong', null, label), h('span', { title: read.full }, read.short)));
   }
 
-  /** Why task and loop data are missing, with the one action that fixes it. */
+  /** Why task and loop data are missing, with the actions that fix it. */
   function unavailable(model, act) {
     const text = {
-      'no-workspace': ['Open a folder to see Mission Control.', null],
-      untrusted: ['Task and loop data come from the Frontier CLI, which runs only in a trusted workspace.', ['Manage workspace trust', 'workbench.trust.manage']],
-      'no-runtime': ['Task and loop data come from the Frontier CLI, which is not set up in this workspace yet.', ['Initialize Frontier', 'frontier.initializeLocalRuntime']],
+      'no-workspace': ['Open a folder to see Mission Control.', []],
+      untrusted: ['Backlog, plan and loop data come from the Frontier CLI, which runs only in a trusted workspace.', [['Manage workspace trust', 'workbench.trust.manage']]],
+      'no-runtime': ['Frontier is not initialized in this workspace yet. Initialize it to track the backlog, plan and quality loop here; add CLI support to use the agents from GitHub Copilot CLI.',
+        [['Initialize workspace', 'frontier.initializeLocalRuntime', 'primary'], ['Initialize CLI', 'frontier.initializeCli']]],
     }[model.availability];
     if (!text) return null;
     return h('div', { class: 'notice info' }, icon('info'), h('div', null, h('span', null, text[0]),
-      text[1] ? button(text[1][0], () => act('command', { id: text[1][1] }), { kind: 'link' }) : null));
+      text[1].length ? h('div', { class: 'actions' }, text[1].map(([label, id, kind]) => button(label, () => act('command', { id }), { kind: kind || 'link' }))) : null));
   }
 
   function nowCard(model) {
@@ -127,18 +125,5 @@
     return section('Now', [h('p', { class: 'task-title' }, task.value.title, h('span', { class: 'muted' }, ` rev ${task.value.revision}`)), journey(model, true)]);
   }
 
-  function pageLinks(act) {
-    return h('nav', { class: 'page-links', 'aria-label': 'Dashboard pages' }, PAGES.map(([page, label, name]) =>
-      button(label, () => act('openPage', { page }), { kind: 'link', icon: name })));
-  }
-
-  /** The compact sidebar: needs, now and journey, the next step, the loop meter and work. */
-  function sidebar(model, act) {
-    const ready = model.availability === 'ready';
-    return h('main', { class: 'mc sidebar' }, header(model, act, 'sidebar'), unavailable(model, act), needsList(model, act, true),
-      ready ? nowCard(model) : null, ready ? nextStep(model, act) : null, ready ? loopMeter(model, act, true) : null,
-      model.availability !== 'no-workspace' ? workSummary(model, act) : null, model.availability !== 'no-workspace' ? pageLinks(act) : null);
-  }
-
-  root.mcViews = { PAGES, PLAN_TEXT, header, needsList, journey, nextStep, loopMeter, workSummary, failure, unavailable, nowCard, sidebar };
+  root.mcViews = { PAGES, PLAN_TEXT, header, needsList, journey, nextStep, loopMeter, workSummary, failure, unavailable, nowCard };
 })(typeof window === 'undefined' ? globalThis : window);

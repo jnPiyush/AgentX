@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { hasRepositoryState, isPrivateFrontierState } from '../utils/frontierPaths';
 import { FrontierContext } from '../frontierContext';
+import { disableBundledAgentsForSeededWorkspace } from './bundledAgents';
 import {
   COPILOT_CLI_ASSET_DIRS,
   COPILOT_CLI_ASSET_FILES,
@@ -53,11 +54,11 @@ export async function runInitializeCliCommand(
   const runtimeInitialized = hasRepositoryState(root) && !isPrivateFrontierState(root);
   if (!runtimeInitialized) {
     const choice = await vscode.window.showWarningMessage(
-      'Frontier local runtime is not initialized in this workspace. Run "Initialize Local Runtime" first?',
-      'Initialize Local Runtime',
+      'Frontier is not initialized in this workspace. Run "Initialize Workspace" first?',
+      'Initialize Workspace',
       'Cancel',
     );
-    if (choice !== 'Initialize Local Runtime') {
+    if (choice !== 'Initialize Workspace') {
       return;
     }
     await vscode.commands.executeCommand('frontier.initializeLocalRuntime');
@@ -116,6 +117,7 @@ export async function runInitializeCliCommand(
           });
           progress.report({ message: 'Finalizing...', increment: 10 });
           agentx.invalidateCache();
+          await disableBundledAgentsForSeededWorkspace(root);
 
           const summary = [
             result.linked.length > 0 ? `Linked: ${result.linked.join(', ')}` : '',
@@ -144,6 +146,7 @@ export async function runInitializeCliCommand(
         });
         progress.report({ message: 'Finalizing...', increment: 20 });
         agentx.invalidateCache();
+        await disableBundledAgentsForSeededWorkspace(root);
 
         const summary = [
           created.length > 0 ? `Added: ${created.join(', ')}` : '',

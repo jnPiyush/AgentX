@@ -1,5 +1,6 @@
 import { execFile } from 'child_process';
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import { resolveFrontierStatePath } from '../utils/frontierPaths';
 
@@ -19,8 +20,9 @@ export interface GraphModel {
  readonly error?: string;
 }
 
-/** The install command meta_harness pins for graphify (decision D-016); prepared in a terminal, never run by Mission Control. */
-export const GRAPHIFY_INSTALL = 'uv tool install "graphifyy[mcp]==0.9.71"; uv tool update-shell';
+/** Graphify version pinned by meta_harness (decision D-016), shared by confirmed installers. */
+export const GRAPHIFY_PACKAGE = 'graphifyy[mcp]==0.9.71';
+export const GRAPHIFY_INSTALL = `uv tool install "${GRAPHIFY_PACKAGE}"; uv tool update-shell`;
 const SHOWN_MAX = 120;
 const BUILD_TIMEOUT_MS = 5 * 60 * 1000;
 
@@ -32,14 +34,23 @@ export function graphFolder(root: string): string {
  return resolveFrontierStatePath(root, 'state', 'graph');
 }
 
-/** Absolute path of graphify on PATH, or undefined. On Windows only graphify.exe, since execFile cannot start a .cmd. */
-export function findGraphify(env: NodeJS.ProcessEnv = process.env): string | undefined {
- const name = process.platform === 'win32' ? 'graphify.exe' : 'graphify';
- for (const dir of (env.PATH ?? env.Path ?? '').split(path.delimiter).filter(Boolean)) {
-  const candidate = path.join(dir, name);
-  if (fs.existsSync(candidate)) {return candidate;}
+/** Search PATH and user tool bins. On Windows use .exe files because execFile cannot start a .cmd. */
+export function findGraphTool(tool: string, env: NodeJS.ProcessEnv = process.env): string | undefined {
+ const name = process.platform === 'win32' ? `${tool}.exe` : tool;
+ const home = env.USERPROFILE ?? env.HOME ?? os.homedir();
+ const directories = [...(env.PATH ?? env.Path ?? '').split(path.delimiter),
+  env.UV_TOOL_BIN_DIR, env.XDG_BIN_HOME, path.join(home, '.local', 'bin'), path.join(home, '.cargo', 'bin'),
+  env.APPDATA ? path.join(env.APPDATA, 'Python', 'Scripts') : undefined];
+ for (const dir of directories) {
+  if (!dir) {continue;}
+  const candidate = path.join(dir.replace(/^"|"$/g, ''), name);
+  try {if (fs.statSync(candidate).isFile()) {return candidate;}} catch {continue;}
  }
  return undefined;
+}
+
+export function findGraphify(env: NodeJS.ProcessEnv = process.env): string | undefined {
+ return findGraphTool('graphify', env);
 }
 
 function relativeFile(root: string, value: unknown): string | undefined {

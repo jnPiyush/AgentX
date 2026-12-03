@@ -16,7 +16,7 @@ export function registerDashboardCommand(
     const cmd = vscode.commands.registerCommand('frontier.openDashboard', async () => {
         if (!(await agentx.checkInitialized())) {
             vscode.window.showWarningMessage(
-                'Frontier is not initialized. Run "Frontier: Initialize Local Runtime" first.'
+                'Frontier is not initialized. Run "Frontier: Initialize Workspace" first.'
             );
             return;
         }

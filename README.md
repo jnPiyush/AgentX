@@ -3,7 +3,7 @@
   <h1>Frontier Corp</h1>
   <p><strong>A fleet of Forward Deployed Engineers for Hypervelocity Engineering.</strong></p>
   <p>
-    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.9.0-b11f4b?style=for-the-badge" alt="Source version 9.9.0"></a>
+    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.9.1-b11f4b?style=for-the-badge" alt="Source version 9.9.1"></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx"><img src="https://img.shields.io/badge/VS_Code-Marketplace-0078d4?style=for-the-badge" alt="Visual Studio Marketplace"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-16a34a?style=for-the-badge" alt="Apache 2.0 License"></a>
     <a href="https://securityscorecards.dev/viewer/?uri=github.com/jnPiyush/AgentX"><img src="https://img.shields.io/ossf-scorecard/github.com/jnPiyush/AgentX?style=for-the-badge&amp;label=OpenSSF" alt="OpenSSF Scorecard"></a>
@@ -23,20 +23,27 @@ Frontier Corp builds and deploys specialized AI engineering teams inside the rep
 | What you get | Current source |
 |:-------------|:----------------|
 | Frontier FDEs | **26 total**: 15 visible roles and 11 internal specialists |
-| Production knowledge | **134 skills** across architecture, AI, data, development, design, testing, infrastructure, low-code, and domain consulting |
+| Production knowledge | **63 skills** across architecture, AI, data, development, design, low-code, and domain consulting |
 | Reusable delivery assets | **15 templates**, **24 reusable prompt templates**, and **7 root instruction files**, plus scoped instruction sets |
-| Quality discipline | **Artifact-scoped evidenced iterations** (`1/2/3/5` after applicability), fresh verification, independent review, scrub, and completion gates |
+| Quality discipline | **Artifact-scoped evidenced iterations** (one approved review per feature), fresh verification, independent review, scrub, and completion gates |
 | Durable artifacts | PRDs, ADRs, specs, UX prototypes, plans, reviews, learnings, issue state, and memory stored in the repository |
 | Runtime surfaces | VS Code, GitHub Copilot Chat, GitHub Copilot CLI, Claude Code, Cursor, PowerShell, and Bash |
 | Work tracking | Local mode, GitHub, or Azure DevOps |
 | Model adapters | GitHub Copilot, Claude Subscription/API, OpenAI API, and Claude Code through LiteLLM + Ollama |
 
-Source version and published package availability are separate. Version **9.9.0**
+Source version and published package availability are separate. Version **9.9.1**
 is prepared for manual publication; this README does not assert that it is
 available in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 or [GitHub releases](https://github.com/jnPiyush/AgentX/releases).
-See the [9.9.0 release guide](docs/guides/RELEASE-9.9.0.md) for installation,
+See the [9.9.1 release guide](docs/guides/RELEASE-9.9.1.md) for installation,
 publication steps, verification limits and known issues.
+
+### New in 9.9.1
+
+- Mission Control opens the editor dashboard from the Frontier activity icon.
+- Chat-first next steps and local artifact progress work without a CLI task.
+- Workspace initialization offers a direct action and avoids duplicate agents.
+- Persisted artifact changes refresh the dashboard automatically.
 
 ### New in 9.9.0
 
@@ -145,21 +152,19 @@ Frontier GitHub Ops FDE, Frontier ADO Ops FDE, Frontier ADO Planning FDE, Fronti
 
 ---
 
-## 134 Production Skills
+## 63 Production Skills
 
 Skills are compact, versioned knowledge packages that load only when the task needs them. Each `SKILL.md` can include scripts, references, and assets.
 
 | Area | Examples |
 |:-----|:---------|
-| **AI systems** | Agent Framework, Foundry SDK, LangGraph, RAG, evaluation, safety, observability, memory, routing, voice agents |
-| **Architecture** | API design, security, database, performance, cost analysis, infrastructure governance, low-code vs pro-code |
-| **Development** | Testing, error handling, debugging, configuration, type safety, code review, prose anti-slop editing, worktrees, verification |
-| **Data and analytics** | Fabric, Databricks, Cosmos DB, Power BI, forecasting, data analysis |
-| **Design** | UX/UI, accessibility, prototype craft, anti-slop, content design, visual regression |
-| **Infrastructure** | Azure, Bicep, Terraform, containers, GitHub Actions, YAML pipelines, release management |
+| **AI systems** | Agent Framework, Foundry SDK, safety, memory |
+| **Architecture** | API design, security, cost analysis, infrastructure governance, low-code vs pro-code |
+| **Development** | Testing, debugging, code review, prose anti-slop editing |
+| **Data and analytics** | Fabric, Power BI, forecasting |
+| **Design** | UX/UI, prototype craft, anti-slop |
 | **Low-code** | Dataverse schema, canvas/model-driven apps, Power Automate, Power Pages, PCF, security roles, PAC CLI |
-| **Languages** | C, C++, C#, Python, Go, Rust, React, Blazor, PostgreSQL, SQL Server |
-| **Consulting domains** | Financial services, audit, tax, legal, oil and gas, CLM, corporate governance |
+| **Consulting domains** | Financial services, audit, tax, legal, oil and gas |
 
 The executable skill gate scores specification, discoverability, decision support, actionability, safety, maintainability, and efficiency. Existing debt remains visible; changed skills cannot regress.
 
@@ -325,7 +330,7 @@ Evaluate three deployment options for this service and create an ADR with the tr
 | `docs/execution/` | Living plans, progress, contracts, evidence (created on use) |
 | [vscode-extension/](vscode-extension/) | Extension source, tests, package, bundled runtime |
 | [packs/](packs/) | Optional distribution packs |
-| [evaluation/](evaluation/) | Datasets, rubrics, baselines, SkillOpt artifacts |
+| [evaluation/](evaluation/) | Datasets, rubrics and baselines |
 
 ---
 

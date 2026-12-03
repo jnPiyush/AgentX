@@ -33,7 +33,7 @@ constraints:
   - "MUST NOT skip any required role constraints, templates, skills, entry gates, or exit gates for the phase it is acting as"
   - "MUST read relevant SKILL.md files and existing artifacts before each phase begins"
   - "MUST validate prerequisites before every major phase transition"
-  - "MUST satisfy all done criteria; only covered mutations require the risk-based loop minimum and successful owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered mutations require the feature-level review and successful owning loop completion under AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
   - "MUST escalate from simple execution to the full internal workflow when complexity is detected mid-stream"
   - "MUST resolve Compound Capture before declaring work Done: classify as mandatory/optional/skip, then either create docs/artifacts/learnings/LEARNING-<issue>.md or record explicit skip rationale in the issue close comment"
@@ -203,8 +203,8 @@ Before routing, scan the issue for domain-specific intent and add labels:
 
 ## Iterative Refinement
 
-ALL workflows include iteration by default (`iterate = true` in TOML). Minimums are
-risk-based: standard `1`, auto-fix `2`, complex/Frontier `3`, and high-risk `5`.
+ALL workflows include iteration by default (`iterate = true` in TOML). Evaluation
+runs once per feature: one approved review iteration is the minimum.
 
 | Workflow | Max Iterations |
 |----------|---------------|
@@ -279,7 +279,6 @@ Before completing any routing decision, verify:
 |------|-------|
 | Routing and workflow quality checks | [Code Review](../skills/development/code-review/SKILL.md) |
 | Iterative loop enforcement | [Iterative Loop](../skills/development/iterative-loop/SKILL.md) |
-| Safety and escalation behavior | [Error Handling](../skills/development/error-handling/SKILL.md) |
 
 ## Error Recovery
 

@@ -1,6 +1,6 @@
 {
   "$schemaVersion": 1,
-  "generated": "2026-10-05T14:14:18Z",
+  "generated": "2026-12-01T17:32:22Z",
   "source": ".github/templates/*.md",
   "totalCount": 15,
   "templates": [

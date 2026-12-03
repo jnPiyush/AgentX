@@ -5,9 +5,7 @@ applyTo: '**/*.py, **/*.pyx'
 
 # Python Instructions
 
-> Auto-loads when editing Python files. For comprehensive standards, load the skill.
-
-**Skill**: [.github/skills/languages/python/SKILL.md](../skills/languages/python/SKILL.md)
+> Auto-loads when editing Python files.
 
 ## Key Rules
 

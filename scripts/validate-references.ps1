@@ -66,11 +66,7 @@ $candidates = if (Test-Path -LiteralPath $ScanDir -PathType Leaf) {
 }
 $mdFiles = @($candidates |
     Where-Object {
-        $_.FullName -notmatch 'node_modules|\.git[/\\]|vendor|[/\\]archive[/\\]|vscode-extension[/\\]\.github[/\\]' -and
-        # SkillOpt run snapshots preserve generated candidate text for evaluation;
-        # their relative links are not repository navigation and intentionally do
-        # not resolve outside the run directory.
-        $_.FullName -notmatch 'evaluation[/\\]skillopt[/\\].*[/\\]runs[/\\]'
+        $_.FullName -notmatch 'node_modules|\.git[/\\]|vendor|[/\\]archive[/\\]|vscode-extension[/\\]\.github[/\\]'
     }
 )
 

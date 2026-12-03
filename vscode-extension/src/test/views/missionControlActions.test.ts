@@ -5,9 +5,11 @@ import * as os from 'os';
 import * as path from 'path';
 import * as sinon from 'sinon';
 import * as vscode from 'vscode';
+import childProcess from 'child_process';
 import { registerFrontierStateDirectory } from '../../utils/frontierPaths';
-import { installPlugin, setPlugin } from '../../views/missionControlActions';
-import { GRAPHIFY_INSTALL, graphFolder, readGraph } from '../../views/missionControlGraph';
+import { installCodeGraph, installPlugin, setPlugin } from '../../views/missionControlActions';
+import * as graph from '../../views/missionControlGraph';
+import { graphFolder, readGraph } from '../../views/missionControlGraph';
 import { MissionControlProvider } from '../../views/missionControlProvider';
 import { parseTranscript } from '../../views/missionControlTelemetry';
 
@@ -23,7 +25,7 @@ function fakeContext(root: string, outputs: (command: string, args: string[]) =>
   const context = {
     workspaceRoot: root, githubConnected: false, adoConnected: false,
     extensionContext: { extensionPath: root, extensionUri: vscode.Uri.file(os.tmpdir()), storageUri: undefined },
-    workspaceState: { environment },
+    workspaceState: { environment, inspect: () => undefined },
     getPendingClarification: async () => undefined, hasCliRuntime: () => true, getCliCommand: () => "C:/it's/frontier.ps1",
     runCli: async (command: string, args: string[]) => { calls.push([command, ...args].join(' ')); return outputs(command, args); },
   } as any;
@@ -45,6 +47,119 @@ describe('Mission Control actions', () => {
   let sandbox: sinon.SinonSandbox;
   beforeEach(() => { sandbox = sinon.createSandbox(); });
   afterEach(() => { sandbox.restore(); });
+
+  function stubGraphProgress(token: vscode.CancellationToken = { isCancellationRequested: false, onCancellationRequested: () => ({ dispose: () => undefined }) }): void {
+    sandbox.stub(vscode.window, 'withProgress').callsFake(async (_options, task: any) => task(undefined, token));
+  }
+
+  it('requires graph installation consent and never runs a process when declined', async () => {
+    sandbox.stub(graph, 'findGraphify').returns(undefined);
+    sandbox.stub(graph, 'findGraphTool').returns('/tools/uv');
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves(undefined as any);
+    const execute = sandbox.stub(childProcess, 'execFile');
+    assert.equal(await installCodeGraph(tempRoot()), false);
+    assert.equal(execute.callCount, 0);
+  });
+
+  it('installs the pinned tool and rechecks discovery without a terminal or restart', async () => {
+    sandbox.stub(graph, 'findGraphify').onFirstCall().returns(undefined).onSecondCall().returns('/tools/graphify');
+    sandbox.stub(graph, 'findGraphTool').returns('/tools/uv');
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves('Install' as any);
+    stubGraphProgress();
+    const execute = sandbox.stub(childProcess, 'execFile').callsFake((...args: any[]) => {
+      args[3](null, '', ''); return {} as any;
+    });
+    const terminal = sandbox.spy(vscode.window, 'createTerminal');
+    assert.equal(await installCodeGraph(tempRoot()), true);
+    assert.equal(execute.firstCall.args[0], '/tools/uv');
+    assert.deepEqual(execute.firstCall.args[1], ['tool', 'install', 'graphifyy[mcp]==0.9.71']);
+    assert.equal(terminal.callCount, 0);
+  });
+
+  it('surfaces installer failures and missing prerequisites instead of claiming success', async () => {
+    sandbox.stub(graph, 'findGraphify').returns(undefined);
+    const tool = sandbox.stub(graph, 'findGraphTool').returns(undefined);
+    await assert.rejects(installCodeGraph(tempRoot()), /Install Python or uv/);
+    tool.returns('/tools/uv');
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves('Install' as any);
+    stubGraphProgress();
+    sandbox.stub(childProcess, 'execFile').callsFake((...args: any[]) => {
+      args[3](new Error('failed'), '', 'Download unavailable'); return {} as any;
+    });
+    await assert.rejects(installCodeGraph(tempRoot()), /Download unavailable/);
+  });
+
+  it('bootstraps uv through Python when uv is absent from the startup PATH', async () => {
+    sandbox.stub(graph, 'findGraphify').onFirstCall().returns(undefined).onSecondCall().returns('/tools/graphify');
+    sandbox.stub(graph, 'findGraphTool').callsFake(tool => tool === 'python' ? '/tools/python' : undefined);
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves('Install' as any);
+    stubGraphProgress();
+    const execute = sandbox.stub(childProcess, 'execFile').callsFake((...args: any[]) => {
+      args[3](null, '', ''); return {} as any;
+    });
+    assert.equal(await installCodeGraph(tempRoot()), true);
+    assert.deepEqual(execute.firstCall.args.slice(0, 2), ['/tools/python', ['-m', 'pip', 'install', '--user', 'uv']]);
+    assert.deepEqual(execute.secondCall.args.slice(0, 2), ['/tools/python', ['-m', 'uv', 'tool', 'install', 'graphifyy[mcp]==0.9.71']]);
+  });
+
+  it('does not launch a process when progress was already cancelled', async () => {
+    sandbox.stub(graph, 'findGraphify').returns(undefined);
+    sandbox.stub(graph, 'findGraphTool').returns('/tools/uv');
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves('Install' as any);
+    stubGraphProgress({ isCancellationRequested: true, onCancellationRequested: () => ({ dispose: () => undefined }) });
+    const execute = sandbox.stub(childProcess, 'execFile');
+    assert.equal(await installCodeGraph(tempRoot()), false);
+    assert.equal(execute.callCount, 0);
+  });
+
+  it('aborts cancellation between bootstrap phases and clears the installation guard', async () => {
+    sandbox.stub(graph, 'findGraphify').onFirstCall().returns(undefined).onSecondCall().returns(undefined).onThirdCall().returns('/tools/graphify');
+    sandbox.stub(graph, 'findGraphTool').callsFake(tool => tool === 'python' ? '/tools/python' : undefined);
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves('Install' as any);
+    let cancelled = false;
+    let cancel: () => void = () => undefined;
+    stubGraphProgress({ get isCancellationRequested() { return cancelled; }, onCancellationRequested: listener => {
+      cancel = () => listener(undefined); return { dispose: () => undefined };
+    } });
+    const execute = sandbox.stub(childProcess, 'execFile').callsFake((...args: any[]) => {
+      args[3](null, '', ''); return {} as any;
+    });
+    execute.onFirstCall().callsFake((...args: any[]) => {
+      args[3](null, '', ''); cancelled = true; cancel();
+      assert.equal(args[2].signal.aborted, true); return {} as any;
+    });
+    assert.equal(await installCodeGraph(tempRoot()), false);
+    assert.equal(execute.callCount, 1);
+    cancelled = false;
+    assert.equal(await installCodeGraph(tempRoot()), true);
+    assert.equal(execute.callCount, 3);
+  });
+
+  it('blocks graph installation in an untrusted workspace', async () => {
+    sandbox.stub(vscode.workspace, 'isTrusted').value(false);
+    const execute = sandbox.stub(childProcess, 'execFile');
+    await assert.rejects(installCodeGraph(tempRoot()), /Trust this workspace/);
+    assert.equal(execute.callCount, 0);
+  });
+
+  it('aborts an in-flight child without reporting installation success', async () => {
+    sandbox.stub(graph, 'findGraphify').returns(undefined);
+    sandbox.stub(graph, 'findGraphTool').returns('/tools/uv');
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves('Install' as any);
+    let cancelled = false;
+    let cancel: () => void = () => undefined;
+    stubGraphProgress({ get isCancellationRequested() { return cancelled; }, onCancellationRequested: listener => {
+      cancel = () => listener(undefined); return { dispose: () => undefined };
+    } });
+    sandbox.stub(childProcess, 'execFile').callsFake((...args: any[]) => {
+      cancelled = true; cancel();
+      assert.equal(args[2].signal.aborted, true);
+      args[3](new Error('Aborted'), '', ''); return {} as any;
+    });
+    const success = sandbox.spy(vscode.window, 'showInformationMessage');
+    assert.equal(await installCodeGraph(tempRoot()), false);
+    assert.equal(success.callCount, 0);
+  });
 
   it('installs a plugin only after the modal, passing the inspected hash', async () => {
     const sha256 = 'b'.repeat(64);
@@ -75,25 +190,31 @@ describe('Mission Control actions', () => {
   it('prepares commands in a terminal with the Frontier state environment, quoted, without Enter', async () => {
     const root = tempRoot();
     let environment: NodeJS.ProcessEnv = { FRONTIER_WORKSPACE_ROOT: root, FRONTIER_STATE_ROOT: '/private/a' };
-    const { context, calls } = fakeContext(root, cliOutputs, () => environment);
+    const { context, calls } = fakeContext(root, (command, args) => {
+      if (command !== 'task') {return cliOutputs(command, args);}
+      return args[0] === 'list'
+        ? JSON.stringify({ ok: true, tasks: [{ id: 'terminal-task', open: true }] })
+        : JSON.stringify({ ok: true, planStatus: 'changed', task: {
+          id: 'terminal-task', title: 'Terminal task', revision: 2, stages: [],
+        } });
+    }, () => environment);
     const sent: [string, boolean | undefined][] = [];
     const disposed = sinon.spy();
     const create = sandbox.stub(vscode.window, 'createTerminal').callsFake(() => ({ show: () => undefined, sendText: (text: string, enter?: boolean) => { sent.push([text, enter]); },
       exitStatus: undefined, dispose: disposed }) as any);
     const view = fakeWebview();
-    new MissionControlProvider(context).resolveWebviewView({ webview: view.webview, onDidDispose: () => undefined, onDidChangeVisibility: () => undefined, visible: true } as any);
-    view.send({ type: 'installGraphify' });
-    view.send({ type: 'installGraphify' });
-    assert.equal(create.callCount, 1);
-    assert.equal((create.firstCall.args[0] as any).env.FRONTIER_STATE_ROOT, '/private/a');
-    environment = { FRONTIER_WORKSPACE_ROOT: root, FRONTIER_STATE_ROOT: '/private/b' };
-    view.send({ type: 'installGraphify' });
-    assert.equal(create.callCount, 2);
-    assert.equal(disposed.callCount, 0);
-    assert.deepEqual(sent[0], [GRAPHIFY_INSTALL, false]);
+    sandbox.stub(vscode.window, 'createWebviewPanel').returns({ webview: view.webview, onDidDispose: () => ({ dispose: () => undefined }) } as any);
+    new MissionControlProvider(context).openDashboard();
     view.send({ type: 'ready' });
     await settle(() => calls.includes('loop status --json'));
     view.send({ type: 'prepare' });
+    view.send({ type: 'prepare' });
+    assert.equal(create.callCount, 1);
+    assert.equal((create.firstCall.args[0] as any).env.FRONTIER_STATE_ROOT, '/private/a');
+    environment = { FRONTIER_WORKSPACE_ROOT: root, FRONTIER_STATE_ROOT: '/private/b' };
+    view.send({ type: 'prepare' });
+    assert.equal(create.callCount, 2);
+    assert.equal(disposed.callCount, 0);
     assert.match(sent[sent.length - 1][0], /^& 'C:\/it''s\/frontier\.ps1' task /);
     assert.equal(sent[sent.length - 1][1], false);
   });

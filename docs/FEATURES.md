@@ -20,7 +20,7 @@ See the [release guide](guides/RELEASE-9.9.0.md) for known issues and checks.
 | Specialized agents | 26 |
 | User-facing agent roles | 15 |
 | Internal specialists | 11 |
-| Skills | 134 |
+| Skills | 63 |
 | VS Code commands | 53 |
 | MCP tools | 29 |
 
@@ -87,12 +87,12 @@ See the [release guide](guides/RELEASE-9.9.0.md) for known issues and checks.
 
 ## 6. Quality-loop engineering
 
-- Risk-based minimum iterations.
+- Feature-level evaluation: one approved review per feature.
 - Evidence-backed implementation and verification cycles.
 - Independent review with structured findings and quality scoring.
 - Blocking HIGH/MEDIUM correctness findings.
 - Hash-bound review evidence and completion checks.
-- Advisory code-hygiene scanning with separate cleanup consent.
+- Advisory hygiene scanning (`frontier scrub`) with separate cleanup consent.
 - Test suites offered separately after loop completion, requiring approval.
 - CLI-only post-loop test outcome records with archived log hashes and decision
   history. A declined rerun does not hide an earlier executed result. Records

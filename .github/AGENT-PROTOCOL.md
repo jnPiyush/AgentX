@@ -122,21 +122,16 @@ actual state verbatim. Never claim completion unless
 Identify whether that state belongs to the current covered work. Exempt work
 MUST NOT claim its own loop; unrelated state is not evidence for its handoff.
 
-### 1.3 Risk-Based Minimum Iterations
+### 1.3 Feature-Level Evaluation
 
-AFTER applicability is established, the loop scales its minimum to the task's blast radius. This is enforced
-mechanically, not by per-agent prose:
-
-| Task class | Min iterations | Enforced in |
-|------------|----------------|-------------|
-| standard (covered work) | 1 | `frontier-cli.ps1`, `loopState.ts`, pre-commit hook |
-| auto-fix-review | 2 | same |
-| complex-delivery | 3 | same |
-| agent-x | 3 | same |
-| high-risk (security, auth, secrets, payments, migrations, production, release, infrastructure, compliance, privacy) | 5 | same |
-
-The inferred minimum is a floor, not the finish line. A stored higher minimum is
-never lowered. The loop is done only when
+Evaluation runs once per feature, not per task. Every loop needs one approved
+review iteration; a stored higher minimum is never lowered. Other iterations are
+cheap checkpoints that archive evidence without running checks. The non-test
+preflight runs on the review iteration and again at `loop complete`, and the
+commit gate reuses that result while the reviewed files stay unchanged. High-risk
+work (security, auth, secrets, payments, migrations, production, release,
+infrastructure, compliance, privacy) adds security checks to that review and a
+boundary review packet. The loop is done only when
 `loop complete` succeeds AND the subagent review pass was recorded as a
 structured reviewer verdict on the FINAL iteration:
 
@@ -180,7 +175,7 @@ simply records one reviewer verdict before completing.
 6. **Address findings** -- fix all HIGH and MEDIUM findings, then re-run from
   Step 2.
 7. **Repeat** until the implementation review is APPROVED, non-test Done Criteria
-  hold, and the risk-based minimum is met. Complete the loop, then follow the
+  hold, and the approval is the final iteration. Complete the loop, then follow the
   test-consent procedure below.
 
 **Test-suite execution boundary.** Agents MUST NOT launch test suites during
@@ -235,22 +230,20 @@ If a host blocks agent terminal commands after completion, report the limitation
 and provide the command for the user to run directly; do not reopen a loop just
 to run suites or weaken source-edit/protected-state guards.
 
-The per-iteration focus table is printed by `loop start` and the current focus is
-shown by `loop status`. The canonical tiers are:
+The focus is printed by `loop start` and shown by `loop status`:
 
-| Tier | Focus |
+| Work | Focus |
 |------|-------|
-| standard | Deliver, verify, and independently review in one bounded pass |
-| auto-fix | Review/fix with focused checks, then independent decision with final evidence |
-| complex / Frontier | Implement, validate changed surfaces, then independent review with final evidence |
-| high-risk | Implement, inspect risks/failure paths, run non-test checks, then independently review |
+| any covered work | Deliver the feature, run non-test checks, then one independent review |
+| high-risk | The same, plus security checks (SAST, secrets, dependencies) and a boundary review packet |
 
 ### 1.5 Per-Iteration Reporting + Final Summary (APPLICABLE LOOPS ONLY)
 
 Only the owning parent or standalone covered-work owner records these lifecycle
 calls. Delegates return findings and scoped evidence, not iterations or completion.
 
-**Preparation and reuse.** `loop iterate` and `loop complete` run built-in
+**Preparation and reuse.** Review iterations (`loop iterate --verdict`) and
+`loop complete` run built-in
 non-test preflight; `loop preflight --json` runs it explicitly. It batches scrub,
 checks syntax and test declarations without executing tests, and typechecks
 affected TypeScript projects with their installed compiler. Missing required
@@ -297,7 +290,7 @@ Use comparable tasks before claiming a percentage speedup.
 ### 1.6 Hard Gate
 
 For covered staged changes, the pre-commit hook blocks commits unless: status = complete, loopConsumed = false,
-iteration >= the effective class minimum, and the latest recorded reviewer verdict is
+iteration >= the effective minimum, and the latest recorded reviewer verdict is
 `approved` with zero HIGH and zero MEDIUM findings, attributed to a reviewer id,
 and recorded on the final work iteration. There is no skip token for the
 iteration gate.

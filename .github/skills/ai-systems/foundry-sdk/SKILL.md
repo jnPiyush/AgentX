@@ -36,7 +36,7 @@ Working with Microsoft Foundry?
 +- Building agents with Agent Framework abstraction?
 |  - Combine foundry-sdk with ai-agent-development
 +- Need evaluation jobs, datasets, indexes, or connections?
-|  - Use foundry-sdk with ai-evaluation
+|  - Use foundry-sdk
 -- Need deployment/operational portal workflows?
    - Use Azure MCP operational guidance alongside this skill
 ```

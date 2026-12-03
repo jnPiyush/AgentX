@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Frontier Copilot CLI Plugin v9.9.0 - Installer (Bash)
+# Frontier Copilot CLI Plugin v9.9.1 - Installer (Bash)
 # Standalone plugin for GitHub Copilot CLI.
 # Does NOT require the Frontier VS Code extension or the core install.
 #
@@ -15,7 +15,7 @@
 #   -h, --help             Show this help
 set -euo pipefail
 
-VERSION="9.9.0"
+VERSION="9.9.1"
 TARGET="$(pwd)"
 SOURCE=""
 INCLUDE_CLI=false
@@ -28,6 +28,25 @@ RUNTIME_BUNDLE_FILES=(
   "frontier.sh"
   "frontier-cli.ps1"
   "agentic-runner.ps1"
+  "agentic-runner-core.ps1"
+  "agentic-runner-providers.ps1"
+  "agentic-runner-session-summary.ps1"
+  "agentic-runner-loop-state.ps1"
+  "agentic-runner-models.ps1"
+  "agentic-runner-usage.ps1"
+  "agentic-runner-tools.ps1"
+  "agentic-runner-api.ps1"
+  "agentic-runner-claude-code.ps1"
+  "agentic-runner-llm.ps1"
+  "agentic-runner-agents.ps1"
+  "agentic-runner-sessions.ps1"
+  "agentic-runner-boundaries.ps1"
+  "agentic-runner-clarification.ps1"
+  "agentic-runner-self-review.ps1"
+  "agentic-runner-clarification-loop.ps1"
+  "agentic-runner-learnings.ps1"
+  "agentic-runner-hydrafusion.ps1"
+  "agentic-runner-loop.ps1"
   "guided-interaction.ps1"
   "repository-context.ps1"
   "repository-symbols.ps1"
@@ -529,7 +548,7 @@ echo " Files copied  : $TOTAL_COPIED"
 echo -e " Files skipped : $TOTAL_SKIPPED ${GRAY}(already exist, use -f to overwrite)${NC}"
 echo ""
 echo " Agents        : 26 (15 external + 11 internal)"
-echo " Skills        : 134 across 14 categories"
+echo " Skills        : 63 across 10 categories"
 echo " Instructions  : 15 (auto-applied by file pattern)"
 echo " Prompts       : 24 reference templates"
 if [ "$INCLUDE_CLI" = true ]; then

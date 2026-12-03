@@ -57,7 +57,7 @@ jobs:
       - name: Native quality and review lifecycle
         shell: pwsh
         run: |
-          foreach ($suite in @('tests/loop-parity-behavior.ps1', 'tests/loop-rollback-behavior.ps1', 'tests/loop-scope-behavior.ps1', 'tests/code-quality-rubric-behavior.ps1')) {
+          foreach ($suite in @('tests/loop/loop-parity-behavior.ps1', 'tests/loop/loop-rollback-behavior.ps1', 'tests/loop/loop-scope-behavior.ps1', 'tests/loop/code-quality-rubric-behavior.ps1')) {
             & pwsh -NoProfile -File $suite
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
@@ -87,11 +87,11 @@ jobs:
       - name: Check Secrets in Code
         run: |
           echo "Scanning for hardcoded secrets..."
-          secret_pattern="(password|api[_-]?key|secret|token|private[_-]?key)[[:space:]]*=[[:space:]]*[\"']"
-          if git diff HEAD~1..HEAD | grep -iE "$secret_pattern"; then
-            echo "[FAIL] BLOCKED: Potential secrets detected in commit"
-            echo "Detected patterns:"
-            git diff HEAD~1..HEAD | grep -iE "$secret_pattern" || true
+          # Only added lines can introduce a secret, and an empty string is not a value.
+          secret_pattern="(password|api[_-]?key|secret|token|private[_-]?key)[[:space:]]*=[[:space:]]*[\"'][^\"']"
+          added_lines=$(git diff HEAD~1..HEAD | grep -E '^\+' | grep -vE '^\+\+\+' || true)
+          if printf '%s\n' "$added_lines" | grep -iE "$secret_pattern"; then
+            echo "[FAIL] BLOCKED: Potential secrets detected in commit (matching lines above)"
             exit 1
           fi
           echo "[PASS] No secrets detected"
@@ -260,19 +260,19 @@ jobs:
 
       - name: Skill Rubric Behavior
         shell: pwsh
-        run: ./tests/skill-rubric-behavior.ps1
+        run: ./tests/skills/skill-rubric-behavior.ps1
 
       - name: Deterministic Regression Suite
         shell: pwsh
         run: |
           $regressionSuites = @(
-            'tests/token-budget-behavior.ps1',
-            'tests/token-budget-ci-behavior.ps1',
-            'tests/model-route-behavior.ps1',
-            'tests/budget-behavior.ps1',
-            'tests/scrub-behavior.ps1',
-            'tests/code-quality-rubric-behavior.ps1',
-            'tests/stage-gate-behavior.ps1'
+            'tests/harness/token-budget-behavior.ps1',
+            'tests/harness/token-budget-ci-behavior.ps1',
+            'tests/runtime/model-route-behavior.ps1',
+            'tests/harness/budget-behavior.ps1',
+            'tests/loop/scrub-behavior.ps1',
+            'tests/loop/code-quality-rubric-behavior.ps1',
+            'tests/loop/stage-gate-behavior.ps1'
           )
           foreach ($suite in $regressionSuites) {
             if (-not (Test-Path -LiteralPath $suite)) {
@@ -307,22 +307,22 @@ jobs:
           } finally {
             Pop-Location
           }
-          & pwsh -NoProfile -File ./tests/copilot-host-compatibility-behavior.ps1
+          & pwsh -NoProfile -File ./tests/install/copilot-host-compatibility-behavior.ps1
           $copilotHostCompatibilityExitCode = $LASTEXITCODE
           if ($copilotHostCompatibilityExitCode -ne 0) {
             exit $copilotHostCompatibilityExitCode
           }
-          & pwsh -NoProfile -File ./tests/harness-distribution-behavior.ps1
+          & pwsh -NoProfile -File ./tests/install/harness-distribution-behavior.ps1
           $harnessDistributionExitCode = $LASTEXITCODE
           if ($harnessDistributionExitCode -ne 0) {
             exit $harnessDistributionExitCode
           }
 
       - name: Version Stamper Behavior
-        run: node tests/stamp-version-behavior.js
+        run: node tests/install/stamp-version-behavior.js
 
       - name: Meta Harness Inventory Behavior
-        run: node tests/meta-harness-inventory-behavior.js
+        run: node tests/harness/meta-harness-inventory-behavior.js
 
       - name: WhatsApp Companion Quality Gate
         working-directory: companions/whatsapp

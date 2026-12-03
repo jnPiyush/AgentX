@@ -139,7 +139,6 @@ When the parent receives the answer, it MUST:
 
 ## Integration With Frontier
 
-- Pair with the `context-management` skill for token-budget hygiene at the parent level.
 - Pair with the `cognitive-architecture` skill when the retrieval is over a vector store rather than the filesystem.
 - The Reviewer agent SHOULD use this pattern when reading long PRs; do not load the whole diff if a scoped read answers the review question.
 - The Architect agent SHOULD use this pattern when reading existing specs to extract decisions; do not load every ADR.
@@ -154,4 +153,4 @@ When the parent receives the answer, it MUST:
 
 ---
 
-**See Also**: [context-management](../context-management/SKILL.md) | [rag-pipelines](../rag-pipelines/SKILL.md) | [agent-memory-systems](../agent-memory-systems/SKILL.md)
+**See Also**: [agent-memory-systems](../agent-memory-systems/SKILL.md)

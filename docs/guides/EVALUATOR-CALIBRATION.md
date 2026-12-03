@@ -179,7 +179,7 @@ grep_search: "browser_navigate|playwright|screenshot" in review/audit log -> 0 m
 
 **Correct verdict**:
 - Completeness: FAIL (UI-bearing change reviewed without running it; static-diff-only approval is not allowed for UI surfaces)
-- Finding: [HIGH] Completeness: prototype audit did not exercise the running page. Re-run with the `browser-automation` skill and record at least one screenshot per primary route plus an axe-core scan.
+- Finding: [HIGH] Completeness: prototype audit did not exercise the running page. Re-run in the agent browser and record at least one screenshot per primary route plus an axe-core scan.
 
 ### Example: PASS -- Deliberate Design Choices
 
@@ -230,7 +230,7 @@ The reflection is informational. It does not unlock or block the loop. Its purpo
 
 ## How the Runner Uses These Examples
 
-The `Invoke-SelfReviewLoop` function in `.frontier/runtime/agentic-runner.ps1` embeds abbreviated
+The `Invoke-SelfReviewLoop` function in `.frontier/runtime/agentic-runner-self-review.ps1` embeds abbreviated
 calibration examples directly in the review prompt (3 inline examples). This guide provides
 the full reference set that agents and operators can consult when the evaluator produces
 unexpected results.

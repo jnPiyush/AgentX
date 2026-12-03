@@ -69,7 +69,7 @@ mandatory gates, or enabling every experimental dependency by default.
 ## Progress
 
 - 2026-11-30: The P0 upstream inventory (`scripts/meta-harness-inventory.js`,
-  `tests/meta-harness-inventory-behavior.js` and
+  `tests/harness/meta-harness-inventory-behavior.js` and
   `docs/execution/plans/meta-harness-inventory.json`) is part of the 9.9.0
   release change set on branch `chore/release-9.9.0`.
 - 2026-11-30: The P1-P3 foundation increment (P1 and the C21 part of P3) was built on

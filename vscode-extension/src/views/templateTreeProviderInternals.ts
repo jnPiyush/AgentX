@@ -1,4 +1,3 @@
-import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
 import { FrontierContext } from '../frontierContext';
@@ -16,34 +15,6 @@ export interface TemplateDef {
  name: string;
  filePath: string;
  inputs: TemplateInput[];
-}
-
-const TEMPLATE_ICONS: Record<string, string> = {
- PRD: 'file-text',
- ADR: 'law',
- SPEC: 'symbol-file',
- UX: 'color-mode',
- REVIEW: 'checklist',
- 'SECURITY-PLAN': 'shield',
- PROGRESS: 'graph',
-};
-
-export class TemplateTreeItem extends vscode.TreeItem {
- children?: TemplateTreeItem[];
-
- constructor(
-  public readonly label: string,
-  public readonly collapsibleState: vscode.TreeItemCollapsibleState,
- ) {
-  super(label, collapsibleState);
- }
-
- static info(text: string): TemplateTreeItem {
-  const item = new TemplateTreeItem(text, vscode.TreeItemCollapsibleState.None);
-  item.iconPath = new vscode.ThemeIcon('info');
-  item.contextValue = 'infoItem';
-  return item;
- }
 }
 
 export function resolveTemplateFiles(agentx: FrontierContext): string[] {
@@ -72,24 +43,6 @@ export function resolveTemplateFiles(agentx: FrontierContext): string[] {
   '.github/templates',
   (entry) => entry.endsWith('.md'),
  );
-}
-
-export function createTemplateTreeItem(filePath: string, fileName: string): TemplateTreeItem {
- const template = parseTemplate(filePath, fileName);
- const name = template.name;
- const item = new TemplateTreeItem(name, vscode.TreeItemCollapsibleState.None);
-
- item.iconPath = new vscode.ThemeIcon(TEMPLATE_ICONS[name] || 'file');
- item.command = {
-  command: 'vscode.open',
-  title: 'Open Template',
-  arguments: [vscode.Uri.file(filePath)],
- };
- item.tooltip = `Open ${name} template`;
- item.contextValue = 'templateItem';
- item.description = `${template.inputs.length} input${template.inputs.length === 1 ? '' : 's'}`;
-
- return item;
 }
 
 export function parseTemplate(filePath: string, fileName: string): TemplateDef {

@@ -1,8 +1,7 @@
 'use strict';
-// Mission Control webview entry: receives the model from the extension host and renders the sidebar or dashboard.
+// Mission Control webview entry: receives the model from the extension host and renders the dashboard.
 (function (root) {
   const vscode = root.acquireVsCodeApi();
-  const mode = document.body.dataset.mode === 'dashboard' ? 'dashboard' : 'sidebar';
   const ui = Object.assign({ page: document.body.dataset.page || 'overview', filter: '' }, vscode.getState() || {});
   const app = document.getElementById('app');
   let model;
@@ -55,7 +54,7 @@
     }
     const kept = rememberFocus();
     const opened = new Set([...app.querySelectorAll('details[open] > summary')].map(summary => summary.textContent));
-    app.replaceChildren(mode === 'dashboard' ? root.mcPages.dashboard(model, act, ui) : root.mcViews.sidebar(model, act));
+    app.replaceChildren(root.mcPages.dashboard(model, act, ui));
     app.querySelectorAll('details > summary').forEach(summary => { if (opened.has(summary.textContent)) summary.parentElement.open = true; });
     const target = focus && app.querySelector(focus);
     if (target) {

@@ -40,7 +40,17 @@
   function planSummary(model, act) {
     const task = model.task;
     if (!task || !task.ok) return task ? section('Plan', V.failure('Could not read tasks', task)) : null;
-    if (!task.value) return section('Plan', h('p', { class: 'muted' }, 'No task yet, so there is no plan to follow.'));
+    if (!task.value) {
+      const workflow = model.workflow;
+      const items = workflow ? [...workflow.stages.flatMap(stage => stage.tasks), ...workflow.unplaced] : [];
+      return section('Plan', [
+        workflow && workflow.planPath ? button(workflow.planPath, () => act('openFile', { path: workflow.planPath }), { kind: 'link', icon: 'file' }) : null,
+        workflow && workflow.planError ? h('p', { class: 'muted' }, workflow.planError) : null,
+        items.length ? h('p', { class: 'muted' }, `${items.filter(item => item.done).length} of ${items.length}${workflow.truncated ? '+' : ''} checklist items done. Approval is not inferred.`)
+          : h('p', { class: 'muted' }, workflow && workflow.plans && workflow.plans.length > 1 ? 'Select an execution plan on Progress.' : 'No local execution-plan checklist found.'),
+        button('Open Progress', () => act('page', { page: 'workflow' }), { kind: 'link', icon: 'chevron' }),
+      ]);
+    }
     const [text, tone] = V.PLAN_TEXT[task.value.planStatus] || [task.value.planStatus, 'warn'];
     const done = task.value.stages.filter(stage => stage.status === 'done' || stage.status === 'skipped').length;
     return section('Plan', [h('p', { class: 'task-title' }, task.value.title), h('div', { class: 'review-line' }, 'Plan ', pill(text, tone)),

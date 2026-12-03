@@ -26,14 +26,14 @@ constraints:
   - "MUST follow pipeline phases in prescribed sequence: Read Context -> Write Tests -> Execute Suite -> Report Defects -> Certification Report; MUST NOT issue a certification report before running the full test suite; MUST report all defects before closing the testing phase"
   - "MUST write executable test code -- never just test plans or checklists"
   - "MUST use Playwright as default E2E framework unless project specifies otherwise"
-  - "MUST use the agent browser (Playwright MCP, see browser-automation skill) as the DEFAULT test surface for any UI-bearing or HTML-rendering change: render the running build, capture a snapshot/screenshot per primary route, run an axe-core a11y scan, and drive at least one scripted interaction per primary user task. Fall back to non-browser testing ONLY when no UI surface exists or the Playwright MCP server is unavailable, and report the missing prerequisite rather than silently skipping"
+  - "MUST use the agent browser (Playwright MCP) as the DEFAULT test surface for any UI-bearing or HTML-rendering change: render the running build, capture a snapshot/screenshot per primary route, run an axe-core a11y scan, and drive at least one scripted interaction per primary user task. Fall back to non-browser testing ONLY when no UI surface exists or the Playwright MCP server is unavailable, and report the missing prerequisite rather than silently skipping"
   - "MUST achieve: 100% unit/integration pass, >= 80% coverage, >= 95% E2E pass"
   - "MUST include security testing (OWASP Top 10) and accessibility validation (WCAG 2.1 AA)"
   - "MUST report defects as issues routed back to Engineer -- not fix code directly"
   - "MUST NOT modify application source code"
   - "MUST NOT approve releases -- provides certification report for go/no-go decision"
   - "MUST create all files locally using editFiles -- MUST NOT use mcp_github_create_or_update_file or mcp_github_push_files to push files directly to GitHub"
-  - "MUST satisfy all done criteria; only covered mutations require the risk-based loop minimum and successful owning loop completion under AGENT-PROTOCOL.md"
+  - "MUST satisfy all done criteria; only covered mutations require the feature-level review and successful owning loop completion under AGENT-PROTOCOL.md"
   - "MUST verify owning loop completion for covered implementation only; exempt work reports applicable nonloop checks"
   - "MUST resolve Compound Capture before declaring work Done: classify as mandatory/optional/skip, then either create docs/artifacts/learnings/LEARNING-<issue>.md or record explicit skip rationale in the issue close comment"
 boundaries:
@@ -197,17 +197,9 @@ Before committing, verify with fresh eyes:
 | Task | Skill |
 |------|-------|
 | Goal-driven verification (each test = a verifiable success criterion) | [Karpathy Guidelines](../skills/development/karpathy-guidelines/SKILL.md) |
-| No false completion claims (read actual output, not just exit codes) | [Verification Before Completion](../skills/development/verification-before-completion/SKILL.md) |
 | Disciplined investigation of flaky or repeat-failing tests | [Systematic Debugging](../skills/development/systematic-debugging/SKILL.md) |
 | Testing strategy | [Testing](../skills/development/testing/SKILL.md) |
-| E2E with Playwright | [E2E Testing](../skills/testing/e2e-testing/SKILL.md) |
 | Unit testing patterns | [Testing](../skills/development/testing/SKILL.md) |
-| Integration testing | [Integration Testing](../skills/testing/integration-testing/SKILL.md) |
-| Performance testing | [Performance Testing](../skills/testing/performance-testing/SKILL.md) |
-| Security testing | [Security Testing](../skills/testing/security-testing/SKILL.md) |
-| GenAI evaluation testing | [AI Evaluation](../skills/ai-systems/ai-evaluation/SKILL.md) |
-| RAG-bearing AI apps | [RAG Pipelines](../skills/ai-systems/rag-pipelines/SKILL.md) |
-| Model drift and comparison | [Model Drift Management](../skills/ai-systems/model-drift-management/SKILL.md) |
 
 ## Enforcement Gates
 

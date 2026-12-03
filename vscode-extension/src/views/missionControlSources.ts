@@ -4,6 +4,7 @@ import { FrontierContext } from '../frontierContext';
 import { getConfiguredLlmProviderRecord } from '../frontierContextInternals';
 import { getAzureCompanionState } from '../utils/companionExtensions';
 import { resolveFrontierStatePath } from '../utils/frontierPaths';
+import { readHarnessState } from '../utils/harnessState';
 import { collectSkillEntries } from './skillTreeProviderInternals';
 import { parseTemplate, resolveTemplateFiles } from './templateTreeProviderInternals';
 import { getLocalIssues, LocalIssue, normalizeIssues, readJsonFile } from './workTreeProviderInternals';
@@ -12,12 +13,13 @@ import { findGraphify, readGraph } from './missionControlGraph';
 import { buildMissionControlModel, Library, MissionControlModel, SetupFact, WorkIssue } from './missionControlModel';
 import { readPacks } from './missionControlPacks';
 import { readTelemetry } from './missionControlTelemetry';
-import { readWorkflow } from './missionControlWorkflow';
+import { readLocalWorkflow, readWorkflow } from './missionControlWorkflow';
 
 /** Which optional dashboard data to read; each is read only while its page is in use. */
 export interface ReadOptions {
  readonly library: boolean;
  readonly workflow?: boolean;
+ readonly planPath?: string;
  readonly telemetry?: { readonly folder?: string; readonly sessionId?: string };
  readonly graph?: boolean;
  readonly packs?: boolean;
@@ -55,20 +57,25 @@ export async function readLoop(agentx: FrontierContext, root: string): Promise<C
 }
 
 /** Provider issues when the CLI lists any; otherwise the local issue records (the former Work view behaviour). */
-export async function readOpenIssues(agentx: FrontierContext, root: string, cliReady: boolean): Promise<WorkIssue[]> {
- const isOpen = (issue: LocalIssue) => (issue.state ?? 'open') !== 'closed';
+export async function readOpenIssues(agentx: FrontierContext, root: string, cliReady: boolean, includeClosed = false): Promise<WorkIssue[]> {
+ const isOpen = (issue: LocalIssue) => issue.state?.toLowerCase() !== 'closed';
  let issues: LocalIssue[] = [];
+ let source: 'local' | 'provider' = 'local';
  if (cliReady) {
   try {
-   issues = normalizeIssues(JSON.parse(await agentx.runCli('issue', ['list', '--json'], root))).filter(isOpen);
+  issues = normalizeIssues(JSON.parse(await agentx.runCli('issue', ['list', '--json'], root)));
+  source = 'provider';
   } catch {
    // Provider listing is optional: local issue records stay available when GitHub or ADO cannot be reached.
   }
  }
  if (issues.length === 0) {
-  issues = getLocalIssues(root).filter(isOpen);
+  issues = getLocalIssues(root);
+  source = 'local';
  }
- return issues.flatMap((issue) => typeof issue.number === 'number' ? [{ number: issue.number, title: issue.title ?? '', status: issue.status }] : []);
+ return issues.filter((issue) => includeClosed || isOpen(issue)).flatMap((issue) => typeof issue.number === 'number' ? [{
+  ...issue, number: issue.number, title: issue.title ?? '', source, key: `${source}:${issue.number}`,
+ }] : []);
 }
 
 function llmAdapterLabel(root: string, config: VersionStamp | undefined): string {
@@ -119,7 +126,7 @@ export async function readMissionControlModel(agentx: FrontierContext, options: 
  const cliReady = trusted && agentx.hasCliRuntime();
  const [pending, issues, task, loop, telemetry, packs] = await Promise.all([
   agentx.getPendingClarification(),
-  readOpenIssues(agentx, root, cliReady),
+  readOpenIssues(agentx, root, cliReady, true),
   cliReady ? readTask(agentx, root) : undefined,
   cliReady ? readLoop(agentx, root) : undefined,
   options.telemetry ? readTelemetry(options.telemetry.folder, options.telemetry.sessionId) : undefined,
@@ -133,7 +140,9 @@ export async function readMissionControlModel(agentx: FrontierContext, options: 
   pending: pending ? { agentName: pending.agentName, kind: pending.interaction?.kind } : undefined,
   issues,
   setup: readSetupFacts(root, agentx.githubConnected, agentx.adoConnected),
-  workflow: options.workflow && task?.ok && task.value ? readWorkflow(root, task.value) : undefined,
+  workflow: trusted ? task?.ok && task.value
+   ? options.workflow ? readWorkflow(root, task.value) : undefined
+  : readLocalWorkflow(root, options.planPath ?? readHarnessState(root).threads.find((thread) => thread.status === 'active' && thread.planPath)?.planPath) : undefined,
   library: options.library ? readLibrary(agentx) : undefined,
   telemetry,
   graph: options.graph ? readGraph(root, !!findGraphify()) : undefined,

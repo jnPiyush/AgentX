@@ -20,7 +20,7 @@
 
 ---
 
-## Component Scores (v9.9.0)
+## Component Scores (v9.9.1)
 
 ### Agent Definitions (.github/agents/)
 
@@ -55,17 +55,13 @@
 
 | Category | Count | Grade | Notes |
 |----------|-------|-------|-------|
-| Architecture | 8 | A | Core principles, security, performance, database, API design, cost analysis, infrastructure governance, low-code vs pro-code |
-| Development | 26 | A | Testing, error handling, iterative loop, code review, code optimization, prose anti-slop editing, token optimizer, verification, debugging, git worktrees, strategic compaction, finishing-a-development-branch, dispatching-parallel-agents, and related engineering workflow skills |
-| Languages | 10 | A | C, C++, C#, Python, Go, Rust, React, Blazor, PostgreSQL, SQL Server |
-| Operations | 5 | A | Git, GitHub Actions, YAML pipelines, release mgmt, version control |
-| Infrastructure | 4 | A | Azure, Bicep, Terraform, containerization |
-| Data | 7 | A | Data analysis, Fabric, Databricks, Power BI, and Cosmos DB |
-| Document | 3 | A | PDF, Word, and PowerPoint processing and generation |
-| AI Systems | 30 | A | Agent dev, LangGraph, Foundry SDK, GenAIOps, prompt versioning, RAG, drift, evaluation, MCP, Azure Foundry, Anthropic Claude, multi-agent orchestration, tool use, agent observability, reasoning models, AI safety, vector DBs, computer use, LLM gateway, voice agents, synthetic data, agent memory, iterative retrieval |
-| Design | 13 | A | impeccable design language, design-system reasoning, anti-slop, brand extraction, UX/UI design, prototype craft, frontend/UI, accessibility, working prototypes, audits, heuristics, content design, and visual regression |
-| Testing | 6 | A | E2E, integration, performance, security, production readiness |
-| Domain | 7 | B | Oil & gas, financial services, audit, tax, legal, CLM, and corporate governance coverage is now present; more verticals could still be added |
+| Architecture | 6 | A | Core principles, security, API design, cost analysis, infrastructure governance, low-code vs pro-code |
+| Development | 13 | A | Testing, iterative loop, code review, code optimization, documentation, debugging, Karpathy guidelines, scrub, prose anti-slop editing, token optimizer, and the skill and Cowork creators |
+| Operations | 1 | A | YAML pipelines |
+| Data | 4 | A | Fabric analytics, data agents, forecasting, and Power BI |
+| AI Systems | 10 | A | Agent dev, cognitive architecture, Foundry SDK, Azure Foundry, MCP servers and apps, reasoning models, AI safety, agent memory, iterative retrieval |
+| Design | 9 | A | impeccable design language, design-system reasoning, anti-slop, UX/UI design, prototype craft, frontend/UI, working prototypes, audits, and heuristics |
+| Domain | 5 | B | Oil & gas, financial services, audit, tax, and legal; more verticals could still be added |
 | Product | 1 | A | Production-grade PRD authoring and review |
 | Diagrams | 1 | A | Diagrams as code across Mermaid, PlantUML, Structurizr, Graphviz, and draw.io |
 | Low-Code | 13 | A | Power Platform solution, app, flow, schema, security, and Copilot Studio capabilities |
@@ -96,8 +92,7 @@
 | Component | Grade | Notes |
 |-----------|-------|-------|
 | Extension core (extension.ts) | A | Clean activation, command registration |
-| Agent Tree View | A | Reads .agent.md frontmatter |
-| Template Tree View | A | Lists templates |
+| Mission Control webview | A- | One sidebar view and six dashboard pages replace the agent, skill and template tree views |
 | Workflow command | A- | Workflow entrypoint is stable; workflow visualization now lives in commands and chat guidance rather than a dedicated tree view |
 | Chat participant | B | Functional but context loading could be more selective |
 | Harness state utilities | B | File-backed harness state and loop gating are active, but the richer evidence model remains partial |
@@ -118,7 +113,7 @@
 
 | Document | Grade | Notes |
 |----------|-------|-------|
-| AGENTS.md | A | Slim TOC/map (v9.9.0) |
+| AGENTS.md | A | Slim TOC/map (v9.9.1) |
 | WORKFLOW.md | A- | Complete workflow reference with harness-oriented policy additions; enforcement is still partial |
 | Skills.md | A | Compressed index, Quick Reference table |
 | GUIDE.md | B | Quickstart solid, troubleshooting section could expand |
@@ -177,4 +172,4 @@
 
 ---
 
-**Last updated**: v9.9.0
+**Last updated**: v9.9.1

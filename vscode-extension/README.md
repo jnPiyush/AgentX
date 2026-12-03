@@ -4,15 +4,19 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.9.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.9.1-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
 
-## 9.9.0 - Prepared for Manual Publication
+## 9.9.1 - Prepared for Manual Publication
 
-This source version adds data-only offering plugins, session provenance,
+This patch adds chat-first next steps, artifact-backed Progress, automatic
+dashboard refresh and initialization fixes. The activity icon opens the editor
+dashboard, and seeded workspaces disable duplicate bundled agents locally.
+
+Version 9.9.0 introduced data-only offering plugins, session provenance,
 configured deliverable templates, skill-loadout budgets and context-load reports.
 Mission Control replaces the side-panel tree views with one webview, and durable
 task records arrive through `frontier task`.
@@ -21,7 +25,7 @@ UTF-8 subprocess and model-discovery fixes. Marketplace availability is separate
 from the version shown above.
 
 Install the prepared package with **Extensions: Install from VSIX...**, select
-`agentx-9.9.0.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
+`agentx-9.9.1.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
 PowerShell 7.4+ must be available for the applicable runtime features.
 
 Known issues retained in this release: invalid harness-compliance baseline
@@ -29,7 +33,7 @@ references can yield a false empty comparison; an initialization test can select
 the Windows WSL Bash stub; the mock audit flags two type-only references; and
 three skill-registry descriptions are stale. These are not repaired by packaging.
 Fresh end-to-end execution is not certified by a successful build.
-See the [manual release guide](../docs/guides/RELEASE-9.9.0.md) before publishing.
+See the [manual release guide](../docs/guides/RELEASE-9.9.1.md) before publishing.
 
 ---
 
@@ -52,7 +56,7 @@ while preserving the repository as the system of record.
 | **Copilot Chat Participant** | Native `@frontier` chat participant for triggering routines, brainstorm, learnings, and compound-loop inspection. |
 | **Karpathy Guidelines (built-in)** | The `karpathy-guidelines` skill is auto-loaded for Engineer, Architect, Reviewer, Auto-Fix Reviewer, DevOps, Tester, and Data Scientist -- enforcing *think before coding*, surgical diffs, assumption audits, and goal-driven execution to block common LLM coding pitfalls at authoring and review time. |
 | **Workspace Setup Wizard** | Local-runtime-first setup with optional remote adapters for GitHub or Azure DevOps and configurable LLM adapters. |
-| **Mission Control** | One sidebar view plus a dashboard: what needs you, where the work is (task, plan, build, review, complete, sign-off), one next step with its command, the quality loop, open work, per-request chat telemetry, a graphify code map, and a Skills & packs page with plugin install and configuration. |
+| **Mission Control** | An editor dashboard opened from the Frontier activity icon. Progress shows the issue status board, execution-plan checklist, quality loop and backlog. Without a CLI task record, Open chat continues the work using persisted artifacts; explicit task records remain supported. |
 | **53 Commands** | Workflow, loop management, knowledge compounding, AI evaluation, task bundles, bounded parallel delivery, and plugin management from the Command Palette. |
 | **Knowledge Compounding** | Ranked learnings, compound-loop visibility, learning-capture scaffolds, durable review-finding promotion, and agent-native review parity checks. |
 | **AI Evaluation** | Scaffold, run, and inspect AI evaluation contracts with rubric-based quality gates. |
@@ -89,13 +93,24 @@ To run Frontier successfully within VS Code:
 
 1. **Install** the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx).
 2. **Open** your target project workspace in VS Code.
-3. **Use Frontier** in a trusted workspace, for example `@frontier run engineer "Explain this codebase"`. Private workspace state is created on first use, not on folder open.
+3. **Use Frontier** in a trusted workspace, for example `@frontier run engineer "Explain this codebase"`. An uninitialized folder offers **Initialize Workspace**, **Not now**, or **Don't ask again**; private workspace state is created only after an explicit operation.
 4. **Optionally add a remote adapter** with `Frontier: Add Remote Adapter` or start it in chat with `@frontier connect github`, `@frontier connect ado`, `@frontier use local`, or `@frontier add remote adapter`.
 5. **Optionally switch the workspace LLM adapter** with `Frontier: Add LLM Adapter` or start it in chat with `@frontier switch llm`, `@frontier connect claude`, `@frontier connect claude local`, `@frontier connect openai`, or `@frontier use copilot`.
 6. **Select a role in Copilot Chat** and run the next step for that role, or select **Frontier Orchestration FDE** to orchestrate the full flow in one session.
 7. **Capture reusable outcomes** with `Frontier: Create Learning Capture` once review confirms the result should compound future work.
 
 ### Automatic Workspace State
+
+Mission Control refreshes while open when tracked plans, issues, task records
+or quality-loop artifacts change. It does not interpret arbitrary chat messages
+as completed work, and finding a plan does not imply its approval. Local plan
+fallback uses the newest readable execution plan with checklist items under
+`docs/execution/plans/`.
+
+**Initialize CLI** can seed workspace agent files. Once canonical Frontier agent
+copies are present, the extension sets workspace `frontier.useBundledAgents`
+to `false`; already-seeded trusted workspaces are repaired on activation. Global
+preferences and unrelated workspace agents are not changed.
 
 Only Frontier settings, commands, environment variables and credential namespaces
 are supported. AgentX/HVE aliases no longer activate these interfaces. See
@@ -415,7 +430,7 @@ The Frontier activity bar holds one view, **Mission Control**. Its dashboard (`F
 | **Workflow** | The request (task, plan and approval state) with progress over stages and tasks; each stage opens into its tasks like a backlog (done, open, the next one), and each task opens the plan at its line; then the backlog of pending clarification and open issues. Tasks are the plan's checklist items (`- [ ]`, `- [x]`) under a heading or list item that names the stage. |
 | **Telemetry** | Per-request activity of a Copilot chat in this workspace, read from its local transcript: requests as bars, then one request's time, model turns, tool calls, failed calls, where the tokens went, and the skills and files it read. Token figures are estimates (about four characters per token). |
 | **Visuals** | The graphify code graph of the workspace: build it on request (code only, kept in Frontier's state folder: `.frontier/state/graph/`, or the private state root), see the best-connected nodes coloured by group, pick a node for its links and file. Install graphify prepares `uv tool install "graphifyy[mcp]==0.9.71"; uv tool update-shell` in a terminal for you to run. |
-| **Skills & packs** | Skills the selected request and the whole chat read; installed plugins (expertise packs) with Enable, Disable and Uninstall; Install plugin from a folder or a workspace example after reviewing its id, version, SHA-256 and tools; the 134 production skills and the output templates with a filter, Add skill and Add agent. |
+| **Skills & packs** | Skills the selected request and the whole chat read; installed plugins (expertise packs) with Enable, Disable and Uninstall; Install plugin from a folder or a workspace example after reviewing its id, version, SHA-256 and tools; the 63 production skills and the output templates with a filter, Add skill and Add agent. |
 | **Setup** | Workspace, version, mode, LLM adapter, MCP connections, Azure skills. |
 
 Workflow, Telemetry, Visuals and Skills & packs read their data from the first time their page is opened, and on each refresh while the dashboard stays open.

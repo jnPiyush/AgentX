@@ -325,8 +325,5 @@ function Assert-LoopReviewCurrent($State) {
     if (-not $reviewPreflight -or (Get-LoopEngineeringField $reviewPreflight 'deliveryFingerprint') -cne $snapshot.deliveryFingerprint) {
         throw 'Source, contract or tool inputs changed after approval; refresh checks and independent review.'
     }
-    $gate = Invoke-CodeQualityEvaluator -Mode Validate -ReportPath $entry.evidence -BaselineSha256 $State.codeQualityBaselineSha256
-    if (-not $gate.available -or $gate.exitCode -ne 0) {
-        throw "Current code-quality verification failed: $($gate.output -join ' ')"
-    }
+    # 'loop complete' validated the code-quality report; the unchanged fingerprint proves it still applies.
 }

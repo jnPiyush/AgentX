@@ -7,7 +7,7 @@ description: Apply instruction optimizations without losing newer edits, safegua
 
 - Reconcile a proposal with current working-tree content before applying it.
   Preserve newer rules, such as the canonical suite-policy reference in
-  [verification before completion](../../../.github/skills/development/verification-before-completion/SKILL.md),
+  the verification-before-completion skill (since retired; the policy lives in AGENTS.md),
   instead of replacing the file with an older proposed copy.
 - Consolidate duplicated decisions in their existing table or section. Keep
   exceptions and safeguards prominent; a shorter file does not justify another

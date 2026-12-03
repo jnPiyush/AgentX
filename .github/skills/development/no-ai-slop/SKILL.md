@@ -35,8 +35,8 @@ failure handling, and skill-quality rubric sections.
 - An AI-assisted edit risks flattening vocabulary, cadence, humor, uncertainty,
   or useful rough edges.
 
-This skill handles general prose. Use `design/content-design` for product UI
-strings, `design/anti-slop` for visual design tells, and `development/scrub` for
+This skill handles general prose, including product UI strings. Use
+`design/anti-slop` for visual design tells and `development/scrub` for
 generated code hygiene. Compose them only when the artifact crosses those scopes.
 
 ## Prerequisites
@@ -208,6 +208,5 @@ report look useful.
 
 - [Evaluation checklist](references/eval.md)
 - [Upstream MIT license](references/LICENSE.txt)
-- `design/content-design` for interface copy
 - `design/anti-slop` for visual design tells
 - `development/scrub` for generated code hygiene

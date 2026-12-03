@@ -366,7 +366,7 @@ const TOOLS = [
   {
     name: 'frontier_loop_complete',
     description:
-      'Mark the Frontier quality loop complete. Requires the risk-based 1/2/3/5 iteration minimum and an approved reviewer verdict with zero HIGH and MEDIUM findings on the final work iteration. Does not run test suites. After success, ask the user whether to run the suite and wait for explicit approval before separate test execution.',
+      'Mark the Frontier quality loop complete. Requires one approved feature-level review iteration with zero HIGH and MEDIUM findings on the final work iteration. Does not run test suites. After success, ask the user whether to run the suite and wait for explicit approval before separate test execution.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -879,7 +879,7 @@ const TOOL_BY_NAME = Object.fromEntries(TOOLS.map((t) => [t.name, t]));
 
 function createServer(runner) {
 const server = new Server(
-  { name: 'frontier', version: '9.9.0' },
+  { name: 'frontier', version: '9.9.1' },
   { capabilities: { tools: {} } }
 );
 

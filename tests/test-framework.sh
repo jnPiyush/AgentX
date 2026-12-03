@@ -135,10 +135,15 @@ PROBE_LITERAL=false
 [[ "$PROBE_OUTPUT" == *"[FAIL]"* ]] && PROBE_LITERAL=true
 assert_true "$PROBE_LITERAL" "assert_file_contains matches quoted patterns literally"
 
-# Agentic runner checks
-assert_file_contains ".frontier/runtime/agentic-runner.ps1" "Invoke-AgenticLoop" "Agentic runner has main loop function"
-assert_file_contains ".frontier/runtime/agentic-runner.ps1" "file_read" "Agentic runner has file_read tool"
-assert_file_contains ".frontier/runtime/agentic-runner.ps1" "Copilot" "Agentic runner supports Copilot API"
+# Agentic runner checks (the entry plus its agentic-runner-*.ps1 modules)
+assert_runner_contains() {
+  local found=false
+  grep -qF -- "$1" "$ROOT"/.frontier/runtime/agentic-runner*.ps1 && found=true
+  assert_true "$found" "$2"
+}
+assert_runner_contains "Invoke-AgenticLoop" "Agentic runner has main loop function"
+assert_runner_contains "file_read" "Agentic runner has file_read tool"
+assert_runner_contains "Copilot" "Agentic runner supports Copilot API"
 
 # --- 6. Skills ---------------------------------------------------------------
 echo ""
@@ -153,8 +158,7 @@ assert_file_exists ".github/skills/ai-systems/cognitive-architecture/scripts/sca
 
 # Instructions
 assert_file_exists ".github/instructions/typescript.instructions.md" "TypeScript instruction file"
-assert_file_exists ".github/skills/infrastructure/terraform/SKILL.md"       "Terraform skill"
-assert_file_exists ".github/skills/infrastructure/bicep/SKILL.md"           "Bicep skill"
+assert_file_exists ".github/skills/architecture/infra-governance/SKILL.md" "Infrastructure governance skill"
 
 # Schemas
 assert_file_exists "scripts/validate-frontmatter.ps1"                    "Frontmatter validation script"
