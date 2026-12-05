@@ -1,6 +1,6 @@
 {
   "version": "9.9.2",
-  "createdAt": "2026-12-05T01:05:56Z",
+  "createdAt": "2026-12-05T22:18:33Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -496,12 +496,12 @@
     },
     {
       "path": ".frontier/runtime/mcp-server/package-lock.json",
-      "sha256": "334c68ec2f03aaf0e01ee7e20e00309196315689c0e430c6bcea3f42d8fc2d6a",
+      "sha256": "0a051b531f005504d468c2823a11da1ed40f90391a95f43c42d54294b7a6bb9e",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/mcp-server/package.json",
-      "sha256": "c64bc769d25df1a9c56d6ffb63c1b8394c7bfca4433f730a4c14140c8a059601",
+      "sha256": "ef3a429a189b9f11ac51cb6aa5e3f11b93aa66017637db2f3118ddc7272a9142",
       "category": "config"
     },
     {
@@ -596,7 +596,7 @@
     },
     {
       "path": ".github/agents/frontier.agent.md",
-      "sha256": "4810173f9a66c206cfe408130a4fa595498da37e5493103d869208fa53898bfe",
+      "sha256": "1e2fb177720e5c005a5db3933994bb014cbcc3ede633b3c76b020bacfe4dec96",
       "category": "agent"
     },
     {
@@ -747,16 +747,6 @@
     {
       "path": ".github/instructions/csharp.instructions.md",
       "sha256": "62940c7898a358eb7985e68ac4642629f147303f37a2eea3a126d1c35efb812f",
-      "category": "instruction"
-    },
-    {
-      "path": ".github/instructions/memory.instructions.md",
-      "sha256": "f85ee5581ef8e8943b5c91a263d52f6fd1d6da3d4efc54cb87543215cd723ed8",
-      "category": "instruction"
-    },
-    {
-      "path": ".github/instructions/project-conventions.instructions.md",
-      "sha256": "dfb2fd0d90ec1effa9013556c9742322ae61f5e3a9177dd2c96c205f68dcc91f",
       "category": "instruction"
     },
     {
@@ -1191,7 +1181,7 @@
     },
     {
       "path": ".github/skills/development/karpathy-guidelines/SKILL.md",
-      "sha256": "4560b8288796773b8a5c2b688213929638d5229dc298d96273749d624454b331",
+      "sha256": "a20eb0a2c58f6138da92ff90dfea2588cfa5b356f7a823efd7290788a575f795",
       "category": "skill"
     },
     {
@@ -1381,7 +1371,7 @@
     },
     {
       "path": ".github/templates/LEARNING-TEMPLATE.md",
-      "sha256": "78b2b97d1610511274a87fcf42191585cc2adf6ed11c1cc5b8de491548014b87",
+      "sha256": "be03c2bdf5b63b3afe2ef58c31912f47d56011e5b22e0eb1389fbf5152ba0733",
       "category": "template"
     },
     {
@@ -1421,12 +1411,12 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "063c6cbbf71f609a74a7cb50bd3a4389aca99ca6d11fc1153ebc20c486749b0b",
+      "sha256": "fbd7e7e8cb2e740a965c97cc0273b658f7e3d5404a363ad7b3a254c58fe0c7d9",
       "category": "doc"
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "87b292f2008f0527255bb2e7c346fb13044da37cb9920c8c7b3b65e675f7950b",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
       "category": "doc"
     },
     {
@@ -1446,7 +1436,7 @@
     },
     {
       "path": "packs/frontier-copilot-cli/manifest.json",
-      "sha256": "1e9dddc22a787f94127d1e6b370c0e60ab885ab7c799404c45d3a7ef4b08dd8b",
+      "sha256": "33564486b01661428ebf8c0f53c45c00f0792f1da07792e1dfcd7975f8285465",
       "category": "pack"
     },
     {
@@ -1456,7 +1446,7 @@
     },
     {
       "path": "packs/frontier-core/manifest.json",
-      "sha256": "2234cd5cc7941a369017163513648c0a9586b33101c6f0b78c9d397fbb5fbbfe",
+      "sha256": "b6f13aee41fba759b98743b88b68ad8c1c70babcb9df1a68995b4fc6ca2d20ef",
       "category": "pack"
     },
     {

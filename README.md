@@ -24,7 +24,7 @@ Frontier Corp builds and deploys specialized AI engineering teams inside the rep
 |:-------------|:----------------|
 | Frontier FDEs | **26 total**: 15 visible roles and 11 internal specialists |
 | Production knowledge | **63 skills** across architecture, AI, data, development, design, low-code, and domain consulting |
-| Reusable delivery assets | **15 templates**, **24 reusable prompt templates**, and **7 root instruction files**, plus scoped instruction sets |
+| Reusable delivery assets | **15 templates**, **24 reusable prompt templates**, and **5 root instruction files**, plus scoped instruction sets |
 | Quality discipline | **Artifact-scoped evidenced iterations** (one approved review per feature), fresh verification, independent review, scrub, and completion gates |
 | Durable artifacts | PRDs, ADRs, specs, UX prototypes, plans, reviews, learnings, issue state, and memory stored in the repository |
 | Runtime surfaces | VS Code, GitHub Copilot Chat, GitHub Copilot CLI, Claude Code, Cursor, PowerShell, and Bash |

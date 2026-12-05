@@ -170,9 +170,8 @@ assert_file_exists ".github/schemas/skill-frontmatter.schema.json"       "Skill 
 echo ""
 echo -e "  \033[1;37m7. AI-First Intent Preservation\033[0m"
 
-assert_file_contains ".github/agents/frontier.agent.md"         "## Domain Detection"    "Frontier has domain classification"
-assert_file_contains ".github/agents/frontier.agent.md"         "needs:ai"               "Frontier detects AI domain"
-assert_file_contains ".github/agents/frontier.agent.md"         "## PRD Intent Validation" "Frontier validates PRD intent"
+assert_file_contains ".github/agents/frontier.agent.md"         "## Done Criteria"       "Frontier defines done by outcome"
+assert_file_contains "AGENTS.md"                                "## Done"                "AGENTS.md carries the shared Done list"
 assert_file_contains ".github/agents/product-manager.agent.md" "Classify Domain Intent" "PM has domain classification step"
 assert_file_contains ".github/agents/product-manager.agent.md" "ai-agent-development/SKILL.md" "PM references AI skill"
 assert_file_contains ".github/agents/architect.agent.md"        "AI-first assessment"   "Architect has AI-aware research step"

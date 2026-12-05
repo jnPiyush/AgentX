@@ -57,8 +57,7 @@ What was the situation? What problem were we solving?
 ## Promotion Path
 
 When confidence reaches >= 0.8 with at least 3 observations, this learning is
-auto-promoted to `memories/conventions.md` and may be referenced in
-`.github/instructions/project-conventions.instructions.md`.
+auto-promoted to `memories/conventions.md`.
 
 ## Related
 

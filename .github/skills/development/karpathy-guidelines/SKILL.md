@@ -13,8 +13,7 @@ on LLM coding pitfalls and the upstream MIT-licensed
 
 > **MANDATORY in Frontier**: These four guidelines are NON-optional for every
 > Frontier execution (coding, refactor, review, pipeline). Complete the
-> "Self-Check Before Handoff" checklist before any handoff. See the always-on
-> rule in `.github/instructions/project-conventions.instructions.md`.
+> "Self-Check Before Handoff" checklist before any handoff.
 
 **Tradeoff:** These guidelines bias toward caution over speed. The only
 exemption is a genuinely trivial change (single-line typo, obvious config

@@ -17,9 +17,8 @@ applyTo: '**'
 > 1. **Mechanical enforcement** -- the loop CLI, the agentic runner, the VS Code
 >    extension runtime, and the pre-commit hook enforce the minimum-iteration and
 >    subagent-review gates for applicable covered work, after task classification.
-> 2. **This protocol doc** -- referenced from `copilot-instructions.md`,
->    `AGENTS.md`, `CLAUDE.md`, and `project-conventions.instructions.md`, all of
->    which load on `applyTo: '**'`.
+> 2. **This protocol doc** -- read on demand; the always-on contract is
+>    `AGENTS.md`.
 
 ---
 
@@ -578,5 +577,4 @@ Plugin invocation rules:
 ---
 
 **See Also**: [AGENTS.md](../AGENTS.md) | [docs/WORKFLOW.md](../docs/WORKFLOW.md) |
-[copilot-instructions.md](copilot-instructions.md) |
-[project-conventions.instructions.md](instructions/project-conventions.instructions.md)
+[copilot-instructions.md](copilot-instructions.md)

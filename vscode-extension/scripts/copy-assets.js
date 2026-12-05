@@ -170,6 +170,7 @@ const bundledMarkdownRewrites = [
         relativePath: 'AGENTS.md',
         replacements: [
             ['(.github/AGENT-PROTOCOL.md)', '(AGENT-PROTOCOL.md)'],
+            ['`.github/templates/`', '`templates/`'],
         ],
     },
     {

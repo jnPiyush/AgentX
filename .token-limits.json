@@ -26,8 +26,8 @@
     "docs/WORKFLOW.md": "Canonical workflow reference; agent definitions link to it instead of duplicating its content."
   },
   "alwaysOn": {
-    "maxTokens": 4000,
+    "maxTokens": 700,
     "metadataMaxTokens": 13000,
-    "rationale": "Paid on every request: router files, applyTo '**' instructions and the files hosts attach from their links (maxTokens), plus the skill/agent/instruction names and descriptions hosts list (metadataMaxTokens). Reference docs belong behind plain-text paths, not links."
+    "rationale": "Paid on every request: router files, applyTo '**' instructions and the files hosts attach from their links (maxTokens, kept lean for frontier models: describe the environment and define done, do not prescribe method), plus the skill/agent/instruction names and descriptions hosts list (metadataMaxTokens). Reference docs belong behind plain-text paths, not links."
   }
 }

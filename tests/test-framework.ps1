@@ -429,10 +429,9 @@ Assert-FileContains "scripts/score-output.ps1" "\*\.test\.ts','\*\.spec\.ts','\*
 Write-Host ""
 Write-Host " 7. AI-First Intent Preservation" -ForegroundColor White
 
-# Frontier has domain classification
-Assert-FileContains ".github/agents/frontier.agent.md" "## Domain Detection" "Frontier has domain classification"
-Assert-FileContains ".github/agents/frontier.agent.md" "needs:ai" "Frontier detects AI domain"
-Assert-FileContains ".github/agents/frontier.agent.md" "## PRD Intent Validation" "Frontier validates PRD intent"
+# Frontier stays a lean, outcome-based contract
+Assert-FileContains ".github/agents/frontier.agent.md" "## Done Criteria" "Frontier defines done by outcome"
+Assert-FileContains "AGENTS.md" "## Done" "AGENTS.md carries the shared Done list"
 
 # PM has AI domain classification step
 Assert-FileContains ".github/agents/product-manager.agent.md" "Classify Domain Intent" "PM has domain classification step"

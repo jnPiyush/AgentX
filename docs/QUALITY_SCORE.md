@@ -75,8 +75,6 @@
 | csharp.instructions.md | A | .NET, async, EF Core, DI |
 | typescript.instructions.md | A | Backend TS patterns |
 | react.instructions.md | A | React 19+, hooks, server components |
-| memory.instructions.md | A | Cross-session memory protocol |
-| project-conventions.instructions.md | A | Learned patterns and pitfalls |
 
 ### CLI Utilities (.frontier/runtime/)
 

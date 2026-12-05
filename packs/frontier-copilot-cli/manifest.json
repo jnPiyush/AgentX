@@ -59,8 +59,6 @@
       ".github/instructions/ado/ado-wit-planning.instructions.md",
       ".github/instructions/ai.instructions.md",
       ".github/instructions/csharp.instructions.md",
-      ".github/instructions/memory.instructions.md",
-      ".github/instructions/project-conventions.instructions.md",
       ".github/instructions/python.instructions.md",
       ".github/instructions/react.instructions.md",
       ".github/instructions/typescript.instructions.md"
