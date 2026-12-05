@@ -4,17 +4,23 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.9.1-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.9.2-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
 
-## 9.9.1 - Prepared for Manual Publication
+## 9.9.2 - Prepared for Manual Publication
 
-This patch adds chat-first next steps, artifact-backed Progress, automatic
-dashboard refresh and initialization fixes. The activity icon opens the editor
-dashboard, and seeded workspaces disable duplicate bundled agents locally.
+This patch repairs Mission Control: Progress groups plan tasks by stage and
+keeps the selected plan, backlog details open from their own source, closed work
+stays on the board, and Telemetry, Visuals and Skills & packs explain when a
+folder is required. Graphify discovery and installation are fixed.
+
+It also carries the unpublished 9.9.1 changes: chat-first next steps,
+artifact-backed Progress, automatic dashboard refresh and initialization fixes.
+The activity icon opens the editor dashboard, and seeded workspaces disable
+duplicate bundled agents locally.
 
 Version 9.9.0 introduced data-only offering plugins, session provenance,
 configured deliverable templates, skill-loadout budgets and context-load reports.
@@ -25,15 +31,17 @@ UTF-8 subprocess and model-discovery fixes. Marketplace availability is separate
 from the version shown above.
 
 Install the prepared package with **Extensions: Install from VSIX...**, select
-`agentx-9.9.1.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
+`agentx-9.9.2.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
 PowerShell 7.4+ must be available for the applicable runtime features.
 
 Known issues retained in this release: invalid harness-compliance baseline
 references can yield a false empty comparison; an initialization test can select
-the Windows WSL Bash stub; the mock audit flags two type-only references; and
-three skill-registry descriptions are stale. These are not repaired by packaging.
+the Windows WSL Bash stub; the mock audit flags two type-only references; three
+skill-registry descriptions are stale; and the bundled `cross-spawn` 7.0.6 matches
+critical advisory GHSA-ghv9-86vm-4v8m until 7.1.0 is available to the build.
+These are not repaired by packaging.
 Fresh end-to-end execution is not certified by a successful build.
-See the [manual release guide](../docs/guides/RELEASE-9.9.1.md) before publishing.
+See the [manual release guide](../docs/guides/RELEASE-9.9.2.md) before publishing.
 
 ---
 

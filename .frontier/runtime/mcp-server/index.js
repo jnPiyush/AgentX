@@ -879,7 +879,7 @@ const TOOL_BY_NAME = Object.fromEntries(TOOLS.map((t) => [t.name, t]));
 
 function createServer(runner) {
 const server = new Server(
-  { name: 'frontier', version: '9.9.1' },
+  { name: 'frontier', version: '9.9.2' },
   { capabilities: { tools: {} } }
 );
 
