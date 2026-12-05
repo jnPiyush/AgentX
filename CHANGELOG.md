@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+## 9.9.2 - 2026-12-04
+
+Prepared for local packaging and tagging; this entry does not assert publication.
+9.9.1 was tagged locally but never published, so this is the first package that
+includes the 9.9.1 changes below.
+
+### Fixed
+
+- Mission Control Progress groups plan tasks under their stages without a CLI
+  task record, and keeps the selected execution plan instead of switching to
+  whichever plan file changed last.
+- Backlog rows open details from the same source that listed them (provider or
+  local issues), and closed work stays visible in the Done column.
+- Overview marks Build done only from completed plan tasks; the minimum loop
+  iterations are shown as a separate review gate.
+- Telemetry counts patch edits and their input size.
+- Telemetry, Visuals and Skills & packs show a clear message when no folder is
+  open instead of loading indefinitely.
+- The Visuals page finds graphify outside the startup `PATH`, installs it after
+  confirmation with progress and real errors, and rechecks afterwards.
+- The bundled-agent check reads agent files through one handle, removing a
+  file-system race reported by CodeQL.
+
+### Known Issues
+
+- `cross-spawn` 7.0.6 (pulled in by `@modelcontextprotocol/sdk`) matches the
+  critical advisory GHSA-ghv9-86vm-4v8m (TD-023). The fix, 7.1.0, was not yet
+  available from the build network's registry. The same audit blocks the
+  auto-release preflight, so merging does not publish this version
+  automatically; see the 9.9.2 release guide.
+
 ## 9.9.1 - 2026-12-02
 
 Prepared for local packaging and tagging; this entry does not assert publication.

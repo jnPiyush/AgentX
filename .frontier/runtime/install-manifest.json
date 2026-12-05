@@ -1,6 +1,6 @@
 {
-  "version": "9.9.1",
-  "createdAt": "2026-12-02T15:34:15Z",
+  "version": "9.9.2",
+  "createdAt": "2026-12-05T01:05:56Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -491,17 +491,17 @@
     },
     {
       "path": ".frontier/runtime/mcp-server/index.js",
-      "sha256": "d50ea32e198a4076a111f131cc179b6875171384ab7d87fd6fbe7ad926044d5c",
+      "sha256": "3827cf89b8020ea58933750c2ebfdbdabc4ccc3225a4ce46206f3371b29908e4",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/mcp-server/package-lock.json",
-      "sha256": "b1f83fc3042f7d03033f933ae85d9d776bf27c7fe3f94d016483ede6efe82d7a",
+      "sha256": "334c68ec2f03aaf0e01ee7e20e00309196315689c0e430c6bcea3f42d8fc2d6a",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/mcp-server/package.json",
-      "sha256": "b8560dcee24118b131cdd6e638b03d833bb39cf1a3e4ac16e98de28529d0ab08",
+      "sha256": "c64bc769d25df1a9c56d6ffb63c1b8394c7bfca4433f730a4c14140c8a059601",
       "category": "config"
     },
     {
@@ -1431,32 +1431,32 @@
     },
     {
       "path": "packs/frontier-copilot-cli/install-user.ps1",
-      "sha256": "d2048a2775675e48f82366768a8791ec6521bce14d405a95339f01cb090482e1",
+      "sha256": "4adcab0b42645d5637e61e42542e6604e21eaf2b6aa82d04f1e301357fc2c14c",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.ps1",
-      "sha256": "d13888830207c4f9c2f84550ac2c6ebcc6bc9617c5b0e6a69f7aa5cc02c13e23",
+      "sha256": "50e04b92349304d75f64a005bebee25932d79d447dae2996ba470c2624186409",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.sh",
-      "sha256": "d6eeada86e4db052cde1f39e9c68508723c28e719a4e0e0220ae25119f4d82c7",
+      "sha256": "4fa1b5f124ef6c3ebd179ee2d0122051c68f11800f5d1e176b6b729154855cef",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/manifest.json",
-      "sha256": "069be5d26fa7aadfb9fcc867f415f4c68010211d8a97c56ea4fb1a9144759538",
+      "sha256": "1e9dddc22a787f94127d1e6b370c0e60ab885ab7c799404c45d3a7ef4b08dd8b",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/README.md",
-      "sha256": "d486cf3993ed95dc88f3fb96282268856dd0d116d5282c13aa9dadeebb0134d2",
+      "sha256": "bd2adbafa5f2c1d45cdf6d487fe0c909d05223e2874a274b765b961eef949b4a",
       "category": "pack"
     },
     {
       "path": "packs/frontier-core/manifest.json",
-      "sha256": "bf106556b4f31f736e6bc2235c2fda35886589f6f89cf67191d80f9bcce1fb40",
+      "sha256": "2234cd5cc7941a369017163513648c0a9586b33101c6f0b78c9d397fbb5fbbfe",
       "category": "pack"
     },
     {
