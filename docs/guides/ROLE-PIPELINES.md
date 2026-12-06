@@ -8,7 +8,7 @@ UX structure, and `frontier validate <issue> <role>` runs the stage gate for
 PRD, UX, ADR/Spec, review and certification deliverables (advisory by default;
 see `evaluation/rubrics/stage-gates.md`).
 
-Loop applicability is artifact/action-based under AGENT-PROTOCOL.md section 1.1:
+Loop applicability is artifact/action-based under AGENT-PROTOCOL.md section 1:
 only create/update/delete/rename of PRD, TechSpec, code or unit tests is covered.
 Research/read/review-only/check/commit-only and other artifacts (plans, docs,
 config, instructions, declarations) are exempt, retaining relevant nonloop checks

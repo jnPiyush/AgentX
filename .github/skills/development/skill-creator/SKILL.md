@@ -1,9 +1,9 @@
 ---
 name: "skill-creator"
-description: 'Create, validate, and maintain Frontier skills following the agentskills.io specification. Use when scaffolding a new skill, auditing skill compliance, restructuring for progressive disclosure, or adding scripts/references/assets to an existing skill.'
+description: 'Scaffold, validate, and restructure Frontier skills to the agentskills.io spec and Frontier rubric. Use when creating a skill, auditing compliance, or adding scripts, references, or assets.'
 metadata:
  author: "Frontier"
- version: "1.0.0"
+ version: "1.1.0"
  created: "2025-01-15"
  updated: "2025-01-15"
 compatibility:
@@ -13,200 +13,81 @@ compatibility:
 
 # Skill Creator
 
-> Create, validate, and maintain skills that follow the [agentskills.io](https://agentskills.io) open specification.
-
 ## When to Use
 
-- Creating a new skill from scratch
-- Auditing existing skills for spec compliance
-- Restructuring a skill for progressive disclosure
-- Adding scripts/, references/, or assets/ to an existing skill
+- Creating a new skill, or auditing an existing one for spec and rubric compliance.
+- Slimming a skill for progressive disclosure or adding scripts/, references/, assets/.
 
-## Knowledge vs Execution Principle
+## Why This Is a Skill
 
-Choose the implementation by the kind of work:
+It encodes Frontier's scaffolder parameters, allowed folder layout, and the exact
+sections and limits that `scripts/score-skill.ps1` scores and blocks on.
 
-| Problem Type | Solution | Example |
-|---|---|---|
-| **Knowledge** (stable knowledge, changing weekly/monthly) | Skill (Markdown) | Coding standards, triage workflows, deployment conventions |
-| **Execution** (live API call at runtime) | MCP Server | Query a database, create a GitHub issue, send an email |
-| **Hybrid** (both) | Skill orchestrating subordinate MCP tools | Skill encodes workflow + judgment; MCP provides API calls |
+## Prerequisites
 
-**Standalone Principle**: Every skill SHOULD produce useful output without MCP connections.
-If disconnecting all MCP servers makes the skill non-functional, the knowledge layer is
-not properly separated from the execution layer.
+PowerShell 7 and Node.js (the scorer parses frontmatter with `scripts/parse-yaml.js`).
 
-## Decision Tree
+## Decision Guide
 
-```
-Need to work on a skill?
-+- Creating new skill?
-| +- Run: scripts/init-skill.ps1
-| - Fill in SKILL.md template
-+- Auditing existing skill?
-| +- Check frontmatter against spec (see Frontmatter Rules)
-| +- Check line count (target < 500, ideal < 350)
-| - Verify progressive disclosure structure
-+- Skill too large (> 500 lines)?
-| +- Extract detailed examples -> references/
-| +- Extract executable logic -> scripts/
-| - Keep SKILL.md as slim router
-- Adding capability to existing skill?
- +- Executable automation -> scripts/
- +- Extended docs/examples -> references/
- - Templates, starter code, sample data -> assets/
-```
+- New skill -> run the scaffolder, then fill SKILL.md.
+- Stable knowledge -> skill (Markdown); live runtime calls -> MCP server; both ->
+  skill orchestrating MCP tools. A skill must still be useful with no MCP server.
+- Long examples -> references/; executable logic -> scripts/; templates or sample
+  data -> assets/.
 
-## Quick Start: Create a New Skill
+## Core Rules
 
-```powershell
-# Scaffold a new skill with all directories
-./.github/skills/development/skill-creator/scripts/init-skill.ps1 `
- -Name "my-new-skill" `
- -Category "development" `
- -Description "Brief description of the skill" `
- -WithScripts -WithReferences
-```
+- Path: `.github/skills/<category>/<name>/`. Root may hold only SKILL.md plus
+  scripts/, references/, assets/ (other items are blockers).
+- `name`: lowercase kebab-case, <= 64 chars, equal to the folder name.
+  `description`: 50-1024 chars, positive "Use when" trigger, no "DO NOT USE".
+- Add `metadata.version` (SemVer) and bump it on change. Declare a
+  `## Prerequisites` section (or "No prerequisites.") when tools are needed.
+- Scored sections: When to Use, Why This Is a Skill, Decision Guide, Core Rules,
+  Workflow, Checklist, Pitfalls, Troubleshooting. Category `development` must
+  add `## Rationalization Table` (excuse | reality).
+- Budgets: <= 500 lines; full token points at <= 1500 tokens (chars/4); 5000 is a
+  blocker. Every local link must resolve. Body holds only what a model cannot
+  infer: paths, commands, decisions, gotchas, verification.
 
-This creates:
-```
-.github/skills/development/my-new-skill/
-+-- SKILL.md # Main skill document
-+-- scripts/
-| -- example.ps1 # Starter script
-+-- references/
-| -- reference-guide.md # Extended content
--- assets/ # (with -WithAssets)
- -- .gitkeep # Templates, starter code, sample data
-```
+## Workflow
 
-## Core Rules (Frontmatter)
+1. Scaffold (`-Category` is one of ai-systems, architecture, data, design,
+   development, diagrams, domain, low-code, operations, product):
+   `./.github/skills/development/skill-creator/scripts/init-skill.ps1 -Name "my-new-skill" -Category "development" -Description "Brief description of the skill" -WithScripts -WithReferences`
+   (add `-WithAssets` for assets/.gitkeep; it fails if the folder exists).
+2. Write SKILL.md using the scored sections; link supporting files.
+3. Score: `pwsh -NoProfile -File scripts/score-skill.ps1 -SkillPath <skill dir> -Json`
+   (`-Enforce` for new or changed skills).
+4. Validate: `pwsh -NoProfile -File scripts/validate-skill.ps1 -SkillPath <skill dir>`.
+5. Add the skill to `Skills.md`.
 
-### Required Fields
+## Checklist
 
-| Field | Rules | Example |
-|-------|-------|---------|
-| `name` | lowercase, hyphens, 1-64 chars | `"api-design"` |
-| `description` | 1-1024 chars, plain text | `"REST API design patterns"` |
+- [ ] Score has no blockers and meets the minimum (70 by default).
+- [ ] validate-skill reports PASS; links resolve.
+- [ ] Skill listed in Skills.md; metadata.version bumped.
 
-### Recommended Fields
+## Pitfalls
 
-| Field | Purpose | Example |
-|-------|---------|---------|
-| `metadata.author` | Attribution | `"Frontier"` |
-| `metadata.version` | Skill version (SemVer) | `"1.0.0"` |
-| `metadata.created` | Creation date | `"2025-01-15"` |
-| `metadata.updated` | Last update date | `"2025-01-15"` |
-| `compatibility.languages` | Language scope | `["csharp", "python"]` |
-| `compatibility.frameworks` | Framework scope | `["dotnet", "flask"]` |
-| `compatibility.platforms` | OS scope | `["windows", "linux"]` |
-| `prerequisites` | Required tools, MCP servers, env | `["Node.js 24+", "Docker"]` |
-| `allowed-tools` | Space-delimited tool names | `"read_file run_in_terminal"` |
-| `argument-hint` | Slash-command input hint | `"[target] [options]"` |
-| `user-invocable` | Show in slash-command menu | `false` for background knowledge |
-| `disable-model-invocation` | Disable automatic activation | `true` for manual-only workflows |
-| `context` | Inline or forked execution | `fork` for read-heavy focused reports |
+- Monolith or code-dump skills instead of references/ and scripts/.
+- Encoding knowledge in MCP tool schemas instead of a skill file.
 
-`scripts/init-skill.ps1` writes a frontmatter block with these fields.
+## Troubleshooting
 
-## Progressive Disclosure Pattern
+- `name` blocker: frontmatter name differs from the folder name.
+- `root-structure` blocker: move stray files into an allowed folder.
+- Scorer cannot parse frontmatter: check YAML quoting and that Node.js is on PATH.
 
-Skills load in 3 tiers to manage context window tokens:
-
-| Tier | What Loads | Token Budget | When |
-|------|-----------|--------------|------|
-| **Metadata** | Frontmatter only | ~100 tokens | Always (skill discovery) |
-| **Body** | SKILL.md content | < 5,000 tokens | On skill activation |
-| **Extended** | references/ files | Variable | On-demand via `read_file` |
-
-### Structure Rules
-
-1. **SKILL.md** (< 500 lines, ideal < 350): Decision tree, quick start, core rules, pattern summaries
-2. **references/**: Detailed examples, extended documentation, edge cases
-3. **scripts/**: Executable automation (scanners, scaffolders, validators)
-4. **assets/**: Reusable templates, starter code, sample data, report templates
-
-### Write for Capable Models
-
-- Keep `description` to what the skill does and when to use it; every skill and
-  agent description is loaded for discovery on every request.
-- Put in the body only what a current model cannot infer: project paths, commands,
-  decisions, gotchas, and the verification that proves the work.
-- Give the reason behind each hard rule once instead of repeating it in capitals;
-  strong emphasis makes capable models overtrigger.
-- Cut general tutorials and restated best practice. Measure the result with
-  `frontier tokens context` and `frontier tokens check -Path <skill>`.
-
-### Assets Directory Convention
-
-| Content Type | Example | When to Use |
-|-------------|---------|-------------|
-| Code templates | `pyspark_transforms.py` | Reusable starter code for the skill domain |
-| Report templates | `completion_report_template.md` | Structured output documents |
-| Config templates | `pipeline-templates.json` | Pre-built configurations |
-| Sample data | `sample-input.csv` | Test/demo data for the skill |
-| Prompt templates | `system-prompt.md` | AI prompt patterns for the skill |
-
-## Skill Quality Checklist
-
-The executable quality gate is `scripts/score-skill.ps1`, using the deterministic
-[Skill Quality Rubric](../../../../evaluation/rubrics/skill-quality.md). It emits
-eight weighted dimensions, blocking findings, a 0-100 score, a tier, and JSON
-evidence. Use `-Enforce` for new or changed skills; all-inventory mode reports
-existing score debt while always failing universal blockers.
-
-- [ ] Every section in the Required Sections Standard below is present
-- [ ] Large examples are in references/ (not inline)
-- [ ] Executable tools are in scripts/ (not just documented)
-- [ ] Reusable templates/starter code in assets/ (not inline)
-- [ ] `prerequisites` listed if skill requires external tools
-- [ ] Added to Skills.md master index
-
-## Required Sections Standard
-
-Every SKILL.md MUST include these sections:
-
-| Section | Purpose |
-|---------|---------|
-| Frontmatter | `name`, `description` (50+ chars) |
-| When to Use | WHEN: trigger phrase describing file patterns and keywords |
-| Decision Tree | Quick routing for sub-decisions |
-| Core Rules | 3-5 actionable rules |
-| Error Handling | What to do when things go wrong in this skill domain |
-| Checklist | Pre-handoff verification items |
-
-Skills under `.github/skills/development/` MUST include `## Rationalization Table` between `## Prerequisites` (or `## When to Use`) and `## Decision Tree`: 5-8 common excuses for skipping the discipline, each paired with a one-line rebuttal. Format:
-
-```markdown
 ## Rationalization Table
 
-| Rationalization | Reality |
-|-----------------|---------|
-| "{the excuse the agent would make}" | {why the excuse is wrong and what to do instead} |
-```
+| Excuse | Reality |
+|--------|---------|
+| "More examples make the skill better." | They cost tokens on every load; move them to references/. |
+| "I'll add it to Skills.md later." | Unlisted skills are invisible to routing. |
 
-Other categories (architecture, design, ai-systems, etc.) MAY include a Rationalization Table when the skill encodes a discipline that is commonly skipped under pressure.
+## References
 
-**WHEN: Trigger Phrase**: Every skill SHOULD start with a `> WHEN:` blockquote after the title
-that describes when to load the skill. This enables better routing by agents.
-
-Example:
-```markdown
-# API Design
-
-> WHEN: Creating REST endpoints, designing API versioning, adding pagination or rate limiting.
-```
-
-## Anti-Patterns
-
-- **Monolith skills**: > 500 lines with no references/ -> split them
-- **Missing frontmatter**: No `name` or `description` -> spec violation
-- **Code-dump skills**: Walls of example code -> move to references/
-- **Undiscoverable skills**: Not listed in Skills.md -> invisible to routing
-- **Stale metadata**: `version` never bumped after changes -> unreliable
-- **MCP-dependent skills**: Skills that do nothing without an MCP server -> separate knowledge from execution
-- **Token-tax skills**: Encoding knowledge via MCP tool schemas (~23K-50K tokens) instead of a skill file (~200-500 tokens)
-
-## Scripts
-
-- `scripts/init-skill.ps1` - Scaffold a new skill with proper structure and frontmatter
+- [Scaffolder](scripts/init-skill.ps1)
+- [Improvement loop for scored agent output](references/IMPROVEMENT-LOOP.md)
+- [Skill Quality Rubric](../../../../evaluation/rubrics/skill-quality.md)

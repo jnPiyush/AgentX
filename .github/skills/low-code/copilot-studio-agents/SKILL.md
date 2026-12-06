@@ -1,9 +1,9 @@
 ---
 name: "copilot-studio-agents"
-description: 'Design Microsoft Copilot Studio agents (formerly Power Virtual Agents) -- topics, trigger phrases, generative answers, knowledge sources, connector and MCP actions, authentication, channels, and agent flows -- so an agent can author the conversational logic that ships as a Bot component inside a Power Platform solution. Covers the topic/node dialog model and the generative-orchestration option.'
+description: 'Design Copilot Studio agents (topics, knowledge, actions, auth, channels) that ship as a Bot component in a solution; use when authoring or reviewing conversational agent source.'
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-05-30"
 compatibility:
   surfaces: ["power-platform-builder", "low-code-builder", "agent-x"]
@@ -12,100 +12,51 @@ compatibility:
 
 # Copilot Studio Agents
 
-> Purpose: design a Copilot Studio agent -- topics, knowledge, actions, channels -- that packs as a Bot component in a solution. This is Tier-3 of the Power Platform stack (conversational AI over Dataverse + connectors).
-
-> Note: Copilot Studio source schema is newer and less stable than Dataverse/canvas source. `pac copilot` is preview; the maker portal (or solution export/import) is the primary round-trip. Treat on-disk YAML shapes below as guidance, and always verify against an actual export before packing.
-
 ## When to Use
+- Building a conversational agent (support, FAQ, task automation) over Dataverse and enterprise knowledge.
+- Adding topics, generative answers, actions (flows, connectors, MCP) or channels to an agent.
 
-- Building a conversational agent (support, FAQ, task automation) over Dataverse + enterprise knowledge
-- Adding topics or generative answers to an existing agent
-- Wiring an agent to actions (Power Automate flows, connectors, MCP servers) and channels (Teams, web, etc.)
+## Why This Is a Skill
+Gives the topic YAML node model, the Bot component layout and routing rules. The on-disk schema is newer and less stable than Dataverse or canvas source, so treat shapes as guidance.
 
-## Two Authoring Modes
+## Prerequisites
+- A solution export of a real agent to verify YAML shapes against. `pac copilot` is preview; export, import and maker-portal edits are maker-run, never by the agent.
 
-| Mode | How it routes | Use for |
-|------|---------------|---------|
-| Classic topics | Trigger phrases match user input to a topic; you draw the dialog tree | Deterministic flows, compliance-bound paths |
-| Generative orchestration | LLM picks topics/actions/knowledge to fulfill the goal | Open-ended assistants, many tools |
+## Decision Guide
+- Deterministic or compliance-bound path: authored classic topic (trigger phrases + dialog tree).
+- Open-ended assistant with many tools: generative orchestration (LLM picks topics, actions, knowledge). Most agents combine both.
+- Read or write Dataverse or external systems: flow action, see [power-automate-flow-json](../power-automate-flow-json/SKILL.md).
+- Packaging: [solution-anatomy](../solution-anatomy/SKILL.md).
 
-Most production agents combine both: generative orchestration for flexibility, plus authored topics for paths that must be deterministic.
-
-## On-Disk Layout (Bot Component)
-
+## Core Rules
+```text
+src/bots/<schemaname>/
+  bot.yaml                 # agent metadata, default culture, settings
+  topics/<topic>.yaml      # trigger + dialog nodes
+  knowledge/<source>.yaml  # public URL, SharePoint, Dataverse binding
 ```
-src/
-  bots/<schemaname>/
-    bot.yaml                  # agent metadata, default culture, settings
-    topics/
-      <topic>.yaml            # trigger + dialog nodes
-    knowledge/
-      <source>.yaml           # knowledge source binding (public URL, SharePoint, Dataverse)
-```
+- The Bot is a Dataverse component (its own RootComponent) plus `botcomponent` rows for topics and knowledge.
+- Topic: `kind: AdaptiveDialog`; `beginDialog.kind: OnRecognizedIntent`; `intent.triggerQueries` list; `actions` list of nodes.
+- Nodes: `Question` (`prompt`, `property: Topic.X`, `entity` e.g. `NumberPrebuiltEntity`), `SendActivity` (`activity`, interpolate `{Topic.X}`), `InvokeFlowAction` (`flowId`, `inputs` as `=Topic.X`, `outputs`), `InvokeConnectorAction`, `ConditionGroup`, `BeginDialog`, `SearchAndSummarizeContent` (generative answers).
+- Knowledge: public URL, SharePoint/OneDrive, Dataverse tables, uploaded files, custom search. Authored topics win over generative answers when a trigger matches; scope sources tightly and enable in-domain-only answers.
+- Auth: none, Microsoft Entra ID (user identity flows to actions) or manual OAuth; use Entra when actions act as the signed-in user. Channels: Teams, Microsoft 365 Copilot, custom website, Direct Line (secure its secret).
+- Flow, connector and MCP actions declare typed inputs/outputs and use least-privilege connections.
 
-The Bot is a Dataverse component (`RootComponent` for the bot) plus related `botcomponent` rows for topics/knowledge.
+## Workflow
+1. Choose the mode per path; write distinct, specific trigger phrases.
+2. Author `bot.yaml`, topics and knowledge; wire flow, connector or MCP actions.
+3. Compare shapes with a real export, then run `pac solution pack` locally.
+4. Hand the maker the import, test-pane and per-channel publish steps.
 
-## Topic Anatomy
+## Checklist
+- Trigger phrases do not overlap across topics.
+- Generative answers grounded in scoped sources; compliance steps are explicit topics.
+- Every action has typed inputs/outputs and least privilege.
 
-```yaml
-kind: AdaptiveDialog
-beginDialog:
-  kind: OnRecognizedIntent
-  intent:
-    triggerQueries:
-      - track my issue
-      - what is the status of my ticket
-  actions:
-    - kind: Question
-      id: askId
-      prompt: What is your issue number?
-      property: Topic.IssueNumber
-      entity: NumberPrebuiltEntity
-    - kind: InvokeFlowAction          # call a Power Automate flow as an action
-      flowId: <flow-guid>
-      inputs:
-        issueNumber: =Topic.IssueNumber
-      outputs:
-        status: Topic.Status
-    - kind: SendActivity
-      activity: Your issue is currently {Topic.Status}.
-```
+## Pitfalls
+- Ungrounded generative answers over the open web: hallucination and data-leak risk.
+- Hand-edited exported YAML not re-validated: the preview schema drifts.
 
-Key node kinds: `Question` (collect a slot via prebuilt/custom entity), `SendActivity` (respond), `InvokeFlowAction` / `InvokeConnectorAction` (tools), `ConditionGroup` (branch), `BeginDialog` (call another topic), `SearchAndSummarizeContent` (generative answers over knowledge).
-
-## Generative Answers & Knowledge Sources
-
-Bind knowledge so the agent can answer from content instead of authored topics:
-- Public website URL, SharePoint/OneDrive, Dataverse tables, uploaded files, or custom search.
-- Generative answers MUST be grounded -- scope sources tightly and enable in-domain-only responses to reduce hallucination.
-- Order matters: authored topics win over generative answers when a trigger matches.
-
-## Actions: Flows, Connectors, MCP
-
-- **Power Automate flow action**: the agent calls a cloud flow (inputs/outputs typed) -- the standard way to read/write Dataverse or external systems.
-- **Connector action**: invoke a (custom) connector operation directly.
-- **MCP / agent tools**: connect Model Context Protocol servers / tools so generative orchestration can call them. Declare inputs/outputs and least-privilege scopes.
-
-## Authentication & Channels
-
-- **Authentication**: No auth / Microsoft Entra ID (user identity flows to actions) / manual OAuth. Choose Entra when actions act as the signed-in user.
-- **Channels**: Teams, Microsoft 365 Copilot, custom website, Direct Line, etc. Publish per channel; secure the Direct Line secret.
-
-## Anti-Patterns
-
-- Broad, overlapping trigger phrases across topics -- ambiguous routing; keep phrases distinct and specific.
-- Ungrounded generative answers over the open web -- hallucination + data-leak risk; scope knowledge sources.
-- Over-privileged action connections -- actions should use least-privilege; prefer Entra user-context over a shared service account.
-- Putting deterministic compliance steps in generative orchestration -- author them as explicit topics.
-- Hand-editing exported bot YAML without re-importing to validate -- preview schema drifts.
-
-## Verify
-
-- Export the solution after maker-portal edits and confirm the Bot + botcomponents round-trip, OR `pac copilot` (preview) where available. Test in the maker test pane and at least one published channel.
-
-## Related
-
-- [power-automate-flow-json](../power-automate-flow-json/SKILL.md) -- flows the agent calls as actions
-- [dataverse-schema](../dataverse-schema/SKILL.md) -- tables knowledge sources and actions read
-- [solution-anatomy](../solution-anatomy/SKILL.md) -- Bot component packaging
-- [pac-cli](../pac-cli/SKILL.md) -- solution export/import, pac copilot (preview)
+## Troubleshooting
+- Wrong topic fires: narrow overlapping trigger phrases or make the path an authored topic.
+- Bot or topics missing after import: confirm the Bot RootComponent and `botcomponent` rows round-trip in an export.

@@ -1,133 +1,63 @@
 ---
 name: "prd"
-description: "Produce production-grade Product Requirements Documents (PRDs) that bridge business vision and technical execution. Use when writing, reading, reviewing, or extending a PRD -- by Product Manager agents authoring one, or by Architect/UX/Engineer/Agent-X agents that need to consume or fact-check PRD conventions without loading the full PM agent contract."
+description: 'Shared conventions for concrete, testable Product Requirements Documents; use when writing, reviewing, extending or consuming a PRD as PM, Architect, UX, Data Scientist or Engineer.'
 user-invocable: false
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-04-21"
   updated: "2026-04-21"
 ---
 
 # Product Requirements Document (PRD)
 
-> **Purpose**: Shared PRD conventions loadable by any Frontier role.
-> **Goal**: Concrete, measurable, non-contradictory requirements that survive handoff to Architect, UX, Data Scientist, and Engineer.
-> **Scope**: This skill is the conventions layer. The PM agent contract (`.github/agents/product-manager.agent.md`) owns the full authoring workflow. The template (`.github/templates/PRD-TEMPLATE.md`) owns the section structure.
+## When to Use
+- Authoring or amending a PRD (Product Manager).
+- Reading a PRD to design, plan AI work, implement a story, or review quality.
 
----
+## Why This Is a Skill
+Lets any role check what a ready PRD looks like without loading the PM agent. Section
+structure lives in `PRD-TEMPLATE.md`; the PM agent owns the authoring workflow.
 
-## When to Use This Skill
+## Prerequisites
+No prerequisites.
 
-- Authoring a PRD (PM agent)
-- Reading a PRD to design architecture (Architect)
-- Reading a PRD to design UX (UX Designer)
-- Reading a PRD to plan ML/AI work (Data Scientist)
-- Reading a PRD to implement a story (Engineer)
-- Reviewing a PRD for quality (Reviewer, Frontier)
-- Refining or amending an existing PRD
+## Decision Guide
+- Authoring -> pass the discovery gate, fill `PRD-TEMPLATE.md`, apply the rules below.
+- Decomposing into Epics/Features/Stories/PBIs -> read the PBI examples first.
+- PRD carries `needs:ai` -> complete the product-facing AI contract.
+- Consuming a PRD that fails the checklist -> push back through clarification; never invent the missing requirement.
 
-Non-PM agents load this skill to understand **what a "good" PRD looks like** without pulling the full PM agent payload.
+## Core Rules
+- Discovery gate: ask at least 2 clarifying questions (problem, success metric, constraints, persona, stack) and wait, or record each unknown as `TBD` and list it as an Open Question in section 11.
+- Never hallucinate constraints; an unstated stack is `TBD`.
+- Intent preservation: constraints must not contradict the stated technology intent (an "AI agent" request is not downgraded to rule-based).
+- Every requirement is rewritable as a test: a number, rubric or named standard (for example "200ms p95 on 10k records"), never "fast", "intuitive" or "modern".
+- Research Summary cites sources; every Feature states Non-Goals; a global Out of Scope section is required.
+- Each PBI names persona, problem, outcome, scope, non-goals, Given/When/Then AC, verification evidence, dependencies and priority rationale.
+- `needs:ai` contract: primary AI job, grounding sources, tool/action boundaries, response contract, fallback, human review trigger, quality threshold with eval dataset path.
 
-## Load Order
+## Workflow
+1. Run the discovery gate.
+2. Fill the template sections, citing research.
+3. Rewrite every vague requirement as testable.
+4. Add Non-Goals, Out of Scope and Open Questions.
+5. Decompose into backlog items and self-check with the checklist before Architect handoff.
 
-1. This `SKILL.md` (conventions)
-2. [`.github/templates/PRD-TEMPLATE.md`](../../../templates/PRD-TEMPLATE.md) (structure)
-3. [`.github/agents/product-manager.agent.md`](../../../agents/product-manager.agent.md) (full authoring contract, PM role only)
-4. [`references/requirements-quality.md`](references/requirements-quality.md) (vague vs concrete, anti-patterns)
-5. [`references/pbi-examples.md`](references/pbi-examples.md) (Product Backlog Item examples and issue-body patterns)
-6. [`references/worked-example.md`](references/worked-example.md) (end-to-end filled example)
+## Checklist
+- [ ] Specific problem statement; at least one numeric success metric.
+- [ ] Every P0 requirement has testable AC; Non-Goals explicit.
+- [ ] AI contract complete if AI-bearing; no constraint contradicts user intent.
+- [ ] Open Questions listed rather than assumed.
 
----
+## Pitfalls
+- PBIs that only say "build X" or "make Z better" with no measurable AC.
 
-## The Five Non-Negotiables
+## Troubleshooting
+- Stakeholder cannot give a number -> record `TBD` plus an Open Question; do not guess.
+- Downstream agent finds a gap -> route it back to the PM, not around it.
 
-Every PRD in this repo MUST satisfy these. If any are missing, the PRD is not ready for Architect handoff.
-
-1. **Evidence-based research** -- Research Summary section cites sources (prior art, standards, user feedback). No assumption-only requirements.
-2. **Concrete, measurable requirements** -- no "fast", "easy", "intuitive", "modern". Every requirement has a number, a rubric, or a named standard. See [references/requirements-quality.md](references/requirements-quality.md).
-3. **Intent preservation** -- constraints MUST NOT contradict the user's stated technology intent. If the user said "AI agent", do not quietly downgrade to rule-based. If the user did not specify a stack, label it `TBD`, do not invent one.
-4. **Explicit Non-Goals** -- every Feature states what it is NOT building. Global "Out of Scope" section is required.
-5. **Testable acceptance criteria** -- every User Story has concrete, verifiable AC. "Works well" is not AC; "returns HTTP 200 with schema X in <200ms for 10k records" is.
-
----
-
-## Discovery Gate (before drafting)
-
-A PRD MUST NOT be drafted cold. Before writing section 1, either:
-
-- **Ask at least 2 clarifying questions** on: core problem, success metric, hard constraints, user persona, or tech stack -- and wait for answers, OR
-- **Explicitly record `TBD`** for every unknown in the Research Summary and flag it as an Open Question in section 11.
-
-**Never hallucinate constraints.** "Must use Postgres" is a requirement only if the user or repo context stated it. Otherwise it is `TBD`.
-
-## Requirements Quality Rule (the core contribution of this skill)
-
-Every functional and non-functional requirement must be rewritable as a test. If it cannot be tested, it cannot be built, and it cannot be reviewed.
-
-```diff
-# Vague (REJECTED)
-- The search should be fast and return relevant results.
-- The UI must look modern and be easy to use.
-- The system should be secure.
-- The AI must give good answers.
-
-# Concrete (ACCEPTED)
-+ Search returns results within 200ms p95 for a 10k-record dataset.
-+ Search achieves >=85% Precision@10 on the eval set in `evaluation/datasets/search.jsonl`.
-+ UI conforms to the design system at `docs/ux/UX-{id}.md` and achieves a Lighthouse Accessibility score of 100.
-+ All endpoints require OAuth 2.1 bearer tokens; secrets stored in Key Vault; OWASP Top 10 tests pass in CI.
-+ AI responses achieve >=4.2/5 on the rubric at `evaluation/rubrics/correctness.md` over 50 held-out queries.
-```
-
-Full anti-pattern catalogue: [references/requirements-quality.md](references/requirements-quality.md).
-
-## Product Backlog Item Quality Rule
-
-When the Product Manager decomposes a PRD into Epics, Features, Stories, or Scrum Product Backlog Items, each item MUST carry enough context for downstream agents to act without reconstructing the PRD. A good PBI names the persona, problem, user-visible outcome, scope, explicit non-goals, Given/When/Then acceptance criteria, verification evidence, dependencies, and priority rationale.
-
-Use [references/pbi-examples.md](references/pbi-examples.md) before creating backlog items. Reject PBIs that only say "build X", "add Y", or "make Z better" without measurable acceptance criteria and completion evidence.
-
-## AI/ML PRDs -- Product-Facing Contract
-
-If the PRD carries `needs:ai`, the AI section MUST be specified at the **product-facing contract** layer (not implementation). Minimum content:
-
-| Field | What to capture |
-|-------|----------------|
-| Primary AI Job | The user-visible reasoning, generation, classification, or decision task |
-| Grounding Sources | Docs, KBs, APIs, databases, or "none / model prior only" |
-| Tool / Action Boundaries | What the AI may read, write, trigger; what it MUST NOT do autonomously |
-| Response Contract | Free-form text / structured JSON / citations / action plan |
-| Fallback Behavior | What to do when confidence is low, retrieval fails, or model is unavailable |
-| Human Review Trigger | When a human must approve, edit, or confirm before completion |
-| Quality Threshold | Numeric metric + eval dataset path |
-
-Architect and Data Scientist turn this into the implementation-level spec. The PRD MUST make them not have to guess.
-
-## Schema (delegated)
-
-The 12-section structure lives in the template. Do not restate it here; read:
-
-- [`.github/templates/PRD-TEMPLATE.md`](../../../templates/PRD-TEMPLATE.md)
-
-PM-specific workflow (Research 5-phase, Model Council, issue hierarchy, enforcement gates) lives in the PM agent file and is not duplicated here.
-
-## Consumer Checklist (non-PM agents)
-
-When a non-PM agent loads a PRD before doing its own work:
-
-- [ ] Problem Statement is present and specific
-- [ ] At least one success metric is numeric
-- [ ] Every P0 requirement has testable AC
-- [ ] Non-Goals are explicit
-- [ ] If AI-bearing, the product-facing AI contract is complete (table above)
-- [ ] No constraint contradicts the original user intent
-- [ ] Open Questions are listed rather than silently assumed
-
-If any check fails, the downstream agent MUST push back through the clarification loop rather than inventing the missing requirement.
-
-## Related
-
-- [Documentation skill](../../development/documentation/SKILL.md)
-- [AI Agent Development skill](../../ai-systems/ai-agent-development/SKILL.md)
-- [Code Review skill](../../development/code-review/SKILL.md)
+## References
+- [references/requirements-quality.md](references/requirements-quality.md) - vague vs concrete, anti-patterns
+- [references/pbi-examples.md](references/pbi-examples.md) - backlog item examples
+- [references/worked-example.md](references/worked-example.md) - end-to-end filled PRD

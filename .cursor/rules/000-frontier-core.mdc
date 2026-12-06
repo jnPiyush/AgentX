@@ -35,7 +35,7 @@ MCP servers are preserved by setup; inspect reported conflicts.
 
 ## Quality Loop (WHEN APPLICABLE)
 
-Apply AGENTS.md and AGENT-PROTOCOL.md section 1.1 by artifact/action first. Only
+Apply AGENTS.md and AGENT-PROTOCOL.md section 1 by artifact/action first. Only
 create/update/delete/rename of PRD, TechSpec, code or unit tests requires a loop;
 research/read/review-only/check/commit-only work and other artifacts (plans, docs,
 config, instructions, declarations) are exempt. Protected executable code stays

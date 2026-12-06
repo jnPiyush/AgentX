@@ -1,77 +1,52 @@
 ---
 name: "environment-variables"
-description: 'Author Microsoft Power Platform environment variables and connection references inside an unpacked solution so an agent can parameterize apps, flows, and plugins across dev/test/prod without hardcoding -- definitions, current values, data types (string/number/JSON/secret/Data Source), and Key Vault-backed secrets. Covers the ALM mechanism that makes a solution portable.'
+description: 'Author environment variables and connection references in an unpacked Power Platform solution; use when a value, secret or connection differs across dev, test and prod.'
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-05-30"
 compatibility:
   surfaces: ["power-platform-builder", "low-code-builder", "agent-x", "engineer"]
   platforms: ["power-platform", "dataverse", "alm"]
 ---
 
-# Environment Variables & Connection References
-
-> Purpose: emit environment variables + connection references so one solution moves cleanly across dev/test/prod -- the ALM parameterization layer. No environment-specific value should be hardcoded in an app or flow.
+# Environment Variables and Connection References
 
 ## When to Use
+- Any value that differs per environment: API base URLs, IDs, feature flags, secrets.
+- Decoupling flows from concrete connections, or reviewing a solution for hardcoded values.
 
-- Any value that differs per environment: API base URLs, IDs, feature flags, secrets
-- Decoupling flows from specific connections so importers bind their own
-- Reviewing a solution for hardcoded environment-specific values before export
+## Why This Is a Skill
+Pins the definition, value and connection reference folders and the Key Vault secret pattern that make one solution portable.
 
-## Environment Variables
+## Prerequisites
+- `pac` CLI for local `pac solution pack`. Values and connection mapping are set at import, by the maker.
 
-Two parts: a **definition** (schema name, display name, type, default) and an optional **current value** (this environment's value). Ship the definition + a default in the solution; let each environment override the current value.
+## Decision Guide
+- URL, ID or flag: String, Number or Boolean. Structured config: JSON.
+- Per-environment connector data source: Data Source. Credential or key: Secret (Azure Key Vault).
+- Any connector used by a flow: connection reference.
 
-```
-src/
-  environmentvariabledefinitions/<prefix>_<name>/
-    environmentvariabledefinition.xml   # type, default value, schema name
-  environmentvariablevalues/...         # current value (often NOT shipped to prod; set on import)
-```
+## Core Rules
+- Definition: `src/environmentvariabledefinitions/<prefix>_<name>/environmentvariabledefinition.xml` (schema name, type, default value). Ship the definition plus a default.
+- Current value: `src/environmentvariablevalues/...`; usually not shipped to prod, set on import.
+- Secret type ships only the Key Vault reference (vault name + secret name), never the secret; grant the environment identity GET on the secret.
+- Connection reference: `src/connectionreferences/<prefix>_<name>/connectionreference.xml` (logical name, connector id); the admin maps it to a real connection on import.
+- Flows and apps read the variable, never a literal; every flow connector binding goes through a connection reference.
 
-| Type | Use for |
-|------|---------|
-| String / Number / Boolean | URLs, IDs, flags |
-| JSON | Structured config |
-| Data Source | Bind to a connector data source per environment |
-| Secret | Key Vault-backed -- the value lives in Azure Key Vault, only a reference ships |
+## Workflow
+1. List every environment-specific value and connector.
+2. Emit definitions with defaults, and connection references.
+3. Replace literals in flows and apps with variable and reference lookups.
+4. Run `pac solution pack` locally; give the maker the import and mapping steps.
 
-In a flow or app, read the variable rather than a literal (e.g. flows reference the environment variable; canvas reads it via the data source).
+## Checklist
+- No hardcoded URLs, IDs or secrets in flow or app definitions.
+- No production current values in the solution; secrets are Key Vault references.
 
-## Secrets Belong in Key Vault
+## Pitfalls
+- Embedded connections instead of connection references: import binding fails.
 
-For credentials/keys, use a **Secret** environment variable bound to an Azure Key Vault secret. The solution carries only the Key Vault reference (vault name + secret name), never the secret material. Grant the environment's identity GET access to the secret.
-
-## Connection References
-
-A **connection reference** is a named placeholder a flow points to instead of a concrete connection. On import, the admin maps each connection reference to an actual connection in the target environment -- so the same flow uses dev creds in dev and prod creds in prod.
-
-```
-src/
-  connectionreferences/<prefix>_<name>/
-    connectionreference.xml   # logical name, connector id
-```
-
-Every flow connector binding SHOULD go through a connection reference, not an embedded connection, or the flow breaks on import.
-
-## Anti-Patterns
-
-- Hardcoding URLs/IDs/secrets in flow or app definitions -- breaks portability and leaks secrets.
-- Shipping production current values inside the solution -- set them at import time instead.
-- Plaintext secret-type values instead of Key Vault references -- credential exposure in source.
-- Embedded connections in flows instead of connection references -- import binding fails.
-
-## Verify
-
-```bash
-pac solution pack ...    # definitions + connection references must pack
-# Import to a second environment and confirm you are prompted to set values / map connections.
-```
-
-## Related
-
-- [power-automate-flow-json](../power-automate-flow-json/SKILL.md) -- flows consume connection references + variables
-- [pac-cli](../pac-cli/SKILL.md) -- import-time value and connection mapping
-- [solution-anatomy](../solution-anatomy/SKILL.md) -- definition placement
+## Troubleshooting
+- Flow breaks after import: map its connection references and set missing current values.
+- Import does not prompt for a value: the definition is missing or a current value was shipped.

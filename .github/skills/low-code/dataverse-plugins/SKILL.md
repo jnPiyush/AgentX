@@ -1,9 +1,9 @@
 ---
 name: "dataverse-plugins"
-description: 'Build Microsoft Dataverse server-side extensions in C# (.NET) -- plugins implementing IPlugin and custom workflow activities -- and register them via SdkMessageProcessingStep so an agent can add transactional business logic that runs inside the Dataverse event pipeline. Covers the execution context, pipeline stages, registration metadata, and pro-code-vs-low-code boundaries.'
+description: 'Build Dataverse C# plugins (IPlugin) and custom workflow activities with SdkMessageProcessingStep registration; use when low-code cannot enforce a transactional server-side rule.'
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-05-30"
 compatibility:
   surfaces: ["power-platform-builder", "low-code-builder", "agent-x", "engineer"]
@@ -12,92 +12,47 @@ compatibility:
 
 # Dataverse Plugins (Server-Side .NET)
 
-> Purpose: emit C# plugins / custom workflow activities and their registration so logic runs inside the Dataverse transaction -- the pro-code escape hatch when Power Automate / business rules cannot enforce a rule reliably.
+## When to Use
+- A rule must block a save, set derived values in the same transaction, or commit-or-rollback with the record.
+- Adding a reusable custom workflow activity.
 
-## When to Use (and When Not To)
+## Why This Is a Skill
+Pins pipeline stage numbers, the IPlugin contract, the step registration layout and when low-code should win over a plugin.
 
-Use a plugin when you need synchronous, transactional, low-latency server enforcement:
-- Cross-record validation that MUST block a save
-- Derived/calculated values that must be set in the same transaction
-- Integration that must commit-or-rollback with the record
+## Prerequisites
+- .NET SDK to build a signed assembly. Registration against an environment (`pac plugin push`, Plugin Registration Tool) is maker-run.
 
-Prefer low-code first: business rules (form logic), calculated/rollup columns, and Power Automate flows (async, no compile/deploy). A plugin adds a C# build, signing, and deployment pipeline -- only pay that cost when the low-code options cannot meet the requirement.
+## Decision Guide
+- Form logic: business rule. Derived value: calculated or rollup column.
+- Async, non-blocking or external calls: Power Automate, see [power-automate-flow-json](../power-automate-flow-json/SKILL.md).
+- Must block a save or be transactional: synchronous plugin. Background work: asynchronous step.
 
-## The Event Pipeline
+## Core Rules
+- Stages: PreValidation `10` (before the transaction, cheap blocking checks), PreOperation `20` (in transaction, mutate inbound `Target`), PostOperation `40` (in transaction, after save, write related rows).
+- Mode: Synchronous (blocks; throw to roll back) or Asynchronous (cannot block the user).
+- `Execute(IServiceProvider)`: get `IPluginExecutionContext`, `IOrganizationServiceFactory` (`CreateOrganizationService(context.UserId)`) and `ITracingService` via `GetService(typeof(...))`; read `context.InputParameters["Target"]` as `Entity`.
+- Classes are stateless (one instance serves many requests): no per-request instance fields.
+- Throw `InvalidPluginExecutionException` for a user-facing error that rolls back a sync step.
+- Guard `context.Depth` against self-triggering recursion; log via `ITracingService` (plugin trace log).
+- Layout: `src/PluginAssemblies/<AssemblyName>/` (signed .dll + metadata), `src/SdkMessageProcessingSteps/<step>.xml` (message Create/Update, table, stage, mode, filtering attributes). Always set filtering attributes on Update steps.
+- Custom workflow activity: `CodeActivity` with `InArgument`/`OutArgument`, same assembly, registered as a workflow activity, not a step.
 
-A plugin registers against a message + table + stage. Dataverse runs it when that message fires.
+## Workflow
+1. Confirm business rules, calculated columns and flows cannot meet the requirement.
+2. Write the class; choose message, table, stage and mode.
+3. Emit the assembly folder and step XML with filtering attributes.
+4. Run `dotnet build -c Release`; it must compile and be signed.
+5. Document `pac plugin push` for the maker to register in a dev environment.
 
-| Stage | Value | Runs | Use for |
-|-------|-------|------|---------|
-| PreValidation | 10 | Before the transaction | Cheap blocking validation, cross-table checks |
-| PreOperation | 20 | In transaction, before main op | Mutate the inbound Target before save |
-| PostOperation | 40 | In transaction, after main op | React to the saved record, write related rows |
+## Checklist
+- No instance state; `Depth` guarded; tracing present.
+- Update steps filtered; sync steps make no long external calls.
 
-Mode: **Synchronous** (blocks the call, can throw to roll back) or **Asynchronous** (background, cannot block the user).
+## Pitfalls
+- Long or external HTTP calls in a sync step: blocks the user and risks the 2-minute timeout.
+- Re-implementing a business rule or flow in C#: unjustified pro-code cost.
 
-## IPlugin
-
-```csharp
-public sealed class ValidateIssue : IPlugin
-{
-    public void Execute(IServiceProvider serviceProvider)
-    {
-        var context = (IPluginExecutionContext)serviceProvider.GetService(typeof(IPluginExecutionContext));
-        var factory = (IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));
-        var service = factory.CreateOrganizationService(context.UserId);
-        var tracing = (ITracingService)serviceProvider.GetService(typeof(ITracingService));
-
-        if (context.InputParameters.TryGetValue("Target", out var t) && t is Entity target)
-        {
-            if (target.GetAttributeValue<string>("agx_name") is null or "")
-            {
-                throw new InvalidPluginExecutionException("Issue name is required.");  // rolls back
-            }
-            tracing.Trace("ValidateIssue passed for {0}", target.Id);
-        }
-    }
-}
-```
-
-Contract:
-- Plugin classes MUST be stateless (one instance serves many requests) -- never use instance fields for per-request data.
-- Throw `InvalidPluginExecutionException` to surface a user-facing error and roll back a sync step.
-- Read `context.Depth` and guard against infinite loops (your Update firing your own step again).
-- Use `ITracingService` for diagnostics -- it surfaces in the plugin trace log.
-
-## Registration (SdkMessageProcessingStep)
-
-Steps are metadata, registered with the Plugin Registration Tool or `pac plugin`, and travel in a solution:
-
-```
-src/
-  PluginAssemblies/<AssemblyName>/      # signed .dll + assembly metadata
-  SdkMessageProcessingSteps/<step>.xml  # message=Create/Update, table, stage, mode, filtering attributes
-```
-
-Set **filtering attributes** on Update steps so the plugin only fires when relevant columns change -- not on every save.
-
-## Custom Workflow Activities
-
-For reusable steps invoked from Power Automate (legacy classic workflows / some flows), implement `CodeActivity` with `InArgument`/`OutArgument`. Same assembly, registered as a workflow activity rather than a step.
-
-## Anti-Patterns
-
-- Long-running or external HTTP calls in a synchronous step -- blocks the user and risks the 2-minute timeout; use async or a flow.
-- No filtering attributes on Update -- the plugin runs on every column change, hurting throughput.
-- Instance state on the plugin class -- cross-request data corruption.
-- Re-implementing in C# what a business rule or flow already does -- unjustified pro-code cost.
-- Ignoring `Depth` -- self-triggering recursion.
-
-## Verify
-
-```bash
-dotnet build -c Release          # assembly must compile and be signed
-pac plugin push ...              # register against a dev environment, exercise the message
-```
-
-## Related
-
-- [power-automate-flow-json](../power-automate-flow-json/SKILL.md) -- async no-code alternative
-- [dataverse-schema](../dataverse-schema/SKILL.md) -- the tables/columns plugins read and write
-- [solution-anatomy](../solution-anatomy/SKILL.md) -- PluginAssemblies + step packaging
+## Troubleshooting
+- Recursion or depth errors: guard `context.Depth` and narrow filtering attributes.
+- Timeouts: move the work to an async step or a flow.
+- Unexpected data: read the plugin trace log written by `ITracingService`.

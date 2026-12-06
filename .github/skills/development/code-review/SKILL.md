@@ -3,101 +3,90 @@ name: code-review
 description: 'Use when reviewing implementation changes for correctness, evidence and release risk with the repository exact-scope rubric and native verification commands.'
 user-invocable: false
 metadata:
-  version: '2.1.0'
+  version: '2.2.0'
 ---
 
 # Code Review
 
 ## When to Use
 
-Use this after code, config, infra, migration, or automation changes that can
-change shipped behavior. Review the author's source and non-test verification.
-For docs-only work verify claims, links and instruction behavior without
-inventing a code score. For exploit hunting, use the security-review specialist.
+- Code, config, infra, migration or automation changes that can alter behavior.
+- Docs-only work: verify claims, links and instruction behavior; no code score.
+- Exploit hunting goes to the security-review specialist.
+
+## Why This Is a Skill
+
+Turns review into an evidence-first release gate: exact scope by file hash, the
+repository rubric and executed non-test checks, not style comments.
 
 ## Prerequisites
 
-No blanket language checklist is universal. Gather the issue or requirement,
-accepted design, changed files, and the repository's real build, test, lint, and
-security commands before scoring anything.
-
-## Rationalization Table
-
-| Excuse | Response |
-|--------|----------|
-| "CI passed, so approval is safe." | Passing automation is evidence, not a substitute for reading the change. |
-| "I need at least three findings." | Verified issues beat quotas. Zero findings is valid when the evidence is strong. |
-| "It is only config, test, or script work." | Those surfaces can ship outages; review the whole executed path. |
-| "I can refresh the timestamp and reuse the old score." | Fresh hashes and fresh evidence are required after every code change. |
-
-## Agent Value
-
-This skill turns review into an evidence-first release gate. It routes the
-reviewer to exact scope, requires executed verification, and anchors approval to
-the repository rubric instead of style-only comments or model-brand prestige.
+Issue or requirement, accepted design, changed files, and the repository's real
+build, lint and security commands.
 
 ## Decision Guide
 
-- If only prose changes, verify claims and references. Prompts/instructions
-  also require task-evaluation evidence and token measurements when changed.
-- If the request is to find exploitable security flaws, use the security review
-  path first.
-- If behavior changed, review the implementation, tests, config, and operator
-  surfaces together.
-- If hashes changed after review, restart from scope capture and rescore.
+- Prose only -> verify claims and references; changed prompts/instructions also
+  need task-evaluation evidence and token measurements.
+- Exploitable-security request -> security review path first.
+- Behavior changed -> review implementation, tests, config and operator surfaces.
+- Hashes changed after review -> recapture scope and rescore.
+
+## Core Rules
+
+- Review exact final hashes, not memory; evidence comes from executed commands or
+  inspected code paths.
+- Use stack-specific rules; no generic C# checklist on Python, TypeScript,
+  PowerShell or infra changes.
+- One verified HIGH or MEDIUM blocks approval regardless of score.
+- Never fabricate approval, score, reviewer strength or timestamp freshness.
+- Cosmetic lint/style findings are LOW and non-blocking: report them and ask the
+  owner before cleanup; never auto-format or make cleanup a Done Criterion.
+- Do not run or delegate test or coverage suites during review, including via
+  pre-review scripts. Recommend a scope; the owning agent asks after the loop
+  (`.github/AGENT-PROTOCOL.md` section 1). Approval is not test certification.
 
 ## Workflow
 
-1. Verify the issue, acceptance criteria, and approved design.
-2. Read the full relevant surface, not just a line quota: implementation, tests,
-   config, migrations, scripts, and docs that define the behavior.
-3. Run relevant non-test checks only. Do not execute test or coverage suites,
-   including through pre-review scripts. Use
-   [run-checklist.ps1](scripts/run-checklist.ps1) only when it matches the stack.
-4. Capture exact scope with `pwsh scripts/score-code-quality.ps1 -Mode Scope -Json`.
-5. Score the change against
-   [evaluation/rubrics/code-quality.md](../../../../evaluation/rubrics/code-quality.md).
-6. Approve only when the report still matches current hashes and no HIGH or
-   MEDIUM findings remain.
+1. Verify the issue, acceptance criteria and approved design.
+2. Read the whole surface: code, tests, config, migrations, scripts, docs.
+3. Run relevant non-test checks; use [run-checklist.ps1](scripts/run-checklist.ps1)
+   only when it fits the stack.
+4. Capture scope: `pwsh scripts/score-code-quality.ps1 -Mode Scope -Json`.
+5. Score against [code-quality.md](../../../../evaluation/rubrics/code-quality.md).
+6. Approve only if the report matches current hashes and no HIGH or MEDIUM remains.
 
 ## Checklist
 
 - Every in-scope acceptance criterion is accounted for.
-- Bug fixes include reproduction or a precise failing case.
-- Negative, boundary, and regression checks cover changed behavior.
-- No broad swallow, default-allow, or default-success path hides failure.
-- Duplicate logic, AI slop, and decorative abstraction are called out.
-- Performance or model-cost changes use cost per verified outcome when relevant.
+- Bug fixes include a reproduction or precise failing case.
+- Negative, boundary and regression cases cover changed behavior.
+- No broad swallow, default-allow or default-success path hides failure.
+- Duplicate logic, AI slop and decorative abstraction are called out.
+- Performance or model-cost changes use cost per verified outcome.
 
-## Core Rules
+## Pitfalls
 
-- Review exact final hashes, not memory.
-- Evidence comes from executed commands, tests, or inspected code paths.
-- Read the whole relevant surface before approving.
-- Use stack-specific rules; do not paste a generic C# checklist onto unrelated
-  Python, TypeScript, PowerShell, or infra changes.
-- A single verified HIGH or MEDIUM issue blocks approval regardless of score.
-- Do not fabricate approval, score, reviewer strength, or timestamp freshness.
-- Cosmetic lint/style findings are LOW and non-blocking for local review.
-  Report them and the proposed scope to the owner for explicit cleanup consent;
-  do not auto-format, remove imports or demand cleanup as Done Criteria.
-  Verified functional/build/security defects retain their normal severity.
-- Do not run or delegate suites during review. Recommend a scope and leave the
-  explicit post-loop question to the owning agent under
-  `.github/AGENT-PROTOCOL.md` section 1.4. Review approval is not test
-  certification; unexecuted suites and unmeasured coverage stay explicit.
+- Reviewing a line quota instead of the whole executed path.
 
 ## Troubleshooting
 
 - Hash mismatch -> recapture scope and rerun the review.
-- Placeholder evidence such as `TODO` or bare `untested` -> provide concrete
-  code/non-test evidence and the deferred test scope, not invented test results.
-- Future timestamp -> fix the review record, not the clock story.
-- Too many comments about style only -> convert them to automation or drop them.
+- Placeholder evidence (`TODO`, bare `untested`) -> give concrete non-test
+  evidence and the deferred test scope.
+- Future timestamp -> fix the review record.
+
+## Rationalization Table
+
+| Excuse | Reality |
+|--------|---------|
+| "CI passed, so approve." | Automation is evidence, not a reading of the change. |
+| "I need three findings." | Zero findings is valid with strong evidence. |
+| "Only config, test or script work." | Those surfaces ship outages too. |
+| "Refresh the timestamp, reuse the score." | Every code change needs fresh hashes and evidence. |
 
 ## References
 
-- [Implementation rubric](../../../../evaluation/rubrics/code-quality.md)
 - [Pre-review automation](references/pre-review-automation.md)
 - [Review workflow](references/review-tools-workflow.md)
 - [Security audit reference](references/security-audit-compliance.md)

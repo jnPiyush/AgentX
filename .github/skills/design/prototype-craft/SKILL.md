@@ -1,107 +1,57 @@
 ---
 name: prototype-craft
-description: 'Craft visually polished, production-quality HTML/CSS prototypes with modern styling, typography, color theory, and micro-interactions. Use when building UX deliverables that need visual polish beyond wireframes, implementing color systems, typography scales, elevation shadows, or smooth transitions for interactive prototypes.'
+description: 'Craft polished HTML/CSS prototypes against the target DESIGN.md with tokens, type scale, elevation and motion; use when a UX deliverable needs visual polish beyond wireframes.'
+metadata:
+  version: "1.0.0"
 ---
 
 # Prototype Craft
 
-Build beautiful, interactive HTML/CSS prototypes that look and feel like real products -- not wireframes.
+## When to Use
+- An HTML/CSS prototype needs production-quality polish: palette, type scale, spacing, elevation, transitions.
+- Choosing a conditional visual technique or motion recipe for a prototype.
 
-## When to Use This Skill
-
-- Building HTML/CSS prototypes that need production-quality visual polish
-- Implementing color palettes, typography scales, and spacing systems
-- Adding micro-interactions, transitions, and elevation shadows
-- Crafting responsive layouts with modern CSS (Grid, Flexbox, custom properties)
-- Polishing UX deliverables beyond skeletal wireframes
-
-## Core Rules
-
-1. **Visual polish first** -- prototypes MUST look production-quality, not skeletal
-2. **Modern CSS** -- use CSS Grid, Flexbox, custom properties, clamp(), container queries
-3. **Typography** -- use font pairing (max 2-3 families), proper scale (1.25-1.333 ratio), line-height 1.5-1.75
-4. **Color system** -- define palette with CSS custom properties: primary, secondary, neutral, success, warning, error + tints/shades
-5. **Spacing rhythm** -- use consistent 4px/8px base grid; spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96
-6. **Depth and shadow** -- layered box-shadows for elevation (sm, md, lg, xl); subtle borders for separation
-7. **Transitions** -- all interactive elements have smooth transitions (150-300ms ease); no jarring state changes
-8. **Accessibility** -- WCAG 2.1 AA minimum; 4.5:1 contrast; focus-visible; skip-to-content; aria labels
+## Why This Is a Skill
+Encodes Frontier precedence: the target `DESIGN.md`, posture, accessibility and
+anti-slop rules override example techniques; an Impeccable PASS does not prove
+usability, originality or accessibility.
 
 ## Prerequisites
-
-Start with confirmed audience, primary tasks, brand direction and target
-`DESIGN.md`; inspect existing components before choosing a technique. Browser
-inspection is an external prerequisite for judging rendered output, not a
-substitute for design.
+- Confirmed audience, primary tasks, brand direction and target `DESIGN.md`; inspect existing components first.
+- A browser to judge rendered output.
 
 ## Decision Guide
+- Simple flow -> static HTML; routing or durable state -> [working-prototype-app](../working-prototype-app/SKILL.md).
+- Repeated operational tasks -> utility layouts; expressive layouts only when the product context supports them.
+- Brand direction missing -> resolve it before inventing a visual system.
 
-Use static HTML for simple flows, and
-[working-prototype-app](../working-prototype-app/SKILL.md) for routing or durable
-state. Choose utility layouts for repeated operational tasks, and expressive
-layouts only when the product context supports them.
+## Core Rules
+- Techniques are conditional, not defaults: no glass, gradients, large card radii or viewport-scaled type on routine screens because an example shows them.
+- Use target tokens; [prototype tokens](assets/prototype-tokens.css) are a foundation only when consistent with the target design.
+- Defaults when `DESIGN.md` is silent: type ratio 1.25-1.333, line-height 1.5-1.75, 4/8px spacing grid, 150-300ms transitions, WCAG 2.1 AA.
+- Delegated work MUST NOT start, reset, iterate or complete the parent-owned loop; return scoped evidence without changing its baseline or approval history.
 
-Delegated work MUST NOT start, reset, iterate or complete the parent-owned loop;
-return scoped evidence without changing its baseline or approval history.
+## Workflow
+1. Pick a layout from the user tasks; compare two justified alternatives.
+2. Apply target tokens; read the matching reference before using a technique.
+3. Implement loading, error, empty and success states with realistic or honest-placeholder content.
+4. Render at desktop and mobile widths; check wrapping and keyboard operation.
+5. Use [prototype audit](../prototype-audit/SKILL.md) for accessibility and visual evidence; recheck affected states after edits.
 
-## Workflow and Verification Checklist
+## Checklist
+- [ ] Required flow states, desktop/mobile wrapping and keyboard operation checked
+- [ ] No technique conflicts with `DESIGN.md` or [anti-slop](../anti-slop/SKILL.md) tells
+- [ ] Unavailable checks reported honestly
 
-1. Select a layout based on the user's tasks and compare two justified alternatives.
-2. Apply the target tokens; treat referenced examples as techniques, not a default theme.
-3. Implement meaningful loading, error, empty and success states for the flow.
-4. Render at observed desktop and mobile widths, check text wrapping and keyboard
-  operation, and use prototype-audit for accessibility and visual evidence.
-5. Recheck affected states after edits; report checks not executed as unavailable.
+## Pitfalls
+- Lorem ipsum, buttons without hover/active/focus states, fixed pixel widths, contrast below 4.5:1.
 
-## Error Handling
-
-If the brand direction is missing, resolve it before inventing a visual system.
-If browser tooling is unavailable, return a source-reviewed draft with that limit,
-not a polished-output certification. If a technique conflicts with usability,
-accessibility or the target design, remove it instead of waiving the user's needs.
-
-## Visual Techniques
-
-These are conditional techniques, not defaults. The target `DESIGN.md`, product
-posture, accessibility requirements and anti-slop rules take precedence over
-referenced examples. Do not apply glass, gradients, large card radii or viewport-scaled
-type to routine product screens merely because an example demonstrates them.
-An Impeccable PASS does not establish usability, originality or accessibility.
-
-MUST read the applicable reference before selecting or applying a technique:
-
-- [Visual techniques and component patterns](references/visual-techniques.md)
-  for palette, typography, elevation, transitions, glass, cards, tables, forms,
-  navigation or dashboard stats.
-- [Framework and layout recipes](references/framework-layout.md) for Tailwind
-  or pure CSS, breakpoints, file layout and product-specific layout decisions.
-- [Animation recipes](references/animation-recipes.md) for page transitions,
-  stagger, hover, scroll reveal, shimmer, modals, count-up or live indicators.
-
-## Anti-Patterns
-
-- Placeholder-only content ("Lorem ipsum" everywhere) -- use realistic sample data
-- Missing states: always design empty, loading, error, success states
-- Flat/unstyled buttons without hover/active/focus states
-- Fixed pixel widths that break on resize
-- Color contrast below 4.5:1 for text
-- Missing focus indicators on interactive elements
-
-## Assets
-
-- [Prototype tokens](assets/prototype-tokens.css) provide CSS custom properties
-  for spacing, typography, Apple-style elevation and Stripe-style precision.
-  Use as a foundation only when consistent with the target design.
-
-## Verification Checklist
-
-- Required flow states, desktop/mobile wrapping and keyboard operation checked.
-- Affected states rechecked after fixes; unavailable checks reported honestly.
-- [Prototype audit](../prototype-audit/SKILL.md) supplies accessibility and visual
-  evidence; source review alone is not rendered-output certification.
+## Troubleshooting
+- No browser tooling -> return a source-reviewed draft stating that limit, not a polished-output certification.
+- Technique hurts usability or accessibility -> remove it rather than waive the user need.
 
 ## References
-
-- [Anti-Slop Skill](../anti-slop/SKILL.md) -- forbidden visual tells (T1-T10) and honest-placeholder rules. Load alongside this skill when crafting prototypes.
-- [Design System Reasoning](../design-system-reasoning/SKILL.md) -- posture and archetype framework
-- [UX/UI Design Skill](../ux-ui-design/SKILL.md) -- methodology and research
-- [Frontend/UI Skill](../frontend-ui/SKILL.md) -- semantic HTML, accessibility patterns
+- [Visual techniques](references/visual-techniques.md): palette, type, elevation, glass, cards, tables, forms, nav, stats.
+- [Framework and layout](references/framework-layout.md): Tailwind or pure CSS, breakpoints, file layout.
+- [Animation recipes](references/animation-recipes.md): transitions, stagger, reveal, shimmer, modals, reduced motion.
+- [Prototype tokens](assets/prototype-tokens.css): spacing, type and elevation custom properties.

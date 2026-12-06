@@ -415,7 +415,7 @@ In Review + needs:testing -> Tester (pre-release certification)
 
 **Autonomous Mode**: For simple tasks (bugs, docs, stories <=3 files), Frontier can automatically route to Engineer, skipping manual coordination. When Frontier acts as Engineer internally, it is still required to follow the Engineer agent's own contract and gates. See [Frontier](../.github/agents/frontier.agent.md) (mode: adaptive).
 
-**Scoped Iterative Refinement**: Loops apply only to create/update/delete/rename of PRD, TechSpec, code or unit tests ([AGENT-PROTOCOL.md](../.github/AGENT-PROTOCOL.md) section 1.1). The `needs:iteration` label is reserved for **extended** iteration (max 20 iterations). See [Iterative Loop Skill](../.github/skills/development/iterative-loop/SKILL.md).
+**Scoped Iterative Refinement**: Loops apply only to create/update/delete/rename of PRD, TechSpec, code or unit tests ([AGENT-PROTOCOL.md](../.github/AGENT-PROTOCOL.md) section 1). The `needs:iteration` label is reserved for **extended** iteration (max 20 iterations). See [Iterative Loop Skill](../.github/skills/development/iterative-loop/SKILL.md).
 
 ### Validation
 

@@ -1,125 +1,54 @@
 ---
 name: azure-foundry
-description: >-
-  Design and architect AI agents on Azure AI Foundry -- lifecycle planning,
-  model selection strategy, evaluation frameworks, guardrail design, and
-  deployment patterns. Use when designing agent architecture on Foundry,
-  choosing models, planning evaluation strategy, or defining guardrails.
-  For step-by-step operational workflows (create, deploy, invoke, trace,
-  troubleshoot), install the Azure MCP Extension
-  (ms-azuretools.vscode-azure-mcp-server), which also brings in the Azure Skills
-  plugin and Foundry MCP support in VS Code.
+description: 'Design AI agents on Azure AI Foundry: lifecycle, model choice, evaluation, guardrails and deployment. Use when designing Foundry agent architecture, choosing models, planning evals or defining guardrails.'
+metadata:
+  version: "1.0.0"
 ---
 
 # Azure AI Foundry
 
-> **Companion Extension**: For detailed operational playbooks (create agents,
-> deploy containers, invoke endpoints, trace with App Insights, troubleshoot),
-> install **Azure MCP Extension** (`ms-azuretools.vscode-azure-mcp-server`).
-> In VS Code it also wires in the Azure Skills plugin from `microsoft/azure-skills`
-> plus Foundry MCP. Frontier recommends it when Azure files are detected and the
-> installer can add it automatically for Azure-oriented workspaces.
+## When to Use
+- Designing agents on Azure AI Foundry or Azure AI Agent Service.
+- Choosing models (GitHub Models, Azure AI model catalog), eval strategy, guardrails or deployment pattern.
 
-## When to Use This Skill
+## Why This Is a Skill
+- Fixes Frontier design defaults: span names, eval targets, error-handling thresholds and deployment routing, and points operational work to the Azure MCP Extension.
 
-- **Designing** agent architecture on Azure Foundry or Azure AI Agent Service
-- **Selecting** models via GitHub Models or Azure AI model catalog (cost/quality tradeoffs)
-- **Planning** evaluation strategy with Foundry evals (RAGAS, LLM-as-judge)
-- **Defining** guardrails, safety instructions, and content filtering policies
-- **Choosing** deployment patterns (managed endpoint vs AKS vs serverless)
+## Prerequisites
+- Azure subscription with a Foundry project. For operations (create, deploy, invoke, trace, RBAC, quota) install the Azure MCP Extension `ms-azuretools.vscode-azure-mcp-server`; it also adds the Azure Skills plugin (`microsoft/azure-skills`) and Foundry MCP. Force it at Frontier install with `-Azure` / `--azure`.
 
-## Agent Lifecycle
+## Decision Guide
+- Design and architecture -> this skill; SDK code -> `foundry-sdk`; operations -> Azure MCP Extension.
+- Standard workload, auto-scaling -> managed endpoint.
+- Custom models, GPU -> AKS + vLLM.
+- Low volume, experiments -> serverless pay-per-token.
+- Predictable high volume -> provisioned throughput.
 
-```
-Design -> Build -> Evaluate -> Deploy -> Monitor -> Iterate
-```
+## Core Rules
+- Every agent call emits OpenTelemetry spans `agent.plan`, `agent.tool_call`, `agent.llm_call` (model, tokens, latency), `agent.response`; export to Application Insights via `APPLICATIONINSIGHTS_CONNECTION_STRING`.
+- Tools: unique `name`, `description` used for selection, JSON Schema `parameters` with required fields marked.
+- Guardrails: safety instructions in the system prompt, content filters on all endpoints, PII detection on input, per-turn token budget, RAG grounding.
+- Errors: exponential backoff on 429/503; circuit breaker at >50% errors over 1 min; fallback chain primary -> secondary -> cached response; log correlation ID and model version.
 
-1. **Design** - Define agent capabilities, tool schemas, system prompts
-2. **Build** - Implement with Azure AI Agent Service or Semantic Kernel
-3. **Evaluate** - Run evals (RAGAS, custom rubrics, LLM-as-judge)
-4. **Deploy** - Azure AI Foundry managed endpoints or AKS
-5. **Monitor** - Application Insights + OpenTelemetry tracing
-6. **Iterate** - Feedback loops, prompt refinement, model updates
+## Workflow
+1. Design capabilities, tool schemas and system prompts.
+2. Build with Azure AI Agent Service or Semantic Kernel.
+3. Evaluate before every deployment (targets below).
+4. Deploy using the Decision Guide pattern.
+5. Monitor with Application Insights + OpenTelemetry; iterate on prompts and models.
 
-
-## Tracing Pattern
-
-All agent calls MUST include OpenTelemetry spans:
-
-- `agent.plan` - Planning/reasoning step
-- `agent.tool_call` - Tool invocation with input/output
-- `agent.llm_call` - LLM API call with model, tokens, latency
-- `agent.response` - Final response with quality metrics
-
-Export to Application Insights via `APPLICATIONINSIGHTS_CONNECTION_STRING`.
-
-## Tool Definition
-
-Tools use JSON Schema for parameters. Every tool MUST have:
-
-- `name` - Unique, descriptive identifier
-- `description` - What it does (used by LLM for selection)
-- `parameters` - JSON Schema with required fields marked
-
-## Guardrails
-
-- System prompt MUST include safety instructions
-- Content filters enabled on all endpoints
-- PII detection for user inputs
-- Token budget limits per conversation turn
-- Grounding with RAG to reduce hallucination
-
-## Evaluation
-
-Run evals before every deployment:
-
-| Metric | Target | Tool |
-|--------|--------|------|
-| Groundedness | > 0.8 | RAGAS |
-| Relevancy | > 0.8 | RAGAS |
-| Coherence | > 0.9 | LLM-as-judge |
-| Toxicity | < 0.05 | Content Safety API |
-| Latency p95 | < 5s | Application Insights |
-
-## Error Handling
-
-- Retry with exponential backoff for 429/503 from model endpoints
-- Circuit breaker for sustained failures (>50% error rate over 1 min)
-- Fallback model chain: primary -> secondary -> cached response
-- Log all errors with correlation ID and model version
-
-## Deployment Patterns
-
-| Pattern | When |
-|---------|------|
-| Managed endpoint | Standard workloads, auto-scaling |
-| AKS + vLLM | Custom models, GPU workloads |
-| Serverless (pay-per-token) | Low-volume, experimentation |
-| Provisioned throughput | Predictable high-volume |
+Eval targets: groundedness > 0.8 and relevancy > 0.8 (RAGAS), coherence > 0.9 (LLM-as-judge), toxicity < 0.05 (Content Safety API), p95 latency < 5s (Application Insights).
 
 ## Checklist
-
-- [ ] Model selected with cost/quality tradeoff documented
-- [ ] System prompt includes safety guardrails
-- [ ] OpenTelemetry tracing configured
-- [ ] Evaluation pipeline runs before deployment
+- [ ] Model cost/quality tradeoff documented
+- [ ] Safety instructions, content filters, per-turn token limits
+- [ ] Tracing configured; eval pipeline gates deployment
 - [ ] Fallback model chain defined
-- [ ] Token limits set per conversation turn
-- [ ] Content filters enabled
 
-## Companion Extension
+## Pitfalls
+- Deploying without the eval gate, or with content filters off on any endpoint.
 
-This skill covers **design and architecture** for Azure AI Foundry agents.
-For **operational execution** (step-by-step prepare, validate, deploy, invoke,
-trace, troubleshoot, RBAC, quota management), install:
-
-- **Azure MCP Extension** (`ms-azuretools.vscode-azure-mcp-server`)
-- It also installs the Azure Skills plugin and Foundry MCP support in VS Code
-- Frontier recommends it when Azure work is detected, or you can force it during install with `-Azure` / `--azure`
-
-The two extensions are complementary:
-
-| Layer | Extension | Covers |
-|-------|-----------|--------|
-| Design | Frontier `azure-foundry` | Architecture, model selection, eval strategy, guardrails |
-| Execution | Azure Skills plugin + Azure MCP | Prepare, validate, deploy, invoke, trace, troubleshoot, RBAC, quota |
+## Troubleshooting
+- Spans missing in Application Insights: check `APPLICATIONINSIGHTS_CONNECTION_STRING` and that tracing starts before agent calls.
+- Sustained 429s: confirm backoff and the circuit breaker, then consider provisioned throughput.
+- Eval below target: improve RAG grounding or prompts before switching models.

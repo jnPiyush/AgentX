@@ -1,151 +1,69 @@
 ---
 name: "security"
-description: 'Implement production security practices covering OWASP Top 10, input validation, injection prevention, and secrets management. Use when hardening applications against vulnerabilities, implementing authentication/authorization, managing secrets, configuring HTTPS/TLS, or conducting security audits.'
+description: 'Apply production security controls for OWASP Top 10, input validation, injection, auth and secrets; use when hardening an app, adding auth, managing secrets, configuring TLS, or auditing code.'
 metadata:
  author: "Frontier"
- version: "1.0.0"
+ version: "1.1.0"
  created: "2025-01-15"
  updated: "2025-01-15"
 ---
 
 # Security
 
-> **Purpose**: Language-agnostic security practices to protect against common vulnerabilities. 
-> **Focus**: Input validation, injection prevention, authentication, secrets management. 
+## When to Use
+- Hardening an application against OWASP Top 10 (2025).
+- Implementing authentication/authorization or handling secrets and credentials.
+- Configuring TLS, security headers, CORS, or running a security audit.
 
----
-
-## When to Use This Skill
-
-- Hardening applications against OWASP Top 10
-- Implementing authentication and authorization
-- Managing secrets and credentials securely
-- Configuring HTTPS/TLS
-- Conducting security audits
+## Why This Is a Skill
+Bundles repo scanners for secrets and insecure code patterns plus focused references, and
+fixes the minimum controls every Frontier service must show before production.
 
 ## Prerequisites
+PowerShell 7 (or bash for `scan-secrets.sh`) to run the scanners.
 
-- OWASP Top 10 awareness
-- Understanding of HTTP security headers
-
-## Decision Tree
-
-```
-Security concern?
-+- User input? -> VALIDATE + SANITIZE (see Input Validation)
-| +- Goes into SQL? -> Parameterized queries ONLY
-| +- Goes into HTML? -> Encode output (XSS prevention)
-| - Goes into shell? -> Avoid; use SDK/API instead
-+- Authentication?
-| +- New system? -> Use established provider (OAuth2/OIDC)
-| - Existing? -> Verify token validation, session management
-+- Secrets/credentials?
-| +- In code? -> REMOVE -> use env vars or vault
-| - In config? -> Move to secrets manager
-| - Run: scripts/scan-secrets.ps1 to verify
-+- Dependencies?
-| - Run: scripts/scan-security.ps1 -> update vulnerable packages
-- Deployment?
- - HTTPS only, security headers, CORS configured
-```
-
-## OWASP Top 10 (2025)
-
-1. **Broken Access Control** - Authorization failures, privilege escalation
-2. **Cryptographic Failures** - Weak encryption, exposed secrets
-3. **Injection** - SQL, NoSQL, command, LDAP injection
-4. **Insecure Design** - Missing security controls in architecture
-5. **Security Misconfiguration** - Default configs, unnecessary features enabled
-6. **Vulnerable Components** - Outdated dependencies with known CVEs
-7. **Authentication Failures** - Weak passwords, broken session management
-8. **Software/Data Integrity** - Unsigned updates, insecure CI/CD
-9. **Logging/Monitoring Failures** - Missing audit logs, delayed detection
-10. **Server-Side Request Forgery (SSRF)** - Unvalidated URLs, internal network access
-
----
+## Decision Guide
+- Input reaches SQL/NoSQL/LDAP -> parameterized queries only.
+- Input reaches HTML -> context-aware output encoding.
+- Input reaches a shell -> avoid; call an SDK/API instead.
+- New auth -> established OAuth2/OIDC provider; existing -> verify token validation and sessions.
+- Secret in code or config -> move to a vault, then run `scan-secrets`.
+- Outbound URL from user input -> allowlist to block SSRF.
 
 ## Core Rules
+- Validate on the server at every trust boundary; client checks are UX only.
+- Secrets live in a vault (Key Vault or equivalent), never in source or committed config.
+- Passwords: Argon2id, bcrypt or scrypt; never custom crypto.
+- TLS 1.2+ with HSTS; no plaintext HTTP in production.
+- Least privilege with short-lived, scoped tokens.
+- Never log passwords, tokens or PII; log security events as metadata.
+- CORS allowlists specific origins on authenticated endpoints.
 
-1. **Never trust user input** - Validate, sanitize, and encode all input at every trust boundary.
-2. **Use parameterized queries only** - Never concatenate strings into SQL, NoSQL, or LDAP queries.
-3. **Store secrets in a vault** - No credentials in source code, config files, or environment variables checked into git.
-4. **Enforce least privilege** - Grant minimum permissions required; use short-lived tokens and scoped API keys.
-5. **Hash passwords with modern algorithms** - Use bcrypt, scrypt, or Argon2id with appropriate work factors.
-6. **Enable HTTPS everywhere** - Enforce TLS 1.2+ with HSTS; never allow plaintext HTTP in production.
-7. **Log security events** - Record authentication attempts, authorization failures, and input validation rejections.
-8. **Scan dependencies continuously** - Automate CVE scanning in CI; block builds on critical vulnerabilities.
+## Workflow
+1. Map trust boundaries and data flows; apply the Decision Guide per boundary.
+2. Scan secrets: `./scripts/scan-secrets.ps1 -Path ./src` (bash: `./scripts/scan-secrets.sh --path ./src`).
+3. Scan code patterns (secrets, SQL injection, missing validation, insecure config): `./scripts/scan-security.ps1 -Path ./src`; non-zero exit means issues.
+4. Run dependency CVE scanning in CI and block on critical findings.
+5. Fix findings and rerun until clean.
 
----
+## Checklist
+- [ ] Inputs validated server-side with size limits; uploads validated.
+- [ ] Queries parameterized; secrets in a vault; scans clean.
+- [ ] HTTPS + HSTS + security headers; rate limits on auth endpoints.
+- [ ] Error messages leak nothing; sensitive data encrypted at rest; audit logs on.
 
-## Security Checklist
-
-**Before Production:**
-- [ ] All user input validated and sanitized
-- [ ] SQL queries use parameterized statements
-- [ ] Passwords hashed with bcrypt/Argon2
-- [ ] Secrets in environment variables or vault
-- [ ] HTTPS enforced with HSTS
-- [ ] Security headers configured
-- [ ] Authentication and authorization implemented
-- [ ] Rate limiting on authentication endpoints
-- [ ] CORS configured restrictively
-- [ ] Dependencies scanned for vulnerabilities
-- [ ] Sensitive data encrypted at rest
-- [ ] Security audit logs enabled
-- [ ] Error messages don't leak sensitive info
-- [ ] File uploads validated and scanned
-- [ ] API endpoints have input size limits
-
----
-
-## Anti-Patterns
-
-- **Security by Obscurity**: Relying on hidden URLs or obfuscated code as the only defense -> Use proper authentication and authorization controls
-- **Hardcoded Secrets**: Embedding API keys or passwords directly in source code -> Use a secrets manager (Azure Key Vault, HashiCorp Vault, AWS Secrets Manager)
-- **Rolling Your Own Crypto**: Implementing custom encryption or hashing algorithms -> Use established libraries (bcrypt, Argon2, AES-256-GCM)
-- **Blanket CORS Allow-All**: Setting Access-Control-Allow-Origin to * on authenticated endpoints -> Whitelist specific trusted origins
-- **Client-Side-Only Validation**: Validating input only in JavaScript/UI -> Always re-validate on the server
-- **Logging Sensitive Data**: Writing passwords, tokens, or PII to log files -> Redact sensitive fields; log only event metadata
-
----
-
-## Resources
-
-**Security Standards:**
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org)
-- [CWE Top 25](https://cwe.mitre.org/top25/)
-
-**Tools:**
-- **Dependency Scanning**: Snyk, Dependabot, OWASP Dependency-Check
-- **SAST**: SonarQube, CodeQL, Semgrep
-- **DAST**: OWASP ZAP, Burp Suite
-- **Secrets Scanning**: GitGuardian, TruffleHog, git-secrets
-
----
-
-**See Also**: [Skills.md](../../../../Skills.md) - [AGENTS.md](../../../../AGENTS.md)
-
-**Last Updated**: January 27, 2026
-
-## Scripts
-
-| Script | Purpose | Usage |
-|--------|---------|-------|
-| [`scan-secrets.ps1`](scripts/scan-secrets.ps1) | Scan repo for hardcoded secrets, API keys, credentials | `./scripts/scan-secrets.ps1 [-Path ./src]` |
-| [`scan-secrets.sh`](scripts/scan-secrets.sh) | Cross-platform secrets scanner (bash) | `./scripts/scan-secrets.sh --path ./src` |
-| [`scan-security.ps1`](scripts/scan-security.ps1) | Scan dependencies for known vulnerabilities | `./scripts/scan-security.ps1 [-FailOn critical]` |
+## Pitfalls
+- Security by obscurity; `Access-Control-Allow-Origin: *` on authenticated APIs.
 
 ## Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| SQL injection detected | Use parameterized queries, never concatenate user input into SQL |
-| JWT token expired errors | Implement token refresh flow, check clock skew between services |
-| Secrets exposed in logs | Use structured logging with secret redaction, never log request bodies with credentials |
+- Injection found -> replace string concatenation with parameters.
+- JWT expiry errors -> add refresh flow; check clock skew between services.
+- Secrets in logs -> structured logging with redaction; never log request bodies with credentials.
 
 ## References
-
-- [Input Validation Injection](references/input-validation-injection.md)
-- [Auth Patterns](references/auth-patterns.md)
-- [Secrets Tls Vulnerabilities](references/secrets-tls-vulnerabilities.md)
+- [references/input-validation-injection.md](references/input-validation-injection.md)
+- [references/auth-patterns.md](references/auth-patterns.md)
+- [references/secrets-tls-vulnerabilities.md](references/secrets-tls-vulnerabilities.md)
+- [scripts/scan-secrets.ps1](scripts/scan-secrets.ps1)
+- [scripts/scan-secrets.sh](scripts/scan-secrets.sh)
+- [scripts/scan-security.ps1](scripts/scan-security.ps1)
