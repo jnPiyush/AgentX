@@ -32,7 +32,7 @@ Fixes exact flags, which commands the agent may run versus maker-only tenant com
 - Builder-loop validation: `pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged --allowDelete true`; exit 0 means the tree is structurally valid.
 - Authored source is `--packagetype Unmanaged`; the packed zip is a build artifact, never committed.
 - Never hardcode an environment URL in repo scripts; take it as a parameter.
-- Every generated README ends with exactly this block; on first import the maker binds each `connectionreferences.json` entry:
+- Every generated README ends with exactly this block; after import the maker binds each connection reference declared in Customizations.xml:
 ```text
 pac auth create --environment https://<your-env>.crm.dynamics.com --name <env-name>
 pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged

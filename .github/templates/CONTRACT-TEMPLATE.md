@@ -43,7 +43,14 @@
 
 ## Dependencies
 
-- {Execution plan, spec, issue or contract this slice depends on}
+Depends on: {contracts services or teams}
+
+```mermaid
+flowchart LR
+    Plan["{Execution plan / spec / issue}"] --> Slice["This slice"]
+    Up["{Upstream contract}"] --> Slice
+    Slice --> Next["{Downstream slice}"]
+```
 
 ## Evaluator Notes
 
@@ -57,11 +64,13 @@
 
 ## Appendix A: Contract Diagrams (v8.4.43+)
 
-Optional AC traceability:
+Optional AC traceability, one chain per criterion:
 
-| AC ID | Criterion | Source (PRD / Spec / ADR) | Verification | Evidence |
-|-------|-----------|---------------------------|--------------|----------|
-| AC-1 | {criterion} | {source} | {unit / integration / e2e / runtime} | {path} |
+```mermaid
+flowchart LR
+    Src["{PRD / Spec / ADR section}"] --> AC1["AC-1: {criterion}"]
+    AC1 --> V1["{unit / integration / e2e / runtime}"] --> E1["{evidence path}"]
+```
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 

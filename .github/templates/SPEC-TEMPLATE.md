@@ -57,20 +57,24 @@ Engineers do not start until this table is complete, matches the ADR, and names 
 
 ## 2. Architecture Diagrams
 
+Container view; label nodes with their technology.
+
 ```mermaid
 flowchart LR
-    Client["{Client}"] --> Gateway["{API gateway}"]
-    Gateway --> Service["{Service}"]
-    Service --> Store[("{Data store}")]
+    User(["{User}"]) --> Client["{Client}"]
+    Client --> Gateway
+    subgraph System["{System boundary}"]
+        Gateway["{API gateway}"] --> Service["{Service}"]
+        Service --> Store[("{Data store}")]
+    end
+    Service --> Ext["{External API}"]
 ```
-
-{Add sequence diagrams for key flows (auth, CRUD) and class/interface diagrams where they clarify the design.}
 
 ### 2.1 Components
 
-| Component | Responsibility | Technology |
-|-----------|----------------|------------|
-| {component} | {...} | {...} |
+| Component | Responsibility |
+|-----------|----------------|
+| {component} | {...} |
 
 ## 3. API Design
 
@@ -78,7 +82,20 @@ flowchart LR
 |--------|----------|-------------|------|------------|
 | {GET} | `/api/v1/{resource}` | {...} | {Yes} | {n/min} |
 
-Per endpoint, tables for request headers (Header | Value | Required), request body (Field | Type | Required | Constraints) and response (Field | Type | Notes).
+Per endpoint, tables for headers, request body (Field | Type | Required | Constraints) and response. Key flow:
+
+```mermaid
+sequenceDiagram
+    Client->>Gateway: GET /api/v1/resource
+    Gateway->>Service: forward (authenticated)
+    Service->>Store: query
+    alt found
+        Store-->>Service: rows
+        Service-->>Client: 200 response
+    else invalid or missing
+        Service-->>Client: 4xx error body
+    end
+```
 
 ### 3.1 Error Responses
 
@@ -91,15 +108,51 @@ Every error body carries `error`, `message` and `requestId`.
 
 ## 4. Data Model Diagrams
 
-{Mermaid erDiagram, then a schema table (Column | Type | Constraints | Description) with indexes and constraints.}
+```mermaid
+erDiagram
+    ENTITY_A ||--o{ ENTITY_B : has
+    ENTITY_A {
+        uuid id PK
+        string name
+    }
+    ENTITY_B {
+        uuid id PK
+        uuid entity_a_id FK
+        datetime created_at
+    }
+```
+
+Indexes and constraints the diagram cannot show: {...}.
 
 ## 5. Service Layer Diagrams
 
-{Service and dependency diagram: layers, interfaces, injected dependencies.}
+Services: {service - responsibility - owning team}
+
+```mermaid
+flowchart TB
+    Ctrl["{Controller / handler}"] --> ISvc[/"{IService}"/]
+    Svc["{Service}"] -. implements .-> ISvc
+    Svc --> IRepo[/"{IRepository}"/]
+    Repo["{Repository}"] -. implements .-> IRepo
+    Repo --> DB[("{Data store}")]
+    Svc --> IExt[/"{IExternalClient}"/]
+```
 
 ## 6. Security Diagrams
 
-{Authentication flow, authorization model (RBAC), defense in depth; detail goes to the Security Plan.}
+```mermaid
+sequenceDiagram
+    actor User
+    User->>Client: sign in
+    Client->>IdP: OIDC auth code + PKCE
+    IdP-->>Client: tokens
+    Client->>API: request + bearer token
+    API->>API: validate token, check role (RBAC)
+    API->>KeyVault: secret via managed identity
+    API-->>Client: response or 401/403
+```
+
+Roles and permissions: {...}. Detail goes to the Security Plan.
 
 ## 7. Performance
 
@@ -131,7 +184,11 @@ Caching: {keys, TTLs, invalidation pattern}.
 
 ### 10.1 Migration and Deployment
 
-{Schema/data migration steps, deployment order across environments, rollback.}
+```mermaid
+flowchart LR
+    Mig["{Schema / data migration}"] --> Dev["Dev"] --> Test["Test"] --> Prod["Prod"]
+    Prod -- "health check fails" --> Rb["{Rollback step}"]
+```
 
 ## 11. Risks & Mitigations
 
@@ -150,10 +207,9 @@ Caching: {keys, TTLs, invalidation pattern}.
 | {High error rate} | {> 5% for 5 min} | {Critical} | {Page on-call} |
 
 Logging: structured, correlation IDs, sensitive-data masking. Dashboard metrics: {...}.
-
 ## 13. AI/ML Specification (if applicable)
 
-Include when the issue has `needs:ai` or the ADR has an AI/ML Architecture section. Must be implementation-ready: prompt assets, schemas, retrieval, evaluation hooks, fallback, guardrails, observability and failure modes, not just a model name. Before the spec returns to `Ready`, the Architect involves the Data Scientist to review this section and records the result.
+Include when the issue has `needs:ai` or the ADR has an AI/ML Architecture section. Must be implementation-ready, not just a model name. Before the spec returns to `Ready`, the Data Scientist reviews this section; record the result below.
 
 | Alignment record | Value |
 |------------------|-------|
@@ -171,15 +227,23 @@ Include when the issue has `needs:ai` or the ADR has an AI/ML Architecture secti
 | Structured output schema | {...} |
 | Retry policy / fallback trigger | {...} |
 
+```mermaid
+flowchart LR
+    In(["Input"]) --> Pre["Preprocess + guardrails"] --> Ret["Retrieve top-k from {vector store}"]
+    Ret --> Agent["{Model or agent loop}"]
+    Agent <--> Tools["{Tools}"]
+    Agent --> Post{"Schema valid?"}
+    Post -- yes --> Out(["Output"])
+    Post -- no --> Fb["{Retry or fallback model}"]
+```
+
 - Input / output contract: {input schema, context inputs, output schema, where validation runs, user-visible failure modes, non-retryable errors}
 - Tools: {name, purpose, input schema, output schema, side effects}
-- Pipeline: {preprocess, model or agent loop, postprocess, error handling}
 - Retrieval: {knowledge source, embedding model, vector store, chunking, top-k, relevance threshold, weak-context fallback}
 - Evaluation: {metric, evaluator, threshold, dataset}; regression hooks: {baseline file, schema-validity target, fallback-model expectation, guardrail test coverage}
 - Operations: {guardrails, tracing of all model calls, token and cost tracking, latency and cost budgets, quality and drift monitoring, dashboard}
 
 Skill: `.github/skills/ai-systems/ai-agent-development/SKILL.md`.
-
 ## 14. MCP Server Specification (if applicable)
 
 Include when the PRD or ADR specifies an MCP Server. Skill: `.github/skills/ai-systems/mcp-server-development/SKILL.md`.
@@ -212,7 +276,16 @@ Include when the PRD or ADR specifies an MCP App (interactive UI in an AI host).
 
 ## Cross-Cutting Concerns Diagram
 
-{Middleware pipeline and cross-cutting concerns: logging, monitoring, tracing, validation, error handling, caching.}
+Middleware order: {auth then validation then logging}
+
+```mermaid
+flowchart LR
+    Req(["Request"]) --> Auth["AuthN / AuthZ"] --> Val["Validation"] --> Cache{"Cache hit?"}
+    Cache -- yes --> Res(["Response"])
+    Cache -- no --> H["{Handler}"] --> Res
+    H -. error .-> Err["Error handler"] --> Res
+    Auth & Val & H -.-> Obs[["Logging, tracing, metrics"]]
+```
 
 ## Appendix A: C4 Model Diagrams and Data Design (v8.4.43+)
 

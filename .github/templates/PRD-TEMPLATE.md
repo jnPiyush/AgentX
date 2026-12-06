@@ -36,9 +36,19 @@ Diagrams: Mermaid by default; another format only when Mermaid cannot express it
 
 ## 2. Target Users
 
-| Persona | Goals | Pain points | Current workaround |
-|---------|-------|-------------|--------------------|
-| {Primary} | {goals} | {pains} | {behavior} |
+Personas: {persona - goal - top pain point}
+
+```mermaid
+mindmap
+  root(("{Product}"))
+    P1["{Primary persona}"]
+      P1G["Goal: {goal}"]
+      P1P["Pain: {pain}"]
+      P1W["Today: {workaround}"]
+    P2["{Secondary persona}"]
+      P2G["Goal: {goal}"]
+      P2P["Pain: {pain}"]
+```
 
 ## 3. Goals & Success Metrics
 
@@ -87,7 +97,21 @@ Guidance: `.github/skills/ai-systems/ai-agent-development/SKILL.md`, `.github/sk
 
 ## 5. User Stories & Features
 
-Backlog item quality: `.github/skills/product/prd/references/pbi-examples.md`.
+Backlog item quality: `.github/skills/product/prd/references/pbi-examples.md`. Plot each feature by value and effort (0-1); rename points to feature IDs.
+
+```mermaid
+quadrantChart
+    title Value vs effort
+    x-axis Low effort --> High effort
+    y-axis Low value --> High value
+    quadrant-1 Plan carefully
+    quadrant-2 Do first
+    quadrant-3 Fill in
+    quadrant-4 Avoid
+    F-1: [0.3, 0.8]
+    F-2: [0.7, 0.6]
+    F-3: [0.4, 0.2]
+```
 
 | Story ID | Feature | User Story | Acceptance Criteria | Priority | Estimate |
 |----------|---------|------------|---------------------|----------|----------|
@@ -95,13 +119,43 @@ Backlog item quality: `.github/skills/product/prd/references/pbi-examples.md`.
 
 ## 6. User Flows
 
-{Flow name: trigger, preconditions, numbered user/system steps, success state, error and edge paths.}
+Primary flow: {persona} completes {goal}; error paths: {cases}
+
+Journey per primary persona (score 1-5 = satisfaction), then one flowchart per key flow with error paths.
+
+```mermaid
+journey
+    title {Persona}: {job to be done}
+    section {Trigger}
+      {step}: 2: {Persona}
+    section {Core task}
+      {step}: 3: {Persona}, System
+    section {Outcome}
+      {step}: 5: {Persona}
+```
+
+```mermaid
+flowchart TD
+    T["Trigger: {event}"] --> P{"Precondition met?"}
+    P -->|no| X["Edge: {handling}"]
+    P -->|yes| S1["{user step}"] --> S2["System: {response}"]
+    S2 -->|ok| OK["Success: {state}"]
+    S2 -->|error| ER["Error: {message}"] --> S1
+```
 
 ## 7. Dependencies & Constraints
 
-| Dependency / Constraint | Type | Status | Owner | Impact if unavailable |
-|-------------------------|------|--------|-------|-----------------------|
-| {item} | Technical / Business / Resource | {status} | {owner} | {impact} |
+Dependencies: {systems teams approvals}; constraints: {budget compliance platform}
+
+Label edges with type (technical / business / resource), status and owner; note impact if unavailable.
+
+```mermaid
+flowchart LR
+    U["{Persona}"] --> P["${epic_title}"]
+    P -->|"technical, {status}, {owner}"| D1["{API / service}"]
+    P -->|"business, {status}, {owner}"| D2["{team / contract}"]
+    C["Constraint: {budget / regulation}"] -.-> P
+```
 
 ## 8. Risks & Mitigations
 
@@ -111,15 +165,34 @@ Backlog item quality: `.github/skills/product/prd/references/pbi-examples.md`.
 
 ## 9. Timeline & Milestones
 
-| Phase | Dates | Goal | Stories |
-|-------|-------|------|---------|
-| {phase} | {dates} | {goal} | #{story} |
+Replace sample dates; one bar per phase, milestones for launch gates.
+
+```mermaid
+gantt
+    title ${epic_title}
+    dateFormat YYYY-MM-DD
+    section Phase 1
+    {goal} US-1.1 US-1.2 :p1, 2026-01-05, 14d
+    section Phase 2
+    {goal} US-2.1 :p2, after p1, 14d
+    Launch :milestone, m1, after p2, 0d
+```
 
 Launch criteria: {all P0 done, security and performance gates met, docs complete}.
 
 ## 10. Out of Scope
 
-- {excluded item} - {reason or deferred to Epic #{id}}
+Excluded: {item - reason}
+
+```mermaid
+mindmap
+  root(("Scope"))
+    In["In scope"]
+      I1["{capability}"]
+    Out["Out of scope"]
+      O1["{item}: {reason}"]
+      O2["{item}: deferred to Epic #{id}"]
+```
 
 ## 11. Open Questions
 
@@ -153,4 +226,4 @@ flowchart TD
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-{Optional Mermaid visuals: persona mindmap, outcome trajectory, effort allocation.}
+{Optional Mermaid visuals: outcome trajectory, effort allocation.}

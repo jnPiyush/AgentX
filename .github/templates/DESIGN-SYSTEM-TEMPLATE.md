@@ -15,14 +15,41 @@ Primary direction: {primary_direction}  <!-- one of the five visual directions -
 
 ## 1. Brand
 
-- Voice: <e.g. "calm, technical, evidence-led">
-- Audience: <e.g. "platform engineers and SRE leads">
-- Constraints: <e.g. "no playful illustration; WCAG AA">
-- Brand spec (if extracted): `docs/ux/brand-spec-{id}.md`
+```mermaid
+mindmap
+  root(("{project_name}"))
+    V["Voice: {calm, technical, evidence-led}"]
+    A["Audience: {platform engineers}"]
+    C["Constraints: {no playful illustration; WCAG AA}"]
+```
+
+Brand spec (if extracted): `docs/ux/brand-spec-{id}.md`
 
 ## 2. Color
 
-OKLch where possible, sRGB hex fallback. No invented values.
+OKLch where possible, sRGB hex fallback. No invented values. Token layers: components consume semantic tokens only, never raw values.
+
+```mermaid
+flowchart LR
+    subgraph Raw["Raw values"]
+        R1["oklch / hex"]
+    end
+    subgraph Semantic["Semantic tokens"]
+        S1["--bg / --surface"]
+        S2["--text / --text-muted"]
+        S3["--accent / --focus-ring"]
+        S4["--success / --warning / --danger"]
+    end
+    subgraph Comp["Components"]
+        C1["Button"]
+        C2["Card"]
+        C3["Toast"]
+    end
+    R1 --> S1 & S2 & S3 & S4
+    S3 --> C1
+    S1 --> C2
+    S4 --> C3
+```
 
 | Token | Light | Dark | Usage |
 |-------|-------|------|-------|
@@ -53,9 +80,13 @@ One display, one text, one mono family; no third face.
 
 ## 5. Layout
 
-- Grid: 12 cols >=1024, 8 cols 768-1023, 4 cols <768. Container <e.g. 1200px>; gutter 24px desktop, 16px mobile.
-- Breakpoints: `sm 640`, `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`.
-- Density: comfortable or compact, one per surface.
+Container <e.g. 1200px>; density comfortable or compact, one per surface. Breakpoints: `sm 640`, `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`.
+
+```mermaid
+flowchart LR
+    M["Mobile under 768<br/>4 cols, 16px gutter"] -->|md 768| T["Tablet 768-1023<br/>8 cols"]
+    T -->|lg 1024| D["Desktop 1024+<br/>12 cols, 24px gutter"]
+```
 
 ## 6. Components
 
@@ -68,6 +99,22 @@ Name variants and the default; no variants the product does not need.
 | Card | flat, outlined | outlined | No drop shadows below `--elevation-1` |
 | Dialog | modal, drawer | modal | Focus trap; ESC and backdrop close |
 | Toast | info, success, warning, error | info | Auto-dismiss only info/success |
+
+Interactive states every component must style:
+
+```mermaid
+stateDiagram-v2
+    state "Default" as Rest
+    [*] --> Rest
+    Rest --> Hover
+    Hover --> Active: press
+    Rest --> Focus: keyboard
+    Focus --> Active
+    Active --> Loading: async
+    Loading --> Rest
+    Loading --> Error
+    Rest --> Disabled
+```
 
 ## 7. Motion
 

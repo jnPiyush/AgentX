@@ -14,14 +14,19 @@
 
 ## 2. Backlog Hierarchy
 
-| Level | Size | Owner | Lifecycle |
-|-------|------|-------|-----------|
-| Epic | Months | Product Manager | Vision -> Discovery -> Delivery -> Done |
-| Feature | Weeks | Architect | Backlog -> Ready -> In Progress -> Done |
-| User Story | Days | Engineer | Backlog -> Ready -> In Progress -> In Review -> Done |
-| Task / Sub-task | Hours | Engineer | Open -> Done |
-| Bug | Hours-days | Engineer | Reported -> In Progress -> Verified -> Closed |
-| Spike | Days (time-boxed) | Architect | Open -> Findings -> Closed |
+Epic (months, PM) > Feature (weeks, Architect) > Story (days, Engineer) > Task (hours). Bugs and time-boxed spikes attach where they surface.
+
+```mermaid
+flowchart TD
+    E1["E-001 Epic: {title}"] --> F1["F-001 Feature: {title}"]
+    E1 --> F2["F-002 Feature: {title}"]
+    F1 --> S1["S-001 Story: {title}"]
+    F1 --> S2["S-002 Story: {title}"]
+    F2 --> S3["S-003 Story: {title}"]
+    S1 --> T1["Task: {title}"]
+    S2 -.-> B1["B-001 Bug: {title}"]
+    F2 -.-> K1["K-001 Spike: {question}"]
+```
 
 ## 3. Prioritization Framework
 
@@ -30,6 +35,22 @@ Primary framework: <RICE (default) | WSJF | MoSCoW | Kano | ICE>; rationale: <wh
 | ID | Title | Reach | Impact (0.25-3) | Confidence (0-1) | Effort (person-weeks) | RICE | Rank |
 |----|-------|-------|-----------------|------------------|----------------------|------|------|
 | F-001 | <feature> | | | | | | |
+
+Plot features by value (score) and effort (0-1); rename points to IDs.
+
+```mermaid
+quadrantChart
+    title Value vs effort
+    x-axis Low effort --> High effort
+    y-axis Low value --> High value
+    quadrant-1 Plan carefully
+    quadrant-2 Quick wins
+    quadrant-3 Fill in
+    quadrant-4 Avoid
+    F-001: [0.3, 0.8]
+    F-002: [0.7, 0.7]
+    F-003: [0.6, 0.2]
+```
 
 ## 4. INVEST Quality Gate (per Story)
 
@@ -72,13 +93,30 @@ Velocity (last 3 sprints): <pts>, <pts>, <pts>.
 
 ## 9. Dependency Graph
 
-<blocking chains, e.g. S-001 -> S-002; external: <API> -> S-002>
+Solid = blocks; dashed = external. Keep in sync with the Parent column above.
+
+```mermaid
+flowchart LR
+    S1["S-001"] --> S2["S-002"]
+    S2 --> S3["S-003"]
+    X1["External: {API / team}"] -.-> S2
+```
 
 ## 10. Release Plan
 
-| Release | Features | Target dates |
-|---------|----------|--------------|
-| <Release N> | <F-001, F-002> | <YYYY-MM-DD> |
+Replace sample dates; one section per release, one bar per feature.
+
+```mermaid
+gantt
+    title Release plan
+    dateFormat YYYY-MM-DD
+    section Release 1
+    F-001 {feature} :r1a, 2026-01-05, 21d
+    F-002 {feature} :r1b, after r1a, 14d
+    Release 1 :milestone, m1, after r1b, 0d
+    section Release 2
+    F-003 {feature} :r2a, after m1, 21d
+```
 
 ## 11. Flow Metrics (sankey)
 
@@ -86,7 +124,20 @@ Velocity (last 3 sprints): <pts>, <pts>, <pts>.
 
 ## 12. Workflow State Machine
 
-Backlog -> Ready (refined + DoR) -> In Progress -> In Review -> Validating (reviewer approved) -> Done (DoD met). In Review or Validating can return to In Progress; Backlog -> Closed (won't do).
+```mermaid
+stateDiagram-v2
+    [*] --> Backlog
+    Backlog --> Ready: refined + DoR
+    Backlog --> Closed: won't do
+    Ready --> InProgress
+    InProgress --> InReview
+    InReview --> InProgress: changes requested
+    InReview --> Validating: reviewer approved
+    Validating --> InProgress: defect found
+    Validating --> Done: DoD met
+    Done --> [*]
+    Closed --> [*]
+```
 
 ## 13. Refinement Cadence
 

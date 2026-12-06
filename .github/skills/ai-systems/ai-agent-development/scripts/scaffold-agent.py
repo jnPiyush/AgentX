@@ -36,16 +36,17 @@ def scaffold_python_agent(
 
     # pyproject.toml
     deps = [
-        '"agent-framework-azure-ai>=0.1.0"',
-        '"azure-identity>=1.15.0"',
-        '"opentelemetry-api>=1.20.0"',
-        '"opentelemetry-sdk>=1.20.0"',
+        '"agent-framework-foundry>=1.16.0"',
+        '"azure-identity>=1.19.0"',
+        '"opentelemetry-exporter-otlp-proto-grpc>=1.30.0"',
         '"python-dotenv>=1.0.0"',
     ]
+    if pattern in ("multi-agent", "sequential"):
+        deps.append('"agent-framework-orchestrations>=1.4.0"')
     if with_eval:
         deps.append('"azure-ai-evaluation>=1.0.0"')
     if with_mcp:
-        deps.append('"agent-framework-mcp>=0.1.0"')
+        deps.append('"mcp>=2.2.0,<3"')
 
     deps_str = ",\n ".join(deps)
 
@@ -87,22 +88,24 @@ testpaths = ["tests"]
     # .env template
     create_file(
         root / ".env.template",
-        """# AI Agent Environment Variables
-# Copy to .env and fill in values
-
-# Microsoft Foundry / Azure OpenAI
-FOUNDRY_ENDPOINT=https://your-project.services.ai.azure.com
-FOUNDRY_API_KEY=your-api-key-here
+        f"""# Copy to .env. Auth is keyless: DefaultAzureCredential (az login locally,
+# managed identity in Azure).
+FOUNDRY_PROJECT_ENDPOINT=https://<resource>.services.ai.azure.com/api/projects/<project>
 FOUNDRY_MODEL=<evaluated-deployment-id>
 
-# OpenTelemetry (optional - for tracing)
+# OpenTelemetry (optional) - read by configure_otel_providers()
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
 OTEL_SERVICE_NAME={name}
-
-# Application
-LOG_LEVEL=INFO
-MAX_TURNS=10
-""",
+"""
+        + (
+            """
+# Judge model for evaluation/evaluate.py
+EVAL_AZURE_OPENAI_ENDPOINT=https://<resource>.openai.azure.com
+EVAL_MODEL=<judge-deployment-id>
+"""
+            if with_eval
+            else ""
+        ),
     )
 
     # .env (gitignored placeholder)
@@ -141,44 +144,25 @@ outputs/
     else:
         agent_code = _python_single_agent(name)
 
-    create_file(root / "src" / name.replace("-", "_") / "__init__.py", "")
-    create_file(root / "src" / name.replace("-", "_") / "agent.py", agent_code)
+    package = root / "src" / name.replace("-", "_")
+    create_file(package / "__init__.py", "")
+    create_file(package / "client.py", _python_client(name))
+    create_file(package / "agent.py", agent_code)
 
-    # Tracing setup
     create_file(
-        root / "src" / name.replace("-", "_") / "tracing.py",
-        f"""\"\"\"OpenTelemetry tracing configuration for {name}.\"\"\"
+        package / "tracing.py",
+        f"""\"\"\"OpenTelemetry tracing for {name}.\"\"\"
 
-import os
+from agent_framework.observability import configure_otel_providers
 
-from opentelemetry import trace
-from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import SimpleSpanProcessor
-
-# Agent Framework auto-instrumentation
-from agent_framework.openai import AIInferenceInstrumentor
 
 def setup_tracing() -> None:
-    \"\"\"Initialize OpenTelemetry tracing with Agent Framework instrumentation.
+    \"\"\"Configure OpenTelemetry providers; Agent Framework spans are emitted by default.
 
-    Call this BEFORE creating any agent or client instances.
+    Exporters come from OTEL_* environment variables such as OTEL_EXPORTER_OTLP_ENDPOINT.
+    Call this before creating agents.
     \"\"\"
-    provider = TracerProvider()
-
-    # Configure exporter based on environment
-    endpoint = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
-    if endpoint:
-        from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
-
-        exporter = OTLPSpanExporter(endpoint=endpoint)
-        provider.add_span_processor(SimpleSpanProcessor(exporter))
-
-    trace.set_tracer_provider(provider)
-
-    # Instrument Agent Framework (auto-captures LLM calls)
-    AIInferenceInstrumentor().instrument()
-
-    print(f"Tracing initialized for {{os.getenv('OTEL_SERVICE_NAME', '{name}')}}")
+    configure_otel_providers()
 """,
     )
 
@@ -237,38 +221,56 @@ async def test_agent_responds():
             root / "evaluation" / "evaluate.py",
             f"""\"\"\"Evaluation harness for {name} agent.\"\"\"
 
+import asyncio
 import json
+import os
 from pathlib import Path
 
-from azure.ai.evaluation import evaluate
 from azure.ai.evaluation import (
- CoherenceEvaluator,
- FluencyEvaluator,
- GroundednessEvaluator,
- RelevanceEvaluator,
+    CoherenceEvaluator,
+    FluencyEvaluator,
+    GroundednessEvaluator,
+    RelevanceEvaluator,
+    evaluate,
 )
+from dotenv import load_dotenv
+
+
+def agent_target(query: str) -> dict:
+    \"\"\"Run the agent for one dataset row; evaluate() maps the result to ${{target.response}}.\"\"\"
+    from {name.replace("-", "_")}.agent import run_agent
+
+    return {{"response": asyncio.run(run_agent(query))}}
+
 
 def run_evaluation():
-    \"\"\"Run evaluation against test dataset.\"\"\"
+    \"\"\"Run the agent over test_dataset.jsonl and score it with AI-assisted evaluators.\"\"\"
+    load_dotenv()
     dataset_path = Path(__file__).parent / "test_dataset.jsonl"
-    if not dataset_path.exists():
-        print("Create evaluation/test_dataset.jsonl with test cases first.")
-        print("Format: {{\\"query\\": \\"...\\"," "\\"expected\\": \\"...\\"," "\\"context\\": \\"...\\"}}")
-        return
+    model_config = {{
+        "azure_endpoint": os.environ["EVAL_AZURE_OPENAI_ENDPOINT"],
+        "azure_deployment": os.environ["EVAL_MODEL"],
+    }}
+    mapping = {{
+        "query": "${{data.query}}",
+        "context": "${{data.context}}",
+        "response": "${{target.response}}",
+    }}
 
     results = evaluate(
         data=str(dataset_path),
+        target=agent_target,
         evaluators={{
-            "coherence": CoherenceEvaluator(),
-            "fluency": FluencyEvaluator(),
-            "groundedness": GroundednessEvaluator(),
-            "relevance": RelevanceEvaluator(),
+            "coherence": CoherenceEvaluator(model_config=model_config),
+            "fluency": FluencyEvaluator(model_config=model_config),
+            "groundedness": GroundednessEvaluator(model_config=model_config),
+            "relevance": RelevanceEvaluator(model_config=model_config),
         }},
+        evaluator_config={{"default": {{"column_mapping": mapping}}}},
         output_path="evaluation/results.json",
     )
+    print(json.dumps(results.get("metrics", results), indent=2))
 
-    print("Evaluation Results:")
-    print(json.dumps(results, indent=2))
 
 if __name__ == "__main__":
     run_evaluation()
@@ -277,33 +279,46 @@ if __name__ == "__main__":
 
         create_file(
             root / "evaluation" / "test_dataset.jsonl",
-            """{"query": "What is the capital of France?", "expected": "Paris", "context": "France is a country in Europe."}
-{"query": "What is 2 + 2?", "expected": "4", "context": "Basic arithmetic question."}
+            """{"query": "What is the capital of France?", "ground_truth": "Paris", "context": "France is a country in Europe."}
+{"query": "What is 2 + 2?", "ground_truth": "4", "context": "Basic arithmetic question."}
 """,
         )
 
-    # MCP server template (optional)
+    # MCP server (optional): exposes the agent itself as an MCP tool over stdio
     if with_mcp:
         create_file(
-            root / "src" / name.replace("-", "_") / "mcp_tools.py",
-            f"""\"\"\"MCP tool definitions for {name} agent.\"\"\"
+            package / "mcp_server.py",
+            f"""\"\"\"Expose the {name} agent as an MCP server over stdio.\"\"\"
 
-from agent_framework.mcp import MCPServer, tool
+from datetime import datetime, timezone
+from typing import Annotated
 
-class {name.replace("-", "").title()}Tools(MCPServer):
-    \"\"\"MCP tools exposed by this agent.\"\"\"
+import anyio
+from agent_framework import Agent, tool
+from mcp.server.stdio import stdio_server
 
-    @tool(description="Example tool that echoes input")
-    async def echo(self, message: str) -> str:
-        \"\"\"Echo the input message back.\"\"\"
-        return f"Echo: {{message}}"
+from .client import build_client
 
-    @tool(description="Get current timestamp")
-    async def get_timestamp(self) -> str:
-        \"\"\"Return current UTC timestamp.\"\"\"
-        from datetime import datetime, timezone
 
-        return datetime.now(timezone.utc).isoformat()
+@tool(approval_mode="never_require")
+def get_timestamp() -> Annotated[str, "Current UTC timestamp in ISO 8601."]:
+    return datetime.now(timezone.utc).isoformat()
+
+
+async def serve() -> None:
+    agent = Agent(
+        client=build_client(),
+        name="{name}",
+        description="Answers questions for {name}.",
+        tools=[get_timestamp],
+    )
+    server = agent.as_mcp_server()
+    async with stdio_server() as (read_stream, write_stream):
+        await server.run(read_stream, write_stream, server.create_initialization_options())
+
+
+if __name__ == "__main__":
+    anyio.run(serve)
 """,
         )
 
@@ -325,9 +340,8 @@ source .venv/bin/activate # Linux/Mac
 # Install dependencies
 pip install -e ".[dev]"
 
-# Configure environment
+# Configure environment (keyless auth: run `az login` locally)
 cp .env.template .env
-# Edit .env with your Foundry credentials
 ```
 
 ## Run
@@ -335,7 +349,7 @@ cp .env.template .env
 ```bash
 python -m {name.replace("-", "_")}.main
 ```
-
+{"" if not with_mcp else chr(10) + "MCP server (stdio): `python -m " + name.replace("-", "_") + ".mcp_server`" + chr(10)}
 ## Test
 
 ```bash
@@ -349,33 +363,54 @@ pytest
 ## Architecture
 
 - **Pattern**: {pattern}
-- **Runtime**: Python 3.11+
-- **Framework**: Microsoft Agent Framework
-- **Tracing**: OpenTelemetry (auto-instrumented)
-{"- **MCP**: Tool server enabled" if with_mcp else ""}
+- **Runtime**: Python 3.11+, Microsoft Agent Framework with `FoundryChatClient`
+- **Tracing**: OpenTelemetry via `configure_otel_providers()`
+{"- **MCP**: agent exposed as an MCP server" if with_mcp else ""}
 """,
     )
+
+
+def _python_client(name: str) -> str:
+    """Generate the shared Foundry chat client factory."""
+    return f"""\"\"\"Foundry chat client for {name}. Keyless auth via DefaultAzureCredential.\"\"\"
+
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import DefaultAzureCredential
+
+
+def build_client() -> FoundryChatClient:
+    return FoundryChatClient(
+        project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
+        model=os.environ["FOUNDRY_MODEL"],
+        credential=DefaultAzureCredential(),
+    )
+"""
+
+
+_FINAL_TEXT = '''
+
+def _final_text(outputs: list) -> str:
+    """Return the text of the last workflow output (AgentResponse or list of Message)."""
+    if not outputs:
+        return ""
+    last = outputs[-1]
+    if isinstance(last, list):
+        last = last[-1] if last else ""
+    return getattr(last, "text", str(last))
+'''
 
 
 def _python_single_agent(name: str) -> str:
     """Generate single agent pattern code."""
     return f"""\"\"\"Single agent implementation for {name}.\"\"\"
 
-import os
+from agent_framework import Agent
 
-from agent_framework.openai import OpenAIChatClient
+from .client import build_client
 
-async def run_agent(query: str) -> str:
- \"\"\"Run the agent with a single query.\"\"\"
- client = OpenAIChatClient(
- model=os.environ["FOUNDRY_MODEL"],
- api_key=os.getenv("FOUNDRY_API_KEY"),
- endpoint=os.getenv("FOUNDRY_ENDPOINT"),
- )
-
- agent = {{
- "name": "{name}",
- "instructions": \"\"\"You are a helpful AI assistant.
+INSTRUCTIONS = \"\"\"You are a helpful AI assistant.
 
 TASK: Answer the user's question accurately and concisely.
 
@@ -383,229 +418,171 @@ CONSTRAINTS:
 - Be factual and cite sources when possible
 - Say "I don't know" if uncertain
 - Keep responses under 500 words
-\"\"\",
- "tools": [],
- }}
+\"\"\"
 
- response = await client.chat(
- messages=[{{"role": "user", "content": query}}],
- agent=agent,
- )
 
- return response.content
+async def run_agent(query: str) -> str:
+    \"\"\"Run the agent with a single query.\"\"\"
+    agent = Agent(client=build_client(), name="{name}", instructions=INSTRUCTIONS)
+    response = await agent.run(query)
+    return response.text
 """
 
 
 def _python_multi_agent(name: str) -> str:
-    """Generate multi-agent pattern code."""
-    return f"""\"\"\"Multi-agent orchestration for {name}.\"\"\"
+    """Generate multi-agent (group chat) pattern code."""
+    return f"""\"\"\"Group chat orchestration for {name}.\"\"\"
 
-import os
+from agent_framework import Agent
+from agent_framework.orchestrations import GroupChatBuilder, GroupChatState
 
-from agent_framework.openai import OpenAIChatClient
-from agent_framework.workflows import GroupChatWorkflow
+from .client import build_client
+
+MAX_MESSAGES = 7  # user task + two researcher/writer/reviewer rounds
+
+
+def round_robin(state: GroupChatState) -> str:
+    names = list(state.participants.keys())
+    return names[state.current_round % len(names)]
+
 
 async def run_agent(query: str) -> str:
- \"\"\"Run multi-agent workflow with group chat orchestration.\"\"\"
- client = OpenAIChatClient(
- model=os.environ["FOUNDRY_MODEL"],
- api_key=os.getenv("FOUNDRY_API_KEY"),
- endpoint=os.getenv("FOUNDRY_ENDPOINT"),
- )
-
- researcher = {{
- "name": "Researcher",
- "instructions": "You research topics thoroughly. Provide factual information with sources.",
- "tools": [],
- }}
-
- writer = {{
- "name": "Writer",
- "instructions": "You write clear, engaging content based on research provided.",
- "tools": [],
- }}
-
- reviewer = {{
- "name": "Reviewer",
- "instructions": "You review content for accuracy, clarity, and completeness. Suggest improvements.",
- "tools": [],
- }}
-
- workflow = GroupChatWorkflow(
- agents=[researcher, writer, reviewer],
- client=client,
- max_turns=10,
- termination_condition="approval",
- )
-
- result = await workflow.run(query=query)
- return result.final_output
-"""
+    \"\"\"Run researcher, writer and reviewer in a round-robin group chat.\"\"\"
+    client = build_client()
+    researcher = Agent(
+        client=client,
+        name="Researcher",
+        instructions="You research topics thoroughly. Provide factual information with sources.",
+    )
+    writer = Agent(
+        client=client,
+        name="Writer",
+        instructions="You write clear, engaging content based on the research provided.",
+    )
+    reviewer = Agent(
+        client=client,
+        name="Reviewer",
+        instructions="You review content for accuracy, clarity and completeness. Suggest improvements.",
+    )
+    workflow = GroupChatBuilder(
+        participants=[researcher, writer, reviewer],
+        selection_func=round_robin,
+        termination_condition=lambda conversation: len(conversation) >= MAX_MESSAGES,
+    ).build()
+    result = await workflow.run(query)
+    return _final_text(result.get_outputs())
+""" + _FINAL_TEXT
 
 
 def _python_sequential_workflow(name: str) -> str:
     """Generate sequential workflow pattern code."""
     return f"""\"\"\"Sequential workflow for {name}.\"\"\"
 
-import os
+from agent_framework import Agent
+from agent_framework.orchestrations import SequentialBuilder
 
-from agent_framework.openai import OpenAIChatClient
-from agent_framework.workflows import SequentialWorkflow
+from .client import build_client
+
 
 async def run_agent(query: str) -> str:
- \"\"\"Run agents in sequence: research -> analyze -> summarize.\"\"\"
- client = OpenAIChatClient(
- model=os.environ["FOUNDRY_MODEL"],
- api_key=os.getenv("FOUNDRY_API_KEY"),
- endpoint=os.getenv("FOUNDRY_ENDPOINT"),
- )
-
- researcher = {{
- "name": "Researcher",
- "instructions": "Gather comprehensive information about the topic.",
- }}
-
- analyzer = {{
- "name": "Analyzer",
- "instructions": "Analyze the research and identify key insights and patterns.",
- }}
-
- summarizer = {{
- "name": "Summarizer",
- "instructions": "Create a concise executive summary from the analysis.",
- }}
-
- workflow = SequentialWorkflow(
- agents=[researcher, analyzer, summarizer],
- client=client,
- handoff_strategy="on_completion",
- )
-
- result = await workflow.run(query=query)
- return result.final_output
-"""
-
+    \"\"\"Run agents in sequence: research -> analyze -> summarize.\"\"\"
+    client = build_client()
+    researcher = Agent(client=client, name="Researcher", instructions="Gather comprehensive information about the topic.")
+    analyzer = Agent(client=client, name="Analyzer", instructions="Identify key insights and patterns in the research.")
+    summarizer = Agent(client=client, name="Summarizer", instructions="Write a concise executive summary of the analysis.")
+    workflow = SequentialBuilder(participants=[researcher, analyzer, summarizer]).build()
+    result = await workflow.run(query)
+    return _final_text(result.get_outputs())
+""" + _FINAL_TEXT
 
 def scaffold_dotnet_agent(root: Path, name: str, pattern: str, with_eval: bool) -> None:
-    """Generate .NET agent project structure."""
+    """Generate .NET agent project structure (single-agent pattern)."""
     safe_name = name.replace("-", ".")
-    namespace = safe_name.replace(".", "").title()
 
-    # .csproj
     create_file(
         root / f"{safe_name}.csproj",
-        f"""<Project Sdk="Microsoft.NET.Sdk">
+        """<Project Sdk="Microsoft.NET.Sdk">
 
- <PropertyGroup>
- <OutputType>Exe</OutputType>
- <TargetFramework>net9.0</TargetFramework>
- <ImplicitUsings>enable</ImplicitUsings>
- <Nullable>enable</Nullable>
- </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
 
- <ItemGroup>
- <PackageReference Include="Microsoft.Agents.AI.AzureAI" Version="*-*" />
- <PackageReference Include="Microsoft.Agents.AI.Workflows" Version="*-*" />
- <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.*" />
- <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="9.*" />
- <PackageReference Include="Azure.Identity" Version="1.*" />
- <PackageReference Include="OpenTelemetry" Version="1.*" />
- <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.*" />
- </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI.Foundry" Version="1.*" />
+    <PackageReference Include="Azure.Identity" Version="1.*" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.*" />
+  </ItemGroup>
 
 </Project>
 """,
     )
 
-    # Program.cs
     create_file(
         root / "Program.cs",
-        f"""using Microsoft.Agents.AI.AzureAI;
+        f"""using Azure.AI.Projects;
+using Azure.Identity;
+using Microsoft.Agents.AI;
 using OpenTelemetry;
 using OpenTelemetry.Trace;
 
-// Setup tracing
+const string SourceName = "{name}";
+
+// OTLP exporter reads OTEL_EXPORTER_OTLP_ENDPOINT.
 using var tracerProvider = Sdk.CreateTracerProviderBuilder()
- .AddSource("{name}")
- .AddOtlpExporter()
- .Build();
+    .AddSource(SourceName)
+    .AddOtlpExporter()
+    .Build();
 
-// Configure client
+var endpoint = Environment.GetEnvironmentVariable("FOUNDRY_PROJECT_ENDPOINT")
+    ?? throw new InvalidOperationException("FOUNDRY_PROJECT_ENDPOINT is not set.");
 var model = Environment.GetEnvironmentVariable("FOUNDRY_MODEL")
- ?? throw new InvalidOperationException("FOUNDRY_MODEL must name an evaluated deployment.");
+    ?? throw new InvalidOperationException("FOUNDRY_MODEL must name an evaluated deployment.");
 
-var client = new OpenAIChatClient(
- model: model,
- apiKey: Environment.GetEnvironmentVariable("FOUNDRY_API_KEY")!,
- endpoint: new Uri(Environment.GetEnvironmentVariable("FOUNDRY_ENDPOINT")!)
-);
+// Keyless auth. In production prefer ManagedIdentityCredential over DefaultAzureCredential.
+AIAgent agent = new AIProjectClient(new Uri(endpoint), new DefaultAzureCredential())
+    .AsAIAgent(model: model, instructions: "You are a helpful AI assistant.", name: "{name}")
+    .AsBuilder()
+    .UseOpenTelemetry(sourceName: SourceName)
+    .Build();
 
-// Run agent
-var response = await client.ChatAsync(
- messages: [new {{ Role = "user", Content = "Hello! What can you help me with?" }}],
- agent: new
- {{
- Name = "{name}",
- Instructions = "You are a helpful AI assistant.",
- Tools = Array.Empty<object>()
- }}
-);
-
-Console.WriteLine($"Response: {{response.Content}}");
+Console.WriteLine(await agent.RunAsync("Hello! What can you help me with?"));
 """,
     )
 
-    # appsettings.json
-    create_file(
-        root / "appsettings.json",
-        """{
- "Foundry": {
- "Endpoint": "",
- "Model": ""
- },
- "Logging": {
- "LogLevel": {
- "Default": "Information"
- }
- }
-}
-""",
-    )
-
-    # .gitignore
     create_file(
         root / ".gitignore",
         """bin/
 obj/
 .vs/
 *.user
-appsettings.Development.json
 .env
 """,
     )
 
-    # README
     create_file(
         root / "README.md",
         f"""# {name}
 
-AI Agent built with [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (.NET).
+AI agent built with [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) (.NET 10).
 
 ## Setup
 
-```bash
-dotnet restore
-# Set FOUNDRY_ENDPOINT, FOUNDRY_API_KEY, and FOUNDRY_MODEL
-```
+Set `FOUNDRY_PROJECT_ENDPOINT` (Foundry project endpoint) and `FOUNDRY_MODEL` (evaluated
+deployment). Auth is keyless via `DefaultAzureCredential`; run `az login` locally.
+Optional: `OTEL_EXPORTER_OTLP_ENDPOINT` for traces.
 
 ## Run
 
 ```bash
 dotnet run
 ```
+
+Pattern: single agent. Multi-agent and sequential scaffolds are Python-only.
 """,
     )
-
 
 def main():
     parser = argparse.ArgumentParser(
@@ -666,12 +643,11 @@ def main():
         print(f" cd {args.name}")
         print(f" python -m venv .venv && .venv/Scripts/activate")
         print(f" pip install -e '.[dev]'")
-        print(f" cp .env.template .env # Fill in credentials")
+        print(f" cp .env.template .env # Set FOUNDRY_PROJECT_ENDPOINT and FOUNDRY_MODEL; az login")
         print(f" python -m {args.name.replace('-', '_')}.main")
     else:
         print(f" cd {args.name}")
-        print(f" dotnet restore")
-        print(f" # Set FOUNDRY_ENDPOINT, FOUNDRY_API_KEY, and FOUNDRY_MODEL env vars")
+        print(f" # Set FOUNDRY_PROJECT_ENDPOINT and FOUNDRY_MODEL env vars; az login")
         print(f" dotnet run")
 
 

@@ -32,8 +32,7 @@ The Power Platform Builder emits `src/Other/Solution.xml` in this shape; replace
     <RootComponents>
       <!-- One <RootComponent> per included component -->
       <RootComponent type="1" schemaName="[prefix]_issue" behavior="0" />
-      <RootComponent type="2" schemaName="[prefix]_issue.[prefix]_name" behavior="0" />
-      <RootComponent type="29" schemaName="[flow-guid]" behavior="0" />
+      <RootComponent type="29" id="{[flow-guid]}" behavior="0" />
     </RootComponents>
     <MissingDependencies />
   </SolutionManifest>

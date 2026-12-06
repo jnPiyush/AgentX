@@ -50,7 +50,11 @@ Diagrams: Mermaid by default; see [diagram-as-code](../skills/diagrams/diagram-a
 
 ## 1a. Two-Pass Review Protocol
 
-Finish Pass A (right thing built?) before Pass B (built well?). Any Pass A FAIL: stop, return CHANGES REQUESTED, do not score Pass B.
+```mermaid
+flowchart LR
+  A["Pass A: right thing built?"] -->|any FAIL| S["Stop: changes requested, skip Pass B"]
+  A -->|all PASS| B["Pass B: built well? (2-7, 9-12)"] --> F["Findings by severity"] --> D["14. Decision"]
+```
 
 | Pass A check | Status | Evidence |
 |--------------|--------|----------|
@@ -68,6 +72,14 @@ Finish Pass A (right thing built?) before Pass B (built well?). Any Pass A FAIL:
 
 Severity scheme: **Critical** | **High** | **Medium** | **Low**. Critical, High and Medium block approval (no HIGH or MEDIUM may stay open); Low is advisory (includes cosmetic lint/style).
 
+```mermaid
+pie title Findings by severity (replace counts)
+  "Critical" : 0
+  "High" : 0
+  "Medium" : 0
+  "Low" : 1
+```
+
 | Severity | Issue | File:Line | Recommendation |
 |----------|-------|-----------|----------------|
 | {Critical/High/Medium/Low} | {issue} | {path#Lnn} | {specific fix} |
@@ -75,6 +87,16 @@ Severity scheme: **Critical** | **High** | **Medium** | **Low**. Critical, High 
 Detail each Critical/High issue: location, category, problem, fix, reference (e.g. [Security Skill](../skills/architecture/security/SKILL.md)).
 
 ## 3. Architecture & Design
+
+Blast radius (changed nodes red; dotted = covering tests):
+
+```mermaid
+flowchart LR
+  C["{Changed component}"]:::changed --> D1["{Direct dependent}"]
+  C --> D2["{Direct dependent}"] --> I["{Indirect consumer}"]
+  T["{Test file}"] -.-> C
+  classDef changed fill:#f99
+```
 
 - Patterns, SOLID, organization, file size, complexity: NOT ASSESSED; {evidence}
 
@@ -216,4 +238,4 @@ Comment format (conventionalcomments.org): `<label> [decorations]: <subject>`. L
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-{Optional Mermaid visuals: review sequence, finding distribution by severity.}
+{Optional extra Mermaid visuals; core diagrams live in sections 1a, 2 and 3.}

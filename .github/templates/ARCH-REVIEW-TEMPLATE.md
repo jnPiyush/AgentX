@@ -62,8 +62,15 @@ inputs:
 ## Summary
 
 - **Pre-review gates**: PASS | FAIL (`<which gate>`)
-- **Findings**: `<c>` Critical, `<h>` High, `<m>` Medium, `<l>` Low
 - **Frameworks cited**: `<Azure WAF | AWS WAF | ATAM | STRIDE | ISO/IEC 25010 | NIST CSF | OWASP | C4 | TOGAF | arc42>`
+
+```mermaid
+pie title Findings by severity (replace with counts)
+    "Critical" : 1
+    "High" : 1
+    "Medium" : 1
+    "Low" : 1
+```
 
 ## Pre-Review Gates
 
@@ -118,9 +125,22 @@ Required for AI-bearing solutions (`needs:ai`); `N/A` only when trivial. Rubric:
 | Selected approach | Pro-Code / Low-Code / Hybrid |
 | Platforms / SDKs named | `<...>` |
 | Alternative on the opposite side considered | `<...>` |
-| Hybrid boundary and contract | `<...>` |
+
 | Rubric score summary and anti-patterns checked | `<...>` |
 | Decision risk | Low / Medium / High: `<reason>` |
+
+Hybrid only: draw the boundary and its contract.
+
+```mermaid
+flowchart LR
+    subgraph Low["Low-code"]
+        LC["{Low-code part}"]
+    end
+    subgraph Pro["Pro-code"]
+        PC["{Pro-code part}"]
+    end
+    LC -- "{contract: API, connector or event}" --> PC
+```
 
 Record findings from this section under Dimension 10 or 12.
 
@@ -147,7 +167,19 @@ Order Critical -> High -> Medium -> Low. Each finding cites the ADR/Spec section
 
 ## STRIDE Threat Model Coverage (Dimension 4)
 
-Per trust boundary mark `Addressed`, `Gap` or `N/A`; every `Gap` becomes a finding.
+Draw the trust boundaries the ADR/Spec describe, then mark each `Addressed`, `Gap` or `N/A`; every `Gap` becomes a finding.
+
+```mermaid
+flowchart LR
+    Actor(["{Actor}"]) -- "{flow}" --> Entry
+    subgraph TB1["Trust boundary: {name}"]
+        Entry["{Entry point}"] --> Svc["{Service}"]
+    end
+    subgraph TB2["Trust boundary: {name}"]
+        Store[("{Store}")]
+    end
+    Svc -- "{data flow}" --> Store
+```
 
 | Trust boundary | S | T | R | I | D | E |
 |----------------|---|---|---|---|---|---|
@@ -167,13 +199,36 @@ Every `Unmapped` NFR becomes a finding.
 |-----------|--------|----------|-------------------|---------------|
 | `<e.g. consistency vs availability>` | | | | |
 
+```mermaid
+quadrantChart
+    title Trade-off risk profile
+    x-axis Low sensitivity --> High sensitivity
+    y-axis Low cost if wrong --> High cost if wrong
+    quadrant-1 Must resolve
+    quadrant-2 Monitor
+    quadrant-3 Accept
+    quadrant-4 Validate early
+    Trade-off 1: [0.7, 0.8]
+    Trade-off 2: [0.3, 0.4]
+```
+
 ## Open Questions for Architect
 
 - `<question>`
 
 ## Decision Rationale
 
-`<2-4 sentences: why APPROVED / CHANGES REQUESTED / BLOCKED, citing the highest-severity findings>`
+```mermaid
+flowchart LR
+    G{"All gates PASS?"} -- no --> B["BLOCKED"]
+    G -- yes --> F{"Open Critical or High?"}
+    F -- yes --> C["CHANGES REQUESTED"]
+    F -- no --> M{"Medium cluster on one dimension?"}
+    M -- yes --> C
+    M -- no --> A["APPROVED"]
+```
+
+`<2-4 sentences: why this verdict, citing the highest-severity findings>`
 
 ## Self-Review Checklist (Reviewer)
 
@@ -186,8 +241,17 @@ Every `Unmapped` NFR becomes a finding.
 
 ## Appendix A: ATAM, WAF, Fitness Functions, and Sustainability (v8.4.43+)
 
-Optional: ATAM utility tree (leaf `<scenario> (importance, difficulty)`, L/M/H), WAF pillar scores (current, target, gap, top action), attack tree, fitness functions (type, threshold, tool), sustainability levers.
+Optional ATAM utility tree; leaves are `<scenario> (importance, difficulty)`, L/M/H.
+
+```mermaid
+flowchart LR
+    U["Utility"] --> P["Performance"] --> P1["{scenario} (H, M)"]
+    U --> R["Reliability"] --> R1["{scenario} (H, H)"]
+    U --> S["Security"] --> S1["{scenario} (M, L)"]
+```
+
+Also optional: WAF pillar scores (current, target, gap, top action), attack tree, fitness functions (type, threshold, tool), sustainability levers.
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-Optional Mermaid diagrams (quality-attribute mindmap, pillar scores, risk profile, review sequence).
+Optional Mermaid diagrams (quality-attribute mindmap, pillar scores, review sequence).

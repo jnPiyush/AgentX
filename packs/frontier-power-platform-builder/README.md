@@ -11,7 +11,7 @@ roles, environment variables) and Tier-3 (Copilot Studio agents).
 | Compatibility entry | `agents/low-code-builder.agent.md` | Redirects the former Low-Code Builder name |
 | Skill (T1) | `.github/skills/low-code/solution-anatomy/SKILL.md` | Solution.xml, publisher, prefix, RootComponents |
 | Skill (T1) | `.github/skills/low-code/dataverse-schema/SKILL.md` | Entity.xml, columns, choices, relationships |
-| Skill (T1) | `.github/skills/low-code/power-automate-flow-json/SKILL.md` | Workflows/*-FLOW.json |
+| Skill (T1) | `.github/skills/low-code/power-automate-flow-json/SKILL.md` | Workflows/<prefix>_<FlowName>-<GUID>.json + .data.xml |
 | Skill (T1) | `.github/skills/low-code/pac-cli/SKILL.md` | pac solution pack/unpack/check, import |
 | Skill (T2) | `.github/skills/low-code/canvas-app-yaml/SKILL.md` | Canvas `.fx.yaml`, Power Fx |
 | Skill (T2) | `.github/skills/low-code/model-driven-app/SKILL.md` | AppModule, SiteMap, FormXml, SavedQuery |

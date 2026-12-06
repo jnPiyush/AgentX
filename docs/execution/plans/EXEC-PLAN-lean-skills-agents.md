@@ -72,3 +72,26 @@ metered-run failure also fails on master), node tests and test-framework.sh 119/
 
 Recovery: every change is content or a small parser fix; revert the commit to
 restore the previous files.
+
+## Round 3: AI-Agent Scripts, Power Platform Example, Template Diagrams
+
+Progress:
+- [x] Rewrite `scaffold-agent.py` and `run-model-comparison.py` to the current Agent
+      Framework API (`FoundryChatClient`, `Agent.run`, orchestration builders,
+      `configure_otel_providers`, `as_mcp_server`; .NET `AsAIAgent`), keyless auth.
+- [x] Make the Power Platform example pack cleanly: real `Entity.xml` shape,
+      relationship files, `<connectionreferences>` in Customizations.xml, flow
+      `.data.xml` sidecar, type 29 RootComponent by id, no type 2 entries; align the
+      low-code skills with it.
+- [x] Add 69 Mermaid diagrams across the 15 templates; keep checklists and one prose
+      placeholder per required section so Mission Control and the stage gate still
+      read them.
+
+Decision Log:
+- Verify API and file shapes against upstream samples and real exports, not memory.
+- Keep diagrams as additions where tooling parses prose (EXEC-PLAN Progress and Steps).
+
+Validation: generated Python scaffolds run against agent-framework-core 1.26.0 with
+the model call stubbed; .NET scaffold builds; pac 2.16.1 pack and unpack clean;
+mermaid 11 parses 69/69; ai-agent-scaffold 19/19; stage-gate 113/113; aggregate
+259/261 (harness-audit and metered-run also fail on master).

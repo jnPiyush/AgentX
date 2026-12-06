@@ -30,7 +30,7 @@ inputs:
 **PRD**: `docs/artifacts/prd/PRD-{id}.md`
 **UX**: `docs/ux/UX-{id}.md`
 
-> Diagrams: Mermaid by default; use PlantUML, draw.io, Structurizr or Graphviz only when Mermaid cannot express it, a Visio round-trip is required, or the user asks, and record why in a header comment ([diagram-as-code](../skills/diagrams/diagram-as-code/SKILL.md)). Zero code: the architecture stage gate rejects any fence that is not a diagram.
+> Diagrams: Mermaid by default; use PlantUML, draw.io, Structurizr or Graphviz only when Mermaid cannot express it, a Visio round-trip is required, or the user asks, and record why in a header comment ([diagram-as-code](../skills/diagrams/diagram-as-code/SKILL.md)). Zero code: the architecture stage gate rejects any fence that is not a diagram. Prefer a diagram over prose wherever a picture carries the point.
 
 ## Table of Contents
 
@@ -38,10 +38,15 @@ inputs:
 
 ## Context
 
-{Problem and why a decision is needed now.}
+{Problem and why a decision is needed now.} Requirements: {from PRD and UX}. Constraints: {technical, resource, team}.
 
-- Requirements: {from PRD and UX}
-- Constraints: {technical, resource, team}
+```mermaid
+flowchart LR
+    Actor(["{Actor}"]) --> Sys["{System under decision}"]
+    Sys --> Ext["{External system}"]
+    Sys --> Store[("{Existing data store}")]
+    Req>"{PRD / UX requirement}"] -.-> Sys
+```
 
 ## Decision
 
@@ -49,12 +54,30 @@ We will {specific, actionable decision}.
 
 ```mermaid
 flowchart LR
-    A["{Component}"] --> B["{Component}"]
+    Caller(["{Caller}"]) --> A
+    subgraph Changed["Changed by this decision"]
+        A["{Component}"] --> B["{Component}"]
+    end
+    B --> Ext[("{Existing system}")]
 ```
 
 ## Options Considered
 
-Compare every option on the same criteria: description, pros, cons, Effort (S | M | L | XL), Risk (Low | Medium | High).
+Compare every option on the same criteria: description, pros, cons, Effort (S | M | L | XL), Risk (Low | Medium | High). Plot every option:
+
+```mermaid
+quadrantChart
+    title Options by effort and risk
+    x-axis Low effort --> High effort
+    y-axis Low risk --> High risk
+    quadrant-1 Avoid
+    quadrant-2 Fast but risky
+    quadrant-3 Preferred
+    quadrant-4 Safe but costly
+    Option 1: [0.3, 0.3]
+    Option 2: [0.6, 0.7]
+    Option 3: [0.8, 0.2]
+```
 
 ### Option 1: {Name}
 
@@ -80,7 +103,18 @@ We chose **Option {n}** because {decision drivers and why each rejected option l
 
 ## Implementation
 
-Spec: `docs/artifacts/specs/SPEC-{id}.md`. {High-level steps and milestones.}
+Spec: `docs/artifacts/specs/SPEC-{id}.md`.
+
+```mermaid
+gantt
+    title Milestones
+    dateFormat YYYY-MM-DD
+    section Build
+    Milestone 1 :m1, 2026-01-05, 14d
+    Milestone 2 :m2, after m1, 14d
+    section Release
+    Rollout :r1, after m2, 7d
+```
 
 ## AI/ML Architecture (if applicable)
 
@@ -91,7 +125,14 @@ Include when the issue has `needs:ai` or the PRD has AI/ML Requirements; otherwi
 | {model} | {provider} | {window} | {cost} | {latency} | {yes/no} |
 
 - Pattern: {single agent | multi-agent | human-in-the-loop | reflection | RAG | MCP Server | MCP App | hybrid}
-- Inference pipeline: {request -> preprocess -> context/RAG -> model -> parse -> validate -> response, with decisions per stage}
+
+```mermaid
+flowchart LR
+    Req(["Request"]) --> Pre["Preprocess"] --> Ctx["Context / RAG"] --> Model["{Model}"] --> Val{"Parse and validate"}
+    Val -- valid --> Res(["Response"])
+    Val -- invalid --> Fb["{Fallback model or safe refusal}"]
+```
+
 - Evaluation: {metric, evaluator, threshold, how measured; include quality, latency, cost}
 - AI risks: {hallucination, rate limits, cost overrun, latency, prompt injection, silent model updates; mitigation each}
 - MCP (if any): {transport stdio or SSE/HTTP; one tool per action; URI resources with MIME types; structured MCP errors; input validation and SSRF prevention}
@@ -116,4 +157,15 @@ Optional (MADR 4.0): frontmatter `decision-makers`, `consulted`, `informed`; 3-7
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-Optional Mermaid diagrams (review sequence, options mindmap, status lifecycle).
+Optional: the critical runtime flow under the chosen option; add an options mindmap or status lifecycle if useful.
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant A as Component A
+    participant B as Component B
+    U->>A: request
+    A->>B: call
+    B-->>A: result
+    A-->>U: response
+```

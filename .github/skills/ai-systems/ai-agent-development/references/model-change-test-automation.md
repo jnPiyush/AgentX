@@ -64,8 +64,8 @@ python scripts/run-model-comparison.py --results-dir evaluation/results/ --check
 CI: full matrix weekly and on `workflow_dispatch` or pushes touching `config/models.yaml` or
 `evaluation/**`, primary-only regression on push, daily canary smoke test; run every model even
 if one fails; upload `evaluation/` and post `comparison-report.md` on the PR. The built-in runner
-reads `FOUNDRY_ENDPOINT` and `FOUNDRY_API_KEY` secrets; prefer OIDC (`azure/login`) with your own
-runner plus `--skip-eval`.
+reads `FOUNDRY_PROJECT_ENDPOINT` and authenticates with `DefaultAzureCredential`; in CI use OIDC
+(`azure/login`) so no API key is stored.
 
 ## Model Injection (canonical)
 

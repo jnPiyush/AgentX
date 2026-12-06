@@ -20,6 +20,18 @@ description: 'Execution plan template for complex multi-step work.'
 
 - [ ] {Milestone}
 
+Optional timeline:
+
+```mermaid
+gantt
+  title Milestones (done / active / planned)
+  dateFormat YYYY-MM-DD
+  section {Phase}
+  {Milestone 1} :done, m1, 2026-01-05, 2d
+  {Milestone 2} :active, m2, after m1, 3d
+  {Milestone 3} :m3, after m2, 2d
+```
+
 ## Surprises & Discoveries
 
 - Observation: {what} - Evidence: {where}
@@ -44,7 +56,17 @@ description: 'Execution plan template for complex multi-step work.'
 
 | # | Step | Owner | Status | Notes |
 |---|------|-------|--------|-------|
-| 1 | | | Not Started | |
+| 1 | {step} | {owner} | Not Started | |
+
+Dependency order:
+
+```mermaid
+flowchart LR
+  S1["1 {Step}"] --> S2["2 {Step}"]
+  S1 --> S3["3 {Step}"]
+  S2 --> S4["4 {Step}"]
+  S3 --> S4
+```
 
 ## Concrete Steps
 
@@ -63,11 +85,23 @@ Record at least one `Evidence: <path>`, `Validation command: <cmd>` or `[PASS]`/
 
 ## Idempotence and Recovery
 
-{How to retry safely and recover from a half-finished step.}
+Safe re-run command: {command}; partial-state cleanup: {files and state}
+
+```mermaid
+flowchart TD
+  F["Step {n} fails or stops halfway"] --> Q{"Safe to re-run?"}
+  Q -->|yes| R["Re-run: {command}"]
+  Q -->|no| P{"Partial state left?"}
+  P -->|yes| C["Clean up: {files, state}"] --> R
+  P -->|no| RB["Rollback Plan"]
+  R --> V{"Validation passes?"}
+  V -->|yes| N["Continue to step {n+1}"]
+  V -->|no| RB
+```
 
 ## Rollback Plan
 
-{How to undo.}
+{Exact undo commands and the state they restore.}
 
 ## Artifacts and Notes
 
@@ -79,7 +113,7 @@ Record at least one `Evidence: <path>`, `Validation command: <cmd>` or `[PASS]`/
 
 ## Appendix A: Plan Diagrams (v8.4.43+)
 
-Optional Mermaid diagrams (phase gantt, slice dependency graph, plan lifecycle) and a risk burn-down table.
+Optional: plan lifecycle diagram and a risk burn-down table (gantt and dependency graph live in Progress and Steps).
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 

@@ -72,7 +72,7 @@ Owns `type:lowcode` work, `PRD-LOWCODE-*` artifacts and older `low-code-builder`
 Generate deterministic UNMANAGED source under `solutions/<solution-name>/` with one publisher
 prefix; fix publisher, prefix and solution identity first and never invent tenant metadata.
 Register every component in `Other/Solution.xml`; add `README.md`, a `.gitignore` (`build/`,
-`*.zip`, `.pac/`, `bin/`, `obj/`) and `connectionreferences.json` when flows or connectors exist.
+`*.zip`, `.pac/`, `bin/`, `obj/`); declare connection references in `Other/Customizations.xml`.
 Keep flow and component IDs stable. Mirror a verified live export for preview schemas.
 
 - Validate from the solution root (without `pac`, report the gate as unverified):

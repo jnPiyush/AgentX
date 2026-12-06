@@ -28,11 +28,18 @@ inputs:
 | Started | ${session_date} |
 | Last Updated | ${session_date} |
 
-- [ ] Research & planning
-- [ ] Implementation
-- [ ] Testing (80% coverage)
-- [ ] Documentation
-- [ ] Review ready
+```mermaid
+gantt
+  title Done vs remaining
+  dateFormat YYYY-MM-DD
+  section Phases
+  Research and planning :done, p1, 2026-01-05, 1d
+  Implementation :active, p2, after p1, 3d
+  Testing (80% coverage) :p3, after p2, 2d
+  Documentation :p4, after p3, 1d
+  Review ready :milestone, p5, after p4, 0d
+```
+
 - [ ] GenAI (if applicable): prompts, eval dataset, pinned model, guardrails, LLM-judge thresholds, tracing
 - [ ] MCP (if applicable): JSON Schema tools, resources, host end-to-end test, security review
 
@@ -68,13 +75,29 @@ inputs:
 **Final Status**: In Progress | Ready for Review | Completed
 **Sessions**: {n} | **Checkpoints**: {n} | **Coverage**: {%} | **Ready for Handoff**: Yes | No
 
+```mermaid
+pie title Completion (replace counts)
+  "Done" : 1
+  "In progress" : 1
+  "Remaining" : 1
+```
+
 | Artifact | Path | Description |
 |----------|------|-------------|
 | <!-- e.g., Component --> | <!-- src/... --> | <!-- brief --> |
 
 ## Appendix A: Progress Diagrams (v8.4.43+)
 
-{Optional: session timeline, status flow (Backlog -> In Progress -> In Review -> Validating -> Done), checkpoint chain.}
+```mermaid
+stateDiagram-v2
+  [*] --> Backlog
+  Backlog --> InProgress
+  InProgress --> InReview
+  InReview --> InProgress: changes requested
+  InReview --> Validating
+  Validating --> Done
+  Done --> [*]
+```
 
 | Slice | Planned | Actual | Drift | Status |
 |-------|---------|--------|-------|--------|
@@ -82,4 +105,9 @@ inputs:
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-{Optional Mermaid visuals: velocity, status distribution, loop sequence.}
+```mermaid
+timeline
+  title Sessions and checkpoints
+  Session 1 : {agent role} : CP-001 {decision}
+  Session 2 : {agent role} : {checkpoint}
+```

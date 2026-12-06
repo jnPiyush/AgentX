@@ -59,13 +59,38 @@ Not run: <missing checks and reasons, including native detector coverage>
 
 ## 3. User Research
 
-| Persona (from PRD) | Goals | Pain points | Skill | Device |
-|--------------------|-------|-------------|-------|--------|
-| {name} | {goals} | {pains} | {level} | {mobile/desktop} |
+Research basis: {method participants and date}
+
+```mermaid
+mindmap
+  root(("Personas from PRD"))
+    P1["{Persona 1}"]
+      P1G["Goal: {goal}"]
+      P1P["Pain: {pain}"]
+      P1D["{skill level}, {mobile / desktop}"]
+    P2["{Persona 2}"]
+      P2G["Goal: {goal}"]
+      P2D["{skill level}, {mobile / desktop}"]
+```
+
+Current-state journey (score 1-5 = satisfaction; low scores are design targets):
+
+```mermaid
+journey
+    title {Persona}: {task}
+    section {Discover}
+      {step}: 3: {Persona}
+    section {Act}
+      {step}: 2: {Persona}, System
+    section {Confirm}
+      {step}: 4: {Persona}
+```
 
 ## 4. User Flows
 
-{Per flow: trigger, goal, preconditions, steps with system responses, alternative and error paths.}
+Primary flow: {persona} completes {task}; recovery paths: {cases}
+
+One flowchart per flow: trigger, steps with system responses, alternative and error paths.
 
 ```mermaid
 flowchart TD
@@ -76,7 +101,17 @@ flowchart TD
 
 ## 5. Wireframes
 
-{Per screen: purpose, context, ASCII or linked layout, responsive behavior per breakpoint.}
+Screens: {screen - purpose - prototype link}
+
+Screen navigation map; then per screen: purpose, ASCII or linked layout, behavior per breakpoint.
+
+```mermaid
+flowchart LR
+    H["{Home}"] --> L["{List}"] --> DT["{Detail}"]
+    DT --> ED["{Edit}"] -->|save| DT
+    H --> S["{Settings}"]
+    DT -.->|back| L
+```
 
 ## 6. Component Specifications
 
@@ -90,7 +125,19 @@ flowchart TD
 
 ## 8. Interactions & Animations
 
-{Durations, easing, micro-interactions, loading states (skeleton, spinner, progress); honor `prefers-reduced-motion`.}
+{Durations, easing, micro-interactions; honor `prefers-reduced-motion`.} Screen data states (show skeleton, spinner or progress in Loading):
+
+```mermaid
+stateDiagram-v2
+    [*] --> Empty
+    Empty --> Loading: {trigger}
+    Loading --> Loaded
+    Loading --> Partial: {some data}
+    Loading --> Error: {failure}
+    Error --> Loading: retry
+    Loaded --> Loading: refresh
+    Partial --> Loaded
+```
 
 ## 9. Accessibility (WCAG 2.1 AA)
 
@@ -137,7 +184,7 @@ HTML/CSS prototype is MANDATORY: `docs/ux/prototypes/{feature-name}/index.html`.
 
 ## Appendix A: NN/g Journey Map, Service Blueprint, IA, and Heuristics (v8.4.43+)
 
-{Optional: journey map, service blueprint, sitemap, per-screen state diagram, microcopy table, state matrix, theme tokens, WCAG crosswalk.}
+{Optional: service blueprint, microcopy table, state matrix, theme tokens, WCAG crosswalk.}
 
 | # | NN/g heuristic | Pass | Evidence / fix |
 |---|----------------|------|----------------|
@@ -145,4 +192,4 @@ HTML/CSS prototype is MANDATORY: `docs/ux/prototypes/{feature-name}/index.html`.
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-{Optional Mermaid visuals: timeline, funnel, interaction sequence, screen flow.}
+{Optional Mermaid visuals: timeline, funnel, interaction sequence.}

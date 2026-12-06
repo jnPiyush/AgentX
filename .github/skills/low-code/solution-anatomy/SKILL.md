@@ -31,28 +31,30 @@ Pins the canonical source tree, Solution.xml fields, prefix and naming rules, Ro
 ```text
 <solution-root>/src/
   Other/Solution.xml         # UniqueName, Version, Publisher, Managed, RootComponents
-  Other/Customizations.xml   # global option sets, security roles, sitemap
-  Other/Relationships.xml    # cross-entity relationships
-  Entities/<prefix>_<entityname>/  Entity.xml FormXml/ SavedQueries/ Views/
+  Other/Customizations.xml   # option sets, roles, sitemap, <connectionreferences>
+  Other/Relationships.xml    # relationship index; definitions in Other/Relationships/<ReferencedEntity>.xml
+  Entities/<prefix>_<entityname>/  Entity.xml FormXml/ SavedQueries/
   CanvasApps/<prefix>_<appname>_<DocumentUri>/  CanvasManifest.json Src/*.fx.yaml Assets/
-  Workflows/<prefix>_<name>-FLOW.json
-  Bots/<prefix>_<botname>/  bot.yaml topics/*.yaml knowledge/*.yaml
-  Roles/ WebResources/ OptionSets/ ConnectionReferences/ EnvironmentVariables/
+  Workflows/<prefix>_<FlowName>-<GUID>.json  + .json.data.xml sidecar
+  bots/<schemaname>/  bot.xml configuration.json
+  botcomponents/<schemaname>.<kind>.<name>/  botcomponent.xml data
+  environmentvariabledefinitions/<prefix>_<name>/  environmentvariabledefinition.xml
+  Roles/ WebResources/
 ```
 - Only `src/Other/Solution.xml` and `src/Other/Customizations.xml` are required.
-- Solution.xml: `UniqueName` (lowercase, alphanumeric, underscores, tenant-unique, `<publisherprefix>_<short_solution_name>`), `LocalizedName`, `Description`, `Version` (`MAJOR.MINOR.BUILD.REVISION`), `Managed` `0`, inline `Publisher` (`UniqueName`, `LocalizedNames`, `CustomizationPrefix`, `CustomizationOptionValuePrefix`), `RootComponents` (`type` + `schemaName` each), `MissingDependencies` (empty unless layered on another solution).
+- Solution.xml: `UniqueName` (lowercase, alphanumeric, underscores, tenant-unique, `<publisherprefix>_<short_solution_name>`), `LocalizedName`, `Description`, `Version` (`MAJOR.MINOR.BUILD.REVISION`), `Managed` `0`, inline `Publisher` (`UniqueName`, `LocalizedNames`, `CustomizationPrefix`, `CustomizationOptionValuePrefix`), `RootComponents` (`type` + `schemaName`, or `id="{guid}"` for GUID-keyed components such as flows), `MissingDependencies` (empty unless layered on another solution).
 - One permanent prefix per publisher (`agentx` -> `agx`); every custom table, column, choice, flow, app and bot starts with `<prefix>_`. `CustomizationOptionValuePrefix` is a 5-digit integer (e.g. `10000`).
-- RootComponent types: 1 table (`agx_issue`), 2 attribute (`agx_issue.agx_severity`), 9 option set (`agx_priority`), 20 security role (GUID), 29 flow (GUID), 60 system form (GUID), 61 web resource (`agx_/scripts/foo.js`), 80 model-driven app (AppModule), 300 canvas app (GUID), 371 connector, 380 environment variable definition (`agx_envvar`). Connection references have no fixed documented type: copy their line from an unpacked export, never use 80. Emit only what exists.
+- RootComponent types: 1 table (`agx_issue`), 2 attribute (`agx_issue.agx_severity`), 9 option set (`agx_priority`), 20 security role (GUID), 29 flow (`id="{guid}"`), 60 system form (GUID), 61 web resource (`agx_/scripts/foo.js`), 80 model-driven app (AppModule), 300 canvas app (GUID), 371 connector, 380 environment variable definition (`agx_envvar`). Connection references get no RootComponent: declare them in Customizations.xml `<connectionreferences>` (`connectionreferencelogicalname`, `connectionreferencedisplayname`, `connectorid`, `iscustomizable`, `statecode` 0, `statuscode` 1). Emit only what exists.
 - Names: table `agx_issue`, column `agx_severity`, choice `agx_priority`, flow `agx_NotifyOnIssueCreated`, canvas app `agx_IssueTrackerApp`, bot `agx_issue_copilot`, connection reference `agx_sharedoutlook365`.
 - Generate unmanaged source only; never commit `*_managed.zip` or other zips.
 - Version: new solution `1.0.0.0`; additive regeneration bumps `REVISION`; schema-breaking change bumps `BUILD` and is noted in `Description`. Bump on every regeneration.
-- Companion files: `README.md` (pack + import 3-command flow), `.gitignore` (`*.zip`, `bin/`, `obj/`, `.pac/`), `connectionreferences.json` when flows exist.
+- Companion files: `README.md` (pack + import 3-command flow), `.gitignore` (`*.zip`, `bin/`, `obj/`, `.pac/`).
 
 ## Workflow
 1. Pick publisher, prefix and `UniqueName`; write Solution.xml and a Customizations.xml shell.
 2. Create only the folders the requested components need; author each with its skill.
 3. Add one RootComponent per component and bump `Version`.
-4. Emit README, .gitignore and `connectionreferences.json`.
+4. Declare connection references in Customizations.xml; emit README and .gitignore.
 5. Run `pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged`; failure means the tree is invalid.
 
 ## Checklist
@@ -66,4 +68,4 @@ Pins the canonical source tree, Solution.xml fields, prefix and naming rules, Ro
 ## Troubleshooting
 - Customizations cannot be exported back: schema names lack the prefix.
 - Flows or canvas apps fail to bind after import: replace hardcoded URLs or GUIDs with environment variables and connection references.
-- Importer prompts for every connection: add `connectionreferences.json`.
+- Flow cannot bind a connection on import: its `connectionReferenceLogicalName` is missing from Customizations.xml `<connectionreferences>`.

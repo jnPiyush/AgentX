@@ -55,13 +55,21 @@ Shared dated calendar, milestone model and visual plan for the workstreams in sc
 
 ## 3. Dated MVP Sprint Calendar
 
-| Sprint | Dates | Focus | Primary Outcome |
-|--------|-------|-------|-----------------|
-| Sprint 1 | {YYYY-MM-DD to YYYY-MM-DD} | {focus} | {outcome} |
+Sprint length: {n} weeks; MVP start {date}, MVP gate {date}
 
-| MVP Gate | Target Date | Meaning |
-|----------|-------------|---------|
-| {Foundation Baseline Complete / MVP Build Complete} | {YYYY-MM-DD} | {meaning} |
+Replace sample dates; one bar per sprint labeled with its focus, milestones for MVP gates.
+
+```mermaid
+gantt
+    title MVP sprints
+    dateFormat YYYY-MM-DD
+    section MVP
+    Sprint 1 {focus} :s1, 2026-01-05, 14d
+    Sprint 2 {focus} :s2, after s1, 14d
+    Foundation baseline complete :milestone, g1, after s1, 0d
+    Sprint 3 {focus} :s3, after s2, 14d
+    MVP build complete :milestone, g2, after s3, 0d
+```
 
 ## 4. Dated Release Plan
 
@@ -69,38 +77,70 @@ Shared dated calendar, milestone model and visual plan for the workstreams in sc
 |----------------------|-------|-------|---------------|---------------|
 | {Release 0: Foundation Baseline} | {dates} | {scope} | {exit standard} | {owner} |
 
-Readiness status model: Drafted -> Scope Locked -> In Build -> QA Ready -> UAT Ready -> Go-Live Ready -> Live -> Hypercare -> Stable.
+Readiness status model:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Drafted
+    Drafted --> ScopeLocked
+    ScopeLocked --> InBuild
+    InBuild --> QAReady
+    QAReady --> UATReady
+    UATReady --> GoLiveReady
+    GoLiveReady --> Live
+    Live --> Hypercare
+    Hypercare --> Stable
+    Hypercare --> InBuild: rollback
+    Stable --> [*]
+```
 
 ## 5. Capability Waves and Planning Logic
 
-| Wave | Dates | Planning workshop | Workstream A Scope | Workstream B Scope |
-|------|-------|-------------------|--------------------|--------------------|
-| {Wave 1: MVP} | {dates} | {workshop and what it shapes} | {scope} | {scope} |
+Wave order rationale: {why each wave precedes the next}
 
-| Cross-Workstream Dependency | Why It Matters | Dependent Waves |
-|-----------------------------|----------------|-----------------|
-| {shared identity, telemetry, templates, support readiness} | {reason} | {waves} |
+Each wave box names its dates and planning workshop; dashed edges are cross-workstream dependencies.
+
+```mermaid
+flowchart LR
+    subgraph W1["Wave 1: MVP {dates}"]
+        A1["A: {scope}"]
+        B1["B: {scope}"]
+    end
+    subgraph W2["Wave 2: {name} {dates}"]
+        A2["A: {scope}"]
+        B2["B: {scope}"]
+    end
+    W1 --> W2
+    D1["Shared: {identity / telemetry}"] -.->|"{why}"| A1
+    D1 -.-> B2
+```
 
 ## 6. One-Year Roadmap by Milestone
 
-| Milestone | Date | Portfolio Meaning | Workstream A Focus | Workstream B Focus |
-|-----------|------|-------------------|--------------------|--------------------|
-| {Milestone 1} | {YYYY-MM-DD} | {meaning} | {focus} | {focus} |
+Milestone dates: {milestone - date - exit criterion}
+
+```mermaid
+timeline
+    title One-year roadmap
+    {YYYY-MM-DD} : {Milestone 1} : A - {focus} : B - {focus}
+    {YYYY-MM-DD} : {Milestone 2} : A - {focus} : B - {focus}
+    {YYYY-MM-DD} : {Milestone 3} : A - {focus} : B - {focus}
+```
 
 ## 7. Visual Timeline
 
-Replace sample dates with real values so the chart renders.
+Release-level view; replace sample dates with real values so the chart renders.
 
 ```mermaid
 gantt
     title Portfolio Roadmap
     dateFormat YYYY-MM-DD
-    section MVP
-    Sprint 1 Foundation :s1, 2026-01-05, 2026-01-16
-    Sprint 2 Intake     :s2, 2026-01-19, 2026-01-30
-    section Release
+    section Release 0
+    Foundation baseline :r0, 2026-01-05, 2026-02-27
+    section Release 1
     UAT                 :uat, 2026-03-02, 2026-03-27
     Pilot Go-Live       :milestone, m4, 2026-04-06, 1d
+    Hypercare           :hc, 2026-04-06, 2026-05-01
 ```
 
 ## 8. Quality Gates
@@ -113,7 +153,19 @@ Go-live readiness: business sign-off, training, support owner, communications, m
 
 ## 9. Workstream Mapping
 
-- {Workstream}: MVP {scope}; Release 2 {scope}; Release 3 {scope}; Release 4 {scope}
+Workstreams: {workstream - owner - capabilities}
+
+```mermaid
+mindmap
+  root(("${portfolio_title}"))
+    WA["{Workstream A}"]
+      WA1["MVP: {scope}"]
+      WA2["Release 2: {scope}"]
+      WA3["Release 3: {scope}"]
+    WB["{Workstream B}"]
+      WB1["MVP: {scope}"]
+      WB2["Release 2: {scope}"]
+```
 
 ## 10. Notes for the Product Manager
 
@@ -125,4 +177,4 @@ Keep in sync with PRDs, ADRs, UX artifacts and release-readiness evidence; updat
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-{Optional Mermaid visuals: release timeline, capacity allocation, release branch strategy.}
+{Optional Mermaid visuals: capacity allocation, release branch strategy.}

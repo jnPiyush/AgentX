@@ -1,6 +1,6 @@
 {
   "$schemaVersion": 1,
-  "generated": "2026-12-06T00:33:58Z",
+  "generated": "2026-12-06T14:33:58Z",
   "source": ".github/skills/**/SKILL.md",
   "totalCount": 63,
   "countsByCategory": [
@@ -450,7 +450,7 @@
       "name": "power-automate-flow-json",
       "category": "low-code",
       "path": ".github/skills/low-code/power-automate-flow-json/SKILL.md",
-      "description": "Author Power Automate cloud flow JSON (Workflows/<name>-FLOW.json) for unpacked solutions; use when generating or reviewing triggers, actions, connection references and runAfter error handling."
+      "description": "Author Power Automate cloud flow JSON (Workflows/<prefix>_<FlowName>-<GUID>.json plus .data.xml) for unpacked solutions; use when generating or reviewing triggers, actions, connection references and runAfter error handling."
     },
     {
       "id": "low-code/power-pages",

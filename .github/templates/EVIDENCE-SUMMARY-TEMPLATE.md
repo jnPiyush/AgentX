@@ -17,7 +17,13 @@
 ## Verification Evidence
 
 - Tests and static checks run: {commands}
-- Result: {pass | fail | partial | blocker}
+
+```mermaid
+flowchart LR
+  C1["Claim: {behavior}"] --> E1["{command or artifact}"] --> V1{"pass"}
+  C2["Claim: {behavior}"] --> E2["{command or artifact}"] --> V2{"fail / partial / blocker"}
+  C3["Claim: {behavior}"] -.->|no evidence| V3{"unverified"}
+```
 
 ## Runtime Evidence
 
@@ -43,4 +49,9 @@ Optional. Freshness: captured at {ISO 8601}, captured by {role}, valid until {ex
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-Optional Mermaid diagrams (evidence mix, evidence-to-decision flow).
+```mermaid
+pie title Evidence mix (replace counts)
+  "Automated tests" : 1
+  "Static checks" : 1
+  "Runtime observation" : 1
+```

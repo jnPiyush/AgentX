@@ -30,12 +30,11 @@ Gives the topic YAML node model, the Bot component layout and routing rules. The
 
 ## Core Rules
 ```text
-src/bots/<schemaname>/
-  bot.yaml                 # agent metadata, default culture, settings
-  topics/<topic>.yaml      # trigger + dialog nodes
-  knowledge/<source>.yaml  # public URL, SharePoint, Dataverse binding
+src/bots/<schemaname>/                        bot.xml configuration.json
+src/botcomponents/<schemaname>.topic.<Name>/  botcomponent.xml data   # data = topic YAML
+src/botcomponents/<schemaname>.gpt.default/   botcomponent.xml data   # agent instructions
 ```
-- The Bot is a Dataverse component (its own RootComponent) plus `botcomponent` rows for topics and knowledge.
+- The Bot is a Dataverse component (its own RootComponent) plus `botcomponent` rows for topics, actions and knowledge; copy a real export's `bot.xml` and `botcomponent.xml` shapes.
 - Topic: `kind: AdaptiveDialog`; `beginDialog.kind: OnRecognizedIntent`; `intent.triggerQueries` list; `actions` list of nodes.
 - Nodes: `Question` (`prompt`, `property: Topic.X`, `entity` e.g. `NumberPrebuiltEntity`), `SendActivity` (`activity`, interpolate `{Topic.X}`), `InvokeFlowAction` (`flowId`, `inputs` as `=Topic.X`, `outputs`), `InvokeConnectorAction`, `ConditionGroup`, `BeginDialog`, `SearchAndSummarizeContent` (generative answers).
 - Knowledge: public URL, SharePoint/OneDrive, Dataverse tables, uploaded files, custom search. Authored topics win over generative answers when a trigger matches; scope sources tightly and enable in-domain-only answers.
@@ -44,7 +43,7 @@ src/bots/<schemaname>/
 
 ## Workflow
 1. Choose the mode per path; write distinct, specific trigger phrases.
-2. Author `bot.yaml`, topics and knowledge; wire flow, connector or MCP actions.
+2. Author the bot, topic `data` YAML and knowledge components; wire flow, connector or MCP actions.
 3. Compare shapes with a real export, then run `pac solution pack` locally.
 4. Hand the maker the import, test-pane and per-channel publish steps.
 

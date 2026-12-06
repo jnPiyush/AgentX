@@ -39,6 +39,7 @@ inputs:
 
 ```mermaid
 flowchart LR
+    User(["{User}"]) --> GW
     subgraph Public["Trust boundary: Internet"]
         GW["{Gateway / WAF}"]
     end
@@ -47,8 +48,11 @@ flowchart LR
     end
     subgraph Data["Trust boundary: Data tier"]
         DB[("{Store}")]
+        KV[("{Key Vault}")]
     end
-    GW --> API --> DB
+    IdP["{Identity provider}"] -. tokens .-> API
+    GW -- HTTPS --> API --> DB
+    API -- managed identity --> KV
 ```
 
 ## 2. Threat Model
@@ -62,15 +66,35 @@ flowchart LR
 | Denial of service | | | | | |
 | Elevation of privilege | | | | | |
 
-Risk register columns: ID, risk, probability (1-5), impact (1-5), score (P x I), owner, mitigation, target date.
+Risk register: plot each risk ID; list owner, mitigation and target date per ID.
+
+```mermaid
+quadrantChart
+    title Risk register
+    x-axis Low impact --> High impact
+    y-axis Low probability --> High probability
+    quadrant-1 Mitigate now
+    quadrant-2 Reduce likelihood
+    quadrant-3 Accept and monitor
+    quadrant-4 Plan contingency
+    R1: [0.8, 0.7]
+    R2: [0.4, 0.3]
+```
 
 ## 3. Authentication & Authorization
 
-| Component | Method | Provider |
-|-----------|--------|----------|
-| User-facing app | {OIDC / OAuth 2.0 / SAML} | {Entra ID / ...} |
-| API | {JWT / mTLS / API key} | {...} |
-| Service-to-service | {Managed Identity / client credentials} | {...} |
+```mermaid
+sequenceDiagram
+    actor User
+    User->>App: sign in
+    App->>IdP: OIDC / OAuth 2.0 / SAML
+    IdP-->>App: ID + access token
+    App->>API: call with JWT (or mTLS)
+    API->>API: validate token, check role
+    API->>Downstream: managed identity token
+    Downstream-->>API: data
+    API-->>App: response
+```
 
 Authorization: {RBAC / ABAC}, least privilege, documented permission boundaries. Roles table: role, permissions, assignment.
 
@@ -84,11 +108,22 @@ Keys in Azure Key Vault (HSM-backed), rotated every {90/180/365} days; HTTPS onl
 
 ## 5. Network Security
 
-{VNet subnet isolation, NSGs deny-all by default, Private Endpoints for PaaS, WAF for internet-facing services, DDoS protection.}
+Label every allowed flow with port and protocol; anything not drawn is denied (NSG deny-all). DDoS protection: {on / off}.
 
-| Source | Destination | Port | Protocol | Purpose |
-|--------|-------------|------|----------|---------|
-| Internet | WAF/LB | 443 | HTTPS | User traffic |
+```mermaid
+flowchart LR
+    Net(["Internet"]) -- "443 HTTPS" --> WAF["{WAF / Front Door}"]
+    subgraph VNet["{VNet}"]
+        subgraph Web["{web subnet} + NSG"]
+            App["{App}"]
+        end
+        subgraph Pe["{private endpoint subnet}"]
+            PE["{Private Endpoint}"]
+        end
+    end
+    WAF -- "443" --> App
+    App -- "{port} TLS" --> PE --> Paas[("{PaaS service}")]
+```
 
 ## 6. Secrets Management
 
@@ -106,7 +141,18 @@ Keys in Azure Key Vault (HSM-backed), rotated every {90/180/365} days; HTTPS onl
 |--------|------|-----------------|----------|
 | {failed logins / privilege escalation / off-hours secret access / critical CVE} | {...} | {...} | {...} |
 
-Incident response: detect -> triage (P0-P3) -> contain -> eradicate (patch, rotate credentials) -> recover -> post-mortem.
+```mermaid
+stateDiagram-v2
+    [*] --> Detect
+    Detect --> Triage
+    Triage --> Contain: P0-P1
+    Triage --> Monitor: P2-P3
+    Contain --> Eradicate
+    Eradicate --> Recover: patched, credentials rotated
+    Recover --> PostMortem
+    Monitor --> PostMortem
+    PostMortem --> [*]
+```
 
 ## 8. GenAI & LLM Security (if applicable)
 
@@ -125,7 +171,15 @@ Include when the system uses LLMs, agents or GenAI inference.
 | LLM09 Misinformation | | | |
 | LLM10 Unbounded Consumption | | | |
 
-- Prompt injection defense layers: input filter -> system prompt hardening -> model -> output schema validation -> confirmation gate for destructive actions
+```mermaid
+flowchart LR
+    In(["User input"]) --> F["Input filter"] --> SP["Hardened system prompt"] --> M["{Model}"] --> V{"Output schema valid?"}
+    V -- no --> Block(["Reject and log"])
+    V -- yes --> D{"Destructive action?"}
+    D -- yes --> H["Human confirmation"] --> Act(["Execute"])
+    D -- no --> Act
+```
+
 - Guardrails (type, trigger, action): {topic boundary, PII redaction, content safety, token budget, groundedness check}
 
 ## 9. MCP Security (if applicable)

@@ -52,21 +52,35 @@ try {
         Assert-True ($compile.ExitCode -eq 0) "Generated $($variant.name) Python files compile"
         if ($variant.name -eq 'evaluation' -and $compile.ExitCode -eq 0) {
             $evaluationProbe = @'
+import os
 import runpy
 import sys
 import types
 
+os.environ.pop("EVAL_AZURE_OPENAI_ENDPOINT", None)
+os.environ.pop("EVAL_MODEL", None)
+dotenv = types.ModuleType("dotenv")
+
+def load_dotenv(*args, **kwargs):
+    os.environ["EVAL_AZURE_OPENAI_ENDPOINT"] = "https://example.openai.azure.com"
+    os.environ["EVAL_MODEL"] = "judge"
+    return True
+
+dotenv.load_dotenv = load_dotenv
+sys.modules["dotenv"] = dotenv
 azure = types.ModuleType("azure")
 ai = types.ModuleType("azure.ai")
 evaluation = types.ModuleType("azure.ai.evaluation")
 
 def evaluate(**kwargs):
+    mapping = kwargs["evaluator_config"]["default"]["column_mapping"]
     print(f"EVALUATORS_IS_DICT={isinstance(kwargs['evaluators'], dict)}")
+    print(f"TARGET_MAPPED={callable(kwargs['target']) and mapping['response'] == '${target.response}'}")
     return {"ok": True}
 
 evaluation.evaluate = evaluate
 for name in ("CoherenceEvaluator", "FluencyEvaluator", "GroundednessEvaluator", "RelevanceEvaluator"):
-    setattr(evaluation, name, lambda: object())
+    setattr(evaluation, name, lambda **kwargs: kwargs["model_config"])
 azure.ai = ai
 ai.evaluation = evaluation
 sys.modules["azure"] = azure
@@ -76,7 +90,7 @@ runpy.run_path(sys.argv[1])["run_evaluation"]()
 '@
             $evaluationPath = Join-Path $outputPath 'evaluation/evaluate.py'
             $runtime = Invoke-Capture 'python' @('-c', $evaluationProbe, $evaluationPath) $repoRoot
-            Assert-True ($runtime.ExitCode -eq 0 -and $runtime.Output -match 'EVALUATORS_IS_DICT=True') 'Generated evaluation passes a dictionary to evaluate()'
+            Assert-True ($runtime.ExitCode -eq 0 -and $runtime.Output -match 'EVALUATORS_IS_DICT=True' -and $runtime.Output -match 'TARGET_MAPPED=True') 'Generated evaluation loads .env and runs the agent as target with judge model config'
         }
     }
 

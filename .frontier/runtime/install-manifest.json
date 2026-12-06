@@ -1,6 +1,6 @@
 {
   "version": "9.9.2",
-  "createdAt": "2026-12-06T02:13:27Z",
+  "createdAt": "2026-12-06T14:34:38Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -656,7 +656,7 @@
     },
     {
       "path": ".github/agents/power-platform-builder.agent.md",
-      "sha256": "6b64fbdc72265fa466d37ac4558747ddea8848c2906a25a824eb57d782f412db",
+      "sha256": "a714b6ecd67f65a7d6a840e06899a0303f8b4a28fa48510ea079a0692ef485ce",
       "category": "agent"
     },
     {
@@ -896,7 +896,7 @@
     },
     {
       "path": ".github/registries/skills.json",
-      "sha256": "2236fdd6cd1aed18e937a90fed10f197a78868d63221541f0bc67a906a8464bb",
+      "sha256": "3c91bd07b4f4001d7cc4f3d816b660ee7a2145bf8fa0c52cc8c1bc88ad8ab317",
       "category": "registry"
     },
     {
@@ -961,7 +961,7 @@
     },
     {
       "path": ".github/skills/ai-systems/ai-agent-development/scripts/validate-agent-checklist.ps1",
-      "sha256": "978f24876e8e5c9ca204e2d031ec89a237f0f4e177ba1d1f0e930eea744656ff",
+      "sha256": "7129598ebc2b7001b310e7bb03b6f103742e83e67f85b45fc3af8edab2d31f5f",
       "category": "script"
     },
     {
@@ -1266,7 +1266,7 @@
     },
     {
       "path": ".github/skills/low-code/copilot-studio-agents/SKILL.md",
-      "sha256": "21973f95aa1e5199bae26636b43e9daf624d7f96b044064b2be7184846ffee6c",
+      "sha256": "b33a86d25439f626e621f366c970741c9362620ce68c167359110bd65130fe11",
       "category": "skill"
     },
     {
@@ -1276,7 +1276,7 @@
     },
     {
       "path": ".github/skills/low-code/dataverse-schema/SKILL.md",
-      "sha256": "8c9d3bdfc10090eceeee6310a408bed424d7270e2dc9c058d104a02e7866a749",
+      "sha256": "2e697788a6b33ab94226f39ebc1c4d3ea55287c0df7815e648695226136272a4",
       "category": "skill"
     },
     {
@@ -1291,7 +1291,7 @@
     },
     {
       "path": ".github/skills/low-code/pac-cli/SKILL.md",
-      "sha256": "86757937d4cd5c8495c17585c1c47b851cd4a9fe73ca1b8565d953b62d70ae3a",
+      "sha256": "444e1fabe2858835a3abd2f437f23097b0674267da78f095b439a22b8062dbea",
       "category": "skill"
     },
     {
@@ -1306,7 +1306,7 @@
     },
     {
       "path": ".github/skills/low-code/power-automate-flow-json/SKILL.md",
-      "sha256": "5c7582761ce67360558f367a4e93a9767a9a5afdf40c6abb46d746558a11dd95",
+      "sha256": "6564bacfa5fa507601d30fe7b90b7e40df2c6f0128498b6951d52e060bf8bcae",
       "category": "skill"
     },
     {
@@ -1321,7 +1321,7 @@
     },
     {
       "path": ".github/skills/low-code/solution-anatomy/SKILL.md",
-      "sha256": "f31606532eaad1ce53c94b0bb6456e7ce8575ab7e887d5b8934e406c9c9f1376",
+      "sha256": "247f14792464c3e827dd596a6ca8bf0345d5b07a0a97a451f7b219e24d43eb68",
       "category": "skill"
     },
     {
@@ -1336,77 +1336,77 @@
     },
     {
       "path": ".github/templates/ADR-TEMPLATE.md",
-      "sha256": "efc9483f579063189bf9c8099ade656ab489900e842ad28d15bd6321e13ed082",
+      "sha256": "e8e89805f869ca1feded80723b4cf98293beba0aac87478697754665c61f5c09",
       "category": "template"
     },
     {
       "path": ".github/templates/ARCH-REVIEW-TEMPLATE.md",
-      "sha256": "29b2ebad500b9526cdd8742a518bc545754c009599df73f7b8ea1b0b7b9fc27a",
+      "sha256": "83b11fd4f82a2b8e81ac8e87636666eda9472282b8c94e72f0d84100fb962d3a",
       "category": "template"
     },
     {
       "path": ".github/templates/BACKLOG-TEMPLATE.md",
-      "sha256": "dbea45ba1383c4056a63e106ac3810e11ffa9c2e470f291eb784c20d129a2612",
+      "sha256": "42e36295236920b435fae0cba85227207238a4093b446244336d4c04329ddcab",
       "category": "template"
     },
     {
       "path": ".github/templates/CONTRACT-TEMPLATE.md",
-      "sha256": "a386ab77bfde5ac0d719fd0e285eaa56fb57090562ed39ea67516c2f701c2577",
+      "sha256": "8b5bab623b961bd31a24935e575c642a245d08d98517ebf50ae5a39a8ad6a738",
       "category": "template"
     },
     {
       "path": ".github/templates/DESIGN-SYSTEM-TEMPLATE.md",
-      "sha256": "ed10874655237796d20731c6bf6ab2b7532de73b28f9bae689abe18fda1eb2e8",
+      "sha256": "06a75d85af6e7c404afc4ebfe28deadec73c1a552728c51e4a6d104ef3584e3c",
       "category": "template"
     },
     {
       "path": ".github/templates/EVIDENCE-SUMMARY-TEMPLATE.md",
-      "sha256": "390d17b4961b7695d4b5e30fc811d739670e1adf87461e2c19aa50caa173d9be",
+      "sha256": "37155075894de8591bdcf48d0c58c65d6774c29a8cdb8286446d835ae90cf328",
       "category": "template"
     },
     {
       "path": ".github/templates/EXEC-PLAN-TEMPLATE.md",
-      "sha256": "0d030aadf5199ea5708c4761bc0b42e937406251393ffba5e521af29cfa146ef",
+      "sha256": "d0e89592f6f2904682c97f65f6a3271cb55da82ec7498c46ace3ad5777b74266",
       "category": "template"
     },
     {
       "path": ".github/templates/LEARNING-TEMPLATE.md",
-      "sha256": "f95f87f4780df34da2c33dbd5383be2240665699823fd1924ea8e43cf4eae9af",
+      "sha256": "895ef34e2dc2c698ae4b4491e651c488af9e7e826f8bf31d03bd7a05f35a6ec9",
       "category": "template"
     },
     {
       "path": ".github/templates/PRD-TEMPLATE.md",
-      "sha256": "b97c7b21a7acda28accc7c789d2afe657462b6deb01cb19e47166271389d617b",
+      "sha256": "9ff48b0150f502903f088c3b719b408727080244dbe39b38d19265451a60581a",
       "category": "template"
     },
     {
       "path": ".github/templates/PROGRESS-TEMPLATE.md",
-      "sha256": "c51c052a912db8763457feaa430bc9a3bc6c95d3ecf3281b83d7f15a22f08d47",
+      "sha256": "badf75b1db71351589f9ad8bc952ed5b42ae9020e4efc18b5d7aa12cfdef66bb",
       "category": "template"
     },
     {
       "path": ".github/templates/REVIEW-TEMPLATE.md",
-      "sha256": "a454464db736a348f29db6e436e366a448588d79f3d8c5f24eae07bcc0a25179",
+      "sha256": "263f070eaa56125762d80ba5d1f9802ec98be16503435b0f22188df9fde0f2dd",
       "category": "template"
     },
     {
       "path": ".github/templates/ROADMAP-TEMPLATE.md",
-      "sha256": "c4504d403118d42227e9b8565c4cebfbf9c4a377ff47b9c73f43eac23a0a6f8b",
+      "sha256": "c6838f22556e9565d0098b8070637ba09d42e100f30e02182a451a489205ae42",
       "category": "template"
     },
     {
       "path": ".github/templates/SECURITY-PLAN-TEMPLATE.md",
-      "sha256": "76917ff006a8cbca091a70b87aba5ebcbce3b1f3d64516f62b9b2a11579cabc5",
+      "sha256": "f73822064db38397ae91341e2303f6b50b20683dbfcba763d255f67cba5854e0",
       "category": "template"
     },
     {
       "path": ".github/templates/SPEC-TEMPLATE.md",
-      "sha256": "84eb03c4e700b88a623c3e7ff8403722574c991d3755009f0feb767de876027c",
+      "sha256": "2421b2a39020753d3926dd3d19c1a89a9d5f5bb8165151aa816d7f3c5a3946bd",
       "category": "template"
     },
     {
       "path": ".github/templates/UX-TEMPLATE.md",
-      "sha256": "5006fc3652333f47a47efb93e9e2e7fd5bca647de16326d0e8b0d7b98e1de31b",
+      "sha256": "374815b8d835fa669aaa8408db1c416c3898e03807a10756bfd7f416c6e9be2b",
       "category": "template"
     },
     {
@@ -1456,12 +1456,12 @@
     },
     {
       "path": "packs/frontier-power-platform-builder/examples/lowcode-issue-tracker/README.md",
-      "sha256": "4590cc5c0a351c02d363fd294bebcc3fdaa298ebbfc8615910b73c8fe777fb08",
+      "sha256": "93470a11d68d1b252e066efaac5a58b8e329a9fa281b61f1f6e0e8dd9dcbc71d",
       "category": "pack"
     },
     {
       "path": "packs/frontier-power-platform-builder/README.md",
-      "sha256": "9e4ff62470264533ddc87336818c821fc5d7b26ebb730a757eea93581efd7ecf",
+      "sha256": "71fee930c5ce7b053b5d07fa6bd16208a3f7465841b97c764b08ffe69a843197",
       "category": "pack"
     },
     {
@@ -1471,7 +1471,7 @@
     },
     {
       "path": "packs/frontier-power-platform-builder/templates/SOLUTION-MANIFEST-TEMPLATE.md",
-      "sha256": "b633b67ec84d5ea5497b4f895957f3a689e27503d2d92e3397f6de794d3bf32d",
+      "sha256": "6b3a4f29bdf804e723dadeae83c94ff6d4c319f292941cc732ce97c73d381bcf",
       "category": "pack"
     },
     {

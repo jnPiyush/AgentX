@@ -1,7 +1,7 @@
 # Example: Frontier Issue Tracker (Low-Code)
 
-Minimal Power Platform solution source from the Power Platform Builder. The table and flow are
-complete; the flow's connection references are not yet declared in the solution (see below).
+Minimal Power Platform solution source from the Power Platform Builder: one table, one flow and
+the two connection references the flow uses.
 
 | Component | Schema Name | Notes |
 |-----------|-------------|-------|
@@ -13,7 +13,7 @@ complete; the flow's connection references are not yet declared in the solution 
 | Column | `agx_assignedto` | Lookup -> systemuser |
 | Column | `agx_duedate` | DateOnly |
 | Flow | `agx_NotifyOnIssueCreated` | Outlook email when an `agx_issue` row is created |
-| Connection references | `agx_sharedoffice365`, `agx_sharedcommondataserviceforapps` | Used by the flow; not yet declared in `Customizations.xml` |
+| Connection references | `agx_sharedoffice365`, `agx_sharedcommondataserviceforapps` | Declared in `Customizations.xml`; bound by the maker after import |
 
 ## Prerequisites
 
@@ -35,16 +35,15 @@ pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unma
 pac solution import --path build/solution.zip --async --publish-changes --activate-plugins
 ```
 
-Before the first import, declare both connection references: create them in a dev environment,
-export and unpack the solution, and copy their `Customizations.xml` entries and RootComponent
-lines (their type code is environment-specific; it is never 80). After import, open **Solutions**
--> **Frontier Issue Tracker** -> **Connection references**, bind them to Outlook and Dataverse
-connections, then **Publish all customizations**.
+After import, open **Solutions** -> **Frontier Issue Tracker** -> **Connection references**,
+bind them to Outlook and Dataverse connections, turn the flow on, then **Publish all
+customizations**.
 
 Verify: add an `agx_issue` row; within a minute the flow run history shows a send and
 the inbox receives the notification.
 
-Round-trip check without importing (exit code 0 = structurally valid):
+Round-trip check without importing (exit code 0 and no "not defined" warnings = structurally valid;
+verified with pac 2.16.1 pack and unpack, import not exercised by Frontier):
 
 ```
 pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged --allowDelete true
@@ -60,12 +59,14 @@ examples/lowcode-issue-tracker/
       Solution.xml
       Customizations.xml
       Relationships.xml
+      Relationships/
+        SystemUser.xml
     Entities/
       agx_issue/
         Entity.xml
     Workflows/
       agx_NotifyOnIssueCreated-9c7c2f1a-2e58-4c2c-8a2f-3f6c1a2b3c4d.json
-    connectionreferences.json
+      agx_NotifyOnIssueCreated-9c7c2f1a-2e58-4c2c-8a2f-3f6c1a2b3c4d.json.data.xml
 ```
 
 Skills: `.github/skills/low-code/solution-anatomy/SKILL.md`,

@@ -1,6 +1,6 @@
 ---
 name: "power-automate-flow-json"
-description: 'Author Power Automate cloud flow JSON (Workflows/<name>-FLOW.json) for unpacked solutions; use when generating or reviewing triggers, actions, connection references and runAfter error handling.'
+description: 'Author Power Automate cloud flow JSON (Workflows/<prefix>_<FlowName>-<GUID>.json plus .data.xml) for unpacked solutions; use when generating or reviewing triggers, actions, connection references and runAfter error handling.'
 metadata:
   author: "Frontier"
   version: "1.1.0"
@@ -29,10 +29,10 @@ Pins the file name and GUID convention, the solution flow JSON envelope, Dataver
 - Endpoints, recipients and secrets: [environment-variables](../environment-variables/SKILL.md).
 
 ## Core Rules
-- File: `src/Workflows/<prefix>_<FlowName>-<GUID>.json`; `<GUID>` is a lowercase hyphenated UUID v4 generated once and kept stable; `<FlowName>` is PascalCase verb + object (`NotifyOnIssueCreated`).
-- Register `<RootComponent type="29" schemaName="<guid>" behavior="0" />` in Solution.xml.
+- Files: `src/Workflows/<prefix>_<FlowName>-<GUID>.json` plus sidecar `<prefix>_<FlowName>-<GUID>.json.data.xml` (`<Workflow WorkflowId="{guid}" Name="...">` with `JsonFileName` `/Workflows/<file>.json`, `Type` 1, `Category` 5, `Scope` 4, `StateCode` 1, `StatusCode` 2, `PrimaryEntity` none, `LocalizedNames`); copy a real export's sidecar for the full element list. `<GUID>` is generated once and kept stable; `<FlowName>` is PascalCase verb + object (`NotifyOnIssueCreated`).
+- Register `<RootComponent type="29" id="{<guid>}" behavior="0" />` in Solution.xml.
 - Envelope: `{"properties": {"connectionReferences": {}, "definition": {"$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#", "contentVersion": "1.0.0.0", "parameters": {}, "triggers": {}, "actions": {}}}, "schemaVersion": "1.0.0.0"}`; `definition` is Logic Apps Workflow Definition Language.
-- Never hardcode a connection: `"shared_office365": {"connection": {"connectionReferenceLogicalName": "agx_sharedoffice365"}, "api": {"name": "shared_office365"}}` under `connectionReferences`; root `connectionreferences.json` maps each logical name to a display name and connector id.
+- Never hardcode a connection: `"shared_office365": {"connection": {"connectionReferenceLogicalName": "agx_sharedoffice365"}, "api": {"name": "shared_office365"}, "runtimeSource": "embedded"}` under `connectionReferences`; declare each logical name in Customizations.xml `<connectionreferences>` with its connector id.
 - Actions: `OpenApiConnection` with `GetItem` (plural `entityName`, `recordId`), `CreateRecord` (`item`), `UpdateRecord` (changed columns only); `shared_office365`/`SendEmailV2`; `shared_teams`/`PostMessageToConversation`; `Http`, `If`, `Foreach`, `Compose`, `InitializeVariable` (never inside a loop), `Scope`, `Terminate` (`Succeeded`, `Failed`, `Cancelled`).
 - Expressions: `@triggerOutputs()?['body/agx_severity']`, `@outputs('Get_Issue')?['body/agx_name']`, `@utcNow()`, `@concat(...)`, `@if(equals(...), 'High', 'Normal')`; environment variable `@parameters('agx_NotificationEmail')`. No hardcoded emails, URLs or environment values.
 - Every action has `runAfter` with outcomes `Succeeded`, `Failed`, `Skipped`, `TimedOut`. Try/catch: risky work in a `Scope`, plus a sibling `Scope` `Handle_Errors` with `"runAfter": {"<scope>": ["Failed", "TimedOut"]}`.
@@ -40,11 +40,11 @@ Pins the file name and GUID convention, the solution flow JSON envelope, Dataver
 ## Workflow
 1. Generate the GUID once and name the file.
 2. Write the trigger, actions, connection references and runAfter handlers.
-3. Add environment variable definitions for endpoints and recipients, update `connectionreferences.json`, add the type 29 RootComponent.
+3. Add environment variable definitions for endpoints and recipients, declare connection references in Customizations.xml, write the `.data.xml` sidecar, add the type 29 RootComponent.
 4. Run `pac solution pack` locally.
 
 ## Checklist
-- GUID unchanged across regenerations; type 29 RootComponent present.
+- GUID unchanged and identical in file name, sidecar `WorkflowId` and RootComponent `id`.
 - Every connector goes through a connection reference; a failure handler exists.
 
 ## Pitfalls

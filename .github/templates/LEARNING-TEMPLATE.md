@@ -32,6 +32,12 @@ phases, keywords, sources: comma-separated, used by ranked retrieval.
 
 {Situation and the problem being solved.}
 
+```mermaid
+flowchart LR
+  S["Symptom: {what was seen}"] --> R["Root cause: {why}"] --> F["Fix: {change}"] --> G["Guard: {test, gate or rule}"]
+  G -.->|prevents| S
+```
+
 ## Guidance
 
 - {Reusable rule or pattern another agent can apply.}

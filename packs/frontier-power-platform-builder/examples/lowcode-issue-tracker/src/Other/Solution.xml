@@ -26,13 +26,7 @@
     </Publisher>
     <RootComponents>
       <RootComponent type="1" schemaName="agx_issue" behavior="0" />
-      <RootComponent type="2" schemaName="agx_issue.agx_name" behavior="0" />
-      <RootComponent type="2" schemaName="agx_issue.agx_description" behavior="0" />
-      <RootComponent type="2" schemaName="agx_issue.agx_status" behavior="0" />
-      <RootComponent type="2" schemaName="agx_issue.agx_priority" behavior="0" />
-      <RootComponent type="2" schemaName="agx_issue.agx_assignedto" behavior="0" />
-      <RootComponent type="2" schemaName="agx_issue.agx_duedate" behavior="0" />
-      <RootComponent type="29" schemaName="9c7c2f1a-2e58-4c2c-8a2f-3f6c1a2b3c4d" behavior="0" />
+      <RootComponent type="29" id="{9c7c2f1a-2e58-4c2c-8a2f-3f6c1a2b3c4d}" behavior="0" />
     </RootComponents>
     <MissingDependencies />
   </SolutionManifest>

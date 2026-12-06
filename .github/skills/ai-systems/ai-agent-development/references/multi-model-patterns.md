@@ -6,12 +6,10 @@
 `DefaultAzureCredential` (RBAC) rather than API keys outside local runs.
 
 ```env
-# Read by FoundryChatClient and the examples in these references
+# Read by FoundryChatClient, the examples in these references and the bundled scripts
+# (scaffold-agent.py, run-model-comparison.py); auth is DefaultAzureCredential, no keys
 FOUNDRY_PROJECT_ENDPOINT=https://<resource>.services.ai.azure.com/api/projects/<project>
 FOUNDRY_MODEL=<evaluated-deployment-id>
-# Read by the bundled scripts (scaffold-agent.py, run-model-comparison.py)
-FOUNDRY_ENDPOINT=https://<resource>.services.ai.azure.com
-FOUNDRY_API_KEY=<local only>
 # Tiers
 MODEL_DEPLOYMENT_NAME=<balanced-deployment-id>
 MODEL_FAST=<fast-deployment-id>
