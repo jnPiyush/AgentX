@@ -43,3 +43,32 @@ tests, and an independent review.
 - Metadata tier per request: 6,850 -> 4,436 tokens. Budgets lowered: agents
   1,500 per file, metadata 5,000.
 - Content review: 1 MEDIUM and 7 LOW findings fixed; final review approved.
+## Round 2: Templates, Instructions, Prompts, References and Docs
+
+Progress:
+- [x] Trim templates (60K -> 18K tokens), keeping every H2 and stage-gate section.
+- [x] Trim instructions (14K -> 7K), prompts (12K -> 7K), Cursor rules, pack markdown.
+- [x] Trim skill references (84K -> 50K), Skills.md (5.0K -> 1.4K).
+- [x] Trim docs/GUIDE.md (11.7K -> 5.4K), docs/WORKFLOW.md (10.9K -> 5.0K), 13 guides
+      (29K -> 18K); release guides and history left as is.
+- [x] Fix regressions found by the full suite: restore native-runner role prompts
+      (`## Role` in every agent, consulting-research Output Types) and keep single-item
+      agent lists as arrays in Read-AgentDef.
+- [x] Fix review findings: REVIEW template decision table read as verdicts, Foundry
+      code-evaluator contract, type-80 connection references, handoff validator docs.
+
+Decision Log:
+- Keep every template H2 heading; scorers and stage gates parse them.
+- Put the lean agent body under `## Role` rather than change the runner, so native
+  runs and editor hosts read the same text.
+- Leave human-facing history (README, CHANGELOG, CONTRIBUTING, release guides,
+  artifacts) untouched.
+
+Validation: validate-frontmatter 491/491, validate-skill 63/63, every skill score
+>= 94, validate-references all valid, token budgets 307/307 within limits (48 failed
+on master), always-on 553/700, install manifest strict clean, bundle parity,
+stage-gate 113/113 (new review-template regression), agentic-runner 688/689 (the
+metered-run failure also fails on master), node tests and test-framework.sh 119/119.
+
+Recovery: every change is content or a small parser fix; revert the commit to
+restore the previous files.

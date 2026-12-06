@@ -64,6 +64,8 @@ agents:
 
 # Frontier E2E SDLC
 
+## Role
+
 Deliver the user's request end to end in this session. The approach is yours: plan,
 delegate or iterate only when it helps the result.
 

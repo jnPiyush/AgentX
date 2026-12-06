@@ -113,11 +113,11 @@ function Read-AgentDef([string]$agentName, [string]$root) {
         reasoningMode = & $getNested 'reasoning' 'mode'
         reasoningLevel = & $getNested 'reasoning' 'level'
         maturity = & $get 'maturity'
-        constraints = & $getList 'constraints'
-        tools = & $getList 'tools'
-        agents = & $getList 'agents'
-        canModify = & $getNestedList 'boundaries' 'can_modify'
-        cannotModify = & $getNestedList 'boundaries' 'cannot_modify'
+        constraints = @(& $getList 'constraints')
+        tools = @(& $getList 'tools')
+        agents = @(& $getList 'agents')
+        canModify = @(& $getNestedList 'boundaries' 'can_modify')
+        cannotModify = @(& $getNestedList 'boundaries' 'cannot_modify')
         frontmatter = $fm
         body = $body
     }

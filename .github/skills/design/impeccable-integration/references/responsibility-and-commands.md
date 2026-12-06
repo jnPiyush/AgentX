@@ -9,43 +9,34 @@ mirroring waivers. Raw detector status and Frontier review decisions stay separa
 
 ## Division of responsibility
 
-Do not delete or duplicate a Frontier check because Impeccable has a
+Never delete or duplicate a Frontier check because Impeccable has a
 similar-sounding command.
 
-| Concern | Owner | Why |
-|---------|-------|-----|
+| Concern | Owner | Note |
+|---------|-------|------|
 | Visual slop tells, typography drift, layout rhythm, motion discipline | Impeccable | 59 deterministic rules |
-| Design-system conformance (font / color / radius / size outside `DESIGN.md`) | Impeccable | No Frontier equivalent exists |
-| Fabricated metrics, testimonials, trust badges | **Frontier** | Impeccable has no fabrication rules |
-| Emoji as iconography, emoji-prefixed headings | **Frontier** | No Impeccable equivalent; Frontier is ASCII-only |
-| WCAG 2.1 AA conformance -- keyboard, focus, ARIA, traps, gestures | **Frontier** | Impeccable covers contrast and heading order only |
-| Nielsen H1-H10 severity scoring | **Frontier** | `/impeccable critique` is a review, not a scored gate |
-| Visual-regression baselines | **Frontier** | Impeccable has live mode, not snapshot diffing |
-| Waivers and rationale capture | **Frontier** | One waiver system, see below |
-
-MUST read [Usability Heuristics](../../usability-heuristics/SKILL.md) for Nielsen
-scoring. WCAG AA and visual-regression baselines remain separate Frontier
-checks. The detector does not replace them.
+| Design-system conformance (font/color/radius/size outside `DESIGN.md`) | Impeccable | No Frontier equivalent |
+| Fabricated metrics, testimonials, trust badges | Frontier | No Impeccable fabrication rules |
+| Emoji as iconography, emoji-prefixed headings | Frontier | Frontier is ASCII-only |
+| WCAG 2.1 AA: keyboard, focus, ARIA, traps, gestures | Frontier | Impeccable covers contrast, heading order, text sizing only |
+| Nielsen H1-H10 severity scoring | Frontier | `/impeccable critique` is not a scored gate; see [Usability Heuristics](../../usability-heuristics/SKILL.md) |
+| Visual-regression baselines | Frontier | Impeccable live mode is not snapshot diffing |
+| Waivers and rationale | Frontier | One waiver system |
 
 ## Waivers: Frontier protocol is authoritative
 
-Impeccable ships its own ignore mechanisms (`impeccable ignores add-value`,
-`add-file`, and inline `impeccable-disable` comments). Do not use them as the
-primary waiver path. Two parallel waiver systems is how gates rot -- a
-finding silenced upstream never reaches the Frontier audit report or review.
-
-- Record every accepted finding through the
-  [anti-slop](../../anti-slop/SKILL.md) Waiver Protocol with rationale, in the
-  audit report; MUST read that protocol before accepting a waiver.
-- Use an Impeccable ignore only to suppress a rule already waived in
-  Frontier, and cite the Frontier waiver in the `--reason` string so the two stay
-  traceable.
-- A rule that fires often and is always waived is a `DESIGN.md` bug. Fix the
-  design language instead of accumulating ignores.
+- Record every accepted finding in the audit report through the
+  [anti-slop](../../anti-slop/SKILL.md) Waiver Protocol, with rationale; MUST
+  read it before accepting a waiver.
+- Impeccable ignores (`impeccable ignores add-value`, `add-file`, inline
+  `impeccable-disable`) only mirror an existing Frontier waiver, cited in the
+  `--reason` string.
+- Never put waivers in `DESIGN.md`: `/impeccable document` regenerates it.
+- A rule that always fires and is always waived is a `DESIGN.md` bug; fix it.
 
 ## Command vocabulary
 
-All 23 commands run through `/impeccable <command> [target]`.
+All 23 commands run as `/impeccable <command> [target]`.
 
 | Group | Commands |
 |-------|----------|
@@ -57,32 +48,19 @@ All 23 commands run through `/impeccable <command> [target]`.
 | Robustness | `harden`, `onboard`, `clarify`, `adapt`, `optimize` |
 | Iterate | `live` |
 
-Choosing one:
-
-- Surface is wrong but you cannot name why -> `critique`
-- Surface is boring -> `bolder`; shouting -> `quieter`
-- Too many ideas competing -> `distill`
-- Type, spacing, or color specifically -> `typeset`, `layout`, `colorize`
-- Missing empty, error, or overflow states -> `harden`, `onboard`
-- Final pass before review -> `polish`
-
-`/impeccable audit` is the right call for native iOS or Android targets; the
-deterministic detector is web-only and reads HTML and CSS.
+Choosing: wrong but unnamed -> `critique`; boring -> `bolder`; shouting ->
+`quieter`; competing ideas -> `distill`; type, spacing or color -> `typeset`,
+`layout`, `colorize`; missing empty/error/overflow states -> `harden`,
+`onboard`; final pass -> `polish`; native iOS or Android -> `audit` (detector is
+web-only).
 
 ## Anti-Patterns
 
-- Silent fallback. Running Frontier-only checks without recording `DEGRADED`
-  makes a low-bar prototype indistinguishable from a high-bar one.
-- Ignore accumulation. Silencing a rule upstream so it never reaches the
-  audit report. If a rule always fires, fix `DESIGN.md` instead.
-- Assumed a11y coverage. Treating the detector as an accessibility audit.
-  It checks contrast, heading order, and text sizing -- not keyboard, focus,
-  ARIA, or traps.
-- Waivers in `DESIGN.md`. `/impeccable document` regenerates that file
-  from code, so hand-written waivers there are destroyed on the next run.
-- Bare `npx` in a gate. Non-reproducible and a supply-chain risk.
-- Duplicating rules. Re-listing deterministic tells in Frontier prose
-  creates two catalogues that drift apart.
+- Frontier-only fallback without recording `DEGRADED`.
+- Silencing rules upstream so they never reach the audit report.
+- Treating the detector as an accessibility audit.
+- Bare `npx` in a gate (non-reproducible, supply-chain risk).
+- Re-listing deterministic tells in Frontier prose.
 
 ## Sources
 

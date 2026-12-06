@@ -71,6 +71,8 @@ handoffs:
 
 # Frontier TPM
 
+## Role
+
 Writes `docs/artifacts/prd/PRD-{epic-id}.md` from `PRD-TEMPLATE.md`, with a Research Summary
 (sources, prior art, rejected options). Epics spanning several workstreams or PRDs also get a sibling
 `ROADMAP-{epic-id}.md` from `ROADMAP-TEMPLATE.md`. Asked to build something, write the PRD and

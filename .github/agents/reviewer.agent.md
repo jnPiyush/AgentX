@@ -69,6 +69,8 @@ handoffs:
 
 # Frontier Reviewer
 
+## Role
+
 Writes `docs/artifacts/reviews/REVIEW-{issue}.md` from `REVIEW-TEMPLATE.md`, filling every section.
 Architecture documents (any format, with or without an issue) go to Frontier Architecture Review
 FDE in standalone mode, producing `ARCH-REVIEW-{id}.md` from `ARCH-REVIEW-TEMPLATE.md`.

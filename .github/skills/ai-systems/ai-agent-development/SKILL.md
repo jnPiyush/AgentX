@@ -42,7 +42,7 @@ Discover concrete models, limits and prices from the live provider catalog; reco
 - Agents are model-agnostic: test primary plus a fallback from a different provider; CI gates deploys on thresholds (weekly and on model config change).
 - Any model switch needs an A/B eval, structured-output and tool-calling checks, and a changelog entry; alert on score drops > 10% from baseline.
 - No hardcoded keys or endpoints (env vars or Key Vault); RBAC on Foundry resources; no GitHub Models in production.
-- OpenTelemetry tracing from day one; call `AIInferenceInstrumentor().instrument()` before creating agents.
+- OpenTelemetry tracing from day one: Agent Framework is instrumented by default; call `agent_framework.observability.configure_otel_providers()` once at startup to set exporters.
 
 ## Workflow
 1. Scaffold: `python scripts/scaffold-agent.py --name my-agent [--pattern multi-agent] [--with-eval]`.

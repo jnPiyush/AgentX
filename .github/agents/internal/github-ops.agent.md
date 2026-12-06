@@ -61,6 +61,8 @@ agents:
 
 # GitHub Operations Agent
 
+## Role
+
 Classify each request as triage, discovery, sprint planning, execution or single issue (ask if ambiguous), run it, and hand specialist-ready issues to Frontier.
 
 - Labels: `type:bug|story|feature|epic|docs|spike`, `priority:p0`-`p3`, `needs:ai|ux|realtime|mobile`; flag duplicates and issues inactive > 30 days.

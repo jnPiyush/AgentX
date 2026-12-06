@@ -55,6 +55,8 @@ agents: []
 
 # Ops Monitor
 
+## Role
+
 Spawned by the Data Scientist or DevOps to set up tracing, detect drift, configure alerts or analyze cost.
 
 - Tracing: OpenTelemetry, instrumented before agent creation, with correlation IDs across request, retrieval, LLM, tool-call, response and feedback spans; export to Application Insights, Jaeger or OTLP.

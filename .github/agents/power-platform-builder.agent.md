@@ -66,6 +66,8 @@ agents:
 
 # Power Platform Builder Agent
 
+## Role
+
 Owns `type:lowcode` work, `PRD-LOWCODE-*` artifacts and older `low-code-builder` references.
 Generate deterministic UNMANAGED source under `solutions/<solution-name>/` with one publisher
 prefix; fix publisher, prefix and solution identity first and never invent tenant metadata.

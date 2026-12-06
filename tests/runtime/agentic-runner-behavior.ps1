@@ -855,7 +855,7 @@ foreach ($agentFile in Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.
 }
 
 $engineerDef = Read-AgentDef -agentName 'engineer' -root $script:repoRoot
-Assert-Equal $engineerDef.constraints.Count 22 'Read-AgentDef stops constraints at the next top-level key'
+Assert-Equal $engineerDef.constraints.Count 5 'Read-AgentDef stops constraints at the next top-level key'
 Assert-Equal $engineerDef.tools.Count 10 'Read-AgentDef stops tools at the next top-level key'
 Assert-Equal $engineerDef.agents.Count 9 'Read-AgentDef parses only collaborator entries as agents'
 Assert-Equal $engineerDef.canModify.Count 5 'Read-AgentDef parses only can_modify boundary entries'
@@ -869,6 +869,11 @@ $consultingResearchPrompt = Build-SystemPrompt -agentDef $consultingResearchDef 
 Assert-True ($consultingResearchPrompt -match '## Output Types') 'Build-SystemPrompt includes output type guidance for deliverable agents'
 Assert-True ($consultingResearchPrompt -match 'docs/coaching/BRIEF-\{topic\}\.md') 'Build-SystemPrompt includes Consulting Research deliverable file targets'
 Assert-True ($consultingResearchPrompt -match 'create or update the appropriate file in the workspace') 'Build-SystemPrompt explicitly instructs the agent to create required deliverable files'
+foreach ($agentFile in Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.github/agents') -Recurse -Filter '*.agent.md') {
+    $runtimeAgentId = $agentFile.Name -replace '\.agent\.md$', ''
+    $runtimeAgentPrompt = Build-SystemPrompt -agentDef (Read-AgentDef -agentName $runtimeAgentId -root $script:repoRoot) -agentName $runtimeAgentId
+    Assert-True ($runtimeAgentPrompt -match 'Pre-edit gate \(NON-SKIPPABLE\)') "Build-SystemPrompt carries the $runtimeAgentId role body into native runs"
+}
 
 $architectPrompt = Build-SystemPrompt -agentDef $architectDef -agentName 'architect'
 Assert-True ($architectPrompt -match 'Use runtime agent IDs such as product-manager, architect, ux-designer, engineer, data-scientist') 'Build-SystemPrompt documents runtime agent IDs for clarification requests'

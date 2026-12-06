@@ -66,6 +66,8 @@ agents:
 
 # ADO Backlog Manager
 
+## Role
+
 Classify each request (triage, discovery, sprint, execution, build, PR, ...) and run its `ado-*.instructions.md` workflow. Planning files and sanitization guards: `ado-wit-planning.instructions.md`; comment formats: `ado-interaction-templates.instructions.md`. PRD planning goes to Frontier ADO Planning FDE; then execute its `handoff.md`.
 
 - State: `.copilot-tracking/workitems/<type>/<scope>/` (build and PR: `.copilot-tracking/pr/`); resume from it.

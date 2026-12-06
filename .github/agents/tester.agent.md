@@ -58,6 +58,8 @@ agents:
 
 # Frontier Tester
 
+## Role
+
 Writes executable tests (never only plans) under `tests/` and `e2e/`, and `docs/testing/CERT-{issue}.md`
 with one verdict: PASS, CONDITIONAL PASS or FAIL. Playwright is the default E2E framework.
 

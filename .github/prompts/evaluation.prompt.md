@@ -9,94 +9,43 @@ inputs:
  default: ""
 ---
 
-# AI Evaluation Setup Prompt
+# AI Evaluation Setup
 
-## Context
+Add evaluation for the AI agent or app in issue {{issue_number}}. First read the
+Evaluation section of `.github/skills/ai-systems/ai-agent-development/SKILL.md` and the
+agent's inputs and outputs.
 
-You are adding evaluation for the AI agent/application in issue {{issue_number}}.
-
-**Before writing code**, review:
-1. **AI Agent Development Skill** (Evaluation section): `.github/skills/ai-systems/ai-agent-development/SKILL.md`
-2. **Existing agent code** to understand inputs/outputs
-
-## Instructions
-
-### 1. Create Test Dataset
-
-Build a representative dataset:
-- Minimum **10 queries** covering happy path, edge cases, and adversarial inputs
-- Format: JSONL file with `query`, `context` (if RAG), and `ground_truth` (if available)
-- Store at: `tests/eval/dataset.jsonl`
-
-```jsonl
-{"query": "What is the refund policy?", "ground_truth": "30-day money back guarantee", "context": "..."}
-{"query": "How do I cancel?", "ground_truth": "Go to Settings > Subscription > Cancel", "context": "..."}
-```
-
-### 2. Select Evaluators
-
-Choose from built-in evaluators based on your scenario:
-
-| Evaluator | Use when |
-|-----------|----------|
-| `RelevanceEvaluator` | Checking if response addresses the query |
-| `CoherenceEvaluator` | Checking response readability and flow |
-| `GroundednessEvaluator` | RAG - checking if response is grounded in context |
-| `SimilarityEvaluator` | Comparing response to ground truth |
-| `FluencyEvaluator` | Checking language quality |
-
-Add **custom evaluators** for domain-specific checks (format validation, keyword presence, etc.).
-
-### 3. Write Evaluation Script
+1. Dataset `tests/eval/dataset.jsonl`: at least 10 queries (happy path, edge, adversarial);
+   fields `query`, `ground_truth` (if known), `context` (if RAG).
+2. Built-in evaluators (`azure-ai-evaluation`): `RelevanceEvaluator`, `CoherenceEvaluator`,
+   `GroundednessEvaluator` (RAG), `SimilarityEvaluator` (vs ground truth), `FluencyEvaluator`;
+   custom evaluators under `tests/eval/evaluators/`.
+3. Runner `tests/eval/run_eval.py`:
 
 ```python
-# tests/eval/run_eval.py
-import asyncio
+import os
 from azure.ai.evaluation import evaluate, RelevanceEvaluator, CoherenceEvaluator
+from app import answer  # callable(query) -> {"response": ...}
 
+model_config = {
+    "azure_endpoint": os.environ["AZURE_OPENAI_ENDPOINT"],
+    "azure_deployment": os.environ["AZURE_OPENAI_DEPLOYMENT"],
+}
 results = evaluate(
- data="tests/eval/dataset.jsonl",
- evaluators={
- "relevance": RelevanceEvaluator(model_config),
- "coherence": CoherenceEvaluator(model_config),
- },
- evaluator_config={
- "default": {
- "query": "${data.query}",
- "response": "${target.response}",
- }
- },
+    data="tests/eval/dataset.jsonl",
+    target=answer,
+    evaluators={
+        "relevance": RelevanceEvaluator(model_config),
+        "coherence": CoherenceEvaluator(model_config),
+    },
+    evaluator_config={
+        "default": {"column_mapping": {"query": "${data.query}", "response": "${target.response}"}}
+    },
 )
 ```
 
-### 4. Define Pass Criteria
+4. Pass thresholds: relevance >= 4.0/5, coherence >= 4.0/5; custom metrics per project.
+   Optionally run in CI to catch regressions.
 
-Set minimum thresholds:
-- Relevance 4.0 / 5.0
-- Coherence 4.0 / 5.0
-- Custom metrics: define per project
-
-### 5. Integrate with CI (Optional)
-
-Add evaluation to the test pipeline so regressions are caught automatically.
-
-## Output Format
-
-```markdown
-## Evaluation Setup Summary
-
-**Dataset**: [N] queries at `tests/eval/dataset.jsonl`
-**Evaluators**: [list]
-**Pass thresholds**: [metric value, ...]
-
-### Files Created
-- `tests/eval/dataset.jsonl` - Test dataset
-- `tests/eval/run_eval.py` - Evaluation runner
-- `tests/eval/evaluators/` - Custom evaluators (if any)
-
-### Baseline Results
-| Metric | Score | Threshold | Status |
-|--------|-------|-----------|--------|
-| Relevance | X.X | 4.0 | [PASS]/[FAIL] |
-| Coherence | X.X | 4.0 | [PASS]/[FAIL] |
-```
+Output: `## Evaluation Setup Summary` with dataset size and path, evaluators, thresholds,
+files created and a baseline table (Metric | Score | Threshold | [PASS]/[FAIL]).

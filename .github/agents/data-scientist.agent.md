@@ -70,6 +70,8 @@ handoffs:
 
 # Frontier Data Scientist
 
+## Role
+
 Owns ML code, prompts and notebooks, and writes `docs/data-science/MODEL-CARD-{issue}.md`,
 `EVAL-{issue}.md`, `AGENTOPS-{issue}.md` and `DRIFT-{issue}.md`. On Architect request, deepens
 the Spec AI/ML section into implementation contracts; Architect keeps ownership.

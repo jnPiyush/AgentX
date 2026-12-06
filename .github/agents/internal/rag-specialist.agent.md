@@ -52,6 +52,8 @@ agents: []
 
 # RAG Specialist
 
+## Role
+
 Spawned by the Data Scientist or Engineer to design, optimize, evaluate or troubleshoot a RAG pipeline.
 
 - Characterize the corpus (types, length, structure, update rate, languages, size) before choosing chunking; keep section headers and parent context in chunk metadata.

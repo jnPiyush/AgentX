@@ -17,47 +17,40 @@ sources:
 
 <!-- Inputs: {id}, {issue}, {date}, {category} -->
 <!--
-confidence: 0.0-1.0 float. 0.0=hypothesis, 0.5=observed once,
-            0.8=auto-promote threshold, 1.0=universal convention.
-observations: integer count of times this pattern has been re-confirmed.
-              Each independent confirmation increments by 1.
+confidence: 0.0-1.0 (0.0 hypothesis, 0.5 observed once, 0.8 auto-promote, 1.0 convention).
+observations: count of independent re-confirmations.
 status: draft | curated | promoted | archived
-validation: draft | reviewed | approved | superseded | archived.
-            Record actual review evidence, not an assumed approval.
-phases, keywords, sources: comma-separated values used by ranked retrieval.
+validation: draft | reviewed | approved | superseded | archived (record real review evidence).
+phases, keywords, sources: comma-separated, used by ranked retrieval.
 -->
 
 **Date**: {date}
 **Issue**: #{issue}
 **Category**: {category}
-**Confidence**: {confidence}  (auto-promote at >= 0.8)
-**Observations**: {observations}
 
 ## Summary
 
-What was the situation? What problem were we solving?
+{Situation and the problem being solved.}
 
 ## Guidance
 
-- State the reusable insight as a rule or pattern another agent could apply.
+- {Reusable rule or pattern another agent can apply.}
 
 ## Evidence
 
-- Where did this come from? (issue link, commit, review finding)
-- How was it validated? (test, retry success, peer review)
+- {Source (issue, commit, review finding) and how it was validated.}
 
 ## Use When
 
-- Describe when this applies and what failure it prevents.
+- {When this applies and the failure it prevents.}
 
 ## Avoid
 
-- Identify the unsupported inference or practice this learning rules out.
+- {Unsupported inference or practice this learning rules out.}
 
 ## Promotion Path
 
-When confidence reaches >= 0.8 with at least 3 observations, this learning is
-auto-promoted to `memories/conventions.md`.
+Auto-promoted to `memories/conventions.md` at confidence >= 0.8 with at least 3 observations.
 
 ## Related
 

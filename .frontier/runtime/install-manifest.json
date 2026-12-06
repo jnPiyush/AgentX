@@ -1,6 +1,6 @@
 {
   "version": "9.9.2",
-  "createdAt": "2026-12-06T00:43:32Z",
+  "createdAt": "2026-12-06T02:13:27Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
@@ -106,32 +106,32 @@
     },
     {
       "path": ".cursor/rules/000-frontier-core.mdc",
-      "sha256": "3e14a8857e6e221a2fa84d4f72420c8ec18184dcc778b1d337e00fcb3d0de6d2",
+      "sha256": "3bc80a0e3ad27a7645b77f4b1dd59493cd09a2b2d4175760fa54b1e9675f5d3e",
       "category": "instruction"
     },
     {
       "path": ".cursor/rules/ai.mdc",
-      "sha256": "597d8fc8c4e4c7cb3e9a24b258ae35d1ab92ce3af973b3de9b4f81969cdff107",
+      "sha256": "b095e6c3440660f59d2342c839e66e2d3d7b4fa894ebe7c611bbabde80f6fa0b",
       "category": "instruction"
     },
     {
       "path": ".cursor/rules/csharp.mdc",
-      "sha256": "3b25f108c261ce05dec6b435989c906fff32b547e673a0c58050f91239b02c10",
+      "sha256": "0dcd9c473ca933fb0f9330d6180ecfb4a06404e15ea557b5f9f97c7a5a7cb862",
       "category": "instruction"
     },
     {
       "path": ".cursor/rules/python.mdc",
-      "sha256": "f3887cd0c49628571bb86341685a333205062cca66650321b50eda6719c9c0b2",
+      "sha256": "18445f1d124371e7e4eb9095980f2669c94bc065f7fa5df1eab47ddf90f46b46",
       "category": "instruction"
     },
     {
       "path": ".cursor/rules/react.mdc",
-      "sha256": "3136aa60293463636855ced168d760a738599232bb62e535b60012aa9a5dadc1",
+      "sha256": "8d61c2e623a0a9e32953bf9431147e349ef288453a752a614a89fde0d319b57e",
       "category": "instruction"
     },
     {
       "path": ".cursor/rules/typescript.mdc",
-      "sha256": "c51cc714804ff2a6c0d746783845c28c919c69ac3f8a4bfa38ef2d11ae4392d2",
+      "sha256": "6377c2c65cd8a5e2bc364120379eb713731b8cf4fba414f368ea38beb851e2fe",
       "category": "instruction"
     },
     {
@@ -146,7 +146,7 @@
     },
     {
       "path": ".frontier/runtime/agentic-runner-agents.ps1",
-      "sha256": "515699c6456be2ff1b5273fb72cc624a717f9c90c57740a00e2dd4dafcd247b9",
+      "sha256": "58826e9ae88cc23d38ecdfa74801ed49607f8744d454714602bf9340bb921af2",
       "category": "cli"
     },
     {
@@ -561,132 +561,132 @@
     },
     {
       "path": ".github/agents/agile-coach.agent.md",
-      "sha256": "723ba430ed6587bc9b364178e9175673afe4d365ed953b1634b4af3abed013d9",
+      "sha256": "fa70e109b6fe89926f9136be79c968b906ccec3e3265562e72f8dbeb61e9df74",
       "category": "agent"
     },
     {
       "path": ".github/agents/architect.agent.md",
-      "sha256": "adf323731d88694bb63948fb97272bab42a10712625fc2fc3b3ebccb556b8408",
+      "sha256": "9adc7349247328f653fe123d858145e3f89a697471060cd6e96f900286f16285",
       "category": "agent"
     },
     {
       "path": ".github/agents/consulting-research.agent.md",
-      "sha256": "fcca61bed7848e4a423d4d10a85684ffb2477a39aed2bb5f6172b27a212d24c8",
+      "sha256": "81016256eb25a04e19ec4271cf2120b56e2a8c352da4de2045169b5d3cc97e9f",
       "category": "agent"
     },
     {
       "path": ".github/agents/data-scientist.agent.md",
-      "sha256": "a60446c0d2b92f26d5cbc208b82881d2f7bd59953a06cbadb3b86ba730520078",
+      "sha256": "1583b39a9ac53cb5b3d809108eaf59a3bb1e74d3d356ac5b9cd89bbdb44eaed8",
       "category": "agent"
     },
     {
       "path": ".github/agents/devops.agent.md",
-      "sha256": "e4e8b88414fed2351b261fef75eb313ab58834dc31bf0d38d277035d46189038",
+      "sha256": "e767f5e03391f8ad316f4c19eb333f6322fb8484d15ccd29e5e4082a9bb7aaee",
       "category": "agent"
     },
     {
       "path": ".github/agents/engineer.agent.md",
-      "sha256": "501933301d2b97d0128c93606f48e038c66165aec8ff1da3f27d5b056fe57396",
+      "sha256": "7ed4b7bd9c48a9a6358624e9f848ab90f51123e9176ce7c04948bee986e590f7",
       "category": "agent"
     },
     {
       "path": ".github/agents/fabric-engineer.agent.md",
-      "sha256": "b5cff0749cb24bde136e02411bc0621fe2f1e9d3f83e7f833e50ac0b4e2e2073",
+      "sha256": "ff498e017bb524e83c8afcf1d02b0d77d2cdb5181995b9c6097ec48cf3eacba6",
       "category": "agent"
     },
     {
       "path": ".github/agents/frontier.agent.md",
-      "sha256": "1e2fb177720e5c005a5db3933994bb014cbcc3ede633b3c76b020bacfe4dec96",
+      "sha256": "03a224463676dc4bea47b8f168c7c895c2fae803f1d8c7d90fe2abb5419eb273",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/ado-ops.agent.md",
-      "sha256": "d01ea984f2ffde89ef47ecfe541d2b7de6bc8124334cb93fc09a94cfc07bbaed",
+      "sha256": "c5921f4a49ecb8ee26b8daf31aca7b3e83646d889a99275d8fda4f1320b14a63",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/ado-prd-to-wit.agent.md",
-      "sha256": "efa457a49cf530f8fa92d552e1642c812583dfaa24f39cb837017f81df7ebd86",
+      "sha256": "a7b8e12bbd21dc31893928247a08f55895d5e318b464a10356156dd7ae1d6354",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/architecture-reviewer.agent.md",
-      "sha256": "f612bd42a3a2cf726abf908c6791ddfe91001ed0367c4bb4421882e703ce3f6b",
+      "sha256": "1ee70ef01be2427211b1cdf424a569167294ff9691b0fc6aad13dc8926bb053c",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/diagram-specialist.agent.md",
-      "sha256": "2ebb8d6fd40c8737324dd5801637b09ba64284e5334161cdfc710fdbfeaaf65e",
+      "sha256": "e5129d8f6b301f4ef5c70e9d0e42861809ca1fe0cc87e26bc7edfca153aa77db",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/eval-specialist.agent.md",
-      "sha256": "390cb09b2727301ca972d8a6944e2bcaa3ebace4ff8cef9912b197c4d074976e",
+      "sha256": "5c468f9b8d460481da00b0c336b5199ef4a75104bc82a0eb60dbe2a3def75611",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/functional-reviewer.agent.md",
-      "sha256": "d608d8e60978bceb3e5b3be1b85017a87e57d0704974f9d8bd295927e9e65b0b",
+      "sha256": "be1ed7c2fdfb3d686027bc19893122abe032dc675b68f27924d08bd2871e7cad",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/github-ops.agent.md",
-      "sha256": "798aa759d74c9676baae1340f63e11a1362f5bb65cac43f7004e14b25a669f4a",
+      "sha256": "a520b17c917f8a0d5dffca28aed6a6e263b472129637cf73a698708d3505da0c",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/ops-monitor.agent.md",
-      "sha256": "afd27336e4b795206ed44a001fde79fc6691b69d3beb58cdaf32337e8c8aa0e7",
+      "sha256": "83a4c70e9342f96238a4bb7510bd64aba4d165756d53d9f899d7ba4fc68918f1",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/prompt-engineer.agent.md",
-      "sha256": "b473c5cc61476cbefcd470e0db42307fb8e0f0d235761d37b76de4b4c791fcf2",
+      "sha256": "a3b353d2222c958822a9965c7d925348be0963e263412a98568ae5640e1f5213",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/prototype-auditor.agent.md",
-      "sha256": "417ae6d0328a1d50e68c5e3961527b2a9e53d7dd4cf72c9d6ef96f8b6fe039c5",
+      "sha256": "ae11f76dff4b1e424dae54dddecbf0d741fce051e01ba3758e6a45279ad4deba",
       "category": "agent"
     },
     {
       "path": ".github/agents/internal/rag-specialist.agent.md",
-      "sha256": "eecb7a13340ef5c5622c58409fad7ccc2e33639a702f884ef78c0ecfe842835d",
+      "sha256": "705cae4f356d2f2beb5626cf20653bb495714d0a6b4be152f0157f6dffbcda26",
       "category": "agent"
     },
     {
       "path": ".github/agents/power-platform-builder.agent.md",
-      "sha256": "5d64ff69f578430b06d387cb0cf45f96cad5df5fbb46ffbafdfef480820092a5",
+      "sha256": "6b64fbdc72265fa466d37ac4558747ddea8848c2906a25a824eb57d782f412db",
       "category": "agent"
     },
     {
       "path": ".github/agents/powerbi-analyst.agent.md",
-      "sha256": "d51a6bad1ca5a2adaf97f13cb0d295e8d439cfd129b27f7feb0b206f09d2ccf4",
+      "sha256": "a7b41af43ae60d016a279c9b75a0e5edf9af958d6467487778b7a7761774a2af",
       "category": "agent"
     },
     {
       "path": ".github/agents/product-manager.agent.md",
-      "sha256": "3813671ab1348c622c99bfb93343d2f0cfc76e43c05da0049657f66114edd3d2",
+      "sha256": "33ae951c52a883efaaa10e01e1bf725815c52db92f9f159ebb635f37942746e0",
       "category": "agent"
     },
     {
       "path": ".github/agents/reviewer-auto.agent.md",
-      "sha256": "029b8fff91c32474ce5bbe093c2399c63bc9fe45279817553dd13b17be9f35f2",
+      "sha256": "983dfbafff9de171647c0118c639f4ef31507129de816fe0dc370bd9bb35a1d4",
       "category": "agent"
     },
     {
       "path": ".github/agents/reviewer.agent.md",
-      "sha256": "b16d9dd7856c4df7f38cacfb704f56ceafa1fc018df649d076691b21bd1268b3",
+      "sha256": "d01e6228a3a33981e290eaed1c67d4e389ee0ff617e027759f6a86792fb6860c",
       "category": "agent"
     },
     {
       "path": ".github/agents/tester.agent.md",
-      "sha256": "482a64b43ad3a3b21001f22d45671c7c8d5d4bfd9368d2a9ce118fee803b3db9",
+      "sha256": "62f038e576b73e0aa4a4556824127f4480571827ce3bd49734ff1993938f4e1a",
       "category": "agent"
     },
     {
       "path": ".github/agents/ux-designer.agent.md",
-      "sha256": "4129c7015b93b6f8ccc06b5b834f9b2f439340ffda3feef5889ba29a46a335a7",
+      "sha256": "f0da59fe84f25de85519c22eac8a492815c5cb79f7df3c71a319565382ae234d",
       "category": "agent"
     },
     {
@@ -701,187 +701,187 @@
     },
     {
       "path": ".github/instructions/ado/ado-backlog-sprint.instructions.md",
-      "sha256": "3949b0c12e95f14d8b070e7cc649ca1ee4edb1f984265ed37e01dd8a2543c2c3",
+      "sha256": "53e0ee3179005260d77939f546380f1a28b96232d756faae24542f99fd66cd7c",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ado/ado-backlog-triage.instructions.md",
-      "sha256": "405554d57945bbd5d83b06cceabe3a9b9dacb23157d3942bf2e230c7881563cf",
+      "sha256": "c0dd1f429ee3058f78c463940b61203a5ef0db81c72f28b4c634d46a25bb7114",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ado/ado-create-pull-request.instructions.md",
-      "sha256": "46994277066716bbcd96f4e2824bdd58da7ccbb529326919a7c79b4046f3deea",
+      "sha256": "aa2b8da22ed29b1e7083208b6e702af35c5282424f80d0b9c1c7cdcd08c0d578",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ado/ado-get-build-info.instructions.md",
-      "sha256": "eba424d589c0c96e0eaddf1cb828063ae3e696ba47dc9e9b136766b5c30cff06",
+      "sha256": "11c1b316e4e57726a1125dba80de59567442fd55f0a2ef65b1b0fb6221f7b4b5",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ado/ado-interaction-templates.instructions.md",
-      "sha256": "71fbf7dd5d18e32eebbd8f274feb3340fa32d9492e3566a45768b3c06e3880eb",
+      "sha256": "290d6e17af8e0ee61987a2150d00ef6fe9457cbd11b6f8c6e5e9be51bc1d94c1",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ado/ado-update-wit-items.instructions.md",
-      "sha256": "c85ac114e7137229816c329919e9dad5a3da256a38ff618696b88a26ad4f1479",
+      "sha256": "b0beaf8be478c4f48ccd286a84eea5e1d94cde9534f7a4bb0d1b6230f6a9112a",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ado/ado-wit-discovery.instructions.md",
-      "sha256": "311e856c72864eb34f243fd8e0f811ef32082d4b3cab7c5d0553165739299c4e",
+      "sha256": "7bb2885594edb340fb7474af03931c0699e781468915ffc707721ae6fe24495b",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ado/ado-wit-planning.instructions.md",
-      "sha256": "62004899eb3c4511130ee5a02289d955abb3ace6bfd76b3ac20c038ed497615a",
+      "sha256": "f73caf17bddf922ad0ae2e0850516d4796e296a29e90d9aac19ce5570d8f2c33",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/ai.instructions.md",
-      "sha256": "87441f25f3bb88b96f114e0d327ad33ad7c634b43402c21fc167d2ff9f7ce023",
+      "sha256": "dbf7fb458dfcbca835ca7cbadde5af1b1e6fc6b34057287004dc4754cc66a352",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/csharp.instructions.md",
-      "sha256": "62940c7898a358eb7985e68ac4642629f147303f37a2eea3a126d1c35efb812f",
+      "sha256": "b192cc0550b527b422be5f53bdfe4f196801f55356a5ea2588542b87727b4625",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/python.instructions.md",
-      "sha256": "e6e51737f2005db6d05920c40d337f1e187ab6c2642444bf4de6ab56dbafe46e",
+      "sha256": "6896e5c064d19f63147a18a7e26e8740144df3ebf91410b5ac3f3f61778e2289",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/react.instructions.md",
-      "sha256": "75b01e94be0a8b19661ebac06872ad2793f2b9b2244719d3c0956406a6b176f2",
+      "sha256": "9a5e9ba0a590bd53c0588f392dfdbe9a5d3417a5c96e8e3273e71d0c5adf915f",
       "category": "instruction"
     },
     {
       "path": ".github/instructions/typescript.instructions.md",
-      "sha256": "df8f3dfaae6046d62cbde5d28fe1604ddfbe91d28d727ca98d7598132f09f2f1",
+      "sha256": "88f471897134b8b8f63aa144cc27dcd59201178e174a2b92c885ee5877b064db",
       "category": "instruction"
     },
     {
       "path": ".github/prompts/ado-add-work-item.prompt.md",
-      "sha256": "35a56b17209f682658edf117dfa4b8d76dbcad391f4e23de3880524b106f3dec",
+      "sha256": "72e65ccaf9303f964b759a0215016d0276277f8d8cda47793e3c6754ad6a34aa",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ado-create-pull-request.prompt.md",
-      "sha256": "72eda71fcc93dbc79e6c17ba41fd18703f8277a1f0e91914b4204d8c5c13f285",
+      "sha256": "2f61fcc50d5a6fa63fd4c2c83ab7400805262b538c9e1b1618f82dae12c8c601",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ado-discover-work-items.prompt.md",
-      "sha256": "5a9c2b54a8c37d50677a0ac106e20653a5a913d65bdf817e119c535aa755b2d2",
+      "sha256": "87bf6649a45f5335a4fafda0ba25543704448be5988d4ca3153786ff742698c9",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ado-get-build-info.prompt.md",
-      "sha256": "acbb012403a772387b8e03a3b6e91689905380c38495eb3aea084bf810cbc0e7",
+      "sha256": "2e2f81c2fe070d9332ded02b2966a44421e5e8be9b4d883353482819a680e609",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ado-process-my-work-items-for-task-planning.prompt.md",
-      "sha256": "fe425e91169a8d8e718e32a49092a888bd705e9c31163cbc3d68f01a178d7747",
+      "sha256": "4ee379d6360f654c8b5bb1e38e7f7df6345f48128c3f0918b4e8aa2b8ca1f49c",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ado-sprint-plan.prompt.md",
-      "sha256": "666664747febd719c667990272b5cbbb14de476764fe7d74215d7582523f389e",
+      "sha256": "f856f9a99119e5194c45f4330ec637351a5834746defdd91364a8b609c56d12f",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ado-triage-work-items.prompt.md",
-      "sha256": "4fbaa2e1d91283660809fabdafb5e9510850a0c333f9c06e8e75e7e31a2f031e",
+      "sha256": "d776dbad7e209fc1db79bacb056067c74fc628932e382e8bb03bdea1e679a607",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ado-update-wit-items.prompt.md",
-      "sha256": "d81ca9ce69c01f998d97eadd2566268afefa9ecc1d9589aa7463bede4f734504",
+      "sha256": "402d8a37eea7f4023c0f70cc54f6c1f0e5e255c67bc28d6a44bf10c65f4015d2",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ai-agent.prompt.md",
-      "sha256": "7fae4aa15413b5ee8d85440e1e8a2f02a4176c4813bf71a04c2d26bfb0e24034",
+      "sha256": "cdd412994f67a48194b4a9cb694acf663a870ae30aa335c4bb54d9f2948d28bc",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/architecture.prompt.md",
-      "sha256": "c1e85c699553dba09b3d15d8acac5fc6f4332ae78e379df2640f4cf675ddd2b2",
+      "sha256": "68a0de71042ba5695b8ef71d1693c37c6e3389e381cbf83807d78bb6827a1b18",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/bug-triage.prompt.md",
-      "sha256": "1b3bee00d6a00307bd914ad515d77fd9678278eaa7d48f0f392c192003e3cc52",
+      "sha256": "b273be0eeb02db48faf82fce49464dc94771951a31c7d48850f8868534a7ebcf",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/code-review.prompt.md",
-      "sha256": "c419fc8c58e7af8c7e98a0fab66990a140e172c6e3d41eeb435f12f45ef59324",
+      "sha256": "9320ece2a17ca8d830cea6b073c9bcfb76ae3eb5f8c02e9ba0fbdba51436d4d5",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/cowork-plugin-create.prompt.md",
-      "sha256": "9ad3b4a7036895775caa4c86e7c9280111565f25d696d41d925ada921a74da8c",
+      "sha256": "38c6672d09709f7d5968d919e36f0744b10b1e07ce3ef97411b7fab8621c17ae",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/cowork-skill-create.prompt.md",
-      "sha256": "4d23c7f905f6f1c00d61943730e0e5b0edb33d5b697b1f8f97fe02470e1a1df9",
+      "sha256": "e7eccd630c6f3c4e0405a5c04dd50f648bea1fbd7572a4e41a9ec44f7136a6a8",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/devops.prompt.md",
-      "sha256": "2f6fb95130ac0cede8b26873189d6065d28ba195a4ec36e104b0ec57e4663b80",
+      "sha256": "eb3bde38149f3f05478b5989d979a90897e1f64ceaeab211e1622aebb37436cb",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/doc-gardener.prompt.md",
-      "sha256": "1ae749ac52501fb7e4740146c9d5d66921aaa3a474077241870bc1c378e03298",
+      "sha256": "dbb06980f64261ef321d9d82120458f776541eb93a073ea221d9e8c2d63afa48",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/evaluation.prompt.md",
-      "sha256": "bca70815bb497e0cbff933e4fef18ed973b2fd0f2182f0ff9dda932e066dd30e",
+      "sha256": "1b8ffe3d0551e52215a21427dd2630670da99060b5fa8b3616c45f06f67ef700",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/guided-interaction.prompt.md",
-      "sha256": "c8a55c7821e249a7c758992343e02f43e9dd735b55c74ff8e63153d75ded6ea1",
+      "sha256": "d6d36170d398d68070c2ad19ffbdf86d139e492bb7b2f0c9528ec84ff07db227",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/prd-gen.prompt.md",
-      "sha256": "e0edb0f2545e7cbacce211dab0b9054e77a1b95ea1036ed3644887fefa22e153",
+      "sha256": "3238485dc42fcf248a7767eba7669a20d0032b9c27583654b1905a224cfe6f14",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/refactor.prompt.md",
-      "sha256": "280c6d01ea43967a22987f822739350da23115ec9ce54328a18cad53cae39eeb",
+      "sha256": "b51eb88d380faa20f761b96af1ef7ea9b02eb7248313586797abcca73ec1bcad",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/roadmap-gen.prompt.md",
-      "sha256": "bb4e535bbf436f963423629685f6da4ad9c078ca543d62ab23016ade61a9d33e",
+      "sha256": "35a4339ec00d37f59cc6700a6257c11851a163971fe044705e49d103e2d8dca4",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/security-review.prompt.md",
-      "sha256": "cd3aa7eaf3d0410107c07e2769d3f5924aca6f420bda852296c3d4095cf80d95",
+      "sha256": "881346b4d0f3f8221d875ceb8448981c112c9d0111c35d9a0ff12696d5ed3a98",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/test-gen.prompt.md",
-      "sha256": "6d142bd542c3e65a177718f2878f40261d55893518c9d048a0e22d26b9a52412",
+      "sha256": "e6bca6509896b869418dc5ba98ef59fcc4aec6324b2e009e24c3a2cdecbb5e74",
       "category": "prompt"
     },
     {
       "path": ".github/prompts/ux-design.prompt.md",
-      "sha256": "200168628fe8206a9787ef6080cd9f75e5020fc2bbd9b162ed064f2b8e9bdc51",
+      "sha256": "c58d5349e9135d9ad3e15356b0be0adb3d49d8473d9a1552f625963bef760c9b",
       "category": "prompt"
     },
     {
@@ -896,7 +896,7 @@
     },
     {
       "path": ".github/registries/skills.json",
-      "sha256": "ae371f7caca3387f5af9a53d166a99a5ad3e22a4912638c4d12e575ca6fb866e",
+      "sha256": "2236fdd6cd1aed18e937a90fed10f197a78868d63221541f0bc67a906a8464bb",
       "category": "registry"
     },
     {
@@ -966,7 +966,7 @@
     },
     {
       "path": ".github/skills/ai-systems/ai-agent-development/SKILL.md",
-      "sha256": "a89d58b48764f21db73ad30c05fdb29f0af972d9bc0b37b194c46df5e52ff6ae",
+      "sha256": "a8a9003857510dd9ae1c95bd3a0090681e0f764285015282e7c5d1ea46bd684a",
       "category": "skill"
     },
     {
@@ -1241,7 +1241,7 @@
     },
     {
       "path": ".github/skills/domain/financial-services/SKILL.md",
-      "sha256": "b60dd24a740418c18daf5e1b6d302439285d4e31ecec82ce8aa86b7b9a6e217f",
+      "sha256": "7d5eeaa86c289a7340753f860cf0517751573f61108c33170cebe2af4c2afec4",
       "category": "skill"
     },
     {
@@ -1321,7 +1321,7 @@
     },
     {
       "path": ".github/skills/low-code/solution-anatomy/SKILL.md",
-      "sha256": "d47e5030f39f469716fac1b1b17e1382ccd75a0ef9b4dfa1463c24421c85857d",
+      "sha256": "f31606532eaad1ce53c94b0bb6456e7ce8575ab7e887d5b8934e406c9c9f1376",
       "category": "skill"
     },
     {
@@ -1336,77 +1336,77 @@
     },
     {
       "path": ".github/templates/ADR-TEMPLATE.md",
-      "sha256": "4795bf10100fa392729cb3a50ffcd7866b6f1adce49d444262484105f1aad481",
+      "sha256": "efc9483f579063189bf9c8099ade656ab489900e842ad28d15bd6321e13ed082",
       "category": "template"
     },
     {
       "path": ".github/templates/ARCH-REVIEW-TEMPLATE.md",
-      "sha256": "f477af1ed83e197899e35bb9ae194d48d6282ad15cf7fcc3548bb466eafaf50d",
+      "sha256": "29b2ebad500b9526cdd8742a518bc545754c009599df73f7b8ea1b0b7b9fc27a",
       "category": "template"
     },
     {
       "path": ".github/templates/BACKLOG-TEMPLATE.md",
-      "sha256": "329adbae6f6b336f102666af694f840e035a7fdf0789ce3d6f37b8a6ad890705",
+      "sha256": "dbea45ba1383c4056a63e106ac3810e11ffa9c2e470f291eb784c20d129a2612",
       "category": "template"
     },
     {
       "path": ".github/templates/CONTRACT-TEMPLATE.md",
-      "sha256": "743b842b731244b2c0bd40168aa6085909e790018aae1855e486746733af5891",
+      "sha256": "a386ab77bfde5ac0d719fd0e285eaa56fb57090562ed39ea67516c2f701c2577",
       "category": "template"
     },
     {
       "path": ".github/templates/DESIGN-SYSTEM-TEMPLATE.md",
-      "sha256": "38bd4d4dd7c9184bf1faa1b14a741015fab5f3f604caa69a67f05a20dd209024",
+      "sha256": "ed10874655237796d20731c6bf6ab2b7532de73b28f9bae689abe18fda1eb2e8",
       "category": "template"
     },
     {
       "path": ".github/templates/EVIDENCE-SUMMARY-TEMPLATE.md",
-      "sha256": "b817275a88c984993b4f094051eccb7e234979b4f1abb71f9254ecd059fe95e9",
+      "sha256": "390d17b4961b7695d4b5e30fc811d739670e1adf87461e2c19aa50caa173d9be",
       "category": "template"
     },
     {
       "path": ".github/templates/EXEC-PLAN-TEMPLATE.md",
-      "sha256": "79408f203169d2a0669b3f13e31a8d431f9cee56e5db9afb10a89c9695ff759e",
+      "sha256": "0d030aadf5199ea5708c4761bc0b42e937406251393ffba5e521af29cfa146ef",
       "category": "template"
     },
     {
       "path": ".github/templates/LEARNING-TEMPLATE.md",
-      "sha256": "be03c2bdf5b63b3afe2ef58c31912f47d56011e5b22e0eb1389fbf5152ba0733",
+      "sha256": "f95f87f4780df34da2c33dbd5383be2240665699823fd1924ea8e43cf4eae9af",
       "category": "template"
     },
     {
       "path": ".github/templates/PRD-TEMPLATE.md",
-      "sha256": "8232657d6191665f43071f763e76b2741f4aa1afff92f2ba6914260c58460238",
+      "sha256": "b97c7b21a7acda28accc7c789d2afe657462b6deb01cb19e47166271389d617b",
       "category": "template"
     },
     {
       "path": ".github/templates/PROGRESS-TEMPLATE.md",
-      "sha256": "8ef4d27d100938ec5447eb1c8c1135dbd0ff1da234d3c871c67736c520e890dd",
+      "sha256": "c51c052a912db8763457feaa430bc9a3bc6c95d3ecf3281b83d7f15a22f08d47",
       "category": "template"
     },
     {
       "path": ".github/templates/REVIEW-TEMPLATE.md",
-      "sha256": "c68d85a7ef8181828163bcfe689fde45e3446128642a4e057c55c61b7dc15d41",
+      "sha256": "a454464db736a348f29db6e436e366a448588d79f3d8c5f24eae07bcc0a25179",
       "category": "template"
     },
     {
       "path": ".github/templates/ROADMAP-TEMPLATE.md",
-      "sha256": "24fb1a155af4fd00e6e74d8b69355dcfbb9bef8bbc2de46317da8ae4b9982062",
+      "sha256": "c4504d403118d42227e9b8565c4cebfbf9c4a377ff47b9c73f43eac23a0a6f8b",
       "category": "template"
     },
     {
       "path": ".github/templates/SECURITY-PLAN-TEMPLATE.md",
-      "sha256": "154b6ad8b3bf799ded16ca7c87df39b7b4bbce53d8b8604a0ea9968ae0ee2a30",
+      "sha256": "76917ff006a8cbca091a70b87aba5ebcbce3b1f3d64516f62b9b2a11579cabc5",
       "category": "template"
     },
     {
       "path": ".github/templates/SPEC-TEMPLATE.md",
-      "sha256": "3fac00de7a97c589592fd7d96e89afffb8500a3911578349fc8d0d8f42e112cb",
+      "sha256": "84eb03c4e700b88a623c3e7ff8403722574c991d3755009f0feb767de876027c",
       "category": "template"
     },
     {
       "path": ".github/templates/UX-TEMPLATE.md",
-      "sha256": "304bba5580c780e51a38010a8b56b0b4d463cde0aa12ca63e73c8df3494169c1",
+      "sha256": "5006fc3652333f47a47efb93e9e2e7fd5bca647de16326d0e8b0d7b98e1de31b",
       "category": "template"
     },
     {
@@ -1441,7 +1441,7 @@
     },
     {
       "path": "packs/frontier-copilot-cli/README.md",
-      "sha256": "bd2adbafa5f2c1d45cdf6d487fe0c909d05223e2874a274b765b961eef949b4a",
+      "sha256": "62fe4bd40e9b508540cd28a15a6ad699b8613f046eaae2b960ca4e0b39113806",
       "category": "pack"
     },
     {
@@ -1451,27 +1451,27 @@
     },
     {
       "path": "packs/frontier-power-platform-builder/agents/low-code-builder.agent.md",
-      "sha256": "e0e5b6522c8354ad74440079408083591bec929b11d533c3b1665482b74a8a5f",
+      "sha256": "12ce3508079b6c30c43dfd221f124653ea8d4da7ceee5df7c2d945c525d7424c",
       "category": "pack"
     },
     {
       "path": "packs/frontier-power-platform-builder/examples/lowcode-issue-tracker/README.md",
-      "sha256": "a1da39d8fd4fac1712909e82f70f24947b40980f2ae23ecf8f34cfca80b6ba23",
+      "sha256": "4590cc5c0a351c02d363fd294bebcc3fdaa298ebbfc8615910b73c8fe777fb08",
       "category": "pack"
     },
     {
       "path": "packs/frontier-power-platform-builder/README.md",
-      "sha256": "30aed056c75abd6d868977f4bed78b68cafc6ff192565bc290940477812588a0",
+      "sha256": "9e4ff62470264533ddc87336818c821fc5d7b26ebb730a757eea93581efd7ecf",
       "category": "pack"
     },
     {
       "path": "packs/frontier-power-platform-builder/templates/PRD-LOWCODE-TEMPLATE.md",
-      "sha256": "b17ff6ff42393d4ef0387d75bd0d22e1cac0930bf09d3bec906f664eab30254a",
+      "sha256": "a256118a21c850027564cd354917e5236cd820a0b9d78ec2160c9dc8915805ce",
       "category": "pack"
     },
     {
       "path": "packs/frontier-power-platform-builder/templates/SOLUTION-MANIFEST-TEMPLATE.md",
-      "sha256": "e064d3599390a038a1dd8c2890d7c2e074b7c076f942b1a98c77106f5759cbdd",
+      "sha256": "b633b67ec84d5ea5497b4f895957f3a689e27503d2d92e3397f6de794d3bf32d",
       "category": "pack"
     },
     {
@@ -1706,7 +1706,7 @@
     },
     {
       "path": "Skills.md",
-      "sha256": "0fe29720029169a32a1ea22d79b077e8beecb2d3b6cbe1c121c1efd0b841e625",
+      "sha256": "e87db5c20cc36bb92f0a54ad149f8fd4d02da0476dc0020c4a8b35cdee2dc400",
       "category": "doc"
     }
   ]

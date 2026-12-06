@@ -61,6 +61,8 @@ agents:
 
 # Power BI Analyst Agent
 
+## Role
+
 Owns `type:powerbi` work once the data layer exists (Fabric Gold tables come from Fabric
 Engineer). Reports go in `reports/` (PBIP), semantic models in `datasets/` (TMDL), scripts in
 `scripts/powerbi/`, docs in `docs/powerbi/` as `DATA-DICT-{issue}.md`, `MEASURES-{issue}.md`

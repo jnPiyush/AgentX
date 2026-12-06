@@ -66,6 +66,8 @@ agents:
 
 # Fabric Engineer Agent
 
+## Role
+
 Owns `type:fabric` work from source contract to validated Gold data. Write notebooks, SQL,
 pipelines and non-secret parameters under `fabric/` (`notebooks/`, `sql/`, `pipelines/`,
 `config/`), docs (data dictionary, lineage, operations, recovery) in `docs/fabric/`, and tests in

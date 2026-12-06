@@ -1,26 +1,15 @@
 # C4 Model and Structurizr DSL
 
-> **Parent skill**: [diagrams/diagram-as-code](../SKILL.md)
-> **Use when**: describing system architecture at Context, Container, Component, or Code level.
+Parent skill: [diagrams/diagram-as-code](../SKILL.md)
 
----
+| Level | Scope | Format |
+|-------|-------|--------|
+| 1. Context | System, actors, external systems | Mermaid `C4Context`, Structurizr |
+| 2. Container | Apps, services, datastores | Mermaid `C4Container`, Structurizr |
+| 3. Component | Modules inside a container | PlantUML component, Structurizr |
+| 4. Code | Classes (rare) | Mermaid/PlantUML class |
 
-## The Four Levels
-
-| Level | Scope | Audience | Typical format |
-|-------|-------|----------|----------------|
-| 1. Context | System + actors + external systems | Execs, stakeholders | Mermaid C4Context, Structurizr |
-| 2. Container | Apps, services, datastores | Architects, engineers | Mermaid C4Container, Structurizr |
-| 3. Component | Modules inside a container | Engineers | PlantUML component, Structurizr |
-| 4. Code | Classes inside a component | Engineers (rare) | PlantUML class, Mermaid class |
-
-Rule: one level per diagram. Never mix levels in a single view.
-
----
-
-## Structurizr DSL
-
-Recommended when multiple C4 levels are needed from one source of truth. Structurizr renders all views from a single model file.
+One level per diagram. Use Structurizr when several levels must come from one model:
 
 ```
 workspace "CLM Platform" {
@@ -32,7 +21,6 @@ workspace "CLM Platform" {
       db = container "Contracts DB" "Azure SQL"
     }
     esign = softwareSystem "E-Sign Provider" "External"
-
     client -> web "Uses"
     web -> api "JSON/HTTPS"
     api -> db "SQL"
@@ -46,30 +34,10 @@ workspace "CLM Platform" {
 }
 ```
 
-## Mermaid C4 (Context + Container only)
+Mermaid equivalent for inline docs: `C4Container` with `Person`, `System_Boundary`,
+`Container`, `ContainerDb`, `System_Ext`, `Rel(from, to, "JSON/HTTPS")` (context and
+container levels only; see [mermaid-patterns.md](mermaid-patterns.md)).
 
-Good for inline rendering in markdown; container/context only.
-
-```mermaid
-C4Container
-  title Container Diagram: CLM Platform
-  Person(client, "Client")
-  System_Boundary(clm, "CLM Platform") {
-    Container(web, "Web UI", "React")
-    Container(api, "Contract Service", "ASP.NET Core")
-    ContainerDb(db, "Contracts DB", "Azure SQL")
-  }
-  System_Ext(esign, "E-Sign Provider")
-  Rel(client, web, "Uses")
-  Rel(web, api, "JSON/HTTPS")
-  Rel(api, db, "SQL")
-  Rel(api, esign, "REST")
-```
-
-## Rules
-
-- Every element has a responsibility label (one sentence)
-- Every relationship has a verb + protocol (e.g. "JSON/HTTPS", "gRPC")
-- External systems are styled differently (use C4 `System_Ext` / Structurizr tags)
-- No level-mixing (a container view does not show classes; a context view does not show database tables)
-- Include a legend in Structurizr via `styles` / `theme`
+Rules: one-sentence responsibility per element; every relationship has verb or
+protocol; external systems styled distinctly (`System_Ext` or Structurizr tags);
+legend via Structurizr `styles`/`theme`.

@@ -1,71 +1,30 @@
-# User Research, Information Architecture & Wireframing
+# User Research, Information Architecture and Wireframing
 
-## User Research & Analysis
+## Research
 
-### User Personas
+- Personas: primary and secondary, one page each: demographics, goals, pain
+  points, behaviors, a representative quote.
+- Journey map stages: awareness (channel, emotion), consideration (features
+  reviewed, hesitations), sign-up (friction, drop-off), onboarding (time to
+  value, confusion), first value (success signal).
+- Output: specific, actionable recommendations (for example "Reduce required fields to 3").
 
-Define **primary** and **secondary** personas covering: demographics, goals, pain points, behaviors, and a representative quote. Keep personas to one page each.
+Templates -> [research-templates.md](research-templates.md)
 
-> ** Full template** -> [research-templates.md](research-templates.md)
+## Information architecture
 
-### User Journey Mapping
-
-Map the end-to-end experience across these stages:
-
-| Stage | Focus | Capture |
-|-------|-------|---------|
-| Awareness | How they find you | Channel, emotion |
-| Consideration | Evaluating value | Features reviewed, hesitations |
-| Sign Up | Registration | Friction points, drop-off |
-| Onboarding | First use | Time to value, confusion |
-| First Value | Goal achieved | Success signal, delight |
-
-**Key output**: A list of **recommendations** with specific, actionable changes (e.g., "Reduce required fields to 3").
-
-> ** Full journey template** -> [research-templates.md](research-templates.md)
-
----
-
-## Information Architecture
-
-### Site Map
-
-Organize content into a clear hierarchy. Every page needs: priority (P0-P3), content type, and status.
-
-**Rules:**
-- Max 7 2 top-level items (Miller's Law)
-- 3 clicks max to any content
-- Group by user mental model, not org structure
-- Authenticated vs. public areas clearly separated
-
-### Content Inventory
-
-| Page | Priority | Content Type | Status |
-|------|----------|--------------|--------|
-| Home | P0 | Marketing | [PASS] Done |
-| Dashboard | P0 | Application | In Progress |
-| Settings | P1 | Application | Pending |
-| Docs | P1 | Content | [PASS] Done |
-
----
+- Top-level items 7 +/- 2; any content within 3 clicks.
+- Group by user mental model, not org structure; separate public and authenticated areas.
+- Content inventory columns: page, priority (P0-P3), content type, status.
 
 ## Wireframing
 
-### Fidelity Levels
+| Level | Purpose | When |
+|-------|---------|------|
+| Lo-fi | Layout and structure | Early ideation |
+| Mid-fi | Real labels, content structure | After IA is set |
+| Hi-fi | Final visual design | Before dev handoff |
 
-| Level | Purpose | Tools | When |
-|-------|---------|-------|------|
-| **Lo-fi** | Explore layout/structure | Pen & paper, Excalidraw | Early ideation |
-| **Mid-fi** | Real labels, content structure | Balsamiq, Whimsical | After IA is set |
-| **Hi-fi** | Pixel-perfect design | Figma, Sketch | Before dev handoff |
-
-### Wireframe Checklist
-
-- [ ] Content areas proportionally sized
-- [ ] Navigation labels are real (not placeholder)
-- [ ] Form fields have labels and hint text
-- [ ] Button text describes the action (not "Click here")
-- [ ] Annotations explain interactions
-- [ ] Edge cases noted (empty state, overflow)
-
----
+Checklist: real navigation labels; form fields with labels and hints; buttons
+name the action (not "Click here"); interactions annotated; empty and overflow
+states noted.

@@ -8,36 +8,11 @@ Detail for [../SKILL.md](../SKILL.md). Ranges are consulting rules of thumb; ver
 - Downstream: refining (distillation, cat cracking, hydrocracking), petrochemicals, marketing, trading (WTI, Brent, futures, hedging).
 - Archetypes: integrated supermajors, independent E&Ps, NOCs (OPEC members), oilfield services, midstream MLPs, independent refiners, LNG developers.
 
-## Upstream KPIs
-| Metric | Benchmark |
-|---|---|
-| Reserve replacement ratio | > 100% sustainable |
-| Lifting cost (opex/boe) | $5-15 onshore; $15-30 offshore |
-| Decline rate | 5-15% conventional; 40-70% shale year 1 |
-| Proved reserves (1P) | P90 under SEC/PRMS |
-| F&D cost/boe, EBITDA/boe, EUR, IP30/IP90 | Basin-dependent |
-
-## Midstream KPIs
-| Metric | Benchmark |
-|---|---|
-| EV/EBITDA | 8-12x stable assets |
-| Distributable cash flow coverage | > 1.1x |
-| Throughput, tariff rate | Utilization and contract stability |
-
-## Downstream KPIs
-| Metric | Benchmark |
-|---|---|
-| Capacity utilization | > 90% healthy |
-| Crack spread, Nelson Complexity Index, turnaround cost | Margin, flexibility, per-unit comparison |
-
-## ESG and Safety KPIs
-| Metric | Benchmark |
-|---|---|
-| Scope 1 / 2 | Absolute and tCO2e/boe intensity |
-| Methane intensity | OGMP 2.0 gold standard, < 0.2% |
-| Flaring | World Bank Zero Routine Flaring |
-| TRIR (per 200K hours) | < 0.5 top quartile |
-| LTIR (per 200K hours) | < 0.1 top quartile |
+## KPI Notes (benchmarks are in SKILL.md)
+- Proved reserves (1P) = P90 under SEC/PRMS; F&D cost/boe, EBITDA/boe, EUR, IP30/IP90 are basin-dependent.
+- Midstream throughput and tariff rate signal utilization and contract stability.
+- Downstream crack spread, Nelson Complexity Index and turnaround cost compare margin, flexibility and per-unit cost.
+- Emissions: Scope 1/2 absolute and tCO2e/boe intensity; methane intensity target < 0.2% (OGCI), measured and reported to OGMP 2.0 Gold Standard; flaring vs World Bank Zero Routine Flaring.
 
 ## Regulation
 | Framework | Jurisdiction | Focus |
@@ -60,9 +35,6 @@ Detail for [../SKILL.md](../SKILL.md). Ranges are consulting rules of thumb; ver
 | LOE | $5-12/boe |
 | Gathering and processing | $2-5/boe |
 | Taxes and royalties | 20-30% of revenue |
-
-## Trends (2024-2026)
-Net zero diversification (CCS, hydrogen, renewables), digital oilfield and twins, AI in subsurface, Permian consolidation, Asia LNG demand, CCS hubs with 45Q credits, satellite and continuous LDAR, workforce transition, electrification and flare reduction.
 
 ## Benchmarking Brief Template
 ```markdown
@@ -89,18 +61,10 @@ Disclosure and Transparency, Governance and Accountability, Overall)
 | Horizon | Initiative | Investment | Expected Impact |
 ```
 
-## Stakeholder Lenses
-| Role | Priorities | Language |
-|---|---|---|
-| CEO / board | Portfolio, returns, transition | ROI, risk |
-| CFO / treasurer | Capital allocation, hedging, reserve-based lending | NPV, IRR |
-| VP operations | Production, HSE, uptime | KPI-driven |
-| VP subsurface | Reserve growth, exploration success | Technical |
-| VP midstream / commercial | Contracts, tariffs, volume commitments | Commercial |
-| HSE director | Safety culture, compliance | Regulatory |
-| Digital / IT leader | OT/IT convergence, cyber | Roadmap |
-| ESG lead | Emissions targets, reporting, community | Disclosure |
-| Field superintendent | Daily production, reliability, crew safety | Practical |
+## Stakeholders (beyond SKILL.md)
+CEO/board (portfolio, returns, transition); VP midstream/commercial (contracts, tariffs, volume
+commitments); HSE director (safety culture, compliance); digital/IT leader (OT/IT convergence,
+cyber); field superintendent (daily production, reliability, crew safety).
 
 ## Discovery Questions
 - Production (boe/d) and decline trajectory; core vs non-core basins?

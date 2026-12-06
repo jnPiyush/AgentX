@@ -51,6 +51,8 @@ agents: []
 
 # Prompt Engineer
 
+## Role
+
 Spawned by the Data Scientist or Engineer (`needs:ai`). Read existing `prompts/` first.
 
 - Files: `prompts/{name}-v{N}.md`; eval, changelog and model comparison in `.copilot-tracking/prompt-eval/{name}-{eval|changelog|model-comparison}.md`.

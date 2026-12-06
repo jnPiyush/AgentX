@@ -313,6 +313,17 @@ try {
     $fenceChecks = @($r.Json.checks | Where-Object { $_.id -eq 'diagram-fences' })
     Assert-True ($fenceChecks.Count -eq 2 -and @($fenceChecks | Where-Object { -not $_.passed }).Count -eq 0) 'ADR and SPEC templates use diagram-only fences'
 
+    # The review template's own guidance under its Decision heading must not read as verdicts.
+    $reviewTemplate = (Get-Content -LiteralPath (Join-Path $repoRoot '.github/templates/REVIEW-TEMPLATE.md') -Raw) -replace "`r`n", "`n"
+    $reviewTemplateDecision = Get-Content -LiteralPath (Join-Path $repoRoot '.github/templates/REVIEW-TEMPLATE.md') |
+        Where-Object { $_ -match '^Decision:' } | Select-Object -First 1
+    Write-Text $templateWs 'docs/artifacts/reviews/REVIEW-1.md' $reviewTemplate
+    Write-Text $templateWs 'docs/artifacts/reviews/REVIEW-2.md' $reviewTemplate.Replace($reviewTemplateDecision, 'Decision: APPROVED')
+    $unfilledDecision = @((Invoke-Gate $templateWs @('Plan', '-Stage', 'review', '-Path', 'docs/artifacts/reviews/REVIEW-1.md')).Json.checks | Where-Object { $_.id -eq 'decision' })
+    $filledDecision = @((Invoke-Gate $templateWs @('Plan', '-Stage', 'review', '-Path', 'docs/artifacts/reviews/REVIEW-2.md')).Json.checks | Where-Object { $_.id -eq 'decision' })
+    Assert-True ($unfilledDecision.Count -eq 1 -and -not $unfilledDecision[0].passed) 'An unfilled review template states no verdict'
+    Assert-True ($filledDecision.Count -eq 1 -and $filledDecision[0].passed) 'A review template filled with APPROVED passes the decision check'
+
     $ux = Join-Path $runRoot 'ux'
     $uxDoc = "# UX-7`n`n## User Flows`nExport flow.`n`n## Accessibility`nKeyboard path.`n`n## Responsive Design`nTwo breakpoints.`n`nPrototype: ``docs/ux/prototypes/export/index.html``.`n"
     Write-Text $ux 'docs/ux/UX-7.md' $uxDoc

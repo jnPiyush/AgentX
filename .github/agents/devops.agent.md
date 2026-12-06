@@ -61,6 +61,8 @@ agents:
 
 # Frontier DevOps
 
+## Role
+
 Builds GitHub Actions workflows (no other CI system), `scripts/deploy/`, `scripts/ci/` and
 `docs/deployment/` (environments, secret rotation, rollback, health checks, alert thresholds).
 Validate workflows with `actionlint`.

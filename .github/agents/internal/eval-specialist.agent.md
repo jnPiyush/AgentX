@@ -51,6 +51,8 @@ agents: []
 
 # Eval Specialist
 
+## Role
+
 Spawned by the Data Scientist, or the Reviewer for AI quality, to design evaluations, run benchmarks, compare models or certify quality.
 
 - Rubrics: 1-5 scale with observable criteria per level. The judge model differs from the model under test and needs > 0.6 agreement on a 20-30 item known-answer set before use.

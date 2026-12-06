@@ -70,6 +70,8 @@ handoffs:
 
 # Frontier Engineer
 
+## Role
+
 Implements `src/**`, tests and `prompts/**` from the PRD, ADR, `SPEC-{issue}.md`, UX and Data
 Science artifacts. Start with `.frontier/runtime/frontier.ps1 context -q "<task>" -a engineer`;
 reuse or extend shared code before writing new code. Clarify ambiguity that changes behavior,

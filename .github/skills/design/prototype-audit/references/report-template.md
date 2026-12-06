@@ -9,25 +9,18 @@ unexecuted checks are not passes or zero findings.
 
 ## Failure Handling
 
-On timeout, malformed detector output or unstable viewport, mark the affected
-result `DEGRADED` and record the observed conditions. Do not crop a desktop capture
-and call it a mobile baseline. On reproducible defects, mark `BLOCKED` until fixed
-or explicitly accepted by the responsible reviewer. Do not copy prefilled axe or
-PASS claims from templates, suppress output, or stop the whole audit at its first
-failure. After three unsuccessful fixes, return the blocker and next action.
+- Timeout, malformed detector output or unstable viewport -> mark the result
+  `DEGRADED` with observed conditions. Never crop a desktop capture into a mobile baseline.
+- Reproducible defect -> `BLOCKED` until fixed or accepted by the responsible reviewer.
+- Never copy prefilled axe or PASS claims, suppress output, or stop the whole
+  audit at the first failure. After three failed fixes, return the blocker and next action.
+- Repair only owned prototype files, rerun affected checks, cap each pass at three
+  cycles, and keep unchanged results without claiming reruns.
+- Return findings, screenshots, executed commands and unavailable checks to the
+  reviewer; approval is the reviewer's decision.
 
-Repair only owned prototype files, rerun affected checks, and cap each pass at
-three cycles. Retain results for unchanged passes without claiming reruns.
-Return findings, screenshots, executed commands and unavailable checks to the
-reviewer. Approval remains the reviewer's decision, not this skill's score.
-
-## Skills to Compose With
-
-For applicable fixes, MUST read
-[working prototypes](../../working-prototype-app/SKILL.md) for route/build
-context and [craft](../../prototype-craft/SKILL.md) for contrast/motion.
-Pass recipes give accessibility (Pass 1), content (Passes 3/7), heuristics
-(Pass 7) and visual regression (Pass 8) ground truth.
+For fixes, MUST read [working prototypes](../../working-prototype-app/SKILL.md)
+(route/build) and [craft](../../prototype-craft/SKILL.md) (contrast/motion).
 
 ## Report
 
@@ -76,3 +69,6 @@ Date: <yyyy-mm-dd>
 ## Blocked findings (escalate)
 - <finding> -- owner: <agent> -- next action: <text>
 ```
+
+Passes 1-8 use the per-pass block in the skill's Output section (Status, Cycles
+used, Findings, Verification).

@@ -57,6 +57,8 @@ agents:
 
 # PRD to Work Item Planning
 
+## Role
+
 Analyze PRDs (default `docs/artifacts/prd/PRD-{id}.md`, fetched pages or user briefs) plus related code, and plan Epic, Feature and User Story items: at most one Epic unless the PRD says otherwise; Features may attach to existing Epics. Follow `ado-wit-planning.instructions.md` for file formats, fields and sanitization.
 
 - Write to `.copilot-tracking/workitems/prds/<artifact-normalized-name>/`: planning-log.md (phase, keyword groups, WI references), artifact-analysis.md, work-items.md, handoff.md.

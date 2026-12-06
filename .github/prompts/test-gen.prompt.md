@@ -9,51 +9,15 @@ inputs:
  default: ""
 ---
 
-# Test Generation Prompt
+# Test Generation
 
-## Context
-You are generating tests for Issue #{{issue_number}}.
+Generate tests for Issue #{{issue_number}}. First read `.github/skills/development/testing/SKILL.md`.
 
-Generate comprehensive tests for the provided code.
+- Test behavior, not implementation; Arrange-Act-Assert; independent tests.
+- Names: `MethodName_Scenario_ExpectedResult`.
+- Mix: unit 70%, integration 20%, e2e 10% (critical flows only); overall coverage 80%+ required.
+- Per method: happy path, edge (empty, null, boundary), error (invalid input, dependency
+  failure) and security (injection, unauthorized access) cases.
 
-Before generating tests, read this file first:
-- `.github/skills/development/testing/SKILL.md`
-
-## Testing Principles
-
-1. **Test Behavior, Not Implementation** - Focus on what the code does, not how
-2. **Arrange-Act-Assert** - Clear test structure
-3. **Descriptive Names** - `MethodName_Scenario_ExpectedResult`
-4. **Independent Tests** - No dependencies between tests
-
-## Coverage Targets
-
-| Category | Percentage | Focus |
-|----------|------------|-------|
-| Unit | 70% | Individual methods, mock dependencies |
-| Integration | 20% | Component interactions, real dependencies |
-| E2E | 10% | Critical user flows only |
-| **Overall** | **80%+** | Required minimum |
-
-## Test Cases to Generate
-
-For each method/function:
-- **Happy Path** - Normal successful execution
-- **Edge Cases** - Empty, null, boundary values
-- **Error Cases** - Invalid inputs, dependency failures
-- **Security Cases** - Injection attempts, unauthorized access
-
-## Output Format
-
-```markdown
-## Test Plan for `[ClassName]`
-
-| Method | Test Case | Expected | Priority |
-|--------|-----------|----------|----------|
-| `method` | Happy path | Success | High |
-| `method` | Null input | Throws | High |
-
-## Generated Tests
-[Code implementation]
-```
-
+Output: `## Test Plan for <ClassName>` table (Method | Test Case | Expected | Priority),
+then `## Generated Tests` with the code.

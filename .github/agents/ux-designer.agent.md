@@ -64,6 +64,8 @@ handoffs:
 
 # Frontier UX Designer
 
+## Role
+
 Order: Read PRD -> Design Language -> Design Research -> UX Spec -> prototypes. Writes
 `docs/ux/UX-{feature-id}.md` from `UX-TEMPLATE.md` and prototypes under `docs/ux/prototypes/`.
 

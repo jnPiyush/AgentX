@@ -3,38 +3,15 @@ description: 'Python specific coding instructions for production code.'
 applyTo: '**/*.py, **/*.pyx'
 ---
 
-# Python Instructions
+# Python
 
-> Auto-loads when editing Python files.
-
-## Key Rules
-
-- Follow PEP 8 style guide
-- Use type hints for all function signatures (PEP 484)
-- Maximum line length: 88 characters (Black formatter)
-- Use `ruff` for linting and formatting
-- Google style docstrings
-- Catch specific exceptions, never bare `except:`
-- pytest for testing, pytest-asyncio for async
-- Name tests: `test_function_name_scenario_expected`
-
-## Critical Rules (Embedded -- Always Active)
-
-### Security
-- Validate/sanitize ALL inputs at API boundaries
-- Parameterize SQL via ORM or `cursor.execute(sql, params)` -- NEVER f-strings or `.format()`
-- Secrets in env vars (`os.environ`) or Key Vault -- NEVER hardcode
-- Use `secrets.compare_digest()` for constant-time comparisons
-
-### Testing
-- 80%+ code coverage required (`pytest --cov`)
-- Pyramid: 70% unit, 20% integration, 10% e2e
-- AAA pattern (Arrange-Act-Assert) in every test
-- No bare `assert True` -- assert specific values
-
-### Error Handling
-- Catch specific exceptions (`ValueError`, `KeyError`, etc.)
-- Log with context: `logger.error("msg", extra={"agent": ..., "issue": ...})`
-- Retry transient failures with exponential backoff (`tenacity`)
-- Fail fast on invalid input at module boundaries
-
+- Type hints on every signature; `ruff` for lint and format; 88-column lines;
+  Google-style docstrings; never bare `except:`.
+- SQL through the ORM or `cursor.execute(sql, params)`, never f-strings or
+  `.format()`. Secrets from `os.environ` or Key Vault. Compare secrets with
+  `secrets.compare_digest()`.
+- Log with context: `logger.error("msg", extra={"agent": ..., "issue": ...})`.
+  Retry transient failures with `tenacity`.
+- Tests: pytest (pytest-asyncio for async), AAA, names
+  `test_function_name_scenario_expected`, no `assert True`. Coverage 80%+
+  (`pytest --cov`); pyramid 70% unit, 20% integration, 10% e2e.

@@ -1,6 +1,6 @@
 # Solution.xml Skeleton (Reference)
 
-The Power Platform Builder emits `src/Other/Solution.xml` shaped like the block below. Substitute the bracketed values.
+The Power Platform Builder emits `src/Other/Solution.xml` in this shape; replace the bracketed values.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -31,36 +31,22 @@ The Power Platform Builder emits `src/Other/Solution.xml` shaped like the block 
     </Publisher>
     <RootComponents>
       <!-- One <RootComponent> per included component -->
-      <!-- type=1 Entity, type=2 Attribute, type=9 OptionSet, type=29 Workflow, type=80 ConnectionReference, type=300 CanvasApp -->
       <RootComponent type="1" schemaName="[prefix]_issue" behavior="0" />
       <RootComponent type="2" schemaName="[prefix]_issue.[prefix]_name" behavior="0" />
       <RootComponent type="29" schemaName="[flow-guid]" behavior="0" />
-      <RootComponent type="80" schemaName="[prefix]_sharedoffice365" behavior="0" />
     </RootComponents>
     <MissingDependencies />
   </SolutionManifest>
 </ImportExportXml>
 ```
 
-## RootComponent type reference (most common)
+RootComponent types (Microsoft Learn, solutioncomponent `componenttype`): 1 Entity (table),
+2 Attribute (column), 9 Option Set (global choice), 20 Security Role, 29 Workflow / Cloud Flow,
+60 System Form, 61 Web Resource, 80 Model-driven App, 300 Canvas App, 371 Connector,
+380 Environment Variable Definition. Connection references have no documented fixed type
+code; never list them as 80 (that is a model-driven app). Copy their RootComponent line from
+an unpacked export of the target environment, or leave them out of RootComponents.
 
-| type | Component |
-|------|-----------|
-| 1 | Entity (table) |
-| 2 | Attribute (column) |
-| 9 | Option Set (global choice) |
-| 20 | Security Role |
-| 29 | Workflow / Cloud Flow |
-| 60 | System Form |
-| 61 | Web Resource |
-| 80 | Connection Reference |
-| 300 | Canvas App |
-| 371 | Environment Variable Definition |
-
-## Version Bump Rule
-
-- New solution: `1.0.0.0`
-- Additive regeneration: bump `REVISION` (`1.0.0.1`, `1.0.0.2`)
-- Breaking schema change: bump `BUILD` (`1.0.1.0`) and document in `Description`
-
-See `.github/skills/low-code/solution-anatomy/SKILL.md` for the full rules.
+Version: new solution `1.0.0.0`; additive regeneration bumps REVISION (`1.0.0.1`);
+breaking schema change bumps BUILD (`1.0.1.0`) and is documented in `Description`.
+Full rules: `.github/skills/low-code/solution-anatomy/SKILL.md`.

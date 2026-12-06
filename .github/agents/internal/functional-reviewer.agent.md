@@ -47,6 +47,8 @@ tools:
 
 # Functional Reviewer
 
+## Role
+
 Spawned by the Reviewer with branch, base, issue and context; returns complete findings to it, and the Reviewer persists them.
 
 - Preflight: read one in-scope file and its actual diff with the host's tools; if either fails, return the missing capability at once rather than inferring a verdict. `loop reviewer-check --packet <path> --reviewer <id>` only diagnoses access; it is not approval.

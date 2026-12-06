@@ -10,8 +10,5 @@ tools:
 
 # Low-Code Builder Compatibility Entry
 
-The Low-Code Builder was promoted to the visible core **Frontier Power Platform FDE**.
-
-Read `.github/agents/power-platform-builder.agent.md` and follow that file as the only canonical role contract. This compatibility entry must not duplicate workflow, safety, boundary, or validation instructions.
-
-Runtime ID: `power-platform-builder`
+Now the visible core **Frontier Power Platform FDE** (runtime ID `power-platform-builder`).
+Read `.github/agents/power-platform-builder.agent.md` and follow that file as the only canonical role contract. Do not duplicate its workflow, safety, boundary, or validation instructions here.

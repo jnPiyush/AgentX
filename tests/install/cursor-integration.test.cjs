@@ -53,7 +53,7 @@ test('the workspace cursor command resolves Node in a restricted MCP environment
     cwd: root, env, encoding: 'utf8', timeout: 30000,
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Frontier FDE Guidelines/);
+  assert.match(result.stdout, /Single source of truth for Frontier work/);
 });
 
 test('every Cursor command resolves its canonical role through the runtime', () => {

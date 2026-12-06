@@ -26,7 +26,7 @@ No prerequisites.
 
 ## Core Rules
 - Advisory only; no investment, banking or insurance advice; qualified professionals review deliverables.
-- Floors: CET1 > 10.5% (minimum plus buffers), LCR and NSFR > 100%. Benchmarks: NIM 2.5-3.5%, ROE > 10%, ROA > 1%, cost-to-income < 55%, LDR 80-90%, NPL < 2%, combined ratio < 100%, Solvency II > 150%, fee margin 15-80 bps, retention > 95%.
+- Floors: CET1 >= 7% (4.5% minimum + 2.5% buffer) plus G-SIB/countercyclical buffers; total capital >= 10.5%; LCR and NSFR > 100%. Benchmarks: NIM 2.5-3.5%, ROE > 10%, ROA > 1%, cost-to-income < 55%, LDR 80-90%, NPL < 2%, combined ratio < 100%, Solvency II > 150%, fee margin 15-80 bps, retention > 95%.
 - RAG: GREEN meets peer benchmark; YELLOW within 15%; RED more than 15% below or breaching a regulatory floor.
 - Never mix retail, insurance and markets economics; compare specific capabilities, not "fintech vs bank".
 - Check the current rate environment before margin analysis; treat conduct and consumer risk as board-level.

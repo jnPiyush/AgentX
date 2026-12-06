@@ -9,27 +9,12 @@ Detail for [../SKILL.md](../SKILL.md). Tax law is jurisdiction-specific and chan
 - Indirect: VAT (reverse charge, grouping), US sales and use (nexus, marketplace facilitator), GST (Australia, India, Singapore), customs, excise.
 - Specialty: R&D credits (IRC Section 41, UK RDEC), green incentives, real estate (REITs, 1031, FIRPTA), digital services taxes, payroll.
 
-## Corporate Tax KPIs
-| Metric | Benchmark |
-|---|---|
-| ETR (provision / pre-tax income) | Industry-specific; US statutory 21% |
-| Cash tax rate | Often differs from ETR |
-| ASC 740-10 (FIN 48) UTP reserve | Watch trend direction |
-| ETR volatility, audit adjustment rate, TP adjustment risk | Lower is better; quantify exposure |
-
-## Tax Department Operations KPIs
-| Metric | Benchmark |
-|---|---|
-| Provision close | < 10 days after financial close |
-| Amended return rate | < 5% |
-| Close-to-file time, data collection cycle, automation rate | Shorter / higher is more mature |
-
-## Transfer Pricing KPIs
-| Metric | Benchmark |
-|---|---|
-| Documentation coverage of material IC flows | 100% |
-| Pricing vs arm's length range | Within IQR is defensible |
-| APA coverage, CbCR consistency | Risk reduction; consistency expected |
+## KPI Notes (benchmarks are in SKILL.md)
+- ETR = provision / pre-tax income (industry-specific); cash tax rate often differs from ETR.
+- ASC 740-10 (FIN 48) UTP reserve: watch the trend; ETR volatility, audit adjustment rate and TP
+  adjustment risk: lower is better, quantify exposure.
+- Close-to-file time, data collection cycle, automation rate: shorter or higher is more mature.
+- APA coverage reduces risk; CbCR must be consistent with TP documentation.
 
 ## Regulation
 | Framework | Jurisdiction | Focus |
@@ -60,9 +45,6 @@ Detail for [../SKILL.md](../SKILL.md). Tax law is jurisdiction-specific and chan
 | Minimal | Significant transactions uncovered | High |
 | None | No formal documentation | Critical |
 
-## Trends (2024-2026)
-Pillar Two rollout, tax function transformation and co-sourcing, AI in provision and research, e-invoicing and real-time VAT (Brazil, ViDA), Amount B and data-driven TP audits, GRI 207 and public CbCR, crypto taxation, SALT conformity and PTE elections, talent shortage.
-
 ## Tax Function Maturity Report Template
 ```markdown
 # Tax Function Maturity Assessment: [Client]
@@ -86,18 +68,10 @@ Pillar Two rollout, tax function transformation and co-sourcing, AI in provision
 ## Recommended Next Steps
 ```
 
-## Stakeholder Lenses
-| Role | Priorities | Language |
-|---|---|---|
-| VP tax / tax director | ETR, compliance accuracy, controversy | Tax-technical |
-| CFO / controller | Provision impact on earnings, cash tax | P&L |
-| General counsel | Controversy, M&A structuring | Legal risk |
-| Treasury | Repatriation, withholding, IC flows | Cash, FX |
-| Head of TP | Documentation, APAs, CbCR | Economic |
-| VP indirect tax | VAT/GST, customs, e-invoicing | Systems |
-| Tax technology manager | Tax engine, automation, data quality | Process |
-| Board / audit committee | Tax risk governance, uncertain positions | Oversight |
-| PE / deal team | Structuring, diligence, basis step-up | Transaction |
+## Stakeholders (beyond SKILL.md)
+General counsel (controversy, M&A structuring); head of TP (documentation, APAs, CbCR); VP
+indirect tax (VAT/GST, customs, e-invoicing); tax technology manager (tax engine, automation, data
+quality); PE/deal team (structuring, diligence, basis step-up).
 
 ## Discovery Questions
 - Current and target ETR; tax technology maturity (ERP, engine, automation)?

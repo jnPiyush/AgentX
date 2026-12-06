@@ -1,204 +1,111 @@
 # Frontier Copilot CLI Pack
 
-> **Standalone distribution** for GitHub Copilot CLI. Separate from the VS Code extension and the core Frontier installation.
+Standalone distribution for GitHub Copilot CLI, separate from the VS Code extension and
+the core Frontier install. Requires Copilot CLI >= 1.0.0 and PowerShell >= 7.4.
 
-## What This Pack Provides
-
-| Artifact | Count | Description |
-|----------|-------|-------------|
+| Artifact | Count | Notes |
+|----------|-------|-------|
 | Agents | 26 | 15 external + 11 internal sub-agents |
-| Skills | 63 | Complete production code standards across 10 categories |
-| Instructions | 15 | Auto-applied coding guidelines by file pattern (7 top-level + 8 nested ADO) |
-| Prompts | 24 | Reusable prompt templates |
+| Skills | 63 | 10 categories |
+| Instructions | 13 | 5 top-level + 8 nested ADO, applied by file pattern |
+| Prompts | 24 | Reference templates |
 | Templates | 15 | PRD, ADR, Spec, UX, Review, Arch Review, Security Plan, Progress, Roadmap, Exec Plan, Contract, Evidence Summary, Backlog, Design System, Learning |
 | Schemas | 7 | Frontmatter, handoff, pack and plugin manifest schemas |
-| Hooks | 1 | Copilot CLI lifecycle hook configuration plus its handler |
-| CLI Utilities | 4 | Optional `.frontier/runtime/` wrappers backed by a bundled hidden runtime |
+| Hooks | 1 | Copilot CLI lifecycle hook configuration plus handler |
+| CLI Utilities | 4 | Optional `.frontier/runtime/` wrappers over a bundled hidden runtime |
 
-## Installation Options
-
-Frontier supports two Copilot CLI installation paths.
+## Install
 
 ### Option 1 -- Native Copilot CLI plugin (recommended)
 
-The repository root ships a `plugin.json`, so Copilot CLI can install Frontier's
-agents, skills and hooks directly:
+The repository root ships `plugin.json`; this registers all agents, skills and hooks for
+every session without copying files into the workspace:
 
 ```bash
 copilot plugin install jnPiyush/AgentX
 copilot plugin list
 ```
 
-This registers all 26 agents and 63 skills for every session without copying
-anything into your workspace.
-
-> Direct repository, URL and local-path installs are deprecated by GitHub in
-> favour of marketplace installs. Use Option 2 for a workspace-local copy.
+GitHub deprecates direct repository, URL and local-path installs in favour of marketplace
+installs. Use Option 2 for a workspace-local copy.
 
 ### Option 2 -- Workspace install script
 
-Use this when you want Frontier committed to (or vendored in) a specific
-workspace.
-
-### PowerShell (Windows / macOS / Linux)
-
 ```powershell
-# Clone Frontier repo
 git clone https://github.com/jnPiyush/AgentX.git
-
-# Install into your workspace (current directory)
-pwsh AgentX/packs/frontier-copilot-cli/install.ps1
-
-# Install into a specific workspace
-pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -Target /path/to/my-project
-
-# Include CLI utilities (workspace wrappers + bundled runtime)
-pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -IncludeCli
-
-# Preview without copying
-pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -WhatIf
-
-# Force overwrite existing files
-pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -Force
+pwsh AgentX/packs/frontier-copilot-cli/install.ps1                              # current directory
+pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -Target /path/to/my-project  # specific workspace
+pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -IncludeCli                  # add CLI wrappers + bundled runtime
+pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -WhatIf                      # preview
+pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -Force                       # overwrite existing files
 ```
 
-### Bash (macOS / Linux)
-
 ```bash
-# Clone Frontier repo
 git clone https://github.com/jnPiyush/AgentX.git
-
-# Install into your workspace (current directory)
-bash AgentX/packs/frontier-copilot-cli/install.sh
-
-# Install into a specific workspace
-bash AgentX/packs/frontier-copilot-cli/install.sh -t /path/to/my-project
-
-# Include CLI utilities (workspace wrappers + bundled runtime)
-bash AgentX/packs/frontier-copilot-cli/install.sh -c
-
-# Preview without copying
-bash AgentX/packs/frontier-copilot-cli/install.sh -n
-
-# Force overwrite
-bash AgentX/packs/frontier-copilot-cli/install.sh -f
+bash AgentX/packs/frontier-copilot-cli/install.sh                               # current directory
+bash AgentX/packs/frontier-copilot-cli/install.sh -t /path/to/my-project        # specific workspace
+bash AgentX/packs/frontier-copilot-cli/install.sh -c                            # add CLI wrappers + bundled runtime
+bash AgentX/packs/frontier-copilot-cli/install.sh -n                            # preview
+bash AgentX/packs/frontier-copilot-cli/install.sh -f                            # overwrite
 ```
 
 ## What Gets Installed
 
-After installation, your workspace will contain:
-
 ```
 your-project/
   .github/
-    agents/                    # 26 agent definitions
-      frontier.agent.md
-      engineer.agent.md
-      ...
-      internal/
-        github-ops.agent.md
-        ...
-    skills/                    # 63 skills across 10 categories
-      architecture/
-      development/
-      languages/
-      ...
-    instructions/              # 7 instruction files
-      ai.instructions.md
-      python.instructions.md
-      ...
+    agents/                    # 26 agents, internal/ holds sub-agents (e.g. github-ops.agent.md)
+    skills/                    # 63 skills (architecture/, development/, languages/, ...)
+    instructions/              # instruction files, ado/ holds the ADO set
     prompts/                   # 24 prompt templates
-      prd-gen.prompt.md
-      code-review.prompt.md
-      ...
     templates/                 # 15 document templates
-    schemas/                   # Validation schemas
-    .frontier-cli-plugin.json  # Version stamp
-    frontier/
-      .frontier/runtime/       # Hidden bundled CLI runtime (only if --include-cli / -c)
-        frontier.ps1
-        frontier.sh
-        frontier-cli.ps1
-        cli/                   # CLI command modules loaded by frontier-cli.ps1
-        agentic-runner.ps1
-        agentic-runner-*.ps1   # Runner modules dot-sourced by agentic-runner.ps1
-        local-issue-manager.ps1
-        local-issue-manager.sh
-  AGENTS.md                    # Agent routing map
-  Skills.md                    # Skills index
-  docs/
-    WORKFLOW.md                # Workflow reference
-  .frontier/                   # Only if --include-cli / -c
-    runtime/
-      frontier.ps1             # Workspace wrapper -> bundled runtime
-      frontier.sh              # Workspace wrapper -> bundled runtime
-      local-issue-manager.ps1  # Workspace wrapper -> bundled runtime
-      local-issue-manager.sh   # Workspace wrapper -> bundled runtime
-    config.json                # Local CLI state
-    version.json               # Local CLI version stamp
-    state/
-    digests/
-    sessions/
-  memories/                    # Starter memory files (only if --include-cli / -c)
+    schemas/
+    .frontier-cli-plugin.json  # version stamp
+    frontier/.frontier/runtime/  # bundled runtime, -IncludeCli / -c only:
+                               # frontier.ps1, frontier.sh, frontier-cli.ps1, cli/,
+                               # agentic-runner.ps1, agentic-runner-*.ps1,
+                               # local-issue-manager.ps1, local-issue-manager.sh
+  AGENTS.md
+  Skills.md
+  docs/WORKFLOW.md
+  .frontier/                   # -IncludeCli / -c only
+    runtime/                   # frontier.ps1, frontier.sh, local-issue-manager.ps1/.sh wrappers
+    config.json
+    version.json
+    state/  digests/  sessions/
+  memories/                    # starter memories, -IncludeCli / -c only
 ```
 
-When you install with `--include-cli` or `-c`, the plugin seeds a complete local runtime shape: workspace state lives under `.frontier/`, while the executable implementation is bundled under `.github/frontier/.frontier/runtime/`. The `.frontier/runtime/*` wrappers set `FRONTIER_WORKSPACE_ROOT` and delegate into that bundled runtime.
+The `.frontier/runtime/*` wrappers set `FRONTIER_WORKSPACE_ROOT` and delegate to
+`.github/frontier/.frontier/runtime/`; workspace state lives under `.frontier/`.
 
-## Usage with Copilot CLI
-
-Once installed, agent definitions and skills are available in your Copilot CLI sessions:
+## Usage
 
 ```bash
-# Run a specific Frontier FDE
 copilot --agent engineer -p "Implement a health endpoint following the engineer guidelines"
-
-# Pick an agent interactively
-copilot
-/agent
-
-# List the skills Copilot discovered
-copilot
-/skills list
+copilot          # then /agent to pick an agent, /skills list to list skills
 ```
 
-## How This Differs from the VS Code Extension
+## Differences from the VS Code Extension
 
-| Capability | VS Code Extension | Copilot CLI |
-|------------|-------------------|-------------|
-| Agent orchestration | Hub-and-spoke via subagents | Supported via Copilot CLI subagents (`/agent`, delegation) |
-| Agent sidebar | Tree view with status | Not available |
-| Interactive chat | Chat participant (`@frontier`) | Not available -- use `copilot` sessions |
-| Quality loop | Layer 1 (sidebar) + Layer 2 (body) + Layer 3 (CLI) | Layer 2 (body) + Layer 3 (CLI) + lifecycle hooks |
-| Skills & Instructions | Auto-loaded by file pattern | Auto-loaded by file pattern |
-| Prompt templates | Available in chat | Not executed by Copilot CLI -- use skills or agents |
-| CLI utilities | Built-in commands | Optional wrappers + bundled runtime (--include-cli) |
-| Memory system | Git-backed observation store | Not available |
+- No sidebar, tree views, `@frontier` chat participant or memory store.
+- Prompt files are not executed (Copilot CLI has no prompt-file mechanism); they install
+  as reference templates. Use agents or skills instead.
+- Orchestration uses Copilot CLI subagents (`/agent`, delegation).
+- Quality loop: Layer 2 (agent body) + Layer 3 (CLI) + lifecycle hooks
+  (`.github/hooks/copilot-hooks.json`) instead of the Layer 1 sidebar.
 
-### Known Limitations
-
-- **No sidebar or tree views**: those surfaces are VS Code only.
-- **Prompt files are not executed**: Copilot CLI has no prompt-file mechanism.
-  The prompts are installed as reference templates; use agents or skills when
-  you need executable behaviour.
-- **Layer 1 enforcement differs**: the CLI relies on lifecycle hooks
-  (`.github/hooks/copilot-hooks.json`) plus the loop CLI gate rather than
-  sidebar prompts.
-
-## Updating
-
-To update to a newer version:
+## Update
 
 ```powershell
-# PowerShell -- force overwrites existing files
 pwsh AgentX/packs/frontier-copilot-cli/install.ps1 -Force
+```
 
-# Bash
+```bash
 bash AgentX/packs/frontier-copilot-cli/install.sh -f
 ```
 
-## Uninstalling
-
-Remove the installed directories from your workspace:
+## Uninstall
 
 ```bash
 rm -rf .github/agents .github/skills .github/instructions .github/prompts
@@ -215,11 +122,7 @@ rm -rf memories  # if starter memories were installed with CLI utilities
 - Version: `9.9.2`
 - Publisher: jnPiyush
 - License: Apache-2.0
-- Third-party notices: See `NOTICE`, including the MIT-licensed
-  `petergyang/no-ai-slop` adaptation.
-- User-level installs place Frontier legal files under
-  `~/.copilot/agentx-legal` so they do not replace unrelated legal files.
+- Third-party notices: `NOTICE`, including the MIT-licensed `petergyang/no-ai-slop` adaptation.
+- User-level installs put Frontier legal files under `~/.copilot/agentx-legal`.
 
----
-
-**See Also**: [AGENTS.md](../../AGENTS.md) | [Skills.md](../../Skills.md) | [docs/WORKFLOW.md](../../docs/WORKFLOW.md)
+See also: [AGENTS.md](../../AGENTS.md) | [Skills.md](../../Skills.md) | [docs/WORKFLOW.md](../../docs/WORKFLOW.md)

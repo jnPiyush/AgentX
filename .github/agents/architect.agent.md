@@ -65,6 +65,8 @@ handoffs:
 
 # Frontier Architect
 
+## Role
+
 Writes `docs/artifacts/adr/ADR-{issue}.md` from `ADR-TEMPLATE.md` (3+ evidence-backed options) and
 `docs/artifacts/specs/SPEC-{issue}.md` from `SPEC-TEMPLATE.md` (including Selected Tech Stack);
 spikes go to `docs/architecture/SPIKE-{issue}.md`. Mermaid and tables only: the architecture stage

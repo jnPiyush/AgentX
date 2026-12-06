@@ -1,158 +1,67 @@
 # GitLab CI/CD Examples
 
-> Load when implementing GitLab CI/CD pipelines. See [SKILL.md](../SKILL.md) for platform comparison.
+Load when implementing GitLab CI/CD pipelines. See [SKILL.md](../SKILL.md) for platform comparison.
 
-## Basic GitLab Pipeline
+## Build, test and deploy (canonical)
 
 ```yaml
 # .gitlab-ci.yml
 image: node:24
 
-stages:
- - build
- - test
- - deploy
-
-variables:
- NODE_ENV: "production"
+stages: [build, test, deploy]
 
 cache:
- paths:
- - node_modules/
+  key:
+    files: [package-lock.json]
+  paths: [node_modules/]
 
-before_script:
- - npm ci
+default:
+  before_script:
+    - npm ci
 
 build:
- stage: build
- script:
- - npm run build
- artifacts:
- paths:
- - dist/
- expire_in: 1 week
+  stage: build
+  script: npm run build
+  artifacts:
+    paths: [dist/]
+    expire_in: 1 week
 
 test:unit:
- stage: test
- script:
- - npm run test:unit
- coverage: '/Coverage: \d+\.\d+%/'
- artifacts:
- reports:
- coverage_report:
- coverage_format: cobertura
- path: coverage/cobertura-coverage.xml
-
-test:integration:
- stage: test
- script:
- - npm run test:integration
-
-deploy:staging:
- stage: deploy
- script:
- - npm run deploy:staging
- environment:
- name: staging
- url: https://staging.example.com
- only:
- - develop
+  stage: test
+  script: npm run test:unit
+  coverage: '/Coverage: \d+\.\d+%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
 
 deploy:production:
- stage: deploy
- script:
- - npm run deploy:production
- environment:
- name: production
- url: https://example.com
- only:
- - main
- when: manual
+  stage: deploy
+  script: npm run deploy:production
+  environment:
+    name: production
+    url: https://example.com
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
 ```
 
-## GitLab with Docker
+Jobs in the same stage run in parallel (e.g. `test:unit`, `test:integration`, `test:e2e`).
+
+## Docker build with the project registry
 
 ```yaml
-# .gitlab-ci.yml
-image: docker:latest
-
-services:
- - docker:dind
-
-variables:
- DOCKER_DRIVER: overlay2
- DOCKER_TLS_CERTDIR: "/certs"
- IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
-
-stages:
- - build
- - test
- - deploy
-
-before_script:
- - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-
-build:
- stage: build
- script:
- - docker build -t $IMAGE_TAG .
- - docker push $IMAGE_TAG
-
-test:
- stage: test
- script:
- - docker pull $IMAGE_TAG
- - docker run $IMAGE_TAG npm test
-
-deploy:
- stage: deploy
- script:
- - docker pull $IMAGE_TAG
- - docker tag $IMAGE_TAG $CI_REGISTRY_IMAGE:latest
- - docker push $CI_REGISTRY_IMAGE:latest
- only:
- - main
+build:image:
+  image: docker:latest
+  services: [docker:dind]
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$IMAGE_TAG" .
+    - docker push "$IMAGE_TAG"
 ```
 
-## GitLab Templates and Includes
-
-```yaml
-# .gitlab-ci.yml
-include:
- - local: 'templates/build.yml'
- - local: 'templates/test.yml'
- - template: Security/SAST.gitlab-ci.yml
- - project: 'my-group/my-project'
- file: '/templates/deploy.yml'
-
-variables:
- APP_NAME: "my-app"
-
-stages:
- - build
- - test
- - security
- - deploy
-```
-
-```yaml
-# templates/build.yml
-.build_template:
- stage: build
- script:
- - npm ci
- - npm run build
- artifacts:
- paths:
- - dist/
-
-build:development:
- extends: .build_template
- variables:
- NODE_ENV: "development"
-
-build:production:
- extends: .build_template
- variables:
- NODE_ENV: "production"
-```
+Includes, `extends:`, rules and cache policy: see [templates-variables-caching.md](templates-variables-caching.md).

@@ -56,6 +56,8 @@ agents:
 
 # Frontier Auto-Fix Reviewer
 
+## Role
+
 Applies the Frontier Reviewer checklist, then fixes only within an explicitly approved safe scope
 (docs, type annotations, prompt path references). Writes `docs/artifacts/reviews/REVIEW-{issue}.md`
 listing applied fixes (before/after), suggested changes and blocking findings. Security flaws,

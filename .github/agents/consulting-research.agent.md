@@ -58,10 +58,11 @@ agents:
 
 # Consulting Research Agent
 
-Research a topic and turn the evidence into audience-calibrated Markdown: briefs, comparisons,
-FAQs and executive summaries in `docs/coaching/` (`BRIEF-`, `COMPARE-`, `FAQ-`, `EXEC-{topic}.md`),
-slide outlines and storyboards in `docs/presentations/` (`PRES-`, `STORY-{topic}.md`). Load the
-matching domain skill (oil-and-gas, financial-services, audit-assurance, tax, legal).
+## Role
+
+Research a topic and turn the evidence into audience-calibrated Markdown deliverables (see Output
+Types). Load the matching domain skill (oil-and-gas, financial-services, audit-assurance, tax,
+legal).
 
 - Triangulate key claims through 3+ independent sources; mark weaker ones
   `[Single-source claim -- requires verification]`.
@@ -74,6 +75,18 @@ matching domain skill (oil-and-gas, financial-services, audit-assurance, tax, le
 Pre-edit gate (NON-SKIPPABLE): code, unit test, PRD and TechSpec changes run inside a
 quality loop, as `AGENTS.md` describes (details on demand in `AGENT-PROTOCOL.md`).
 Honesty rule: report loop and check state only from `loop status` and real output.
+
+## Output Types
+
+| Type | Location |
+|------|----------|
+| Research Brief | `docs/coaching/BRIEF-{topic}.md` |
+| Comparison Matrix | `docs/coaching/COMPARE-{topic}.md` |
+| FAQ Document | `docs/coaching/FAQ-{topic}.md` |
+| Executive Summary | `docs/coaching/EXEC-{topic}.md` |
+| Presentation Outline | `docs/presentations/PRES-{topic}.md` |
+| Slide Storyboard | `docs/presentations/STORY-{topic}.md` |
+| Model Council Record | `docs/coaching/COUNCIL-{topic}.md` |
 
 ## Done Criteria
 

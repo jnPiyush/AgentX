@@ -1,115 +1,42 @@
-# User Flows, Mockups & Interactive Prototypes
+# User Flows, Mockups and Interactive Prototypes
 
-## User Flows
+## User flows
 
-Document every decision path a user can take. Use flowcharts (Mermaid recommended).
+Use Mermaid flowcharts. Each task flow records actor, goal and entry point; per
+step the location, state and validation; the success path with feedback; the
+error path with recovery; and edge cases (network error, quota exceeded,
+duplicates).
 
-**Task flow must include:**
-- **Actor** + **Goal** + **Entry point**
-- Each step: location, state, validation
-- **Success** path with feedback
-- **Error** path with recovery
-- **Edge cases** (network error, quota exceeded, duplicates)
+## High-fidelity mockups
 
-### Flow Diagram Notation
+- Brand tokens applied; clear type hierarchy; 8px spacing grid; one icon style.
+- Design every component state: default, hover/focus, active/selected, disabled,
+  loading/skeleton, error, success, empty.
 
-```
-[Decision?] -> diamond
-(Action) -> rectangle
-{System Event} -> rounded
-Start/End -> pill shape
-```
+## Interactive prototypes
 
----
+| Type | Fidelity | Use |
+|------|----------|-----|
+| Click-through | Low | Validate navigation flow |
+| Interactive | Medium | Test validation, menus, tabs |
+| Code prototype | High | Production-ready HTML/CSS/JS |
 
-## High-Fidelity Mockups
+Interaction spec per element: trigger, state transitions (default -> loading ->
+success / error), timing, feedback.
 
-### Mockup Checklist
+## HTML/CSS prototypes (mandatory)
 
-**Visual Design:**
-- [ ] Brand colors applied consistently
-- [ ] Typography hierarchy clear (H1 > H2 > body)
-- [ ] 8px spacing grid followed
-- [ ] Icons use consistent style/weight
-- [ ] Images are high quality with correct aspect ratio
-
-**Component States - design ALL of these:**
-- [ ] Default
-- [ ] Hover / Focus
-- [ ] Active / Selected
-- [ ] Disabled
-- [ ] Loading / Skeleton
-- [ ] Error
-- [ ] Success
-- [ ] Empty state
-
----
-
-## Interactive Prototypes
-
-### Prototype Types
-
-| Type | Fidelity | Use Case |
-|------|----------|----------|
-| **Click-through** | Low | Validate navigation flow |
-| **Interactive** | Medium | Test form validation, menus, tabs |
-| **Code prototype** | High | Production-ready HTML/CSS/JS |
-
-### Interaction Spec Pattern
-
-For every interactive element, document:
-
-1. **Trigger** -> what the user does (click, hover, keypress)
-2. **State transitions** -> Default -> Loading -> Success / Error
-3. **Timing** -> duration of animations, auto-dismiss delays
-4. **Feedback** -> visual change, toast, redirect
-
----
-
-## HTML/CSS Prototypes
-
-**All prototypes MUST be production-ready HTML/CSS.** This is mandatory per Frontier Experience FDE role.
-
-### Prototype Structure
-
-```
+```text
 prototype/
-+-- index.html # Semantic HTML5, ARIA landmarks
-+-- css/
-| +-- variables.css # Design tokens (colors, spacing, type)
-| +-- reset.css # Normalize browser defaults
-| +-- components.css # Buttons, cards, forms, modals
-| -- main.css # Page-specific layout
-+-- js/
-| -- main.js # Modal, form validation, toasts
-+-- images/
--- README.md # Setup & usage instructions
+  index.html        semantic HTML5, ARIA landmarks
+  css/              variables.css (tokens), reset.css, components.css, main.css
+  js/main.js        dialog, form validation, toasts
+  images/
+  README.md         setup and usage
 ```
 
-### Design Tokens (Key Variables)
+Required components: buttons (primary, secondary, ghost, disabled, loading);
+form fields with validation and error display; cards; modal dialog (focus trap,
+Escape to close, dialog semantics); toasts (auto-dismiss, info/success/error).
 
-Use CSS custom properties for all values. Key token categories:
-
-| Category | Examples | Grid |
-|----------|----------|------|
-| **Colors** | `--color-primary`, `--color-error` | Semantic names |
-| **Typography** | `--font-size-base`, `--font-weight-semibold` | Rem-based scale |
-| **Spacing** | `--space-1` through `--space-16` | 8px grid |
-| **Radius** | `--radius-sm` through `--radius-full` | Consistent rounding |
-| **Shadows** | `--shadow-sm` through `--shadow-xl` | Elevation system |
-| **Z-index** | `--z-dropdown` through `--z-tooltip` | Layering order |
-| **Transitions** | `--transition-fast` (150ms) | Consistent motion |
-
-### Core Components
-
-Every prototype must include these reusable components:
-
-- **Buttons** - primary, secondary, ghost, disabled, loading states
-- **Forms** - inputs, selects, textareas with validation + error display
-- **Cards** - image, content, footer layout with hover elevation
-- **Modals** - backdrop, focus trap, ESC-to-close, ARIA dialog role
-- **Toast notifications** - auto-dismiss, type variants (info/success/error)
-
-> ** Full HTML/CSS/JS code** -> [html-prototype-code.md](html-prototype-code.md)
-
----
+Full code -> [html-prototype-code.md](html-prototype-code.md)

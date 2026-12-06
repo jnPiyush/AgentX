@@ -6,9 +6,8 @@ alwaysApply: false
 
 # TypeScript / Node (Frontier)
 
-Read the canonical `.github/instructions/typescript.instructions.md` through
+Canonical: `.github/instructions/typescript.instructions.md` -- read through
 `pwsh -NoProfile -File .frontier/runtime/frontier.ps1 cursor read <canonical-path>`.
 
-- Strict mode; no `any`; ESM imports; Zod for runtime input validation.
-- Parameterized queries only; validate inputs at boundaries.
-- Catch specific errors; structured logging with context.
+- Strict, ESM, no `any`; `zod` for env and input validation.
+- `AppError` subclasses with `statusCode` and `code`; Vitest and Supertest.

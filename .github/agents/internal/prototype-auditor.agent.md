@@ -55,6 +55,8 @@ tools:
 
 # Prototype Auditor
 
+## Role
+
 Spawned by the UX Designer or Reviewer for `needs:ux` or prototype work. Run the passes in the `prototype-audit` skill and write `docs/artifacts/reviews/PROTOTYPE-AUDIT-<issue>.md`.
 
 - Pass 0 is deterministic design-language conformance: keep raw PASS, BLOCKED or DEGRADED evidence; continue if unavailable.

@@ -8,78 +8,62 @@ MUST read before running these passes or assigning severity. Follow the root's
 evidence and three-cycle loop contract. Recipes do not grant install, commit,
 secret-rotation or history-rewrite authority; escalate operations outside scope.
 
-## Pass 5: Routes
+## Severity (all passes)
 
-For SPAs only. Skip for static HTML.
+- P0: hard gate; not review-ready until resolved.
+- P1: fix before review unless waived in the audit report with rationale.
+- P2: logged for follow-up.
 
-Check list:
+## Pass 5: Routes (SPAs only; skip for static HTML)
 
-- Every link in the rendered DOM resolves to a known route
-- A catch-all `*` route renders a real 404 page (not blank)
-- Each route has a unique `<title>`
-- Deep-linking works: opening a non-root route directly does not 404 against the static server
+Checks:
+- Every rendered link resolves to a known route
+- Catch-all `*` route renders a real 404 page
+- Unique `<title>` per route
+- Deep links load directly from the static server (no 404)
 
-Auto-fix recipes:
-
-| Symptom | Recipe |
-|---------|--------|
-| No `*` route | Add `<Route path="*" element={<NotFound />} />` |
-| Static host 404 on refresh | Add a SPA rewrite (`/* -> /index.html`) in `vercel.json` / `_redirects` / `staticwebapp.config.json` |
-| Missing per-route title | Adopt a `<Helmet>` or `<Title>` component pattern |
+Fixes: `<Route path="*" element={<NotFound />} />`; SPA rewrite `/* ->
+/index.html` in `vercel.json`, `_redirects` or `staticwebapp.config.json`; a
+`<Helmet>` or `<Title>` pattern for titles.
 
 ## Pass 6: Build hygiene
 
-Check list:
-
+Checks:
 - `npm run build` exits 0 with zero TypeScript errors and zero warnings
 - `npm run lint` exits 0
-- No `console.log` left in shipped code
-- No committed secrets (API keys, tokens) -- scan with the Frontier secret-scan tool
-- `package.json` and lockfile are in sync
+- No `console.log` in shipped code
+- No committed secrets (scan with the Frontier secret-scan tool)
+- `package.json` and lockfile in sync
 
-Auto-fix recipes:
-
-| Symptom | Recipe |
-|---------|--------|
-| TypeScript error | Fix locally; never disable strict mode for the audit |
-| Stray `console.log` | Remove or guard with `if (import.meta.env.DEV)` |
-| Lockfile drift | Run `npm install` and commit the updated lock |
-| Committed secret | Rotate the secret upstream first, then remove from history |
+Fixes: never disable strict mode; guard logs with `if (import.meta.env.DEV)`;
+lockfile drift -> `npm install` (commit only by the authorized owner); committed
+secret -> rotate upstream first, then escalate history removal.
 
 ## Pass 7: Usability heuristics
 
 MUST read [Usability Heuristics](../../usability-heuristics/SKILL.md).
 
-Check list:
-
-- Each of Nielsen H1-H10 inspected against the top 3-5 user tasks
+Checks:
+- Nielsen H1-H10 inspected against the top 3-5 user tasks
 - Every finding scored on the 0-4 severity rubric
-- No severity 3 (major) or 4 (catastrophic) finding left unfixed without an explicit accepted waiver
-- No content failures: vague errors, missing empty states or jargon
+- No severity 3 or 4 finding open without an accepted waiver
+- No vague errors, missing empty states or jargon
 
-Auto-fix recipes: defer to the heuristic-specific patterns in
-[Usability Heuristics](../../usability-heuristics/SKILL.md). This audit only
-enforces that the inspection was run and scored, not how each fix is implemented.
+This pass enforces that inspection ran and was scored; fixes follow that skill.
 
 ## Pass 8: Visual regression (optional, recommended)
 
-Skip only when the prototype is a single throwaway HTML file with no iteration planned.
+Skip only for a single throwaway HTML file with no planned iteration.
 
-Check list:
+Checks:
+- Baselines for every primary route at 360, 768 and 1440
+- Playwright `toHaveScreenshot` completes with `maxDiffPixelRatio <= 0.01`
+- Determinism: animations disabled, fonts settled, volatile content masked
+- Baseline updates in this cycle are justified and reviewable in the PR diff
 
-- Baselines exist for every primary route at mobile (360), tablet (768), and desktop (1440)
-- Playwright `toHaveScreenshot` suite runs to completion with `maxDiffPixelRatio <= 0.01`
-- Determinism rules applied (animations disabled, fonts settled, volatile content masked)
-- Any baseline update in this audit cycle is reviewable in the PR diff with a justification
-
-Auto-fix recipes:
-
-| Symptom | Recipe |
-|---------|--------|
-| Animation flake | Add `vr-mode` class + `animations: "disabled"` and re-run |
-| Font flake | `await page.evaluate(() => document.fonts.ready)` before screenshot |
-| Live data flake | Mask the volatile region with `data-vr-mask` and re-run |
-| Intentional layout change | Update baseline with `--update-snapshots`; document in audit report |
+Fixes: animation flake -> `vr-mode` class + `animations: "disabled"`; font flake
+-> `await page.evaluate(() => document.fonts.ready)`; live data -> mask with
+`data-vr-mask`; intentional change -> `--update-snapshots`, documented in the report.
 
 <!--
 Source: 5-dimension pre-emit self-critique rubric and anti-slop pass
@@ -89,54 +73,20 @@ Source: 5-dimension pre-emit self-critique rubric and anti-slop pass
 
 ## Pass 9: Anti-slop self-critique (pre-emit hard gate)
 
-Before the prototype is emitted for review, MUST read and run the 5-dimension
-self-critique from [anti-slop](../../anti-slop/SKILL.md). Each dimension is
-scored 1-5; anything under 3/5 on any axis is a P0 hard-gate finding and the
-prototype must be revised before Pass 9 is re-run. Anything at 3/5 is a P1
-(should-fix). 4/5 and 5/5 are passing.
+MUST read and run the [anti-slop](../../anti-slop/SKILL.md) self-critique. Score
+each dimension 1-5: below 3 = P0 (revise and re-run), 3 = P1, 4-5 pass.
 
-### Severity convention
+1. Philosophy: defended point of view. Generic SaaS template = 1; derived from a brand spec or visual direction = 5.
+2. Hierarchy: primary action nameable within one second. Everything competing = 1; one CTA wins = 5.
+3. Execution: spacing, alignment, contrast, type. Default Tailwind, no scale = 1; disciplined tokens and rhythm = 5.
+4. Specificity: real or honestly placeholdered, product-specific content. Lorem ipsum + stock metrics = 1; product-true content with cited placeholders = 5.
+5. Restraint: Frontier-retained tells only: emoji as iconography (T2), fabricated metrics and testimonials (T3), unearned trust badges (T8), emoji-prefixed headings (T10), plus judgement-only glassmorphism, hierarchy and composition. Tells with a deterministic rule (extreme radius, hand-drawn SVG) belong to Pass 0. Any unwaived retained violation = 1; none = 5.
 
-Applies to all 10 passes:
-
-- P0 -- hard gate. Prototype is not review-ready until resolved.
-- P1 -- should-fix before review unless explicitly waived in the audit
-  report with rationale.
-- P2 -- nice-to-have. Logged for follow-up.
-
-### The five dimensions
-
-1. Philosophy -- Does the surface have a defended point of view? Generic
-   SaaS template = 1. Clearly derived from a brand spec or visual direction
-   = 5.
-2. Hierarchy -- Can a first-time viewer name the primary action within
-   one second? Every element competing = 1. One CTA wins decisively = 5.
-3. Execution -- Spacing, alignment, contrast, and typography quality.
-   Default Tailwind everywhere with no scale = 1. Disciplined tokens and
-   intentional rhythm = 5.
-4. Specificity -- Does the prototype use real (or honestly-placeholder)
-   content and product-specific concepts? Lorem ipsum + stock metrics = 1.
-   Product-true content with cited placeholders = 5.
-5. Restraint -- Did the build avoid the tells Pass 0 cannot see? Scope
-   this to the Frontier-retained set: emoji as iconography (T2), fabricated
-   metrics and testimonials (T3), unearned trust badges (T8), and
-   emoji-prefixed headings (T10), plus judgement-only glassmorphism,
-   hierarchy, and composition concerns. Visual tells with a deterministic
-   rule, including extreme radius and hand-drawn SVG, are Pass 0's job -- do
-   not re-litigate them here. Any retained violation present unwaived = 1.
-   None present = 5.
-
-### Procedure
-
-1. Confirm Pass 0 status. Run the Frontier-retained tell check (T2, T3, T8,
-   T10) and the honest-placeholders check. If Pass 0 was `DEGRADED`, also
-   run the full T1-T10 list, since no deterministic rule covered them.
-2. Score each of the five dimensions 1-5 with a one-line justification
-   each.
-3. If a brand-spec exists for the issue, score against the brand-spec
-   prohibited-patterns list, not generic taste.
-4. Any dimension below 3/5 = P0; fix and re-run from step 1.
-5. Record final scores and justifications in the audit report under
-   "Pass 9: Anti-slop self-critique".
+Procedure:
+1. Confirm Pass 0 status; run the T2, T3, T8, T10 and honest-placeholders checks. If Pass 0 was `DEGRADED`, run the full T1-T10 list.
+2. Score each dimension with a one-line justification.
+3. If a brand spec exists for the issue, score against its prohibited-patterns list.
+4. Any dimension below 3 -> fix and re-run from step 1.
+5. Record scores and justifications under "Pass 9: Anti-slop self-critique".
 
 Maximum three revision cycles before escalating to the user.

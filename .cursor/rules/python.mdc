@@ -9,9 +9,6 @@ alwaysApply: false
 Canonical: `.github/instructions/python.instructions.md` -- read through
 `pwsh -NoProfile -File .frontier/runtime/frontier.ps1 cursor read <canonical-path>`.
 
-- PEP 8; type hints on all signatures; Black 88-col; `ruff` lint/format.
-- Google-style docstrings; pytest (+ pytest-asyncio); name tests
-  `test_function_scenario_expected`.
-- Catch specific exceptions, never bare `except:`.
-- Parameterize SQL via ORM or `cursor.execute(sql, params)` -- never f-strings.
-- Secrets via env/Key Vault, never hardcoded.
+- Type hints on all signatures; `ruff`, 88 columns; Google-style docstrings.
+- SQL via ORM or `cursor.execute(sql, params)` -- never f-strings.
+- pytest, names `test_function_name_scenario_expected`; coverage 80%+.
