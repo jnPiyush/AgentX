@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity Name="agx_issue">
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Issue" OriginalName="Issue">agx_issue</Name>
   <EntityInfo>
-    <entity Name="agx_issue" ObjectTypeCode="10100" PrimaryIdAttribute="agx_issueid" PrimaryNameAttribute="agx_name" OwnershipType="UserOwned" IsActivity="0" IsAuditEnabled="1" IsDuplicateDetectionEnabled="0" IsCustomEntity="1">
-      <EntitySetName>agx_issues</EntitySetName>
+    <entity Name="agx_issue">
       <LocalizedNames>
         <LocalizedName description="Issue" languagecode="1033" />
       </LocalizedNames>
@@ -87,6 +87,16 @@
           <displaynames><displayname description="Due Date" languagecode="1033" /></displaynames>
         </attribute>
       </attributes>
+      <EntitySetName>agx_issues</EntitySetName>
+      <IsDuplicateCheckSupported>0</IsDuplicateCheckSupported>
+      <IsBusinessProcessEnabled>0</IsBusinessProcessEnabled>
+      <IsActivity>0</IsActivity>
+      <IsActivityParty>0</IsActivityParty>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
     </entity>
   </EntityInfo>
 </Entity>

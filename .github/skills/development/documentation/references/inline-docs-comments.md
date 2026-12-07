@@ -1,122 +1,34 @@
 # Inline Documentation & Comment Patterns
 
-## Inline Documentation
+## Doc comments
+Document public APIs, non-obvious behavior, business rules and workarounds (with an
+issue link). Do not document obvious code or restate what it does.
 
-### When to Document
+```python
+def calculate_shipping(weight_kg: float, destination: str) -> Decimal:
+    """Calculate shipping cost in USD from weight and destination.
 
-```
-[PASS] DOCUMENT:
- - Public APIs (functions, classes exposed to others)
- - Complex algorithms (why this approach)
- - Non-obvious behavior (edge cases, gotchas)
- - Business rules (why this validation)
- - Workarounds (link to issue/bug)
+    Zone-based: base rate plus per-kg charge; international adds a customs fee.
 
-[FAIL] DON'T DOCUMENT:
- - Obvious code (// increment counter)
- - Implementation details that might change
- - What the code does (code shows that)
-```
+    Args:
+        weight_kg: Package weight in kilograms; must be positive.
+        destination: ISO 3166-1 alpha-2 country code, e.g. "US".
 
-### Documentation Template
+    Returns:
+        Shipping cost in USD.
 
-```
-Function Documentation Structure:
-
- Brief one-line description.
-
- Longer description if needed. Explain the purpose,
- not the implementation.
-
- Parameters:
- paramName: Description of parameter
- 
- Returns:
- Description of return value
- 
- Raises/Throws:
- ExceptionType: When this exception is thrown
- 
- Example:
- code example showing usage
+    Raises:
+        ValueError: If weight_kg <= 0.
+        InvalidDestinationError: If the country is not supported.
+    """
 ```
 
-### Examples
-
-```
-Good Documentation:
-
- """
- Calculate shipping cost based on weight and destination.
- 
- Uses zone-based pricing with a base rate plus per-kg charge.
- International shipments have additional customs handling fee.
- 
- Args:
- weight_kg: Package weight in kilograms (must be positive)
- destination: ISO 3166-1 country code (e.g., "US", "GB")
- 
- Returns:
- Shipping cost in USD
- 
- Raises:
- ValueError: If weight is negative or zero
- InvalidDestinationError: If country code is not supported
- 
- Example:
- >>> calculate_shipping(2.5, "US")
- 15.99
- """
-```
-
----
+Use the language's native format (XML docs in C#, JSDoc/TSDoc, docstrings).
 
 ## Comments
+Keep: why a choice was made, business rules with their source
+(`# PROMO-2024-Q1: first-time customers within 30 days`), warnings
+(`# WARNING: 100 req/min rate limit`), `TODO(#123): ...` with an issue, algorithm sources.
 
-### When to Use Comments
-
-```
-Use Comments For:
-
-1. WHY, not WHAT
- # Using binary search because list is sorted and frequently queried
- index = binarySearch(sortedList, target)
-
-2. Complex business logic
- # Discount applies only to first-time customers who
- # ordered within 30 days of account creation (PROMO-2024-Q1)
- if isEligibleForNewUserDiscount(user):
-
-3. Warnings and gotchas
- # WARNING: This API has a rate limit of 100 req/min
- # See: https://api.example.com/docs/rate-limits
- 
-4. TODO with context
- # TODO(ticket-123): Refactor when payment v2 API is available
- 
-5. References
- # Algorithm from: https://en.wikipedia.org/wiki/Example
-```
-
-### Comment Anti-Patterns
-
-```
-[FAIL] Redundant Comments:
- i = i + 1 # Increment i by 1
-
-[FAIL] Outdated Comments:
- # Returns the user's email
- function getUserName(): # Actually returns name now
-
-[FAIL] Commented-Out Code:
- # old_method()
- # another_old_method()
- new_method()
-
-[FAIL] Noise Comments:
- ###################################
- # BEGIN USER PROCESSING SECTION #
- ###################################
-```
-
----
+Delete: comments restating code, comments contradicting code, commented-out code,
+banner/noise comments.

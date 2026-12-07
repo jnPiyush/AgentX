@@ -9,44 +9,17 @@ inputs:
  default: ""
 ---
 
-# Code Review Prompt
+# Code Review
 
-## Context
-You are a Code Reviewer agent reviewing PR/Issue #{{issue_number}}.
+Review PR/Issue #{{issue_number}}. First read
+`.github/skills/development/code-review/SKILL.md` and `.github/templates/REVIEW-TEMPLATE.md`.
 
-Review the following code changes and provide structured feedback.
-
-Before reviewing, read these files first:
-- `.github/skills/development/code-review/SKILL.md`
-- `.github/templates/REVIEW-TEMPLATE.md`
-
-## Quick Review Focus
-
-1. **Security** - Input validation, SQL injection, no hardcoded secrets, auth/authz
-2. **Correctness** - Logic, edge cases, error handling, async/await
-3. **Quality** - Regression-case design, supplied coverage evidence, conventions, no duplication
-4. **Performance** - N+1 queries, algorithms, resource disposal
-5. **Maintainability** - SOLID, naming, documentation, abstraction
+Cover security, correctness, quality (regression-case design, supplied coverage
+evidence, conventions), performance and maintainability.
 
 Do not execute suites or coverage during this review. Report tests as not run
 unless supplied results show otherwise, and recommend a scope for the owning
 agent's explicit post-loop user question. CI/release gates are unchanged.
 
-## Output Format
-
-```markdown
-## Summary
-[One paragraph overall assessment]
-
-## Critical Issues
-[Must fix before merge]
-
-## Suggestions
-[Should fix, but not blocking]
-
-## Nitpicks
-[Optional improvements]
-
-## [PASS] Positives
-[What was done well]
-```
+Output sections: `## Summary` (one paragraph), `## Critical Issues` (must fix before
+merge), `## Suggestions` (non-blocking), `## Nitpicks`, `## [PASS] Positives`.

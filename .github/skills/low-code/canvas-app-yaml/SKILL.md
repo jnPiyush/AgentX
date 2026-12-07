@@ -1,9 +1,9 @@
 ---
 name: "canvas-app-yaml"
-description: 'Author Microsoft Power Apps canvas app source as unpacked *.fx.yaml + CanvasManifest.json so an agent can generate Power Fx screens that pac canvas pack and pac solution pack will accept. Covers the Src/ YAML control tree, Power Fx formula syntax, App OnStart, screens, data sources, components, and the round-trip with pac canvas unpack/pack.'
+description: 'Author Power Apps canvas app source (Src/*.fx.yaml, CanvasManifest.json); use when generating, editing or reviewing canvas screens that must round-trip through pac canvas pack.'
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-05-30"
 compatibility:
   surfaces: ["power-platform-builder", "low-code-builder", "agent-x", "engineer"]
@@ -12,113 +12,53 @@ compatibility:
 
 # Power Apps Canvas App YAML
 
-> Purpose: emit canvas app source that round-trips through `pac canvas unpack` / `pac canvas pack` and packs into a solution under `CanvasApps/`.
-
 ## When to Use
+- Generating a canvas app (screens, forms, galleries) from a PRD-LOWCODE, or editing an unpacked app.
+- Reviewing Power Fx and control trees before packing into a solution under `CanvasApps/`.
 
-- Generating a canvas app (forms, galleries, screens over Dataverse or other data) from a PRD-LOWCODE
-- Editing screen logic or controls in an existing unpacked app
-- Reviewing Power Fx before packaging
+## Why This Is a Skill
+Pins the unpacked folder layout, the `Control: <Name>@<version>` YAML tree, the CanvasManifest.json keys and the Solution.xml registration that models otherwise guess.
 
-## On-Disk Layout (after `pac canvas unpack`)
+## Prerequisites
+- `pac` CLI for local `pac canvas pack`. No tenant sign-in or import is needed.
 
+## Decision Guide
+- Solution tree or Solution.xml: [solution-anatomy](../solution-anatomy/SKILL.md).
+- Tables the app binds to: [dataverse-schema](../dataverse-schema/SKILL.md).
+- Dataverse-only CRUD or process app: [model-driven-app](../model-driven-app/SKILL.md).
+- Stock controls cannot deliver the UX: [pcf-controls](../pcf-controls/SKILL.md).
+
+## Core Rules
+```text
+CanvasApps/<prefix>_<appname>_<DocumentUri>/
+  CanvasManifest.json      # metadata, dependencies, data sources, app-level Power Fx
+  Src/App.fx.yaml          # App.OnStart, App.Formulas (named formulas)
+  Src/<ScreenName>.fx.yaml # one per screen: control tree + Power Fx
+  Src/Component/           # reusable canvas components
+  Assets/  Connections/  DataSources/   # DataSources: one *.json per source
 ```
-CanvasApps/
-  <prefix>_<appname>_<DocumentUri>/
-    CanvasManifest.json     # app metadata, dependencies, data sources, app-level Power Fx
-    Src/
-      App.fx.yaml           # App.OnStart, App.Formulas, named formulas
-      <ScreenName>.fx.yaml  # one file per screen, control tree + Power Fx
-      Component/            # reusable canvas components
-    Assets/                 # images, media
-    Connections/            # data source connection metadata
-    DataSources/            # *.json per data source (table, connector)
-```
+- Keep the `DocumentUri` GUID in the folder name stable across regenerations.
+- Screen file: `Screens:` > `<Screen>:` > `Properties:` / `Children:`; each child is `- <Name>:` with `Control: <Name>@<version>`, optional `Variant:` (e.g. `galleryVertical`), `Properties:` and nested `Children:`. Indentation is nesting; list order is z-order.
+- Every property value is Power Fx prefixed with `=` (`Text: ="Issues"`, `Items: =Filter(Issues, Status.Value = "Open")`).
+- Use control versions the target environment ships (e.g. `Label@2.5.1`, `Gallery@2.15.0`); never invent one.
+- CanvasManifest.json keys: `FormatVersion` ("0.24"), `Properties.Id` (GUID), `Properties.Name` (`<prefix>_<appname>`), `PublishInfo.AppName`, `AppPreviewFlagsMap.delegationforalltabularsources`, `DataSources[]` of `{Name, Type}` (`NativeCDSDataSourceInfo` for Dataverse).
+- Prefer `App.Formulas` named formulas (`varTheme = RGBA(...);`) and delegable Filter/Sort on Dataverse columns over `OnStart` + `ClearCollect`, which truncates at 2000 rows.
+- Add `RootComponent type="300"` (Canvas App) to Solution.xml; Dataverse data sources are dependencies, so include or reference those tables.
 
-`pac canvas pack --sources ./Src --msapp build/app.msapp` rebuilds the `.msapp`, which `pac solution pack` then embeds.
+## Workflow
+1. Edit `Src/*.fx.yaml` and `CanvasManifest.json`; never edit the `.msapp` binary.
+2. Run `pac canvas pack --sources ./Src --msapp build/app.msapp`; it must succeed.
+3. Register the type 300 RootComponent; `pac solution pack` embeds the `.msapp`.
 
-## The Src YAML Control Tree
+## Checklist
+- Every control has a real `@version`; every property value starts with `=`.
+- DocumentUri GUID unchanged; type 300 RootComponent present.
+- No environment-specific GUIDs in formulas (use connection references and environment variables).
 
-Each screen is a YAML tree. Indentation defines nesting. Each control has `Control:` and a properties block. Power Fx expressions are prefixed with `=`.
+## Pitfalls
+- Invented control versions: pack fails or the control renders blank.
+- Whole-table `ClearCollect` in `OnStart`: delegation warning and silent truncation.
 
-```yaml
-Screens:
-  HomeScreen:
-    Properties:
-      Fill: =RGBA(248, 249, 250, 1)
-    Children:
-      - TitleLabel:
-          Control: Label@2.5.1
-          Properties:
-            Text: ="Issues"
-            Size: =24
-            FontWeight: =FontWeight.Semibold
-      - IssueGallery:
-          Control: Gallery@2.15.0
-          Variant: galleryVertical
-          Properties:
-            Items: =SortByColumns(Filter(Issues, Status.Value = "Open"), "agx_duedate")
-            OnSelect: =Set(varSelected, ThisItem)
-          Children:
-            - TitleRow:
-                Control: Label@2.5.1
-                Properties:
-                  Text: =ThisItem.agx_name
-```
-
-Rules:
-- `Control: <Name>@<version>` -- the version must match a control the target environment ships. Use current GA versions; do not invent.
-- Property values are Power Fx, always `=`-prefixed.
-- `Children:` is an ordered list; z-order follows list order.
-
-## Power Fx Essentials
-
-| Need | Pattern |
-|------|---------|
-| App state | `Set(varName, value)` (global), `UpdateContext({x: 1})` (screen-scoped) |
-| Named formula (preferred over OnStart) | In `App.Formulas`: `varTheme = RGBA(...);` |
-| Filter a table | `Filter(Issues, Status.Value = "Open")` |
-| Sort | `SortByColumns(source, "col", SortOrder.Ascending)` |
-| Lookup single row | `LookUp(Issues, agx_issueid = varId)` |
-| Patch (create/update) | `Patch(Issues, Defaults(Issues), {agx_name: txtTitle.Text})` |
-| Navigate | `Navigate(DetailScreen, ScreenTransition.Cover)` |
-| Choice column value | `ThisItem.Status.Value` (display), bind via the choice record |
-
-Prefer **named formulas** (`App.Formulas`) and **delegable** queries (Filter/Sort on Dataverse columns) over `OnStart` + `ClearCollect` of whole tables, which breaks past 2000 rows.
-
-## CanvasManifest.json (key fields)
-
-```json
-{
-  "FormatVersion": "0.24",
-  "Properties": { "Id": "<guid>", "Name": "<prefix>_<appname>" },
-  "PublishInfo": { "AppName": "Issue Tracker" },
-  "AppPreviewFlagsMap": { "delegationforalltabularsources": true },
-  "DataSources": [ { "Name": "Issues", "Type": "NativeCDSDataSourceInfo" } ]
-}
-```
-
-## Solution Integration
-
-- The app folder name embeds a `DocumentUri` GUID -- keep it stable across regenerations.
-- Add a `RootComponent type="300"` (Canvas App) entry to `Solution.xml`.
-- Data sources that point at Dataverse tables create implicit dependencies; ensure those tables are in the same solution or referenced.
-
-## Anti-Patterns
-
-- Inventing `Control@version` numbers -- packing fails or the control renders blank.
-- `ClearCollect(coll, Filter(BigTable, ...))` of large tables in `OnStart` -- delegation warning + truncation at 2000 rows.
-- Hardcoding environment-specific GUIDs in formulas -- use connection references and environment variables.
-- Editing the `.msapp` binary directly -- always edit `Src/*.fx.yaml` and re-pack.
-
-## Verify
-
-```bash
-pac canvas pack --sources ./Src --msapp build/app.msapp   # must succeed
-```
-
-## Related
-
-- [solution-anatomy](../solution-anatomy/SKILL.md) -- where CanvasApps/ sits in the tree
-- [dataverse-schema](../dataverse-schema/SKILL.md) -- the tables a canvas app binds to
-- [pac-cli](../pac-cli/SKILL.md) -- pac canvas unpack/pack
+## Troubleshooting
+- Pack fails: check YAML indentation, missing `=` prefixes and unknown `Control@version` values.
+- Rows missing past 2000: move filtering into a delegable query on Dataverse columns.

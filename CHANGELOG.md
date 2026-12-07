@@ -2,6 +2,48 @@
 
 ## Unreleased
 
+## 9.10.0 - 2026-12-06
+
+Lean instructions for frontier models: Frontier now keeps only non-obvious facts,
+commands, formats and boundaries in context, and leaves enforcement to git hooks
+and CI.
+
+### Changed
+
+- Always-on context (AGENTS.md, Copilot instructions, CLAUDE.md) drops from about
+  4,000 to 553 tokens.
+- The 63 skills shrink from 136K to 58K tokens (every skill still scores 94 or
+  more), the 25 agents from 101K to 24K, and AGENT-PROTOCOL from 8.8K to 1.3K.
+- Templates (60K to 18K tokens), instructions, prompts, skill references,
+  Skills.md, GUIDE, WORKFLOW and the guides are trimmed; every template section
+  that scorers and stage gates parse is kept.
+- The 15 templates carry 69 Mermaid diagrams (context, sequence, state, ER,
+  journey, quadrant, gantt, threat boundary) in place of prose, with one
+  fill-in line per section so the stage gate still catches unfilled artifacts.
+- The ai-agent-development scaffolds use the current Microsoft Agent Framework
+  API (`FoundryChatClient`, `Agent.run`, orchestration builders,
+  `configure_otel_providers`, `as_mcp_server`; .NET `AsAIAgent`) with keyless
+  `DefaultAzureCredential` auth.
+
+### Fixed
+
+- `cross-spawn` is pinned to 7.1.1 in the extension, the MCP runtime and the
+  video-studio and WhatsApp companions, clearing GHSA-ghv9-86vm-4v8m,
+  GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (TD-023). The release preflight
+  audit passes again.
+- The Power Platform example solution packs cleanly with `pac solution pack`:
+  real `Entity.xml` and relationship shapes, connection references declared in
+  `Customizations.xml`, a flow `.data.xml` sidecar and quoted flow expressions.
+  The low-code skills now agree with it and with real exports.
+- Native runner prompts include each lean agent's `## Role` body again, and
+  single-item agent lists stay arrays under strict mode.
+- The REVIEW template's approval-rules table is no longer read as verdicts.
+
+### Known Issues
+
+- The video-studio companion's Remotion dev tooling still reports zod and
+  Remotion advisories (7 high, 2 moderate) in dev dependencies; they are not
+  shipped in the VSIX or MCP runtime and the production-only CI scan ignores them.
 ## 9.9.2 - 2026-12-04
 
 Prepared for local packaging and tagging; this entry does not assert publication.

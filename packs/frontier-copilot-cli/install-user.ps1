@@ -215,7 +215,7 @@ foreach ($legalFile in @('LICENSE', 'NOTICE')) {
 # Version stamp
 $stamp = [ordered]@{
   plugin      = 'frontier-copilot-cli-user'
-  version     = '9.9.2'
+  version     = '9.10.0'
   installedAt = (Get-Date).ToUniversalTime().ToString('o')
   source      = $Source
   mcpRegistered = [bool]$RegisterMcp

@@ -155,7 +155,7 @@ $hasTracing = $false
 foreach ($file in $allFiles) {
  $content = Get-Content $file.FullName -Raw -ErrorAction SilentlyContinue
  if (-not $content) { continue }
- if ($content -match '(opentelemetry|AIInferenceInstrumentor|TracerProvider|AddOtlpExporter|instrument\(\))') {
+ if ($content -match '(opentelemetry|configure_otel_providers|UseOpenTelemetry|TracerProvider|AddOtlpExporter|instrument\(\))') {
  $hasTracing = $true
  break
  }

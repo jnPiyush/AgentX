@@ -13,7 +13,7 @@
       }
     },
     "definition": {
-      "schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
         "connections": { "defaultValue": {}, "type": "Object" },
@@ -53,7 +53,7 @@
             },
             "parameters": {
               "entityName": "agx_issues",
-              "recordId": "@triggerOutputs()?[body/agx_issueid]"
+              "recordId": "@triggerOutputs()?['body/agx_issueid']"
             }
           }
         },
@@ -67,8 +67,8 @@
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
             },
             "parameters": {
-              "emailMessage/To": "@parameters(agx_NotificationFromAddress)",
-              "emailMessage/Subject": "@concat(New issue: , outputs(Get_Issue_Row)?[body/agx_name])",
+              "emailMessage/To": "@parameters('agx_NotificationFromAddress')",
+              "emailMessage/Subject": "@concat('New issue: ', outputs('Get_Issue_Row')?['body/agx_name'])",
               "emailMessage/Body": "A new issue was created.",
               "emailMessage/Importance": "Normal"
             }

@@ -5,9 +5,9 @@
     ".github/skills/**/SKILL.md": 1500,
     ".github/skills/**/references/**/*.md": 2000,
     ".github/instructions/**/*.md": 1500,
-    ".github/agents/*.agent.md": 6000,
-    ".github/agents/internal/*.agent.md": 4000,
-    ".github/templates/*-TEMPLATE.md": 10000,
+    ".github/agents/*.agent.md": 1500,
+    ".github/agents/internal/*.agent.md": 1500,
+    ".github/templates/*-TEMPLATE.md": 3000,
     "docs/**/*.md": 8000
   },
   "overrides": {
@@ -15,19 +15,17 @@
     "docs/architecture/MIGRATION-PLAN.md": 25000,
     "docs/artifacts/prd/PRD-Frontier.md": 50000,
     "docs/artifacts/specs/SPEC-Frontier.md": 45000,
-    ".github/agents/engineer.agent.md": 7000,
-    ".github/templates/SPEC-TEMPLATE.md": 12000,
-    "docs/WORKFLOW.md": 11000,
-    "docs/GUIDE.md": 9500
+    "docs/WORKFLOW.md": 5500,
+    "docs/GUIDE.md": 6000,
+    ".github/instructions/ado/ado-wit-planning.instructions.md": 3000
   },
   "overrideRationales": {
-    ".github/agents/engineer.agent.md": "Core implementation orchestrator retains phase-specific artifact, test, and handoff contracts; shared mechanics are already delegated to AGENT-PROTOCOL.md and skills.",
-    ".github/templates/SPEC-TEMPLATE.md": "Complete architecture-spec schema and validation checklist; loaded only when authoring a spec.",
-    "docs/WORKFLOW.md": "Canonical workflow reference; agent definitions link to it instead of duplicating its content."
+    "docs/WORKFLOW.md": "Canonical workflow reference; agent definitions link to it instead of duplicating its content.",
+    ".github/instructions/ado/ado-wit-planning.instructions.md": "Planning-file specification (file formats, field names, search protocol) loaded only for ADO work-item planning under .copilot-tracking/workitems/."
   },
   "alwaysOn": {
-    "maxTokens": 4000,
-    "metadataMaxTokens": 13000,
-    "rationale": "Paid on every request: router files, applyTo '**' instructions and the files hosts attach from their links (maxTokens), plus the skill/agent/instruction names and descriptions hosts list (metadataMaxTokens). Reference docs belong behind plain-text paths, not links."
+    "maxTokens": 700,
+    "metadataMaxTokens": 5000,
+    "rationale": "Paid on every request: router files, applyTo '**' instructions and the files hosts attach from their links (maxTokens, kept lean for frontier models: describe the environment and define done, do not prescribe method), plus the skill/agent/instruction names and descriptions hosts list (metadataMaxTokens). Reference docs belong behind plain-text paths, not links."
   }
 }

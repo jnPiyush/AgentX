@@ -1,10 +1,10 @@
 ---
 name: "ux-ui-design"
-description: 'Design user experiences with wireframing, prototyping, user flows, accessibility, and production-ready HTML prototypes. Use when creating wireframes, building interactive prototypes, designing user flows, implementing accessibility standards, or producing HTML/CSS design deliverables.'
+description: 'Design user experiences from research to wireframes, flows and production-ready HTML/CSS prototypes; use when creating wireframes, user flows, prototypes or accessible design deliverables.'
 user-invocable: false
 metadata:
  author: "Frontier"
- version: "2.0.0"
+ version: "2.1.0"
  created: "2025-01-15"
  updated: "2025-01-15"
 compatibility:
@@ -13,187 +13,56 @@ compatibility:
  output-formats: ["html", "css", "markdown", "mermaid"]
 ---
 
-# UX/UI Design & Prototyping
+# UX/UI Design and Prototyping
 
-> **Purpose**: Create user-centered designs, wireframes, prototypes, and production-ready HTML/CSS interfaces.
+## When to Use
+- Creating wireframes, user flows, information architecture or high-fidelity mockups.
+- Building HTML/CSS prototypes or running usability tests for a feature.
 
----
-
-## When to Use This Skill
-
-- Creating wireframes or high-fidelity mockups
-- Building interactive HTML/CSS prototypes
-- Designing user flows and information architecture
-- Implementing accessibility (WCAG) standards
-- Setting up design systems or component libraries
+## Why This Is a Skill
+Sets the Frontier UX sequence and deliverable rules (posture first, HTML prototype
+mandatory, tokens from the shared asset) and indexes the research and prototype templates.
 
 ## Prerequisites
+- PRD or feature brief; a browser for prototypes; design tool access for mockups.
 
-- Basic HTML/CSS knowledge for prototyping
-- Design tool access
-
-## Decision Tree
-
-Use this to pick the right UX approach for your task:
-
-```
-Start: What is the deliverable?
-|
-+- New feature / epic?
-| - 1. User Research -> 2. IA -> 3. Wireframes -> 4. User Flows
-| -> 5. Hi-Fi Mockups -> 6. HTML Prototype -> 7. Usability Test
-|
-+- Bug fix / small change?
-| - Skip to step 5 (Hi-Fi) or 6 (HTML Prototype)
-|
-+- Design system update?
-| - Jump to Design Systems - update tokens + components
-|
-+- Accessibility audit?
-| - Jump to Accessibility - run checklist + fix
-|
-- Responsive issue?
- - Jump to Responsive Design - breakpoint check + fix
-```
-
----
-
-## Table of Contents
-
-1. [User Research & Analysis](#user-research--analysis)
-2. [Information Architecture](#information-architecture)
-3. [Wireframing](#wireframing)
-4. [User Flows](#user-flows)
-5. [High-Fidelity Mockups](#high-fidelity-mockups)
-6. [Interactive Prototypes](#interactive-prototypes)
-7. [HTML/CSS Prototypes](#htmlcss-prototypes)
-8. [Design Systems](#design-systems)
-9. [Accessibility (A11y)](#accessibility-a11y)
-10. [Responsive Design](#responsive-design)
-11. [Usability Testing](#usability-testing)
-12. [Best Practices](#best-practices)
-13. [Tools & Resources](#tools--resources)
-
----
+## Decision Guide
+- New feature or epic -> research -> IA -> wireframes -> flows -> hi-fi -> HTML prototype -> usability test.
+- Bug fix or small change -> start at hi-fi or HTML prototype.
+- Design system update -> tokens and components; accessibility or responsive issue -> the matching reference checklist.
 
 ## Core Rules
+- Define product posture and archetype via [design-system-reasoning](../design-system-reasoning/SKILL.md) before sketching screens.
+- An HTML/CSS prototype is a mandatory deliverable; use semantic HTML5 and ARIA from the start.
+- Tokens come from [prototype tokens](../prototype-craft/assets/prototype-tokens.css) as CSS custom properties; no hardcoded values.
+- Design every state (empty, loading, error, success, partial) with real or honest-placeholder content.
+- Keep critical paths to 3-5 steps with visible progress.
 
-### [PASS] DO
+## Workflow
+1. Capture personas and journeys from the research templates.
+2. Define IA and annotated wireframes; map flows.
+3. Produce hi-fi and the HTML prototype with tokens and all states.
+4. Check WCAG 2.1 AA and breakpoints, then run a usability test with the template.
+5. Hand off with documented decisions and specs.
 
-**Research & Wireframing:**
-- Define Product Posture & Archetype BEFORE sketching any screens
-- Start with lo-fi sketches; iterate on paper first
-- Use real content, never lorem ipsum in final designs
-- Annotate interactions on every wireframe
-- Test with diverse user demographics
+## Checklist
+- [ ] Posture and archetype recorded before wireframes
+- [ ] HTML prototype covers all states and breakpoints
+- [ ] Accessibility checklist run; usability results captured
 
-**Design & Prototyping:**
-- Follow the 8px spacing grid
-- Design for ALL states: empty, loading, error, success, partial
-- Build production-ready HTML/CSS prototypes (mandatory)
-- Use semantic HTML5 + ARIA attributes from the start
-- Use CSS custom properties for all design tokens (see `prototype-craft` asset)
-- Validate HTML & CSS
-
-**Collaboration:**
-- Document every design decision
-- Share prototypes early and gather developer feedback
-- Version-control design files
-- Hand off with detailed specifications
-
-### [FAIL] DON'T
-
-- Skip user research or design in isolation
-- Leave placeholder content in final deliverables
-- Ignore edge cases and error states
-- Forget mobile/tablet breakpoints
-- Neglect accessibility until the end
-- Hardcode values instead of using design tokens
-- Use large unoptimized images
-- Inline all styles (use external stylesheets)
-- Block rendering with synchronous scripts
-
-## Anti-Patterns
-
-- **Skipping user research**: Designing based on assumptions -> conduct interviews or surveys with 5+ users before wireframing
-- **Lorem ipsum in deliverables**: Placeholder text hides content layout problems -> use realistic content from the actual domain
-- **Desktop-first design**: Retrofitting mobile after desktop -> design mobile breakpoints first, then enhance upward
-- **Ignoring error states**: Only designing the happy path -> design empty, loading, error, partial, and success states for every screen
-- **Pixel-perfect handoff without tokens**: Hardcoded colors and sizes -> define a design token system (CSS custom properties) and reference tokens in specs
-- **Accessibility as afterthought**: Running audits only at the end -> integrate WCAG checks from wireframe stage, not after prototyping
-- **Overly complex user flows**: 10+ step flows without progress indicators -> limit critical paths to 3-5 steps with clear progress feedback
-- **No version control on designs**: Overwriting files with no history -> use Git for HTML prototypes and Figma version history for mockups
-
----
-
-## Tools & Resources
-
-### Design & Wireframing
-
-| Tool | Use Case | Link |
-|------|----------|------|
-| Figma | Collaborative design | [figma.com](https://figma.com) |
-| Sketch | Mac design | [sketch.com](https://sketch.com) |
-| Penpot | Open-source design | [penpot.app](https://penpot.app) |
-| Balsamiq | Quick wireframes | [balsamiq.com](https://balsamiq.com) |
-| Whimsical | Flowcharts + wireframes | [whimsical.com](https://whimsical.com) |
-| Excalidraw | Hand-drawn diagrams | [excalidraw.com](https://excalidraw.com) |
-
-### Prototyping
-
-| Tool | Use Case | Link |
-|------|----------|------|
-| CodePen | Quick HTML/CSS/JS | [codepen.io](https://codepen.io) |
-| Tailwind CSS | Utility-first CSS | [tailwindcss.com](https://tailwindcss.com) |
-| Bootstrap | Component framework | [getbootstrap.com](https://getbootstrap.com) |
-
-### Accessibility
-
-| Tool | Use Case | Link |
-|------|----------|------|
-| WAVE | Accessibility checker | [wave.webaim.org](https://wave.webaim.org) |
-| axe DevTools | Browser extension | [deque.com/axe](https://www.deque.com/axe) |
-| WCAG Quick Ref | Guidelines | [w3.org/WAI](https://www.w3.org/WAI/WCAG21/quickref/) |
-
-### Inspiration
-
-[Dribbble](https://dribbble.com) - [Behance](https://behance.net) - [awwwards](https://awwwards.com)
-
----
-
-## Reference Files
-
-Detailed code blocks and templates are extracted into dedicated reference files:
-
-| Reference | Contents |
-|-----------|----------|
-| [html-prototype-code.md](references/html-prototype-code.md) | Full HTML/CSS/JS prototype code (dashboard, modals, forms, tokens) |
-| [research-templates.md](references/research-templates.md) | Persona template, user journey map template |
-| [accessibility-patterns.md](references/accessibility-patterns.md) | Screen reader markup, keyboard navigation JS, ARIA patterns |
-| [responsive-patterns.md](references/responsive-patterns.md) | Breakpoint CSS, responsive grid, mobile-first examples |
-| [usability-testing-template.md](references/usability-testing-template.md) | Full usability test plan, script, and results template |
-
----
-
-**Related Skills:**
-- [Frontend/UI Development](../frontend-ui/SKILL.md)
-
----
-
-**Version**: 2.0.0 - **Last Updated**: February 10, 2026
+## Pitfalls
+- Designing from assumptions, desktop-first, or leaving accessibility to the end.
 
 ## Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| Prototype not accessible | Run WAVE or axe-core audit, ensure ARIA labels and keyboard navigation |
-| Inconsistent design across pages | Create a design token system with shared colors, spacing, typography |
-| User flow too complex | Reduce steps to 3-5 maximum, add progress indicators |
+- Inconsistent pages -> consolidate into shared tokens.
+- Prototype fails accessibility -> run axe-core or WAVE and apply the accessibility patterns.
 
 ## References
-
-- [Prototype Tokens Asset](../prototype-craft/assets/prototype-tokens.css) - Production-ready CSS variables
-- [Design System Reasoning](../design-system-reasoning/SKILL.md) - Posture and archetype framework
-- [Research Ia Wireframing](references/research-ia-wireframing.md)
-- [Flows Mockups Prototypes](references/flows-mockups-prototypes.md)
-- [Design Systems A11y](references/design-systems-a11y.md)
+- [Research, IA and wireframing](references/research-ia-wireframing.md)
+- [Research templates](references/research-templates.md): persona and journey map
+- [Flows, mockups and prototypes](references/flows-mockups-prototypes.md)
+- [HTML prototype code](references/html-prototype-code.md): page, tokens, components, JS
+- [Design systems and a11y](references/design-systems-a11y.md)
+- [Accessibility patterns](references/accessibility-patterns.md)
+- [Responsive patterns](references/responsive-patterns.md)
+- [Usability testing template](references/usability-testing-template.md)

@@ -10,7 +10,24 @@
   <optionsets />
   <CustomControls />
   <EntityDataProviders />
-  <ai />
+  <connectionreferences>
+    <connectionreference connectionreferencelogicalname="agx_sharedoffice365">
+      <connectionreferencedisplayname>Frontier Outlook (Office 365)</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="agx_sharedcommondataserviceforapps">
+      <connectionreferencedisplayname>Frontier Dataverse</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+  </connectionreferences>  <ai />
   <Languages>
     <Language>1033</Language>
   </Languages>

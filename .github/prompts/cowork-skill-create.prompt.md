@@ -24,47 +24,17 @@ inputs:
 
 # Create Cowork Skill Package
 
-## Inputs
-
-* `{{name}}`: Cowork skill name
-* `{{workflow}}`: Repeatable workflow and desired result
-* `{{sources}}`: Permitted source types
-* `{{outputDir}}`: Package output directory
-
-## Requirements
+Build skill `{{name}}` for workflow `{{workflow}}` using only `{{sources}}`, under `{{outputDir}}`.
 
 1. Read `.github/skills/development/cowork-skill-creator/SKILL.md` in full before authoring files.
-2. Convert the request and attached context into a clear purpose, trigger, inputs, ordered process, fixed output format, boundaries, and quality checks.
-3. Create `{{outputDir}}/<skill-name>/SKILL.md` with valid `name` and `description` frontmatter, and keep it within the maximum of 20000 characters.
-4. Create and populate all companion directories with workflow-specific content:
+2. Turn the request into purpose, trigger, inputs, ordered process, fixed output format, boundaries and quality checks.
+3. Create `{{outputDir}}/<skill-name>/SKILL.md` with valid `name` and `description` frontmatter, within the maximum of 20000 characters.
+4. Populate every companion directory with workflow-specific content:
    * `assets/` with the exact reusable output template or sample structure
    * `references/` with normal, missing-input, conflicting-input, non-trigger, and consequential-action test cases
-   * `scripts/` with a deterministic validator or helper appropriate to the output contract
-5. Do not leave TODO markers, generic placeholders, secrets, credentials, personal data, customer-sensitive data, or unsupported claims.
+   * `scripts/` with a deterministic validator or helper for the output contract
+5. No TODOs, placeholders, secrets, credentials, personal or customer-sensitive data, or unsupported claims.
 6. Require human review before sending, publishing, deleting, approving, or taking another consequential action.
-7. Run `.github/skills/development/cowork-skill-creator/scripts/New-CoworkSkillPackage.ps1` against the completed source directory.
-8. Verify the zip contains `SKILL.md` at its root and populated `assets/`, `references/`, and `scripts/` folders.
-9. Return the generated zip path and a concise list of packaged files. The final deliverable must be the zip file, not only a Markdown response or source directory.
-
-## Output Format
-
-```markdown
-## Cowork Skill Package
-
-**Skill**: <name>
-**Archive**: [<archive-name>.zip](<workspace-relative-path>)
-
-### Package Contents
-
-* `SKILL.md`
-* `assets/<tailored-file>`
-* `references/<tailored-file>`
-* `scripts/<tailored-file>`
-
-### Validation
-
-* Package validation: [PASS]
-* `SKILL.md` size (max 20000 characters): [PASS]
-* Sensitive-content review: [PASS]
-* Human-review boundary: [PASS]
-```
+7. Run `.github/skills/development/cowork-skill-creator/scripts/New-CoworkSkillPackage.ps1` on the source directory.
+8. Verify the zip has `SKILL.md` at its root and populated `assets/`, `references/` and `scripts/`.
+9. Return the `<skill-name>.zip` path, packaged files and PASS/FAIL for package validation, SKILL.md size, sensitive-content review and the human-review boundary. The final deliverable must be the zip file, not only a Markdown response or source directory.

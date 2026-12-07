@@ -1,63 +1,18 @@
 # Common Design Patterns
 
-## Design Patterns (Common)
+Use a pattern only when a second implementation exists (YAGNI).
 
-### Repository Pattern
-
-```csharp
-public interface IRepository<T>
-{
- Task<T?> GetByIdAsync(int id);
- Task<IEnumerable<T>> GetAllAsync();
- Task AddAsync(T entity);
-}
-
-public class UserRepository : IRepository<User>
-{
- private readonly AppDbContext _context;
- public UserRepository(AppDbContext context) => _context = context;
- 
- public async Task<User?> GetByIdAsync(int id) => 
- await _context.Users.FindAsync(id);
-}
-```
-
-### Factory Pattern
+| Pattern | Use when | Shape |
+|---------|----------|-------|
+| Repository | Isolate data access from business logic | `IRepository<T>` with `GetByIdAsync`, `GetAllAsync`, `AddAsync` in Core; EF implementation in Infrastructure |
+| Factory | Choose an implementation from runtime input | `IPaymentProcessor Create(string type)` |
+| Strategy | Behavior varies by type (replaces if/else chains) | `IPricingStrategy.CalculatePrice(decimal)` per variant |
 
 ```csharp
-public interface IPaymentProcessorFactory
+public IPaymentProcessor Create(string type) => type switch
 {
- IPaymentProcessor Create(string type);
-}
-
-public class PaymentProcessorFactory : IPaymentProcessorFactory
-{
- public IPaymentProcessor Create(string type) => type switch
- {
- "credit_card" => new CreditCardProcessor(),
- "paypal" => new PayPalProcessor(),
- _ => throw new ArgumentException("Invalid payment type")
- };
-}
+    "credit_card" => new CreditCardProcessor(),
+    "paypal" => new PayPalProcessor(),
+    _ => throw new ArgumentException($"Invalid payment type: {type}", nameof(type))
+};
 ```
-
-### Strategy Pattern
-
-```csharp
-public interface IPricingStrategy
-{
- decimal CalculatePrice(decimal basePrice);
-}
-
-public class RegularPricing : IPricingStrategy
-{
- public decimal CalculatePrice(decimal basePrice) => basePrice;
-}
-
-public class DiscountPricing : IPricingStrategy
-{
- public decimal CalculatePrice(decimal basePrice) => basePrice * 0.9m;
-}
-```
-
----

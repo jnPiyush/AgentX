@@ -4,13 +4,25 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.9.2-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.10.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
 
-## 9.9.2 - Prepared for Manual Publication
+## 9.10.0 - Lean Context for Frontier Models
+
+Always-on context drops to 553 tokens, and skills, agents and templates are cut
+by more than half, so frontier models spend their context on your code. The 15
+templates are diagram-first with 69 Mermaid diagrams, the AI-agent scaffolds use
+the current Microsoft Agent Framework API, and the Power Platform example packs
+with `pac`. `cross-spawn` 7.1.1 clears the critical advisory that blocked
+releases.
+
+Install with **Extensions: Install from VSIX...** and `agentx-9.10.0.vsix`,
+then reload VS Code. See the [9.10.0 release guide](../docs/guides/RELEASE-9.10.0.md).
+
+## 9.9.2 - Repairs
 
 This patch repairs Mission Control: Progress groups plan tasks by stage and
 keeps the selected plan, backlog details open from their own source, closed work
@@ -37,11 +49,10 @@ PowerShell 7.4+ must be available for the applicable runtime features.
 Known issues retained in this release: invalid harness-compliance baseline
 references can yield a false empty comparison; an initialization test can select
 the Windows WSL Bash stub; the mock audit flags two type-only references; three
-skill-registry descriptions are stale; and the bundled `cross-spawn` 7.0.6 matches
-critical advisory GHSA-ghv9-86vm-4v8m until 7.1.0 is available to the build.
+skill-registry descriptions are stale. (The `cross-spawn` advisory is fixed in 9.10.0.)
 These are not repaired by packaging.
 Fresh end-to-end execution is not certified by a successful build.
-See the [manual release guide](../docs/guides/RELEASE-9.9.2.md) before publishing.
+See the [9.9.2 release guide](../docs/guides/RELEASE-9.9.2.md) for that release.
 
 ---
 

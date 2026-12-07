@@ -1,105 +1,47 @@
 # Requirements Quality: Vague vs Concrete
 
-> **Parent skill**: [PRD](../SKILL.md)
-> **Purpose**: Catalogue of vague-requirement anti-patterns and the concrete rewrites that replace them.
-> **Rule**: Every functional and non-functional requirement must be rewritable as a test. If you cannot write a test for it, it is not a requirement.
-
----
-
-## The Test
-
-Ask of every requirement: *"What would I assert in a test to prove this is satisfied?"*
-
-If the answer is a number, a named standard, a reference dataset, or a schema -- the requirement is concrete.
-If the answer is "well, it should feel right" -- the requirement is vague and MUST be rewritten before the PRD ships.
-
----
+> **Parent skill**: [PRD](../SKILL.md). Every requirement must be rewritable as a test: a number,
+> named standard, rubric or dataset path. If it is not, rewrite it before the PRD ships.
 
 ## Anti-Pattern Catalogue
 
-### Performance
+| Area | Vague | Concrete |
+|---|---|---|
+| Performance | "The app should be fast." | "API p95 <= 200ms at 500 RPS for endpoints in section 4.3." |
+| Performance | "The UI should feel snappy." | "First Contentful Paint <= 1.5s on Slow 4G, measured by Lighthouse CI." |
+| Performance | "Queries should return quickly." | "SELECTs on `orders` return within 100ms p99 up to 10M rows." |
+| Usability | "Easy to use." | "80% of 10 usability-study participants finish checkout in <= 60s unassisted." |
+| Usability | "Look modern." | "Conforms to `docs/ux/UX-{id}.md`; visual regression <= 1% pixel delta." |
+| Usability | "Must be accessible." | "WCAG 2.1 AA via axe-core in CI; NVDA and VoiceOver smoke test passes." |
+| Security | "Secure." | "OAuth 2.1 bearer tokens; secrets in Azure Key Vault; OWASP ZAP scan in CI with zero High/Critical." |
+| Security | "Protect data." | "PII encrypted at rest (AES-256) and in transit (TLS 1.3); field-level encryption for SSN and DOB." |
+| Security | "Handle sensitive data carefully." | "Every PII access logged (actor, resource, action, timestamp); retained 7 years per the named SOC 2 control." |
+| Reliability | "Reliable." | "99.9% monthly uptime on the status page; 43-minute monthly error budget." |
+| Reliability | "Handle errors gracefully." | "Transient failures retry with exponential backoff (200ms base, 3 attempts); permanent failures return a code from `docs/error-codes.md`." |
+| AI/ML | "Good answers." | ">= 4.2/5 on `evaluation/rubrics/correctness.md` over 50 held-out queries in `evaluation/datasets/regression.jsonl`." |
+| AI/ML | "Minimize hallucinations." | "Faithfulness (RAGAS) >= 0.85; retrieval confidence < 0.6 falls back to related docs." |
+| AI/ML | "Safe agent." | "Input and output pass Azure AI Content Safety at `medium`; off-topic queries get the section 4.2 fallback." |
+| AI/ML | "Fast model." | "p95 end-to-end <= 4s for responses up to 500 tokens on `<pinned-model>@<version>`." |
+| Scope | "Common file formats." | "CSV (RFC 4180), JSON (RFC 8259), Parquet (v2.9+); others out of scope." |
+| Scope | "Major providers." | "Microsoft Foundry, OpenAI and Anthropic via `src/providers/`; others out of scope." |
+| Business | "Improve conversion." | "Checkout conversion 2.1% -> 2.5% in a 14-day A/B test, >= 5000 visitors per arm, p < 0.05." |
+| Business | "Reduce support load." | "`billing-question` tickets down 30% within 60 days vs the prior 60-day baseline." |
 
-| Vague | Concrete |
-|-------|---------|
-| "The app should be fast." | "API p95 latency <= 200ms at 500 RPS for endpoints listed in section 4.3." |
-| "The UI should feel snappy." | "First Contentful Paint <= 1.5s on a 4G Slow connection measured by Lighthouse CI." |
-| "Queries should return quickly." | "SELECT queries on the `orders` table return within 100ms p99 for datasets up to 10M rows." |
+## Red Flags
 
-### Usability
+Reject these words unless a number or named standard is attached: `fast`, `slow`, `easy`, `hard`,
+`intuitive`, `modern`, `clean`, `nice`, `good`, `bad`, `better`, `smart`, `simple`, `complex`,
+`robust`, `scalable`, `flexible`, `seamless`, `smooth`, `powerful`, `user-friendly`, `high-quality`.
+Also reject "as needed", "when appropriate", "if possible", "where reasonable", "industry-standard"
+without the standard, and "best practices" without the practice.
 
-| Vague | Concrete |
-|-------|---------|
-| "The UI must be easy to use." | "80% of test participants in the 10-person usability study complete the checkout task in <=60s without assistance." |
-| "It should look modern." | "UI conforms to the design system documented at `docs/ux/UX-{id}.md`. Visual regression tests pass with <=1% pixel delta." |
-| "Must be accessible." | "WCAG 2.1 AA compliance verified by axe-core in CI; manual screen-reader smoke test passes on NVDA and VoiceOver." |
+## Rewrite Protocol
 
-### Security
+1. Name the observable outcome.
+2. Attach a metric (number, range, standard, rubric path or dataset path).
+3. Attach the measurement method (test, tool, environment, dataset).
+4. Attach the boundary (percentile, load, window, significance).
+5. If 2-4 cannot be filled, move it to Open Questions (section 11).
 
-| Vague | Concrete |
-|-------|---------|
-| "The system should be secure." | "Endpoints require OAuth 2.1 bearer tokens. Secrets stored in Azure Key Vault. OWASP Top 10 ZAP scan passes in CI with zero High/Critical findings." |
-| "Data must be protected." | "PII encrypted at rest with AES-256 and in transit with TLS 1.3. Field-level encryption for SSN and DOB columns." |
-| "Handle sensitive data carefully." | "All PII access is logged to the audit table with actor, resource, action, and timestamp. Logs retained 7 years per SOC 2 control X.Y." |
-
-### Reliability
-
-| Vague | Concrete |
-|-------|---------|
-| "The service should be reliable." | "99.9% monthly uptime measured against the public status page. Error budget of 43 minutes per month." |
-| "Errors should be handled gracefully." | "Transient failures retry with exponential backoff (base 200ms, max 3 attempts). Permanent failures surface a user-facing error code documented in `docs/error-codes.md`." |
-
-### AI / ML
-
-| Vague | Concrete |
-|-------|---------|
-| "The AI should give good answers." | "Responses achieve >=4.2/5 on the rubric at `evaluation/rubrics/correctness.md` over 50 held-out queries in `evaluation/datasets/regression.jsonl`." |
-| "Minimize hallucinations." | "Faithfulness score (RAGAS) >= 0.85 on the eval set. Any answer with retrieval confidence < 0.6 falls back to 'I dont know, here are related docs'." |
-| "The agent should be safe." | "Input and output pass the Azure AI Content Safety filter at the `medium` threshold. Off-topic queries are refused with the fallback message defined in section 4.2.F." |
-| "The model should be fast." | "p95 end-to-end latency <= 4s for responses up to 500 tokens using `gpt-4.1-mini` pinned at version `2026-01-15`." |
-
-### Scope / Completeness
-
-| Vague | Concrete |
-|-------|---------|
-| "Support common file formats." | "Support CSV (RFC 4180), JSON (RFC 8259), and Parquet (v2.9+). Other formats are out of scope." |
-| "Integrate with major providers." | "Integrate with Microsoft Foundry, OpenAI, and Anthropic via the provider interface in `src/providers/`. Additional providers are out of scope for this PRD." |
-
-### Business Metrics
-
-| Vague | Concrete |
-|-------|---------|
-| "Improve conversion." | "Checkout conversion rate increases from 2.1% to 2.5% (measured over a 14-day A/B test with >=5000 visitors per arm, p < 0.05)." |
-| "Reduce support load." | "Tickets tagged `billing-question` decrease by 30% within 60 days of launch vs. the 60-day baseline." |
-
----
-
-## Red Flags -- Reject Before Review
-
-If any PRD requirement contains one of these words *without* an attached numeric or named-standard qualifier, it is vague:
-
-`fast`, `slow`, `easy`, `hard`, `intuitive`, `modern`, `clean`, `nice`, `good`, `bad`, `better`, `smart`, `simple`, `complex`, `robust`, `scalable`, `flexible`, `seamless`, `smooth`, `powerful`, `user-friendly`, `high-quality`.
-
-Also reject:
-- "as needed", "when appropriate", "if possible", "where reasonable"
-- "industry-standard" with no named standard cited
-- "best practices" with no specific practice referenced
-
----
-
-## The Rewrite Protocol
-
-When a vague requirement is found:
-
-1. Identify the **observable outcome** the user actually wants.
-2. Attach a **metric**: number, range, named standard, rubric path, or eval dataset path.
-3. Attach a **measurement method**: which test, which tool, which environment, which dataset.
-4. Attach a **boundary**: at what p-value, at what load, over what window, on what percentile.
-5. If you cannot fill steps 2-4, the requirement is not a requirement -- it is an Open Question. Move it to section 11.
-
----
-
-## See Also
-
-- [PRD SKILL.md](../SKILL.md)
-- [PRD Template](../../../../templates/PRD-TEMPLATE.md)
-- [Testing skill](../../../development/testing/SKILL.md)
+See also: [PRD Template](../../../../templates/PRD-TEMPLATE.md),
+[Testing skill](../../../development/testing/SKILL.md).

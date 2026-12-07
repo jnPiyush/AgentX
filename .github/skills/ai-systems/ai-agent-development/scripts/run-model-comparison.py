@@ -14,7 +14,8 @@ Usage:
 
 Requirements:
  pip install pyyaml
- pip install agent-framework-azure-ai # only needed for --run mode
+ pip install agent-framework-foundry azure-identity # only needed for --run mode
+ --run mode reads FOUNDRY_PROJECT_ENDPOINT; auth is keyless (DefaultAzureCredential).
 """
 
 from __future__ import annotations
@@ -148,19 +149,30 @@ async def run_single_model(
 ) -> list[dict]:
     """Run dataset through a single model. Returns per-query results."""
     try:
-        from agent_framework.openai import OpenAIChatClient
+        from agent_framework import Agent
+        from agent_framework.foundry import FoundryChatClient
+        from azure.identity import DefaultAzureCredential
     except ImportError:
         print(
-            "ERROR: agent-framework not installed. "
+            "ERROR: agent-framework-foundry and azure-identity are required to run models. "
             "Use --results-dir to compare pre-existing results.",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    client = OpenAIChatClient(
-        model=model.deployment,
-        api_key=os.getenv("FOUNDRY_API_KEY", ""),
-        endpoint=os.getenv("FOUNDRY_ENDPOINT", ""),
+    project_endpoint = os.getenv("FOUNDRY_PROJECT_ENDPOINT")
+    if not project_endpoint:
+        print("ERROR: FOUNDRY_PROJECT_ENDPOINT is not set.", file=sys.stderr)
+        sys.exit(1)
+
+    agent = Agent(
+        client=FoundryChatClient(
+            project_endpoint=project_endpoint,
+            model=model.deployment,
+            credential=DefaultAzureCredential(),
+        ),
+        name=model.name,
+        instructions=system_prompt,
     )
 
     results = []
@@ -169,30 +181,18 @@ async def run_single_model(
         start = time.perf_counter()
 
         try:
-            response = await client.chat(
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": query},
-                ]
-            )
+            response = await agent.run(query)
             elapsed_ms = (time.perf_counter() - start) * 1000
-            content = (
-                response.content if hasattr(response, "content") else str(response)
-            )
-            tokens = (
-                getattr(response, "usage", {}).get("total_tokens", 0)
-                if hasattr(response, "usage")
-                else 0
-            )
+            usage = response.usage_details or {}
 
             results.append(
                 {
                     "index": index,
                     "query": query,
-                    "response": content,
+                    "response": response.text,
                     "expected": item.get("expected_response", item.get("response", "")),
                     "latency_ms": round(elapsed_ms),
-                    "tokens_used": tokens,
+                    "tokens_used": usage.get("total_token_count") or 0,
                     "error": None,
                 }
             )

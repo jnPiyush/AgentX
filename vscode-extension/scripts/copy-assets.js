@@ -170,6 +170,7 @@ const bundledMarkdownRewrites = [
         relativePath: 'AGENTS.md',
         replacements: [
             ['(.github/AGENT-PROTOCOL.md)', '(AGENT-PROTOCOL.md)'],
+            ['`.github/templates/`', '`templates/`'],
         ],
     },
     {
@@ -567,20 +568,32 @@ function rewriteMarkdownEntries(rootDir, entries) {
 
     for (const entry of entries) {
         const targetPath = path.join(rootDir, entry.relativePath);
-        if (!fs.existsSync(targetPath)) {
-            continue;
+        // Open once and read and write through the same descriptor so the file cannot change between check and use.
+        let fd;
+        try {
+            fd = fs.openSync(targetPath, 'r+');
+        } catch (error) {
+            if (error && error.code === 'ENOENT') {
+                continue;
+            }
+            throw error;
         }
 
-        const original = fs.readFileSync(targetPath, 'utf8');
-        let updated = original;
+        try {
+            const original = fs.readFileSync(fd, 'utf8');
+            let updated = original;
 
-        for (const [from, to] of entry.replacements) {
-            updated = updated.split(from).join(to);
-        }
+            for (const [from, to] of entry.replacements) {
+                updated = updated.split(from).join(to);
+            }
 
-        if (updated !== original) {
-            fs.writeFileSync(targetPath, updated, 'utf8');
-            rewrittenFileCount++;
+            if (updated !== original) {
+                fs.ftruncateSync(fd, 0);
+                fs.writeSync(fd, updated, 0, 'utf8');
+                rewrittenFileCount++;
+            }
+        } finally {
+            fs.closeSync(fd);
         }
     }
 

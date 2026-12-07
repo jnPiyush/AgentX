@@ -3,14 +3,10 @@ name: 'ADO: Discover Work Items'
 description: 'Search for Azure DevOps work items matching a topic, keyword set, or user request.'
 ---
 
-Search for existing Azure DevOps work items related to the current user request.
-
-Follow the Discovery workflow in
+Find existing Azure DevOps work items for the current request per
 #file:.github/instructions/ado/ado-wit-discovery.instructions.md.
 
-1. Extract keyword groups from the user input or attached document.
-2. Execute work item searches using the Azure CLI or WIQL-backed search flow.
-3. Retrieve full details for candidate items.
-4. Group and annotate results by type, state, and area.
-5. Produce a structured discovery report in `.copilot-tracking/workitems/discovery/`.
-6. Present findings and suggest next steps.
+1. Extract keyword groups from the input or attached document.
+2. Search via Azure CLI or WIQL; fetch full details for candidates.
+3. Group by type, state and area; write the discovery report to `.copilot-tracking/workitems/discovery/`.
+4. Present findings and next steps.

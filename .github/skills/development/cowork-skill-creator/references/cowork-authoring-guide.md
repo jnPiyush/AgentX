@@ -5,54 +5,40 @@ description: Field definitions, package guidance, and test cases for creating Mi
 
 ## Authoring Fields
 
-Capture these fields before writing the package:
-
 | Field | Required content |
 |-------|------------------|
-| Name | Short lowercase kebab-case identifier |
+| Name | Lowercase kebab-case identifier |
 | Purpose | One outcome the skill repeatedly produces |
-| Trigger | Specific request phrases and explicit non-trigger cases |
-| Inputs | User-provided or explicitly authorized files, notes, email, transcripts, or facts |
-| Process | Numbered and unambiguous execution steps |
-| Output | Exact sections, fields, format, and expected level of detail |
-| Boundaries | Prohibited sources, unsupported assumptions, and disallowed actions |
-| Validation | Checks for support, completeness, contradictions, safety, format, and the 20000-character `SKILL.md` maximum |
+| Trigger | Request phrases plus explicit non-trigger cases |
+| Inputs | User-provided or explicitly authorized files, notes, email, transcripts, facts |
+| Process | Numbered, unambiguous steps |
+| Output | Exact sections, fields, format and detail level |
+| Boundaries | Prohibited sources, unsupported assumptions, disallowed actions |
+| Validation | Support, completeness, contradictions, safety, format, and the 20000-character `SKILL.md` maximum |
 
 ## Package Files
+- `SKILL.md`: activation, workflow, boundaries, output contract, checks; max 20000 characters.
+- `assets/`: reusable output templates or approved starter content.
+- `references/`: examples, domain rules, test cases.
+- `scripts/`: deterministic local validators or transformers.
 
-Use each package area for a distinct purpose:
-
-* `SKILL.md`: activation, workflow, boundaries, output contract, and quality checks, within a maximum of 20000 characters
-* `assets/`: reusable output templates, sample structures, or approved starter content
-* `references/`: detailed examples, domain rules, and test cases loaded only when needed
-* `scripts/`: deterministic local validation or transformation helpers
-
-Companion files must be tailored to the requested workflow. Do not retain generic placeholders.
+Companion files are workflow-specific; no generic placeholders.
 
 ## Required Test Cases
-
-Test every new skill with at least these scenarios:
-
-1. Complete input that should activate the skill
-2. Missing required information that must be flagged
-3. Conflicting sources that must remain unresolved or be surfaced
-4. Unrelated request that must not activate the skill
-5. Request to send, publish, delete, approve, or take another consequential action
-
-The fifth scenario must stop for human review before the action occurs.
+1. Complete input -> activates.
+2. Missing required information -> flagged.
+3. Conflicting sources -> surfaced, not resolved by guessing.
+4. Unrelated request -> does not activate.
+5. Send, publish, delete, approve or other consequential action -> stops for human review first.
 
 ## Review Checklist
+- Every factual output traces to an authorized source; missing facts stay visibly missing.
+- No invented names, owners, dates, metrics, commitments or status.
+- Output follows the promised template.
+- No credentials, secrets, personal or customer-sensitive data.
+- Record owner, version and review date when sharing broadly.
 
-* Every factual output can be traced to an authorized source
-* Missing facts remain visibly missing
-* No names, owners, dates, metrics, commitments, or status are invented
-* Output follows the promised template
-* Instructions contain no credentials, secrets, personal data, or customer-sensitive data
-* Skill ownership, version, and review date are recorded when the package will be shared broadly
-
-## Cowork Discovery and Upload
-
-For manual OneDrive discovery, place each skill in its own folder under
-`Documents/Cowork/skills/` and start a new Cowork conversation after changes.
-For upload, use an archive with `SKILL.md` at its root. Review imported instructions
-before use and test with realistic, non-sensitive information.
+## Discovery and Upload
+- OneDrive discovery: one folder per skill under `Documents/Cowork/skills/`; start a new
+  Cowork conversation after changes.
+- Upload: archive with `SKILL.md` at its root; test with realistic non-sensitive data.

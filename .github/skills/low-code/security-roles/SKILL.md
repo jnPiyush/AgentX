@@ -1,9 +1,9 @@
 ---
 name: "security-roles"
-description: 'Author Microsoft Dataverse security roles and related access control -- privilege depth (User/BU/Parent/Org), table-level CRUD privileges, field security profiles, business units, and teams -- inside an unpacked solution so an agent can generate least-privilege access that pac solution pack accepts. Covers the Dataverse authorization model that every app, flow, and portal honors.'
+description: 'Author Dataverse security roles and field security profiles in an unpacked solution; use when defining or reviewing least-privilege table and column access for an app.'
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-05-30"
 compatibility:
   surfaces: ["power-platform-builder", "low-code-builder", "agent-x", "engineer"]
@@ -12,75 +12,41 @@ compatibility:
 
 # Dataverse Security Roles
 
-> Purpose: emit Dataverse security roles + field security that enforce least privilege across every surface (model-driven, canvas, flows, plugins, portals all honor them).
-
 ## When to Use
+- Defining who can read or write each table for an app, adding a persona role, or reviewing over-grants.
 
-- Defining who can read/write each table for an app from a PRD-LOWCODE
-- Adding a least-privilege role for a new persona
-- Reviewing whether a role over-grants Org-wide access
+## Why This Is a Skill
+Pins role XML, privilege naming and depth values that every surface (model-driven, canvas, flows, plugins, portals) honors.
 
-## The Model: Privilege x Access Level
+## Prerequisites
+- `pac` CLI for local `pac solution pack`. Assigning roles to test users is maker-run.
 
-A role grants, per table, a set of **privileges** (Create, Read, Write, Delete, Append, AppendTo, Assign, Share) each at an **access level (depth)**:
+## Decision Guide
+- Own and shared records: `Basic` (User). User's business unit: `Local`. BU plus child BUs: `Deep`. All records: `Global` (Organization), only with justification.
+- Cross-BU sharing: owner or access teams, not Global depth. Sensitive column: field security profile.
+- Portal visitors: web roles in [power-pages](../power-pages/SKILL.md).
 
-| Level | Symbol | Scope |
-|-------|--------|-------|
-| None | (none) | No access |
-| User | Basic | Own records + shared with the user |
-| Business Unit | Local | Records in the user's BU |
-| Parent: Child BU | Deep | User's BU + child BUs |
-| Organization | Global | All records |
+## Core Rules
+- Layout: `src/Roles/<rolename>/<rolename>.xml` and `src/FieldSecurityProfiles/<name>.xml`.
+- XML: `<Role><RoleName>Issue Contributor</RoleName><RolePrivileges><RolePrivilege name="prvCreateagx_issue" level="Basic" />...</RolePrivileges></Role>`.
+- Privilege name `prv<Action><tablelogicalname>`; actions Create, Read, Write, Delete, Append, AppendTo, Assign, Share; `level` is `Basic|Local|Deep|Global`.
+- Relating records (notes, child rows) needs both Append and AppendTo.
+- Secured column: `IsSecured=true` in Entity.xml plus a profile granting Read/Update/Create; table Read does not reveal it.
+- Compose small per-persona roles; users can hold several. Keep the BU tree shallow.
 
-Least privilege = the smallest depth that meets the requirement. Default to User/Basic; escalate only with justification.
+## Workflow
+1. List personas and their per-table actions.
+2. Start every privilege at `Basic`; raise only with a stated reason.
+3. Emit role XML and field security profiles; run `pac solution pack` locally.
+4. Give the maker a test-user check: exactly the intended access, no more.
 
-## On-Disk Layout
+## Checklist
+- No unjustified `Global`; Append and AppendTo paired; every secured column has a profile.
 
-```
-src/
-  Roles/<rolename>/<rolename>.xml   # RolePrivileges: table + privilege + accessright(level)
-  FieldSecurityProfiles/<name>.xml  # column-level read/update/create permissions
-```
+## Pitfalls
+- One mega-role for all personas.
 
-```xml
-<Role>
-  <RoleName>Issue Contributor</RoleName>
-  <RolePrivileges>
-    <RolePrivilege name="prvCreateagx_issue" level="Basic" />
-    <RolePrivilege name="prvReadagx_issue"   level="Local" />
-    <RolePrivilege name="prvWriteagx_issue"  level="Basic" />
-  </RolePrivileges>
-</Role>
-```
-
-Privilege names follow `prv<Action><tablelogicalname>`. `level` is `Basic|Local|Deep|Global`.
-
-## Field Security (Column Level)
-
-For sensitive columns (set `IsSecured=true` on the column in `Entity.xml`), a **Field Security Profile** grants per-column Read/Update/Create to users/teams. A table-level Read does not reveal a secured column unless the profile grants it.
-
-## Business Units & Teams
-
-- **Business units**: the ownership hierarchy that Local/Deep depths key off. Keep the BU tree shallow and meaningful.
-- **Teams** (owner or access): grant roles/records to groups; use for cross-BU sharing without escalating to Org depth.
-
-## Anti-Patterns
-
-- Granting Org/Global depth "to make it work" -- the most common over-grant; start at Basic and raise only as needed.
-- One mega-role for all personas -- compose small roles instead; users can hold several.
-- Ignoring Append/AppendTo -- relating records (e.g. notes, child rows) needs both sides; missing them causes silent failures.
-- Securing a column without a field security profile -- nobody (including makers) can see it.
-- Editing roles for tables outside the solution -- import dependency errors.
-
-## Verify
-
-```bash
-pac solution pack ...   # role + FSP XML must pack
-# Assign the role to a test user and confirm they can do exactly what is intended -- no more.
-```
-
-## Related
-
-- [dataverse-schema](../dataverse-schema/SKILL.md) -- tables/columns and IsSecured
-- [solution-anatomy](../solution-anatomy/SKILL.md) -- Roles/ and FieldSecurityProfiles/ placement
-- [power-pages](../power-pages/SKILL.md) -- portal web roles vs Dataverse roles
+## Troubleshooting
+- Relating records fails silently: add the missing Append or AppendTo.
+- Nobody, including makers, sees a column: it is secured without a profile grant.
+- Import dependency error: the role references a table outside the solution.

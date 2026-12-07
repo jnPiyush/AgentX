@@ -239,7 +239,7 @@ Use this fixture for deterministic development-category validation.
     $all = $allJson | ConvertFrom-Json -Depth 20
     Assert-True ($all.total -eq $expectedSkillCount) 'all-skills mode scores the complete canonical skill inventory'
     Assert-True ($all.blocked -eq 0) 'current inventory has no universal blockers'
-    Assert-True ($all.belowMinimum -gt 0) 'current inventory debt remains visible'
+    Assert-True ($all.belowMinimum -eq 0) 'every canonical skill meets the minimum rubric score'
 
     $stocktakeJson = & $stocktake -Threshold 0 -Json 2>$null | Out-String
     $stocktakeResult = $stocktakeJson | ConvertFrom-Json -Depth 20

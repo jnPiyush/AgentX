@@ -9,75 +9,21 @@ inputs:
  default: ""
 ---
 
-# AI Agent Builder Prompt
+# AI Agent Builder
 
-## Context
+Build the AI agent for issue {{issue_number}}. Before coding, read
+`.github/skills/ai-systems/ai-agent-development/SKILL.md`,
+`docs/artifacts/adr/ADR-{{issue_number}}.md` (if present) and
+`.github/instructions/ai.instructions.md`.
 
-You are building an AI agent for issue {{issue_number}}.
+1. Use the simplest pattern: single agent (one task, 1-3 tools), multi-agent, or pipeline.
+2. Per agent: system prompt in a separate `.md` or `.txt` file, typed tools, model config (deployment, temperature, max tokens), retries, timeouts and fallback.
+3. Tracing from day one: OpenTelemetry; local debugging in AI Toolkit Trace Viewer (`Ctrl+Shift+P` -> `AI Toolkit: Open Trace Viewer`); log tokens and latency per call.
+4. Before done: dataset of at least 10 representative queries, evaluators (relevance, correctness, safety), thresholds met.
+5. No hardcoded credentials (env vars or Key Vault); validate user input; filter model output; least-privilege tool access.
 
-**Before writing code**, review these resources:
-1. **AI Agent Development Skill**: `.github/skills/ai-systems/ai-agent-development/SKILL.md`
-2. **Architecture Decision**: `docs/artifacts/adr/ADR-{{issue_number}}.md` (if exists)
-3. **AI Instructions**: `.github/instructions/ai.instructions.md`
+## Output
 
-## Instructions
-
-### 1. Determine Agent Pattern
-
-Choose the simplest pattern that solves the problem:
-
-| Pattern | When to use |
-|---------|-------------|
-| **Single agent** | One task, 1-3 tools, straightforward flow |
-| **Multi-agent** | Multiple specialized roles, complex orchestration |
-| **Pipeline** | Sequential steps with clear input/output boundaries |
-
-### 2. Scaffold the Agent
-
-For each agent, define:
-- **System prompt** - stored in a separate `.md` or `.txt` file
-- **Tools/plugins** - typed function definitions with clear descriptions
-- **Model configuration** - deployment name, temperature, max tokens
-- **Error handling** - retries, timeouts, fallback behavior
-
-### 3. Set Up Tracing
-
-Enable observability from day one:
-- Configure OpenTelemetry tracing
-- Use AI Toolkit Trace Viewer for local debugging (`Ctrl+Shift+P` -> `AI Toolkit: Open Trace Viewer`)
-- Log token usage and latency per call
-
-### 4. Add Evaluation
-
-Before marking the agent as complete:
-- Create a test dataset (minimum 10 representative queries)
-- Define quality evaluators (relevance, correctness, safety)
-- Run evaluation and verify passing thresholds
-
-### 5. Security Checklist
-
-- [ ] No hardcoded credentials (use env vars or Key Vault)
-- [ ] Input validation on all user-facing inputs
-- [ ] Content filtering on model outputs
-- [ ] Tool access scoped to minimum required permissions
-
-## Output Format
-
-```markdown
-## Agent Implementation Summary
-
-**Pattern**: [Single/Multi/Pipeline]
-**Model**: [deployment name]
-**Tools**: [list of tools implemented]
-
-### Files Created
-- `src/agents/[name].py` - Agent implementation
-- `src/prompts/[name]-system.md` - System prompt
-- `src/tools/[name].py` - Tool definitions
-- `tests/test_[name].py` - Unit tests
-
-### Evaluation Results
-- Dataset: [N] queries
-- Pass rate: [X]%
-- Key metrics: [relevance, correctness, etc.]
-```
+`## Agent Implementation Summary` with pattern, model deployment, tools, files created
+(e.g. `src/agents/<name>.py`, `src/prompts/<name>-system.md`, `src/tools/<name>.py`,
+`tests/test_<name>.py`) and evaluation results (query count, pass rate, key metrics).

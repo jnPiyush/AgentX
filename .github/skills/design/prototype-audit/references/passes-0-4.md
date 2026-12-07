@@ -9,121 +9,88 @@ loop contract. Repair owned source, not build output, and rerun affected checks.
 
 ## Pass 0: Design-language conformance (deterministic)
 
-MUST read [Impeccable Integration](../../impeccable-integration/SKILL.md).
+MUST read [Impeccable Integration](../../impeccable-integration/SKILL.md). Runs
+before any LLM judgement.
 
-Runs first, before any LLM judgement, so later passes critique a surface that
-already conforms to its own design language.
+Tool: the installed design-language bridge and target-local native engine with
+verified version and SHA-256; never a downloading package shim. Missing bridge or
+pin -> `DEGRADED`.
 
-Tool: the supported installed design-language bridge and target-local native
-engine with verified version and SHA-256. Follow `impeccable-integration` setup;
-do not invoke a downloading package shim. Missing bridge or pin is `DEGRADED`.
-
-Status for this pass is `PASS`, `FIXED`, `BLOCKED`, or `DEGRADED`:
-
-- Complete execution with no primary findings -> `PASS`; retain advisories
-- Findings fixed within three cycles and re-scan passes -> `FIXED`
-- Complete scan with primary findings -> raw `BLOCKED`; waivers reviewed separately
-- Detector could not run -> `DEGRADED`, and the audit continues on Frontier-only
-  checks with the reason recorded verbatim
-
-`DEGRADED` is not a pass. It records that 59 deterministic rules and the 4
-design-system conformance rules did not run, so a reader can tell which bar
-this prototype was actually held to.
+Status:
+- `PASS`: complete execution, no primary findings; keep advisories.
+- `FIXED`: findings fixed within three cycles and the re-scan passes.
+- `BLOCKED`: complete scan with primary findings (raw status; waivers reviewed separately).
+- `DEGRADED`: detector could not run; continue Frontier-only checks and record the
+  reason verbatim. Not a pass: the 59 deterministic rules and 4 design-system
+  conformance rules did not run.
 
 Timeouts, malformed reports and incomplete coverage cannot be waived to PASS.
-Record actually executed fallback checks with evidence, not template assertions.
-
-Waivers go through the [anti-slop](../../anti-slop/SKILL.md) Waiver Protocol,
-never through `impeccable ignores` alone.
+Record fallback checks actually executed, with evidence. Waivers go through the
+[anti-slop](../../anti-slop/SKILL.md) Waiver Protocol, never `impeccable ignores` alone.
 
 ## Pass 1: Accessibility
 
-Ground truth: WCAG 2.1 AA.
+Ground truth WCAG 2.1 AA. Tools: axe-core (CLI or Playwright), manual keyboard
+pass, screen-reader smoke test.
 
-Tools: axe-core (CLI or playwright), manual keyboard pass, manual screen-reader smoke test.
-
-Check list (mechanical):
-
+Checks:
 - axe-core `serious` + `critical` violations
-- Missing `alt` on `<img>` and meaningful `<svg role="img">`
-- Icon-only buttons missing `aria-label`
-- Progress / loading regions missing `role="progressbar"` with valuenow/min/max
-- `outline: none` without a `:focus-visible` replacement
-- Modal without focus trap
-- Color contrast under 4.5:1 (body) or 3:1 (large text)
-- Reduced-motion guard CSS present and effective
-- Skip link as first focusable element
+- `alt` on `<img>` and meaningful `<svg role="img">`
+- `aria-label` on icon-only buttons
+- Progress/loading regions use `role="progressbar"` with `aria-valuenow/min/max`
+- No `outline: none` without a `:focus-visible` replacement
+- Modals trap focus
+- Contrast >= 4.5:1 body, 3:1 large text
+- Reduced-motion guard present and effective
+- Skip link is the first focusable element
 
-Auto-fix recipes:
-
-| Symptom | Recipe |
-|---------|--------|
-| `<img>` missing alt | Generate from filename or visible caption; mark decorative if purely ornamental |
-| Icon-only `<button>` | Add `aria-label` from the parent action label |
-| Missing progressbar role | Wrap with `role="progressbar"` + `aria-valuenow/min/max` |
-| `outline: none` | Add `:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }` |
-| Glass surface with poor contrast | Add `@supports not (backdrop-filter: blur(1px)) { ... }` fallback to solid surface |
-| Touch target under 44 px | Add `min-height: 44px; min-width: 44px;` to the rule |
+Fixes: missing alt -> derive from caption or filename, or mark decorative; icon
+button -> `aria-label` from the action; `outline: none` -> `:focus-visible {
+outline: 2px solid var(--focus-ring); outline-offset: 2px; }`; glass contrast ->
+`@supports not (backdrop-filter: blur(1px))` solid fallback; target under 44 px ->
+`min-height: 44px; min-width: 44px;`.
 
 ## Pass 2: Performance
 
-Tools: Lighthouse (preferable in CI), `npm run build` bundle stats.
+Tools: Lighthouse (prefer CI), `npm run build` bundle stats.
 
-Check list:
-
+Checks:
 - Initial route bundle <= 250 KB gzip
 - Lighthouse Performance >= 85 on the production preview
-- No render-blocking custom font; use `font-display: swap`
-- Images below the fold use `loading="lazy"`
+- No render-blocking custom font; `font-display: swap`
+- Below-the-fold images `loading="lazy"`
 - Heavy routes split with `React.lazy` + `Suspense`
-- No layout shift on initial render (CLS = 0)
+- CLS = 0 on initial render
 
-Auto-fix recipes:
-
-| Symptom | Recipe |
-|---------|--------|
-| Route bundle bloated | Replace barrel imports (`import { X } from "lib"`) with deep imports |
-| Lazy route missing fallback | Wrap with `<Suspense fallback={<Skeleton />}>` |
-| Image without `loading="lazy"` | Add the attribute below the fold; remove above the fold |
-| Font flash | Add `font-display: swap` and preload the WOFF2 |
+Fixes: barrel imports -> deep imports; lazy route -> `<Suspense
+fallback={<Skeleton />}>`; lazy only below the fold; font flash -> `font-display:
+swap` and preload the WOFF2.
 
 ## Pass 3: Content
 
-Content rule: plain, specific copy; errors say what happened and what to do next.
+Plain, specific copy; errors say what happened and what to do next.
 
-Check list:
-
-- No `Lorem ipsum`, `TODO`, `FIXME`, `lorem`, `xxx`, or placeholder copy in shipped surfaces
-- No broken `<a href>` to internal routes
-- All headings form a sequential outline (no skipped levels)
-- Page titles unique per route
+Checks:
+- No `Lorem ipsum`, `lorem`, `TODO`, `FIXME`, `xxx` or placeholder copy in shipped surfaces
+- No broken internal `<a href>`
+- Sequential heading outline (no skipped levels)
+- Unique page title per route
 - Form labels match field intent
 
-Auto-fix recipes:
-
-| Symptom | Recipe |
-|---------|--------|
-| Placeholder copy | Replace with reviewed copy from `src/data/` or open a content finding |
-| Broken internal link | Update to canonical route OR add to the 404 list for content review |
-| Skipped heading level | Demote/promote heading to fit the outline |
-| Duplicate page titles | Add a `<Title>` component that combines page name + app name |
+Fixes: placeholder copy -> reviewed copy from `src/data/` or a content finding;
+broken link -> canonical route or the 404 list for content review; duplicate
+titles -> a `<Title>` component combining page and app name.
 
 ## Pass 4: Responsive layout
 
-Test breakpoints: 360, 640, 1024, 1440, 1920 px.
+Breakpoints: 360, 640, 1024, 1440, 1920 px.
 
-Check list:
+Checks:
+- No horizontal scroll at any breakpoint (except explicit `overflow-x: auto` containers such as `<pre>`)
+- Touch targets >= 44x44 on small breakpoints
+- Navigation collapses (hamburger or stacked) below 640 px
+- Tables wrap or scroll with a visible affordance below 1024 px
 
-- No horizontal scroll on any breakpoint (except inside explicit `overflow-x: auto` containers like `<pre>`)
-- Touch targets remain >= 44x44 on small breakpoints
-- Navigation collapses gracefully (hamburger or stacked) below 640 px
-- Tables wrap or scroll horizontally with a visible affordance below 1024 px
-
-Auto-fix recipes:
-
-| Symptom | Recipe |
-|---------|--------|
-| Horizontal scroll from a `<pre>` | Add `overflow-x: auto; max-width: 100%;` to the rule |
-| Image overflows | Add `max-width: 100%; height: auto;` |
-| Nav overflows | Switch to a stacked or sheet pattern below 640 px |
-| Table overflows | Wrap with `<div style="overflow-x:auto">` and add a scroll-hint shadow |
+Fixes: `<pre>` -> `overflow-x: auto; max-width: 100%;`; images -> `max-width:
+100%; height: auto;`; nav -> stacked or sheet pattern below 640 px; tables ->
+`overflow-x: auto` wrapper with a scroll-hint shadow.

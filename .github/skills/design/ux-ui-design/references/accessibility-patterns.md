@@ -1,94 +1,50 @@
 # Accessibility Implementation Patterns
 
-> Extracted from [SKILL.md](../SKILL.md) for progressive disclosure. Load when implementing accessibility features.
+## WCAG 2.1 AA checklist
 
----
+- Perceivable: contrast 4.5:1 (3:1 large text); meaningful `alt`; color never the
+  only signal; text resizes to 200% without loss.
+- Operable: everything keyboard-operable; visible focus; no keyboard traps; skip
+  link; adjustable time limits.
+- Understandable: `<html lang="...">`; a `<label>` for every input; specific error
+  messages; consistent navigation.
+- Robust: valid HTML (no duplicate IDs); correct ARIA; screen-reader tested
+  (NVDA, VoiceOver); status messages announced via live regions.
 
-## WCAG 2.1 AA Compliance Checklist
-
-**Perceivable:**
-- [ ] Text has 4.5:1 contrast ratio (3:1 for large text)
-- [ ] Images have alt text
-- [ ] Color is not the only way to convey information
-- [ ] Text can be resized to 200% without loss of content
-
-**Operable:**
-- [ ] All functionality available via keyboard
-- [ ] Focus indicators visible
-- [ ] No keyboard traps
-- [ ] Skip navigation links provided
-- [ ] Sufficient time for reading and using content
-
-**Understandable:**
-- [ ] Page language declared (`<html lang="en">`)
-- [ ] Labels provided for form inputs
-- [ ] Error messages are clear and helpful
-- [ ] Consistent navigation across pages
-
-**Robust:**
-- [ ] Valid HTML
-- [ ] ARIA attributes used correctly
-- [ ] Works with screen readers
-- [ ] Status messages announced
-
----
-
-## Screen Reader Markup
+## Markup
 
 ```html
-<!-- Skip Navigation -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- Landmarks -->
-<nav role="navigation" aria-label="Main navigation">...</nav>
+<nav aria-label="Main navigation">...</nav>
 <main id="main-content">...</main>
-<aside role="complementary" aria-label="Related articles">...</aside>
+<aside aria-label="Related articles">...</aside>
 
-<!-- Form Labels -->
-<label for="email">Email Address</label>
-<input type="email" id="email" aria-required="true" aria-describedby="email-hint">
-<p id="email-hint">We'll never share your email</p>
+<label for="email">Email address</label>
+<input type="email" id="email" required aria-describedby="email-hint">
+<p id="email-hint">Used only for sign-in.</p>
 
-<!-- Live Regions -->
-<div role="alert" aria-live="polite">
- Your changes have been saved
-</div>
-
-<!-- Button Labels -->
-<button aria-label="Close modal">
- <svg aria-hidden="true"><!-- X icon --></svg>
+<button type="button" aria-label="Close dialog">
+  <svg aria-hidden="true" focusable="false"><!-- X icon --></svg>
 </button>
 
-<!-- Status Updates -->
-<div aria-live="polite" aria-atomic="true" class="sr-only">
- Loading complete. 5 results found.
-</div>
+<div role="status" aria-live="polite" class="sr-only">Loading complete. 5 results found.</div>
+<div role="alert">Payment failed. Check the card number and try again.</div>
 ```
 
----
+## Focus trap
 
-## Keyboard Navigation
+Prefer native `<dialog>` with `showModal()` (inert background, Escape closes).
+For a custom modal:
 
 ```javascript
-// Trap focus in modal
-function trapFocus(element) {
- const focusableElements = element.querySelectorAll(
- 'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])'
- );
-
- const firstFocusable = focusableElements[0];
- const lastFocusable = focusableElements[focusableElements.length - 1];
-
- element.addEventListener('keydown', (e) => {
- if (e.key === 'Tab') {
- if (e.shiftKey && document.activeElement === firstFocusable) {
- e.preventDefault();
- lastFocusable.focus();
- } else if (!e.shiftKey && document.activeElement === lastFocusable) {
- e.preventDefault();
- firstFocusable.focus();
- }
- }
- });
+function trapFocus(container) {
+  container.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const items = container.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 }
 ```

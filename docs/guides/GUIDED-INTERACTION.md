@@ -3,22 +3,18 @@ title: Guided interaction
 description: The shared inspect, clarify, plan, approve and report contract for Frontier tasks.
 ---
 
-User-facing Frontier tasks follow the shared guided contract: inspect relevant
-context, clarify consequential uncertainty, propose a high-level plan, obtain
-approval, and report milestone outcomes. Clear requests need no artificial
-question; direct informational answers need no execution plan. Delegates reuse
-the parent's scope and report uncertainty to that parent.
+The rules are in `.github/AGENT-PROTOCOL.md` section "0. Guided Interaction"
+(consequential questions only, short plan, explicit approval per plan revision;
+silence, dismissal, timeout or a clarification answer is never approval; one
+parent owns the conversation). This guide covers how surfaces implement it.
 
-Native `frontier run` defaults to guided execution. It allows bounded read-only
-discovery before approval and exposes `request_user_input`, `propose_plan` and
-`report_progress`. The runtime assigns plan versions, milestone IDs and hashes.
-A proposal or question suspends the run with exit 2 and durable pending state.
-Later tool calls in the same batch are declined, not replayed.
-Invoking `run` starts a task, so a plain final reply cannot bypass its plan.
-The informational-answer exception applies to direct host conversations, not
-to an implicit change of mode inside a native task.
+## Native `frontier run`
 
-The native run exit contract is:
+Guided by default. Before approval it allows bounded read-only discovery and
+exposes `request_user_input`, `propose_plan` and `report_progress`; the runtime
+assigns plan versions, milestone IDs and hashes. A proposal or question suspends
+the run with durable pending state; later tool calls in that batch are declined,
+not replayed. A plain final reply cannot bypass the plan.
 
 | Exit | Meaning |
 | --- | --- |
@@ -28,8 +24,7 @@ The native run exit contract is:
 | 3 | Candidate awaits owner review or verification |
 | 4 | Task cancelled; history preserved |
 
-Use your initialized workspace's `.frontier/runtime/frontier.ps1` launcher for
-the commands below (`frontier` denotes that launcher):
+`frontier` is the workspace's `.frontier/runtime/frontier.ps1` launcher:
 
 ```powershell
 frontier run engineer "Implement the agreed fixture change"
@@ -40,55 +35,37 @@ frontier run --resume-session '<session-id>' --input-id '<input-id>' --input-dec
 frontier run --resume-session '<session-id>' --input-id '<input-id>' --input-decision cancel
 ```
 
-Copy IDs and hashes from the current pending record, not an earlier plan.
-Approval with edits is rejected: revise first, then approve the new version.
-Answering a question, dismissing a dialog, timeout, or silence never approves.
-Consequential new questions during guided execution remove the old approval;
-required action-specific consent is kept separate.
+- Use IDs and hashes from the current pending record. Approval with edits is
+  rejected: revise, then approve the new version. A consequential new question
+  removes the old approval.
+- Interrupted authorized run: inspect its effects, then `--input-decision
+  continue` (or `cancel`) with the current plan version and hash, no input ID.
+  Missing tool results are marked unknown, never replayed.
+- Sessions are bound to workspace, role, engine, provider, model and permissions,
+  locked while running and capped at 32 MB; stale, corrupt or cross-workspace
+  records fail explicitly. A finished run cannot reuse an approval.
+- After a plan is recorded, model failures never move authorization to a fallback
+  model: cancel and start a new task. Per-run iteration and token budgets survive
+  resume; omitting `--max` does not reset a smaller limit to 30.
 
-Session state is workspace/role/engine/provider/model/permission-bound, locked
-while running, and atomically saved. Native file tools cannot edit it. A stale,
-corrupt or cross-workspace record fails explicitly. To resume an interrupted,
-already-authorized run, inspect its status and effects first, then use
-`--input-decision continue` with the current plan version and hash, without an
-input ID. Missing tool results are marked unknown, never automatically replayed.
-A completed or cancelled run cannot consume the same approval again. An
-interrupted session without pending input can also be cancelled with
-`--input-decision cancel` and its current plan version/hash instead of an input ID.
-Once a plan is recorded, model-availability failures do not transfer its
-authorization to a fallback model. Cancel and create a new scoped task instead.
-Existing configured model fallbacks remain available before a plan is recorded.
-The original per-run iteration and reported-token budgets survive resume;
-omitting `--max` does not reset a smaller limit to 30. These are per invocation,
-not a cumulative price guarantee. Unreported token usage remains unknown.
-Stored sessions are limited to 32 MB on both save and read. An oversized save
-fails explicitly and leaves the previous checkpoint intact.
+`frontier run engineer "Approved scope" --interaction autonomous` records caller
+preauthorization, not a user-approved plan; required questions still pause.
+`watch --execute` and `sprint` pause on pending input unless given `--autonomous`
+(`ship` has no such flag). Neither waives role permissions, budgets, quality
+review or test consent.
 
-For an explicitly preauthorized bounded task, use
-`frontier run engineer "Approved scope" --interaction autonomous`. This records
-caller authorization, not a user-approved plan. Required questions still pause.
-`watch --execute` and `sprint` pause on pending input; their explicit
-`--autonomous` option supplies preauthorization. This does not add an
-`--autonomous` flag to the separate artifact-driven `ship` script.
-Neither mode waives role permissions, budgets, quality review or test consent.
+## Surfaces
 
 | Surface | Interaction support |
 | --- | --- |
 | Native Copilot/direct API runner | Enforced plan state, guarded writes, durable input and progress |
-| Frontier VS Code chat | Full plan display, explicit approval/revision/cancel replies, stale-input checks and streamed milestones |
-| MCP `frontier_run` / `frontier_resume` | Genuine client form elicitation when supported; otherwise durable pending state and trusted CLI continuation |
-| Direct Copilot/Claude/Cursor role invocation | Shared conversational guidance; no claim that Frontier enforces approval on host-owned tools |
-| Native Claude Code bridge | Text-only; guided tool execution is unavailable, and no provider fallback is attempted |
-| HydraFusion candidates | Explicit bounded automation authorization required; native guided plan transfer is not supported |
+| Frontier VS Code chat | Plan display, explicit approve/revise/cancel replies, stale-input checks, streamed milestones |
+| MCP `frontier_run` / `frontier_resume` | Client form elicitation when supported; otherwise durable pending state and CLI continuation |
+| Direct Copilot/Claude/Cursor role invocation | Conversational guidance only; Frontier does not enforce approval on host-owned tools |
+| Native Claude Code bridge | Text-only; no guided tool execution and no provider fallback |
+| HydraFusion candidates | Explicit bounded automation authorization; no guided plan transfer |
 
-MCP clients must implement form elicitation to collect decisions. Form acceptance
-alone is insufficient; the user must explicitly approve the displayed plan.
-Milestones stream over MCP progress notifications when the client requests them.
-Host confirmation is trusted as client input, not cryptographic proof of a human.
-
-Milestone evidence is agent-reported and labeled accordingly. Runtime approval
-does not prove semantic adherence to a free-text scope; role path guards and
-independent review still apply. Execution completion does not close the owner
-quality loop, grant review approval, or claim that deferred suites passed.
-New runtime/session behavior requires updated installed assets; this source
-change does not update an already installed extension automatically.
+MCP form acceptance alone is not plan approval. Host confirmation is trusted
+client input, not proof of a human. Milestone evidence is agent-reported; run
+completion does not close the quality loop, approve review or show that deferred
+suites passed.

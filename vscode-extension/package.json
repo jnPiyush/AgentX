@@ -2,7 +2,7 @@
   "name": "agentx",
   "displayName": "Frontier - Hypervelocity Engineering",
   "description": "Frontier Corp deploys a fleet of specialized AI Forward Deployed Engineers that plan, build, review, test, and operate software through governed, evidence-backed workflows.",
-  "version": "9.9.2",
+  "version": "9.10.0",
   "publisher": "jnPiyush",
   "extensionKind": [
     "workspace",
@@ -711,12 +711,6 @@
         "path": "./.github/frontier/instructions/csharp.instructions.md"
       },
       {
-        "path": "./.github/frontier/instructions/memory.instructions.md"
-      },
-      {
-        "path": "./.github/frontier/instructions/project-conventions.instructions.md"
-      },
-      {
         "path": "./.github/frontier/instructions/python.instructions.md"
       },
       {
@@ -1132,6 +1126,7 @@
     "typescript": "^5.3.0"
   },
   "overrides": {
+    "cross-spawn": "7.1.1",
     "diff": "8.0.3",
     "serialize-javascript": "^7.0.3",
     "undici": "7.30.1",

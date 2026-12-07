@@ -1,6 +1,6 @@
 {
   "$schemaVersion": 1,
-  "generated": "2026-12-01T17:32:22Z",
+  "generated": "2026-12-06T14:33:58Z",
   "source": ".github/skills/**/SKILL.md",
   "totalCount": 63,
   "countsByCategory": [
@@ -51,210 +51,210 @@
       "name": "agent-memory-systems",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/agent-memory-systems/SKILL.md",
-      "description": "Design agent memory beyond a single context window: short-term (working / scratchpad), long-term (episodic, semantic, procedural), and shared / cross-session memory. Covers mem0, Zep, Letta / MemGPT, LangMem, OpenAI Memory, retrieval and consolidation policies, PII handling, and eviction."
+      "description": "Design agent memory (working, episodic, semantic, procedural, shared) with mem0, Zep, Letta, LangMem or a custom store. Use when agents need continuity, personalization or auditable forgetting."
     },
     {
       "id": "ai-systems/ai-agent-development",
       "name": "ai-agent-development",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/ai-agent-development/SKILL.md",
-      "description": "Build production-ready AI agents with Microsoft Foundry and Agent Framework. Use when creating AI agents, selecting LLM models, implementing agent orchestration, adding tracing/observability, or evaluating agent quality. Covers agent architecture, model selection, multi-agent workflows, and production deployment."
+      "description": "Build production AI agents with Microsoft Foundry and Agent Framework. Use when creating agents, choosing models, orchestrating multi-agent workflows, or adding tracing and evaluation."
     },
     {
       "id": "ai-systems/ai-safety-and-red-teaming",
       "name": "ai-safety-and-red-teaming",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/ai-safety-and-red-teaming/SKILL.md",
-      "description": "Defend LLM systems against prompt injection, jailbreaks, data exfiltration, and unsafe output. Covers input/output guardrails (NeMo Guardrails, LlamaGuard 3, ShieldGemma, Azure AI Content Safety, Bedrock Guardrails), red-team frameworks (Microsoft PyRIT, Garak, promptfoo redteam), and Responsible AI controls (groundedness, PII, toxicity, indirect prompt injection)."
+      "description": "Defend LLM systems against prompt injection, jailbreaks, exfiltration and unsafe output with guardrails and red-teaming. Use when shipping LLM features to users or giving agents untrusted input or high-impact tools."
     },
     {
       "id": "ai-systems/azure-foundry",
       "name": "azure-foundry",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/azure-foundry/SKILL.md",
-      "description": "Design and architect AI agents on Azure AI Foundry -- lifecycle planning, model selection strategy, evaluation frameworks, guardrail design, and deployment patterns. Use when designing agent architecture on Foundry, choosing models, planning evaluation strategy, or defining guardrails. For step-by-step operational workflows (create, deploy, invoke, trace, troubleshoot), install the Azure MCP Extension (ms-azuretools.vscode-azure-mcp-server), which also brings in the Azure Skills plugin and Foundry MCP support in VS Code."
+      "description": "Design AI agents on Azure AI Foundry: lifecycle, model choice, evaluation, guardrails and deployment. Use when designing Foundry agent architecture, choosing models, planning evals or defining guardrails."
     },
     {
       "id": "ai-systems/cognitive-architecture",
       "name": "cognitive-architecture",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/cognitive-architecture/SKILL.md",
-      "description": "Design and implement the cognitive architecture of AI agents including memory systems, RAG pipelines, and state management. Use when defining agent memory strategy (short/long-term), building RAG pipelines (knowledge retrieval), designing state management systems, or selecting vector databases for semantic search."
+      "description": "Design agent cognition: short-term context, RAG knowledge and long-term state. Use when defining agent memory strategy, building RAG pipelines, managing state across sessions or selecting a vector store."
     },
     {
       "id": "ai-systems/foundry-sdk",
       "name": "foundry-sdk",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/foundry-sdk/SKILL.md",
-      "description": "Implement agentic applications with the Microsoft Foundry SDKs. Use when coding against Microsoft Foundry project clients, agent operations, evaluations, datasets, indexes, tracing, or SDK-driven tool wiring rather than only high-level architecture guidance."
+      "description": "Write code against Microsoft Foundry SDKs (azure-ai-projects). Use when coding Foundry project clients, agents, evaluations, datasets, indexes, connections, tracing or SDK tool wiring."
     },
     {
       "id": "ai-systems/iterative-retrieval",
       "name": "iterative-retrieval",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/iterative-retrieval/SKILL.md",
-      "description": "Progressive context refinement for subagents and tool-using LLMs. Use when a parent agent must delegate research, code reading, or document Q&A to a subagent with a tight context budget. Replaces one-shot context dumps with a query -> retrieve -> filter -> requery loop that returns only the evidence the parent needs."
+      "description": "Progressive scope, probe, filter, read and cite loop for subagents with tight context budgets. Use when delegating research, code reading or document Q and A that must return cited evidence."
     },
     {
       "id": "ai-systems/mcp-apps-development",
       "name": "mcp-apps-development",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/mcp-apps-development/SKILL.md",
-      "description": "Build MCP Apps (ext-apps) that render interactive UI inside conversational AI clients. Use when creating visual tool outputs, interactive dashboards, form-based tools, or rich media experiences in MCP-compatible hosts like Claude Desktop, VS Code Copilot Chat, or other MCP clients that support the Apps specification."
+      "description": "Build MCP Apps (ext-apps) that render interactive UI inside MCP hosts such as Claude Desktop or VS Code Copilot Chat. Use when a tool needs visual output, dashboards, forms or rich media."
     },
     {
       "id": "ai-systems/mcp-server-development",
       "name": "mcp-server-development",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/mcp-server-development/SKILL.md",
-      "description": "Build Model Context Protocol (MCP) servers that expose tools, resources, and prompts to AI agents. Use when creating MCP servers in TypeScript or Python, defining MCP tools, implementing resource providers, or integrating MCP servers with AI agent workflows."
+      "description": "Build Model Context Protocol servers that expose tools, resources and prompts to AI agents. Use when creating MCP servers in TypeScript or Python, defining tools or resources, or configuring them in VS Code."
     },
     {
       "id": "ai-systems/reasoning-models",
       "name": "reasoning-models",
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/reasoning-models/SKILL.md",
-      "description": "Use reasoning / thinking models (GPT-6 Astra, Claude Opus 5.5, DeepSeek R1, Gemini Thinking) effectively. Covers when to choose reasoning vs fast models, prompt patterns for reasoners, effort / thinking controls, structured outputs with reasoning, cost/latency trade-offs, and combining reasoners with fast models."
+      "description": "Use reasoning models (GPT-6 Astra, Claude Opus 5.5, DeepSeek R1, Gemini Thinking) well. Use when choosing reasoning vs fast models, setting effort, prompting reasoners or controlling their cost."
     },
     {
       "id": "architecture/api-design",
       "name": "api-design",
       "category": "architecture",
       "path": ".github/skills/architecture/api-design/SKILL.md",
-      "description": "Design robust REST APIs with proper versioning, pagination, error handling, rate limiting, and documentation. Use when creating new API endpoints, designing resource naming conventions, implementing pagination or filtering, adding rate limiting, or documenting APIs with OpenAPI/Swagger."
+      "description": "Design REST APIs with consistent resources, versioning, pagination, errors and rate limits; use when creating endpoints, adding pagination or filtering, or documenting APIs with OpenAPI."
     },
     {
       "id": "architecture/core-principles",
       "name": "core-principles",
       "category": "architecture",
       "path": ".github/skills/architecture/core-principles/SKILL.md",
-      "description": "Apply fundamental coding principles (SOLID, DRY, KISS) and structure projects for maintainability with clean architecture and separation of concerns. Use when refactoring, reviewing patterns, setting up project structure, or organizing modules."
+      "description": "Apply SOLID, DRY, KISS and YAGNI and the standard layered C# project layout; use when refactoring, reviewing design quality, setting up project structure, or organizing modules."
     },
     {
       "id": "architecture/cost-analysis",
       "name": "cost-analysis",
       "category": "architecture",
       "path": ".github/skills/architecture/cost-analysis/SKILL.md",
-      "description": "Estimate and attribute cloud running cost for a proposed architecture before it is built. Use when writing an ADR options table, sizing a prototype, comparing managed versus self-hosted services, or answering \"what will this cost to leave running\". Produces a load-enveloped estimate with an idle-versus-active split and per-option attribution."
+      "description": "Estimate and attribute cloud running cost for a proposed architecture with load envelopes and an idle-versus-active split; use when writing ADR options, sizing a prototype, or comparing managed and self-hosted services."
     },
     {
       "id": "architecture/infra-governance",
       "name": "infra-governance",
       "category": "architecture",
       "path": ".github/skills/architecture/infra-governance/SKILL.md",
-      "description": "Enforce infrastructure invariants at generation time, before any IaC is applied. Use when writing or reviewing Terraform, Bicep, or ARM, when a generated stack disables authentication or encryption, when resource names drift, or when a reviewer needs a mechanical pass over infrastructure code. Provides a rule catalog, a scanner, and a deterministic naming resolver."
+      "description": "Enforce infrastructure invariants in Terraform, Bicep or ARM before apply; use when writing or reviewing IaC, when a stack disables auth or encryption, or when resource names drift."
     },
     {
       "id": "architecture/low-code-vs-pro-code",
       "name": "low-code-vs-pro-code",
       "category": "architecture",
       "path": ".github/skills/architecture/low-code-vs-pro-code/SKILL.md",
-      "description": "Evaluate and review whether a solution should be built with low-code/no-code platforms (Power Platform, Copilot Studio, Power Apps, Power Automate, Logic Apps, AppSheet, OutSystems, Mendix) or pro-code (custom code on Foundry, Agent Framework, .NET, Python, React, Azure Functions, AKS, etc.). Use when reviewing an ADR/Tech Spec that proposes one approach, when an issue could plausibly go either way, or when an existing low-code solution is hitting its ceiling and pro-code is being considered."
+      "description": "Score and review whether a solution should use low-code platforms, pro-code or a hybrid; use when an ADR or Tech Spec picks one approach or a low-code solution is hitting its ceiling."
     },
     {
       "id": "architecture/security",
       "name": "security",
       "category": "architecture",
       "path": ".github/skills/architecture/security/SKILL.md",
-      "description": "Implement production security practices covering OWASP Top 10, input validation, injection prevention, and secrets management. Use when hardening applications against vulnerabilities, implementing authentication/authorization, managing secrets, configuring HTTPS/TLS, or conducting security audits."
+      "description": "Apply production security controls for OWASP Top 10, input validation, injection, auth and secrets; use when hardening an app, adding auth, managing secrets, configuring TLS, or auditing code."
     },
     {
       "id": "data/fabric-analytics",
       "name": "fabric-analytics",
       "category": "data",
       "path": ".github/skills/data/fabric-analytics/SKILL.md",
-      "description": "Build data engineering and analytics solutions on Microsoft Fabric - Lakehouse, Warehouse, Spark notebooks, data pipelines, and semantic models. Use when creating Fabric Lakehouses, writing PySpark notebooks, building data pipelines, designing semantic models, or querying OneLake storage."
+      "description": "Build Microsoft Fabric Lakehouse, Warehouse, Spark notebook, pipeline and DirectLake semantic model solutions on OneLake. Use when creating or changing Fabric data engineering assets."
     },
     {
       "id": "data/fabric-data-agent",
       "name": "fabric-data-agent",
       "category": "data",
       "path": ".github/skills/data/fabric-data-agent/SKILL.md",
-      "description": "Build, configure, and validate conversational data agents on Microsoft Fabric Lakehouses using the Data Agent SDK. Use when creating Fabric data agents, configuring few-shot examples, managing Livy sessions, or validating agent responses against Lakehouse data."
+      "description": "Build, configure and validate conversational Fabric Data Agents over Lakehouse data with the Data Agent SDK. Use when creating agents, writing few-shot SQL, or checking agent accuracy."
     },
     {
       "id": "data/fabric-forecasting",
       "name": "fabric-forecasting",
       "category": "data",
       "path": ".github/skills/data/fabric-forecasting/SKILL.md",
-      "description": "Build time-series forecasting pipelines on Microsoft Fabric - data preparation, profiling, clustering, feature engineering, and model training. Use when implementing demand forecasting, training LightGBM/Prophet models, engineering time-series features, or deploying prediction pipelines on Fabric."
+      "description": "Build time-series forecasting pipelines on Microsoft Fabric with profiling, clustering, features and LightGBM/Prophet training. Use when building demand or multi-series forecasts on Fabric."
     },
     {
       "id": "data/powerbi",
       "name": "powerbi",
       "category": "data",
       "path": ".github/skills/data/powerbi/SKILL.md",
-      "description": "Build Power BI reports, semantic models, DAX measures, and data visualizations. Use when designing star schemas, authoring DAX calculations, creating Power Query (M) transformations, optimizing report performance, or deploying Power BI content."
+      "description": "Build Power BI semantic models, DAX measures, Power Query (M), reports, RLS and PBIP deployments. Use when designing star schemas, writing DAX or M, tuning performance, or deploying Power BI content."
     },
     {
       "id": "design/anti-slop",
       "name": "anti-slop",
       "category": "design",
       "path": ".github/skills/design/anti-slop/SKILL.md",
-      "description": "Identify and prevent AI design slop in generated UI -- forbidden visual tells (purple/teal gradients, generic system emoji, soft pastel everything, fake metrics, hand-drawn cartoon humans, rounded-2xl-everywhere) and enforce honest placeholders. Use after generating any HTML/CSS prototype, marketing surface, or product screen, and as a hard gate inside the prototype-audit Pass 9 (self-critique)."
+      "description": "Named blacklist of AI design tells (T1-T10) plus the honest-placeholders rule for generated UI; use when reviewing emitted HTML/CSS or running prototype-audit Pass 9."
     },
     {
       "id": "design/design-system-reasoning",
       "name": "design-system-reasoning",
       "category": "design",
       "path": ".github/skills/design/design-system-reasoning/SKILL.md",
-      "description": "Synthesize product context into a coherent UI direction with page archetypes, visual language, token guidance, anti-pattern filters, and stack-aware translation. Use when choosing a design style, defining a design brief, aligning UI choices to industry expectations, or reviewing whether a UI direction fits the product before implementation."
+      "description": "Turn product context into a UI direction (posture, page archetype, visual direction, tokens, anti-patterns); use when choosing a design style or checking that a direction fits before implementation."
     },
     {
       "id": "design/frontend-ui",
       "name": "frontend-ui",
       "category": "design",
       "path": ".github/skills/design/frontend-ui/SKILL.md",
-      "description": "Build frontend UIs with HTML5, CSS3, and Tailwind CSS following accessibility and performance best practices. Use when creating responsive layouts, styling with Tailwind CSS, implementing accessible forms, optimizing frontend performance, or building common UI patterns."
+      "description": "Build HTML5, CSS3 and Tailwind frontends with semantic structure, WCAG 2.1 AA and performance defaults; use when creating responsive layouts, accessible forms or common UI patterns."
     },
     {
       "id": "design/impeccable-integration",
       "name": "impeccable-integration",
       "category": "design",
       "path": ".github/skills/design/impeccable-integration/SKILL.md",
-      "description": "Drive the Impeccable design language for a target app -- PRODUCT.md and DESIGN.md authoring, the 23-command intervention vocabulary, and the 59-rule deterministic detector wired as a three-state gate (PASS / BLOCKED / DEGRADED). Use when defining the design language for a target app, or when running design-language conformance on a prototype or shipped UI."
+      "description": "Drive the Impeccable design language (PRODUCT.md, DESIGN.md and a pinned detector gated as PASS, BLOCKED or DEGRADED); use when defining or checking the design language of a target app."
     },
     {
       "id": "design/prototype-audit",
       "name": "prototype-audit",
       "category": "design",
       "path": ".github/skills/design/prototype-audit/SKILL.md",
-      "description": "Mechanically audit a UX prototype or front-end build through ten self-healing passes -- deterministic design-language conformance, accessibility, performance, content, responsive layout, routes, build hygiene, usability heuristics, visual regression, and anti-slop critique. Use before declaring any prototype review-ready, or whenever the prototype-auditor sub-agent is invoked. Each pass follows check -> diagnose -> fix -> verify with a maximum of three fix cycles per pass before escalating."
+      "description": "Audit a UX prototype or front-end build through ten passes (Pass 0-9) with a three-cycle fix loop per pass; use when a prototype is about to be reviewed or the prototype-auditor runs."
     },
     {
       "id": "design/prototype-craft",
       "name": "prototype-craft",
       "category": "design",
       "path": ".github/skills/design/prototype-craft/SKILL.md",
-      "description": "Craft visually polished, production-quality HTML/CSS prototypes with modern styling, typography, color theory, and micro-interactions. Use when building UX deliverables that need visual polish beyond wireframes, implementing color systems, typography scales, elevation shadows, or smooth transitions for interactive prototypes."
+      "description": "Craft polished HTML/CSS prototypes against the target DESIGN.md with tokens, type scale, elevation and motion; use when a UX deliverable needs visual polish beyond wireframes."
     },
     {
       "id": "design/usability-heuristics",
       "name": "usability-heuristics",
       "category": "design",
       "path": ".github/skills/design/usability-heuristics/SKILL.md",
-      "description": "Score a UX prototype or shipped UI against Nielsen-10 heuristics with a severity rubric. Use when reviewing a design, running prototype-auditor Pass 7, or producing a heuristic evaluation report. Mechanically maps each heuristic to inspection prompts, severity (0-4), and fix patterns so two reviewers reach the same score."
+      "description": "Score a prototype or shipped UI against Nielsen H1-H10 with the 0-4 severity rubric; use when reviewing a design, running prototype-audit Pass 7 or writing a heuristic evaluation."
     },
     {
       "id": "design/ux-ui-design",
       "name": "ux-ui-design",
       "category": "design",
       "path": ".github/skills/design/ux-ui-design/SKILL.md",
-      "description": "Design user experiences with wireframing, prototyping, user flows, accessibility, and production-ready HTML prototypes. Use when creating wireframes, building interactive prototypes, designing user flows, implementing accessibility standards, or producing HTML/CSS design deliverables."
+      "description": "Design user experiences from research to wireframes, flows and production-ready HTML/CSS prototypes; use when creating wireframes, user flows, prototypes or accessible design deliverables."
     },
     {
       "id": "design/working-prototype-app",
       "name": "working-prototype-app",
       "category": "design",
       "path": ".github/skills/design/working-prototype-app/SKILL.md",
-      "description": "Build a runnable, multi-page UX prototype as a real SPA when static HTML is insufficient. Use when the prototype must demonstrate routing, state persistence, dynamic data, or interactive flows that exceed what plain HTML/CSS can convey. Provides a Vite + React + Tailwind + Framer Motion + Lucide scaffold, data-driven page layout, debounced localStorage state, and a clean file structure for `src/`."
+      "description": "Build a runnable SPA prototype (Vite, React, Tailwind, Framer Motion, Lucide) with data-driven pages and persisted state; use when static HTML cannot show routing, state or dynamic flows."
     },
     {
       "id": "development/code-optimization",
       "name": "code-optimization",
       "category": "development",
       "path": ".github/skills/development/code-optimization/SKILL.md",
-      "description": "Rewrite working code into its minimal, elegant form -- lower cyclomatic complexity, fewer lines, no dead code, no needless abstractions -- using a Draft -> Optimize -> Verify loop. Use when asked to compress, minimize, simplify, or make code more elegant WITHOUT sacrificing correctness, boundary validation, or readability."
+      "description": "Rewrite working code into its simplest correct form with lower complexity and no dead code or needless abstraction. Use when asked to compress, minimize, simplify or make code more elegant."
     },
     {
       "id": "development/code-review",
@@ -268,224 +268,224 @@
       "name": "cowork-plugin-creator",
       "category": "development",
       "path": ".github/skills/development/cowork-plugin-creator/SKILL.md",
-      "description": "Create upload-ready Microsoft 365 Copilot Cowork plugin packages containing manifest.json, color and outline icons, and one or more agent skills, MCP connectors, or both. Use for Cowork plugin authoring, packaging, and validation requests."
+      "description": "Create upload-ready Microsoft 365 Copilot Cowork plugin zips with manifest.json, icons, agent skills and MCP connectors. Use when authoring, converting, reviewing or packaging a Cowork plugin."
     },
     {
       "id": "development/cowork-skill-creator",
       "name": "cowork-skill-creator",
       "category": "development",
       "path": ".github/skills/development/cowork-skill-creator/SKILL.md",
-      "description": "Create upload-ready Microsoft 365 Copilot Cowork skills as zip packages containing SKILL.md plus populated assets, references, and scripts folders. Use for Cowork, co-work, or coworker skill authoring and packaging requests."
+      "description": "Create upload-ready Microsoft 365 Copilot Cowork skill zips containing SKILL.md plus assets, references and scripts. Use when authoring, reviewing or packaging a Cowork skill."
     },
     {
       "id": "development/documentation",
       "name": "documentation",
       "category": "development",
       "path": ".github/skills/development/documentation/SKILL.md",
-      "description": "Write effective documentation including inline docs, README structure, API documentation, and code comments. Use when writing README files, documenting APIs, creating architecture decision records, adding inline code documentation, or setting up documentation tooling."
+      "description": "Write READMEs, API docs, ADRs, doc comments and code comments. Use when writing README files, documenting APIs, recording architecture decisions or adding inline documentation."
     },
     {
       "id": "development/iterative-loop",
       "name": "iterative-loop",
       "category": "development",
       "path": ".github/skills/development/iterative-loop/SKILL.md",
-      "description": "Evidence-backed refinement loop for covered create/update/delete/rename of PRD, TechSpec, code or unit tests; other work is exempt. Covers setup, completion, recovery and post-loop test consent."
+      "description": "Run the Frontier quality-loop CLI for covered PRD, TechSpec, code or unit-test changes. Use when starting, iterating, completing, recovering or verifying a loop."
     },
     {
       "id": "development/karpathy-guidelines",
       "name": "karpathy-guidelines",
       "category": "development",
       "path": ".github/skills/development/karpathy-guidelines/SKILL.md",
-      "description": "Use when writing, reviewing, or refactoring code to avoid LLM coding mistakes. Apply Karpathy's principles to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria."
+      "description": "Use when writing, reviewing or refactoring code to avoid common LLM coding mistakes: hidden assumptions, overcomplication, drive-by edits and vague success criteria."
     },
     {
       "id": "development/no-ai-slop",
       "name": "no-ai-slop",
       "category": "development",
       "path": ".github/skills/development/no-ai-slop/SKILL.md",
-      "description": "Edit prose into clearer, more human writing while preserving the writer's voice, or detect named AI-slop patterns without rewriting. Use when a user asks to remove AI-sounding phrasing, audit prose for formulaic writing, sharpen a draft, or preserve voice during an edit."
+      "description": "Edit prose to remove formulaic AI-sounding patterns while keeping the writer's voice, or detect named patterns. Use when a user asks to de-slop, audit, or sharpen a draft."
     },
     {
       "id": "development/scrub",
       "name": "scrub",
       "category": "development",
       "path": ".github/skills/development/scrub/SKILL.md",
-      "description": "Inspect code hygiene without automatic cleanup. Use advisory mode in local loops/reviews, report cosmetic findings as LOW, and request explicit user approval before safe fixes. Preserve independent strict gates."
+      "description": "Report code hygiene findings as advisory LOW items and apply safe fixes only after explicit approval. Use when checking generated or refactored code before review, PR, or release."
     },
     {
       "id": "development/skill-creator",
       "name": "skill-creator",
       "category": "development",
       "path": ".github/skills/development/skill-creator/SKILL.md",
-      "description": "Create, validate, and maintain Frontier skills following the agentskills.io specification. Use when scaffolding a new skill, auditing skill compliance, restructuring for progressive disclosure, or adding scripts/references/assets to an existing skill."
+      "description": "Scaffold, validate, and restructure Frontier skills to the agentskills.io spec and Frontier rubric. Use when creating a skill, auditing compliance, or adding scripts, references, or assets."
     },
     {
       "id": "development/systematic-debugging",
       "name": "systematic-debugging",
       "category": "development",
       "path": ".github/skills/development/systematic-debugging/SKILL.md",
-      "description": "Disciplined debugging for stalled bug fixes. Use when an Engineer or Reviewer has tried two or more fixes that did not work, when symptoms keep moving, or when the same test keeps failing for different reasons. Forces root-cause investigation, pattern analysis, hypothesis testing, and a final implementation, in that order."
+      "description": "Root-cause discipline for stalled bug fixes. Use when two or more fixes have failed, the symptom keeps moving, or a test keeps failing for different reasons."
     },
     {
       "id": "development/testing",
       "name": "testing",
       "category": "development",
       "path": ".github/skills/development/testing/SKILL.md",
-      "description": "Apply testing strategies including test pyramid, unit/integration/e2e testing, and coverage requirements. Use when writing unit tests, designing integration test suites, implementing end-to-end tests, measuring test coverage, or setting up continuous testing pipelines."
+      "description": "Design and author unit, integration, and e2e tests with pyramid and coverage targets under Frontier test-consent rules. Use when writing tests, planning suites, or checking coverage."
     },
     {
       "id": "development/token-optimizer",
       "name": "token-optimizer",
       "category": "development",
       "path": ".github/skills/development/token-optimizer/SKILL.md",
-      "description": "Use when managing instruction/context budgets, cache-aware tokenomics and cost estimates while preserving acceptance criteria, safety and verified quality."
+      "description": "Measure and reduce instruction and context token cost without losing requirements or gates. Use when files exceed token budgets, delegation is costly, or a cost preflight is needed."
     },
     {
       "id": "diagrams/diagram-as-code",
       "name": "diagram-as-code",
       "category": "diagrams",
       "path": ".github/skills/diagrams/diagram-as-code/SKILL.md",
-      "description": "Author, review, and maintain diagrams as code across Mermaid, PlantUML, Structurizr DSL, Graphviz DOT, and draw.io XML. Covers swimlane/cross-functional workflows, C4 architecture, sequence, state, ER, dependency, and network diagrams. Use when any agent needs to create or update a diagram in a PRD, ADR, spec, UX flow, or architecture doc."
+      "description": "Author and review text-based diagrams in Mermaid first, with PlantUML, Structurizr, DOT or draw.io fallbacks; use when creating or updating a diagram in a PRD, ADR, spec, UX flow or architecture doc."
     },
     {
       "id": "domain/audit-assurance",
       "name": "audit-assurance",
       "category": "domain",
       "path": ".github/skills/domain/audit-assurance/SKILL.md",
-      "description": "Audit and assurance advisory skill for consulting engagements. Use when preparing audit readiness assessments, control environment evaluations, SOC reporting guidance, ESG assurance readiness, or stakeholder materials for audit partners, audit committees, CFOs, and internal audit directors."
+      "description": "Audit and assurance advisory for consulting engagements. Use when preparing audit readiness, control environment, SOC, ESG assurance or audit committee materials."
     },
     {
       "id": "domain/financial-services",
       "name": "financial-services",
       "category": "domain",
       "path": ".github/skills/domain/financial-services/SKILL.md",
-      "description": "Financial services advisory skill for consulting engagements. Use when preparing research briefs on banking, insurance, capital markets, or wealth management, building performance benchmarking frameworks, regulatory impact assessments, or stakeholder materials for CFOs, CROs, and technology leaders."
+      "description": "Financial services advisory for banking, insurance, capital markets and wealth engagements. Use when benchmarking institutions, assessing regulatory impact, or briefing CFOs, CROs and technology leaders."
     },
     {
       "id": "domain/legal",
       "name": "legal",
       "category": "domain",
       "path": ".github/skills/domain/legal/SKILL.md",
-      "description": "Legal advisory skill for consulting engagements. Use when preparing legal department research briefs, contract review frameworks, compliance gap assessments, legal technology comparisons, or stakeholder materials for GCs, CLOs, and legal ops leaders."
+      "description": "Legal advisory for consulting on legal departments and law firms. Use when preparing legal ops benchmarks, risk or compliance gap assessments, CLM reviews, or materials for GCs and CLOs."
     },
     {
       "id": "domain/oil-and-gas",
       "name": "oil-and-gas",
       "category": "domain",
       "path": ".github/skills/domain/oil-and-gas/SKILL.md",
-      "description": "Oil and gas advisory skill for consulting engagements. Use when preparing operations benchmarking, energy transition readiness assessments, production economics analysis, digital oilfield strategy, or stakeholder materials for E&P executives, midstream operators, and sustainability leaders."
+      "description": "Oil and gas advisory for upstream, midstream and downstream engagements. Use when benchmarking operations, assessing energy transition readiness, modeling production economics, or briefing E&P leaders."
     },
     {
       "id": "domain/tax",
       "name": "tax",
       "category": "domain",
       "path": ".github/skills/domain/tax/SKILL.md",
-      "description": "Tax advisory skill for consulting engagements. Use when preparing tax position analyses, transfer pricing assessments, Pillar Two readiness evaluations, tax function transformation roadmaps, or stakeholder materials for tax directors, CFOs, and treasury leaders."
+      "description": "Tax advisory for corporate, international and indirect tax engagements. Use when assessing Pillar Two readiness, transfer pricing, tax function maturity, or briefing tax directors and CFOs."
     },
     {
       "id": "low-code/canvas-app-yaml",
       "name": "canvas-app-yaml",
       "category": "low-code",
       "path": ".github/skills/low-code/canvas-app-yaml/SKILL.md",
-      "description": "Author Microsoft Power Apps canvas app source as unpacked *.fx.yaml + CanvasManifest.json so an agent can generate Power Fx screens that pac canvas pack and pac solution pack will accept. Covers the Src/ YAML control tree, Power Fx formula syntax, App OnStart, screens, data sources, components, and the round-trip with pac canvas unpack/pack."
+      "description": "Author Power Apps canvas app source (Src/*.fx.yaml, CanvasManifest.json); use when generating, editing or reviewing canvas screens that must round-trip through pac canvas pack."
     },
     {
       "id": "low-code/copilot-studio-agents",
       "name": "copilot-studio-agents",
       "category": "low-code",
       "path": ".github/skills/low-code/copilot-studio-agents/SKILL.md",
-      "description": "Design Microsoft Copilot Studio agents (formerly Power Virtual Agents) -- topics, trigger phrases, generative answers, knowledge sources, connector and MCP actions, authentication, channels, and agent flows -- so an agent can author the conversational logic that ships as a Bot component inside a Power Platform solution. Covers the topic/node dialog model and the generative-orchestration option."
+      "description": "Design Copilot Studio agents (topics, knowledge, actions, auth, channels) that ship as a Bot component in a solution; use when authoring or reviewing conversational agent source."
     },
     {
       "id": "low-code/dataverse-plugins",
       "name": "dataverse-plugins",
       "category": "low-code",
       "path": ".github/skills/low-code/dataverse-plugins/SKILL.md",
-      "description": "Build Microsoft Dataverse server-side extensions in C# (.NET) -- plugins implementing IPlugin and custom workflow activities -- and register them via SdkMessageProcessingStep so an agent can add transactional business logic that runs inside the Dataverse event pipeline. Covers the execution context, pipeline stages, registration metadata, and pro-code-vs-low-code boundaries."
+      "description": "Build Dataverse C# plugins (IPlugin) and custom workflow activities with SdkMessageProcessingStep registration; use when low-code cannot enforce a transactional server-side rule."
     },
     {
       "id": "low-code/dataverse-schema",
       "name": "dataverse-schema",
       "category": "low-code",
       "path": ".github/skills/low-code/dataverse-schema/SKILL.md",
-      "description": "Author Dataverse table schema (Entity.xml) for unpacked Power Platform solutions. Covers tables, columns, choices, relationships, primary name attribute, ownership, and Solution.xml RootComponent registration."
+      "description": "Author Dataverse table schema (Entity.xml, Relationships.xml, option sets) for unpacked solutions; use when adding or reviewing tables, columns, choices or relationships before pac solution pack."
     },
     {
       "id": "low-code/environment-variables",
       "name": "environment-variables",
       "category": "low-code",
       "path": ".github/skills/low-code/environment-variables/SKILL.md",
-      "description": "Author Microsoft Power Platform environment variables and connection references inside an unpacked solution so an agent can parameterize apps, flows, and plugins across dev/test/prod without hardcoding -- definitions, current values, data types (string/number/JSON/secret/Data Source), and Key Vault-backed secrets. Covers the ALM mechanism that makes a solution portable."
+      "description": "Author environment variables and connection references in an unpacked Power Platform solution; use when a value, secret or connection differs across dev, test and prod."
     },
     {
       "id": "low-code/model-driven-app",
       "name": "model-driven-app",
       "category": "low-code",
       "path": ".github/skills/low-code/model-driven-app/SKILL.md",
-      "description": "Author Microsoft Power Apps model-driven app source (AppModule, SiteMap, FormXml, SavedQuery views) inside an unpacked Power Platform solution so an agent can generate the navigation, forms, and views that pac solution pack will accept and Dataverse will render. Covers the component-driven UI metadata model that sits on top of Dataverse tables."
+      "description": "Author model-driven app source (AppModule, SiteMap, FormXml, SavedQuery) in an unpacked solution; use when generating or reviewing navigation, forms and views over Dataverse tables."
     },
     {
       "id": "low-code/pac-cli",
       "name": "pac-cli",
       "category": "low-code",
       "path": ".github/skills/low-code/pac-cli/SKILL.md",
-      "description": "Operate the Microsoft Power Platform CLI (pac) for solution pack/unpack, environment auth, and import. Use after an agent emits an unpacked solution tree to validate it, pack it into a zip, and import it into a Dataverse environment."
+      "description": "Exact Power Platform CLI (pac) commands to validate and pack a generated solution and document its import; use when packing source locally or diagnosing pack and import failures."
     },
     {
       "id": "low-code/pcf-controls",
       "name": "pcf-controls",
       "category": "low-code",
       "path": ".github/skills/low-code/pcf-controls/SKILL.md",
-      "description": "Build Microsoft Power Apps Component Framework (PCF) code components in TypeScript so an agent can generate a pro-code control that drops into canvas and model-driven apps. Covers ControlManifest.Input.xml, the index.ts lifecycle (init/updateView/getOutputs/destroy), property types, dataset vs field controls, pcfproj/npm build, and solution packaging."
+      "description": "Build Power Apps Component Framework (PCF) TypeScript controls with ControlManifest.Input.xml and index.ts; use when stock canvas or model-driven controls cannot deliver a required UX."
     },
     {
       "id": "low-code/power-automate-desktop",
       "name": "power-automate-desktop",
       "category": "low-code",
       "path": ".github/skills/low-code/power-automate-desktop/SKILL.md",
-      "description": "Author Microsoft Power Automate desktop (RPA) flows -- attended and unattended robotic process automation that drives UI, browsers, files, and Excel -- so an agent can design the action sequence, variables, error handling, and cloud-flow trigger wiring. Covers when RPA is appropriate versus API/connector automation and the desktop-flow execution model."
+      "description": "Design Power Automate desktop (RPA) flows with robust selectors, variables and error handling; use when UI automation is unavoidable because no connector or API exists."
     },
     {
       "id": "low-code/power-automate-flow-json",
       "name": "power-automate-flow-json",
       "category": "low-code",
       "path": ".github/skills/low-code/power-automate-flow-json/SKILL.md",
-      "description": "Author Power Automate cloud flow source (Workflows/<name>-FLOW.json) for unpacked Power Platform solutions. Covers triggers, actions, connection references, expressions, runAfter error handling, and the flow GUID convention."
+      "description": "Author Power Automate cloud flow JSON (Workflows/<prefix>_<FlowName>-<GUID>.json plus .data.xml) for unpacked solutions; use when generating or reviewing triggers, actions, connection references and runAfter error handling."
     },
     {
       "id": "low-code/power-pages",
       "name": "power-pages",
       "category": "low-code",
       "path": ".github/skills/low-code/power-pages/SKILL.md",
-      "description": "Author Microsoft Power Pages site source (web pages, templates, content snippets, web roles, table permissions, Liquid templating, basic forms and lists) so an agent can generate an external-facing Dataverse-backed website that pac pages download/upload round-trips. Covers the website-as-data model where pages and styling are Dataverse rows."
+      "description": "Author Power Pages site source (pages, templates, snippets, forms, lists, table permissions, web roles) for pac pages; use when generating or securing a Dataverse-backed external portal."
     },
     {
       "id": "low-code/security-roles",
       "name": "security-roles",
       "category": "low-code",
       "path": ".github/skills/low-code/security-roles/SKILL.md",
-      "description": "Author Microsoft Dataverse security roles and related access control -- privilege depth (User/BU/Parent/Org), table-level CRUD privileges, field security profiles, business units, and teams -- inside an unpacked solution so an agent can generate least-privilege access that pac solution pack accepts. Covers the Dataverse authorization model that every app, flow, and portal honors."
+      "description": "Author Dataverse security roles and field security profiles in an unpacked solution; use when defining or reviewing least-privilege table and column access for an app."
     },
     {
       "id": "low-code/solution-anatomy",
       "name": "solution-anatomy",
       "category": "low-code",
       "path": ".github/skills/low-code/solution-anatomy/SKILL.md",
-      "description": "Author and structure unpacked Microsoft Power Platform solutions on disk so an agent can generate source that pac solution pack will accept and Power Apps will import. Covers Solution.xml, publisher, prefixes, versioning, dependencies, component folders, managed vs unmanaged, and the round-trip with pac solution unpack/pack."
+      "description": "Structure unpacked Power Platform solutions (Solution.xml, publisher, prefix, RootComponents, folders); use when generating, extending or reviewing source that pac solution pack must accept."
     },
     {
       "id": "operations/yaml-pipelines",
       "name": "yaml-pipelines",
       "category": "operations",
       "path": ".github/skills/operations/yaml-pipelines/SKILL.md",
-      "description": "Build YAML-based CI/CD pipelines across Azure Pipelines and GitLab CI with progressive disclosure. Use when creating Azure DevOps YAML pipelines, configuring GitLab CI/CD, designing multi-stage pipelines, implementing pipeline templates, or managing pipeline secrets and variables."
+      "description": "Build YAML CI/CD pipelines for Azure Pipelines and GitLab CI; use when creating multi-stage pipelines, pipeline templates, caching, approvals, or pipeline secrets and variables."
     },
     {
       "id": "product/prd",
       "name": "prd",
       "category": "product",
       "path": ".github/skills/product/prd/SKILL.md",
-      "description": "Produce production-grade Product Requirements Documents (PRDs) that bridge business vision and technical execution. Use when writing, reading, reviewing, or extending a PRD -- by Product Manager agents authoring one, or by Architect/UX/Engineer/Agent-X agents that need to consume or fact-check PRD conventions without loading the full PM agent contract."
+      "description": "Shared conventions for concrete, testable Product Requirements Documents; use when writing, reviewing, extending or consuming a PRD as PM, Architect, UX, Data Scientist or Engineer."
     }
   ]
 }

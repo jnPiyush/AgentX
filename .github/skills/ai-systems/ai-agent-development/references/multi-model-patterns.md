@@ -1,82 +1,56 @@
 # Multi-Model Agent Patterns
 
-## Multi-Model Patterns
+## Environment
 
-### Environment Configuration
-
-Use a `.env` file for local development (always add to `.gitignore`):
+`.env` for local development (in `.gitignore`); commit only `.env.example`. Use
+`DefaultAzureCredential` (RBAC) rather than API keys outside local runs.
 
 ```env
-# .env.example - Copy to .env and fill in values
-# Required
-FOUNDRY_ENDPOINT=https://your-resource.services.ai.azure.com
-FOUNDRY_API_KEY=your-api-key-here
+# Read by FoundryChatClient, the examples in these references and the bundled scripts
+# (scaffold-agent.py, run-model-comparison.py); auth is DefaultAzureCredential, no keys
+FOUNDRY_PROJECT_ENDPOINT=https://<resource>.services.ai.azure.com/api/projects/<project>
+FOUNDRY_MODEL=<evaluated-deployment-id>
+# Tiers
 MODEL_DEPLOYMENT_NAME=<balanced-deployment-id>
-
-# Optional: Multi-model setup
 MODEL_FAST=<fast-deployment-id>
 MODEL_REASONING=<reasoning-deployment-id>
 MODEL_EMBEDDING=<embedding-deployment-id>
-
-# Optional: Observability
 APPLICATIONINSIGHTS_CONNECTION_STRING=
 ```
 
-### Model Routing
+## Routing and Fallback
 
-Route requests to different models based on task complexity:
+| Tier | Deployment var | Use for | Rule |
+|---|---|---|---|
+| fast | `MODEL_FAST` | Classification, summarization, routing | Default; must meet the low-cost budget |
+| standard | `MODEL_DEPLOYMENT_NAME` | Code generation, general work | Best measured quality/cost |
+| reasoning | `MODEL_REASONING` | Architecture review, complex analysis | Only when eval gains justify cost |
 
-```python
-import os
-
-MODELS = {
- "fast": os.environ["MODEL_FAST"], # Simple tasks, low latency
- "standard": os.environ["MODEL_DEPLOYMENT_NAME"], # General purpose
- "reasoning": os.environ["MODEL_REASONING"], # Complex analysis
-}
-
-def select_model(task_type: str) -> str:
- """Select model based on task complexity."""
- routing = {
- "classification": "fast",
- "summarization": "fast",
- "code_generation": "standard",
- "architecture_review": "reasoning",
- "complex_analysis": "reasoning",
- }
- tier = routing.get(task_type, "standard")
- return MODELS[tier]
-```
-
-### Fallback Chains
-
-Implement fallback when a model is unavailable or rate-limited:
+Unknown task types route to `standard`. Fall back only on throttling or outage, never on invalid
+requests or content-filter blocks (the same input fails everywhere).
 
 ```python
-async def call_with_fallback(prompt: str, models: list[str]) -> str:
- """Try models in order, falling back on failure."""
- for model in models:
- try:
- return await client.complete(model=model, prompt=prompt)
- except (RateLimitError, ServiceUnavailableError):
- continue
- raise AllModelsUnavailableError("All models in fallback chain failed")
+import openai
+from agent_framework import Agent, AgentResponse
+from agent_framework.exceptions import ChatClientContentFilterException, ChatClientException
 
-# Usage: prefer fast, fall back to standard
-result = await call_with_fallback(prompt, [MODELS["fast"], MODELS["standard"]])
+RETRYABLE = (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError)
+
+
+async def run_with_fallback(agents: list[Agent], query: str) -> AgentResponse:
+    """agents: one Agent per deployment, in preference order (for example fast, standard)."""
+    last_error: Exception | None = None
+    for agent in agents:
+        try:
+            return await agent.run(query)
+        except ChatClientContentFilterException:
+            raise
+        except ChatClientException as error:
+            if not isinstance(error.__cause__, RETRYABLE):
+                raise
+            last_error = error
+    raise RuntimeError("All deployments in the fallback chain failed") from last_error
 ```
 
-### Cost Optimization
-
-| Capability | Deployment Source | Use Case | Cost Rule |
-|------------|-------------------|----------|-----------|
-| Fast | `MODEL_FAST` | Classification, routing, simple Q&A | Must satisfy the configured low-cost budget |
-| Standard | `MODEL_DEPLOYMENT_NAME` | Code generation, summarization | Best measured quality/cost balance |
-| Reasoning | `MODEL_REASONING` | Complex analysis, multi-step reasoning | Use only when eval gains justify added cost |
-
-**Guidelines**:
-- Default to the **fast** tier; escalate only when quality requires it
-- Cache frequent prompts/responses where deterministic
-- Monitor token usage per model with tracing (see Observability section)
-
----
+Cache deterministic prompts and track token usage per model through tracing
+([tracing-and-evaluation.md](tracing-and-evaluation.md)).

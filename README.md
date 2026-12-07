@@ -3,7 +3,7 @@
   <h1>Frontier Corp</h1>
   <p><strong>A fleet of Forward Deployed Engineers for Hypervelocity Engineering.</strong></p>
   <p>
-    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.9.2-b11f4b?style=for-the-badge" alt="Source version 9.9.2"></a>
+    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.10.0-b11f4b?style=for-the-badge" alt="Source version 9.10.0"></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx"><img src="https://img.shields.io/badge/VS_Code-Marketplace-0078d4?style=for-the-badge" alt="Visual Studio Marketplace"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-16a34a?style=for-the-badge" alt="Apache 2.0 License"></a>
     <a href="https://securityscorecards.dev/viewer/?uri=github.com/jnPiyush/AgentX"><img src="https://img.shields.io/ossf-scorecard/github.com/jnPiyush/AgentX?style=for-the-badge&amp;label=OpenSSF" alt="OpenSSF Scorecard"></a>
@@ -24,19 +24,28 @@ Frontier Corp builds and deploys specialized AI engineering teams inside the rep
 |:-------------|:----------------|
 | Frontier FDEs | **26 total**: 15 visible roles and 11 internal specialists |
 | Production knowledge | **63 skills** across architecture, AI, data, development, design, low-code, and domain consulting |
-| Reusable delivery assets | **15 templates**, **24 reusable prompt templates**, and **7 root instruction files**, plus scoped instruction sets |
+| Reusable delivery assets | **15 templates**, **24 reusable prompt templates**, and **5 root instruction files**, plus scoped instruction sets |
 | Quality discipline | **Artifact-scoped evidenced iterations** (one approved review per feature), fresh verification, independent review, scrub, and completion gates |
 | Durable artifacts | PRDs, ADRs, specs, UX prototypes, plans, reviews, learnings, issue state, and memory stored in the repository |
 | Runtime surfaces | VS Code, GitHub Copilot Chat, GitHub Copilot CLI, Claude Code, Cursor, PowerShell, and Bash |
 | Work tracking | Local mode, GitHub, or Azure DevOps |
 | Model adapters | GitHub Copilot, Claude Subscription/API, OpenAI API, and Claude Code through LiteLLM + Ollama |
 
-Source version and published package availability are separate. Version **9.9.2**
-is prepared for manual publication; this README does not assert that it is
+Source version and published package availability are separate. Version **9.10.0**
+is published to GitHub releases by the auto-release workflow once its preflight passes on
+`master`; this README does not assert that it is
 available in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 or [GitHub releases](https://github.com/jnPiyush/AgentX/releases).
-See the [9.9.2 release guide](docs/guides/RELEASE-9.9.2.md) for installation,
+See the [9.10.0 release guide](docs/guides/RELEASE-9.10.0.md) for installation,
 publication steps, verification limits and known issues.
+
+### New in 9.10.0
+
+- Lean context for frontier models: always-on instructions at 553 tokens, skills,
+  agents and templates cut by more than half.
+- Templates are diagram-first, with 69 Mermaid diagrams.
+- Current Agent Framework scaffolds and a Power Platform example that packs.
+- `cross-spawn` 7.1.1 clears the critical advisory that blocked releases.
 
 ### New in 9.9.2
 

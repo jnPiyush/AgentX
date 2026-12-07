@@ -1,9 +1,9 @@
 ---
 name: "agent-memory-systems"
-description: 'Design agent memory beyond a single context window: short-term (working / scratchpad), long-term (episodic, semantic, procedural), and shared / cross-session memory. Covers mem0, Zep, Letta / MemGPT, LangMem, OpenAI Memory, retrieval and consolidation policies, PII handling, and eviction.'
+description: 'Design agent memory (working, episodic, semantic, procedural, shared) with mem0, Zep, Letta, LangMem or a custom store. Use when agents need continuity, personalization or auditable forgetting.'
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-04-30"
   updated: "2026-04-30"
 compatibility:
@@ -13,143 +13,54 @@ compatibility:
 
 # Agent Memory Systems
 
-> **Purpose**: Give agents the right amount of memory at the right time. Avoid both amnesia and creepy total recall.
+## When to Use
+- Users expect continuity or personalization across sessions.
+- Long-running tasks exceed one context window, or several agents share state.
+- Compliance requires auditable retention and erasure.
 
----
+## Why This Is a Skill
+- Fixes memory taxonomy, write policy, privacy controls and framework choice that generic RAG advice skips.
 
-## When to Use This Skill
+## Prerequisites
+- A memory store (one of the frameworks below, or pgvector plus tables) and a stable `user_id` for namespacing.
 
-- Multi-turn assistants where users expect continuity across sessions
-- Personalization (preferences, history, profile)
-- Long-running tasks that exceed a single context window
-- Multi-agent systems sharing state
-- Compliance scenarios that require auditable forgetfulness
+## Decision Guide
+- Lightweight drop-in, multi-store -> mem0.
+- Temporal facts and knowledge-graph search -> Zep.
+- OS-style core/archival hierarchy, self-managed -> Letta / MemGPT.
+- Already on LangGraph -> LangMem long-term store.
+- ChatGPT-style product, opacity acceptable -> OpenAI Memory.
+- Full control and audit -> pgvector + tables + writer agent.
+- External knowledge, not user/agent/task facts -> RAG (`cognitive-architecture`).
 
----
+## Core Rules
+- Types: working (one task), episodic (specific past interactions), semantic (distilled facts, preferences), procedural (learned tool macros, recovery patterns), shared (cross-agent).
+- Memory is about the user, agent or task; RAG is external knowledge. One vector store can serve both via namespaces.
+- Tag every record with `user_id`, type, TTL and `data_class` (PII, sensitive, public); never retrieve across users.
+- Keep injected memory small; over ~2K tokens often hurts quality.
+- Write only stable preferences, established facts, task outcomes and user corrections; score importance (LLM judge and/or rules) and drop low scores.
+- Never store secrets, OTPs or payment details. Erasure is a hard delete by `user_id`, embeddings included.
+- Users can list, edit and delete their memories.
 
-## Memory Types
+## Workflow
+1. Retrieve: recency-weighted semantic search filtered by `user_id`, type and age, plus always-on canonical facts, slot-fill profile fields and a rolling summary of the last N turns.
+2. Compose: system + retrieved memories + working state + turn.
+3. Run the model and tools.
+4. Write: extract candidates, score importance, dedupe or merge, persist with type, TTL and privacy tags.
+5. Consolidate on a schedule: merge duplicates, promote frequent episodic items to semantic, decay or archive stale ones.
 
-| Type | Purpose | Example | Lifetime |
-|------|---------|---------|----------|
-| **Working** (scratchpad) | Within-task reasoning state | Plan, intermediate results | Single task |
-| **Episodic** | Specific past interactions | "Last Tuesday user asked about X" | Sessions to months |
-| **Semantic** | Distilled facts and preferences | "User prefers metric units" | Long-term |
-| **Procedural** | How-to / skills the agent learned | Tool macros, recovery patterns | Long-term |
-| **Shared** | State across agents / users | Team knowledge base | Long-term |
+## Checklist
+- [ ] Per-user namespace and `data_class` on every record
+- [ ] Erasure deletes rows and embeddings
+- [ ] Memory token budget enforced; user-visible list/edit/delete
+- [ ] Evals: retrieval recall on probes, personalization win-rate (with vs without memory), cross-session consistency, forgetting after delete, added latency
 
-Distinct from RAG corpora: memory is **about the user / agent / task**; RAG is **about external knowledge**. Same vector store can serve both with namespaces.
+## Pitfalls
+- Dumping an append-only log of every turn into context.
+- One global namespace (cross-user leakage).
+- Embedding-only memory with no structure: hard to update or audit.
 
----
-
-## Architecture Pattern
-
-```
-[User turn]
-   |
-   v
-[Retrieve relevant memory] (semantic + filters: user_id, type, recency)
-   |
-   v
-[Compose prompt: system + retrieved memories + working state + turn]
-   |
-   v
-[Model + tools]
-   |
-   v
-[Memory writer]
-   - Extract candidate memories from turn
-   - Score importance
-   - Dedupe / merge with existing
-   - Persist with type + ttl + privacy tags
-```
-
----
-
-## Frameworks
-
-| Framework | Strength |
-|-----------|----------|
-| **mem0** | Lightweight, multi-store, easy to drop into existing apps |
-| **Zep** | Knowledge graph + temporal facts, strong search |
-| **Letta / MemGPT** | OS-style memory hierarchy (core / archival), self-managed |
-| **LangMem (LangChain)** | Tight LangGraph integration, long-term store + semantic memory |
-| **OpenAI Memory** | Built-in for ChatGPT-style products; opaque |
-| **Build-your-own** | pgvector + tables + writer agent; max control |
-
----
-
-## Retrieval Policies
-
-- **Recency-weighted semantic search** (e.g. cosine + decay by age)
-- **Always-on facts**: a small set of canonical user facts injected every turn (name, role, preferences)
-- **Slot-fill**: structured profile fields the agent can read/write directly
-- **Conversation summary**: rolling summary of last N turns appended to system
-
-Keep the memory budget tight. >2K memory tokens often hurts quality.
-
----
-
-## Writing / Consolidation Policies
-
-When to write a memory:
-
-- User states a stable preference ("I always want metric units")
-- Important fact established ("My team uses Postgres 16")
-- Outcome of a task (success / failure / decision)
-- Negative signal (user corrected the agent)
-
-Importance scoring: LLM judge, keyword rules, or both. Throw away low-importance candidates.
-
-Consolidation:
-
-- Merge duplicates (semantic + key match)
-- Promote frequent episodic -> semantic
-- Decay or archive stale memories on schedule
-
----
-
-## Privacy and Compliance
-
-- Tag every memory with `user_id`, `data_class` (PII, sensitive, public)
-- Per-user namespace: never retrieve across users
-- Right to erasure: hard delete by `user_id` (and any embeddings)
-- Configurable retention: short / long / never-store
-- Surface memory to the user: list, edit, delete -- table stakes for trust
-- Do not memorize secrets, OTPs, payment details
-
----
-
-## Anti-Patterns
-
-| Anti-Pattern | Why Bad |
-|--------------|---------|
-| Append every turn to a giant log and dump into context | Cost explosion, quality drop |
-| One global memory namespace | Cross-user leakage |
-| No deletion path | Compliance and trust failure |
-| Implicit memory user can't see | Privacy backlash |
-| Embedding-only memory with no structure | Hard to update, hard to audit |
-
----
-
-## Eval
-
-- **Retrieval recall**: did relevant memory surface for a probe query?
-- **Personalization win-rate**: A/B with vs without memory
-- **Consistency over sessions**: agent does not contradict prior memories
-- **Forgetfulness**: deleted items truly do not influence future answers
-- **Latency overhead** of retrieval + write
-
----
-
-## Skills to Load Alongside
-
-| Need | Skill |
-|------|-------|
-| Cognitive architecture (RAG vs memory) | `cognitive-architecture` |
-| Privacy guardrails | `ai-safety-and-red-teaming` |
-
-## References
-
-- mem0, Zep, Letta / MemGPT documentation
-- LangMem long-term memory guide
-- "MemGPT: Towards LLMs as Operating Systems" (Packer et al.)
+## Troubleshooting
+- Agent contradicts earlier sessions: check that consolidation merged duplicates and decayed stale items.
+- Deleted data still influences answers: summaries or embeddings survived; purge by `user_id` in every store.
+- Quality dropped after adding memory: shrink the memory budget and raise the importance threshold.

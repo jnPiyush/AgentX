@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Frontier Copilot CLI Plugin v9.9.2 - Installer (Bash)
+# Frontier Copilot CLI Plugin v9.10.0 - Installer (Bash)
 # Standalone plugin for GitHub Copilot CLI.
 # Does NOT require the Frontier VS Code extension or the core install.
 #
@@ -15,7 +15,7 @@
 #   -h, --help             Show this help
 set -euo pipefail
 
-VERSION="9.9.2"
+VERSION="9.10.0"
 TARGET="$(pwd)"
 SOURCE=""
 INCLUDE_CLI=false

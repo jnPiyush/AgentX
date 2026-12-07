@@ -1,83 +1,40 @@
 ---
 name: improvement-loop
-description: 12-step Sensei-style iterative improvement loop for agent output quality.
+description: Scoring loop that iterates agent output until score-output.ps1 reports Medium-High.
 ---
 
 # Improvement Loop Reference
 
-> Quantitative scoring loop layered on top of the existing Iterative Quality Loop.
-> Agents iterate until their deliverable scores Medium-High or above.
+Quantitative scoring on top of the quality loop: iterate until the deliverable reaches
+Medium-High (70%+).
 
-## Loop Steps
+## Steps
+1. Produce the deliverable (PRD, ADR/Spec, code).
+2. Score: `pwsh scripts/score-output.ps1 -Role engineer|architect|pm [-IssueNumber <n>]`.
+   Exit 0 at >= 70%, else 1.
+3. Below 70%: fix the highest-point failing check, rescore; max 5 iterations.
+4. Fix all HIGH and MEDIUM review findings and rescore once more.
+5. Close through the loop CLI: final `loop iterate ... --verdict approved --reviewer <id>
+   --high 0 --medium 0` from an independent reviewer, then
+   `.frontier/runtime/frontier.ps1 loop complete -s "<summary>" -e <evidence>`.
 
-1. **Produce** - Agent creates initial deliverable (PRD, ADR, code, etc.)
-2. **Score** - Run `scripts/score-output.ps1 -Role <role> -IssueNumber <n>`
-3. **Evaluate** - Check tier: High (90%+), Medium-High (70-89%), Medium (50-69%), Low (<50%)
-4. **Gate** - If tier >= Medium-High, proceed to Step 9. Otherwise continue.
-5. **Diagnose** - Read individual check results to identify failing criteria
-6. **Fix** - Address the highest-point failing check first
-7. **Re-score** - Run score-output.ps1 again
-8. **Repeat** - Loop Steps 5-7 until tier >= Medium-High (max 5 iterations)
-9. **Self-review** - Agent evaluates with [HIGH]/[MEDIUM]/[LOW] findings
-10. **Address** - Fix all HIGH and MEDIUM findings
-11. **Final score** - Run score-output.ps1 one last time to confirm
-12. **Handoff** - Mark loop complete via CLI: `.frontier/runtime/frontier.ps1 loop complete -s "All quality gates passed"`
+The `engineer` role runs `npm test` and `npm run lint`; run it only outside a quality
+loop or after the user approves the test run.
 
-## Integration with CLI
+## Checks (as implemented in scripts/score-output.ps1)
 
-```powershell
-# Score after implementation
-.\scripts\score-output.ps1 -Role engineer -IssueNumber 42
+| Role (max) | Check: points |
+|------------|---------------|
+| engineer (45) | Tests pass (`npm test`): 10; test-to-source file ratio >= 50%: 10 (>= 30%: 5); `npm run lint` clean: 5 (warnings: 2); no hardcoded secrets: 5; no SQL string interpolation: 5; `.md` changed in `HEAD~3` diff: 3; no TODO/FIXME: 2 |
+| architect (40) | `docs/artifacts/adr/ADR-<id>*.md` exists: 3; 3+ `Option` headings: 5; a mermaid fence: 5; no code fences (csharp, python, typescript, javascript, bash, shell, sql, json, yaml): 5; 2+ URLs: 3; `[Confidence:` marker: 3; `docs/artifacts/specs/SPEC-<id>*.md` H2s Overview, Goals, Architecture, Component, Data Model, API, Security, Performance, Error, Monitor, Test, Migration, Open Questions: 1 each (13); AI-first assessment: 3 |
+| pm (33) | `docs/artifacts/prd/PRD-<id>*.md` exists: 3; H2s Problem Statement, Target Users, Goals, Requirements, User Stories, User Flows, Dependencies, Risks, Timeline, Out of Scope, Open Questions, Appendix: 1 each (12); Research Summary with 3+ URLs: 5; 3+ "As a ... I want ... So that" stories with acceptance criteria: 5; 3+ `#NNN` issue refs: 5; GenAI Requirements when AI context present: 3 |
 
-# Score exits 0 for Medium-High+, 1 otherwise
-# CLI blocks handoff if loop not complete
-.\.frontier\runtime\frontier.ps1 loop complete -s "All quality gates passed"
-```
+## Tiers
 
-## Scoring Rubrics
-
-### Engineer (45 points)
-
-| Check | Points | How |
-|-------|--------|-----|
-| Tests pass | 10 | npm test / dotnet test / pytest exit 0 |
-| Coverage >= 80% | 10 | Test-to-source ratio proxy |
-| Lint clean | 5 | npm run lint exit 0 |
-| No hardcoded secrets | 5 | Regex scan for password/key/secret patterns |
-| SQL parameterized | 5 | No string concat in SQL |
-| Docs updated | 3 | Recent commits touch .md files |
-| No TODO/FIXME | 2 | Grep source for markers |
-
-### Architect (40 points)
-
-| Check | Points | How |
-|-------|--------|-----|
-| ADR exists | 3 | docs/artifacts/adr/ADR-{id}.md present |
-| 3+ options | 5 | Count Option headings in ADR |
-| Mermaid diagrams | 5 | ```mermaid blocks present |
-| Zero code | 5 | No implementation code blocks |
-| 13 spec sections | 13 | Count required headings in SPEC |
-| Confidence markers | 3 | [Confidence:] tags present |
-| AI assessment | 3 | AI-first assessment section |
-| Research sources | 3 | 2+ URLs cited |
-
-### PM (33 points)
-
-| Check | Points | How |
-|-------|--------|-----|
-| PRD exists | 3 | docs/artifacts/prd/PRD-{id}.md present |
-| 12 sections | 12 | Count required headings |
-| Research URLs | 5 | Research Summary with 3+ sources |
-| User stories + AC | 5 | As a/Given-When-Then patterns |
-| Issue references | 5 | #NNN patterns in PRD |
-| GenAI section | 3 | If needed, GenAI Requirements present |
-
-## Tier Thresholds
-
-| Tier | Percentage | Meaning | Gate |
-|------|-----------|---------|------|
-| High | 90-100% | Exceptional quality | PASS |
-| Medium-High | 70-89% | Production quality | PASS |
-| Medium | 50-69% | Needs improvement | FAIL - iterate |
-| Low | 25-49% | Significant gaps | FAIL - iterate |
-| Invalid | 0-24% | Missing core deliverables | FAIL - iterate |
+| Tier | Percentage | Gate |
+|------|-----------|------|
+| High | 90-100% | PASS |
+| Medium-High | 70-89% | PASS |
+| Medium | 50-69% | FAIL - iterate |
+| Low | 25-49% | FAIL - iterate |
+| Invalid | 0-24% | FAIL - iterate |

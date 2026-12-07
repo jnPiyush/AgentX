@@ -1,9 +1,9 @@
 ---
 name: "pac-cli"
-description: 'Operate the Microsoft Power Platform CLI (pac) for solution pack/unpack, environment auth, and import. Use after an agent emits an unpacked solution tree to validate it, pack it into a zip, and import it into a Dataverse environment.'
+description: 'Exact Power Platform CLI (pac) commands to validate and pack a generated solution and document its import; use when packing source locally or diagnosing pack and import failures.'
 metadata:
   author: "Frontier"
-  version: "1.0.0"
+  version: "1.1.0"
   created: "2026-05-30"
 compatibility:
   surfaces: ["power-platform-builder", "low-code-builder", "engineer", "devops"]
@@ -12,119 +12,52 @@ compatibility:
 
 # Power Platform CLI (pac)
 
-> Purpose: provide the agent and the maker with exact `pac` commands to validate, package, and import a generated solution. The builder agent never invokes destructive commands; it documents them for the maker.
-
 ## When to Use
+- After emitting an unpacked solution: prove `pac solution pack` succeeds.
+- Writing the import block in the generated README, or diagnosing pack and import failures.
 
-- After emitting an unpacked solution, validate `pac solution pack` succeeds.
-- Generate the import script in the example README.
-- Diagnose pack/import failures.
+## Why This Is a Skill
+Fixes exact flags, which commands the agent may run versus maker-only tenant commands, and known failure causes.
 
-## Installation
+## Prerequisites
+- pac 1.30.x or later: `dotnet tool install --global Microsoft.PowerApps.CLI.Tool` (or MSI from `aka.ms/PowerPlatformCLI`); check with `pac --version`.
 
-The maker installs once:
+## Decision Guide
+- Agent may run (local; writes only to `./src` or `build/`): `pac solution init --publisher-name agentx --publisher-prefix agx`, `pac solution unpack --zipfile <file>.zip --folder ./src --packagetype Unmanaged`, `pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged`, `pac solution check --path build/solution.zip`.
+- Maker only (tenant): `pac auth create --environment https://<env>.crm.dynamics.com --name agx-dev`, `pac auth select --name agx-dev`, `pac auth list`, `pac solution import --path build/solution.zip --async --publish-changes --activate-plugins`, `pac solution export --name <UniqueName> --path build/exported.zip --managed false`, `pac solution publish`, `pac org who`, `pac solution list`, `pac solution online-version --solution-name <UniqueName>`, `pac data export --schemafile schema.xml`.
+- Destructive, never from the agent: `pac solution delete --solution-name <UniqueName>`.
 
-```
-dotnet tool install --global Microsoft.PowerApps.CLI.Tool
-```
-
-Or via MSI from `aka.ms/PowerPlatformCLI`. Verify:
-
-```
-pac --version
-```
-
-Minimum supported version for this skill: 1.30.x (2025+).
-
-## Authentication
-
-```
-pac auth create --environment https://<env>.crm.dynamics.com --name agx-dev
-pac auth select --name agx-dev
-pac auth list
-```
-
-The builder agent MUST NOT call `pac auth` (no access to user credentials). The agent only documents the command in the generated README.
-
-## Core Commands (Solution Lifecycle)
-
-| Command | Purpose | Safe from Agent? |
-|---------|---------|-------------------|
-| `pac solution init --publisher-name agentx --publisher-prefix agx` | Bootstrap a new solution project | yes |
-| `pac solution unpack --zipfile <file>.zip --folder ./src --packagetype Unmanaged` | Convert vendor-exported zip into source | yes (read-only) |
-| `pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged` | Convert source into importable zip | yes (writes only to `build/`) |
-| `pac solution check --path build/solution.zip` | Run Solution Checker static analysis | yes |
-| `pac solution import --path build/solution.zip --async --publish-changes --activate-plugins` | Import zip into the current env | NO -- maker only |
-| `pac solution export --name <UniqueName> --path build/exported.zip --managed false` | Export solution back to zip | NO -- maker only |
-| `pac solution publish` | Publish customizations | NO -- maker only |
-| `pac solution delete --solution-name <UniqueName>` | Delete a solution from the env | NO -- destructive |
-
-## Round-Trip Validation (Builder Agent Loop)
-
-After emitting the source tree, the builder agent quality loop MUST run:
-
-```
-pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged --allowDelete true
-```
-
-- Exit code 0: tree is structurally valid. Continue.
-- Non-zero: read stderr, identify the bad component (usually malformed XML), fix, repeat.
-
-Optionally, run `pac solution check` to catch governance issues before import.
-
-## The Makers 3-Command Import Flow
-
-Every generated solution README ends with this exact block:
-
-```
+## Core Rules
+- The builder agent MUST NOT call `pac auth` (no access to user credentials); it only documents the command.
+- Builder-loop validation: `pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged --allowDelete true`; exit 0 means the tree is structurally valid.
+- Authored source is `--packagetype Unmanaged`; the packed zip is a build artifact, never committed.
+- Never hardcode an environment URL in repo scripts; take it as a parameter.
+- Every generated README ends with exactly this block; after import the maker binds each connection reference declared in Customizations.xml:
+```text
 pac auth create --environment https://<your-env>.crm.dynamics.com --name <env-name>
 pac solution pack --zipfile build/solution.zip --folder ./src --packagetype Unmanaged
 pac solution import --path build/solution.zip --async --publish-changes --activate-plugins
 ```
 
-The importer will prompt the maker to bind each `connectionreferences.json` entry to a real connection on first import.
+## Workflow
+1. Run the validation pack command after every source change.
+2. On non-zero exit, read stderr, fix the named component (usually malformed XML) and repeat.
+3. Run `pac solution check --path build/solution.zip` before review.
+4. Write the 3-command import block into the README.
 
-## Common Failures
+## Checklist
+- Pack exits 0 and `pac solution check` ran before review.
+- README has the exact block; the agent ran no auth, import, export, publish or delete.
 
-| Symptom | Cause | Fix |
-|---------|-------|-----|
-| `Solution.xml not found` | `--folder` points wrong | Point at the folder that contains `Other/Solution.xml` |
-| `Invalid customization prefix` | Component schema name does not match publisher prefix | Rename the component or fix the publisher |
-| `Duplicate root component` | Same component listed twice | Dedupe `RootComponents` |
-| `Could not load file or assembly Microsoft.Crm...` | Stale pac install | `dotnet tool update -g Microsoft.PowerApps.CLI.Tool` |
-| `Authentication expired` | Token aged out | `pac auth create` again |
-| `Solution depends on missing components` | `MissingDependencies` not satisfied | Install the parent solution first |
-| `Connection reference not bound` | Import skipped the binding prompt | Open in maker portal and bind the connection |
-| Pack succeeds but flow fails on import | GUID in filename does not match `properties.workflowId` | Make them match or omit `workflowId` |
+## Pitfalls
+- `--packagetype Managed` for source authored from scratch: loses round-trip.
 
-## Useful Inspection Commands
-
-```
-pac org who
-pac solution list
-pac solution online-version --solution-name <UniqueName>
-pac data export --schemafile schema.xml
-```
-
-## Anti-Patterns
-
-| Anti-Pattern | Why It Fails |
-|--------------|--------------|
-| Agent calling `pac solution import` directly | No credentials in agent context; destructive in shared envs. |
-| Hardcoding env URL in repo scripts | Repo becomes single-tenant. Use a parameter. |
-| Skipping `pac solution check` before review | Misses naming, perf, security violations. |
-| Committing packed zip to git | Zip is a build artifact. Source of truth is the unpacked tree. |
-| `--packagetype Managed` for source authored from scratch | Loses round-trip. |
-
-## Skill Outputs
-
-1. Document the makers 3-command import flow in the generated README.
-2. Include the one-line round-trip validation command for the builder loop.
-3. Provide the failure-mode table for the makers reference.
-
-## See Also
-
-- `low-code/solution-anatomy` -- source tree pac packs.
-- `low-code/dataverse-schema` -- tables pac validates.
-- `low-code/power-automate-flow-json` -- flows pac round-trips.
-- Microsoft docs: `learn.microsoft.com/power-platform/developer/cli/introduction`
+## Troubleshooting
+- `Solution.xml not found`: point `--folder` at the folder containing `Other/Solution.xml`.
+- `Invalid customization prefix`: component schema name does not match the publisher prefix.
+- `Duplicate root component`: dedupe `RootComponents`.
+- `Could not load file or assembly Microsoft.Crm...`: `dotnet tool update -g Microsoft.PowerApps.CLI.Tool`.
+- `Authentication expired`: maker reruns `pac auth create`.
+- `Solution depends on missing components`: install the parent solution (`MissingDependencies`) first.
+- `Connection reference not bound`: maker binds it in the maker portal.
+- Pack succeeds but flow fails on import: filename GUID differs from `properties.workflowId`; match them or omit `workflowId`.

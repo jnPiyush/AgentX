@@ -1,28 +1,7 @@
 # PlantUML Patterns
 
-> **Parent skill**: [diagrams/diagram-as-code](../SKILL.md)
-> **Use when**: need strong UML semantics, swimlane activity flows, or when rendering via PlantUML server / VS Code extension.
-
----
-
-## Activity (beta) with Swimlanes
-
-See [swimlane-patterns.md](swimlane-patterns.md) for the full swimlane pattern. Quick form:
-
-```plantuml
-@startuml
-|Client|
-start
-:Submit request;
-|Attorney|
-:Draft;
-|Client|
-:Sign;
-stop
-@enduml
-```
-
-## Sequence
+Parent skill: [diagrams/diagram-as-code](../SKILL.md). Use for UML semantics Mermaid
+cannot express and role-column swimlanes ([swimlane-patterns.md](swimlane-patterns.md)).
 
 ```plantuml
 @startuml
@@ -37,52 +16,9 @@ API --> User : 201 {id:123}
 @enduml
 ```
 
-## Component
+Other forms: activity beta `|Role|` lanes with `start`/`stop`; component
+`package "X" { [Svc] database "DB" }`; deployment `node "Azure App Service" { [API] }`;
+state `[*] --> Drafting`.
 
-```plantuml
-@startuml
-package "CLM Platform" {
-  [Web UI]
-  [Contract Service]
-  [Approval Engine]
-  database "Contracts DB"
-}
-[Web UI] --> [Contract Service]
-[Contract Service] --> [Approval Engine]
-[Contract Service] --> "Contracts DB"
-@enduml
-```
-
-## Deployment
-
-```plantuml
-@startuml
-node "Azure App Service" {
-  [API]
-}
-node "Azure SQL" {
-  database "contracts"
-}
-[API] --> "contracts"
-@enduml
-```
-
-## State
-
-```plantuml
-@startuml
-[*] --> Drafting
-Drafting --> Review : submit
-Review --> Approved : approve
-Review --> Drafting : changes
-Approved --> Executed : sign
-Executed --> [*]
-@enduml
-```
-
-## Tips
-
-- Activity beta (`|Role|` swimlanes) is the right choice for CFFs rendered in CI pipelines
-- Use `!include` to share skinparam themes across diagrams
-- Export SVG for docs, `.vsdx` via draw.io import when Visio is required
-- Validate via `plantuml -tsvg file.puml` locally or public PlantUML server
+Validate with `plantuml -tsvg file.puml`; share skinparams with `!include`; for Visio,
+import the SVG into draw.io and export `.vsdx`.

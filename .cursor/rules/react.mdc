@@ -9,7 +9,6 @@ alwaysApply: false
 Canonical: `.github/instructions/react.instructions.md` -- read through
 `pwsh -NoProfile -File .frontier/runtime/frontier.ps1 cursor read <canonical-path>`.
 
-- Functional components with typed props; custom hooks prefixed `use`.
-- useCallback/useMemo/React.memo where it matters; TanStack Query for server
-  state.
-- React Testing Library (test behavior); semantic HTML, alt text, keyboard nav.
+- TanStack Query for server state; Zustand or Jotai for client state.
+- React Testing Library by role or label; MSW for network mocks.
+- WCAG 2.1 AA; sanitize user HTML with `DOMPurify`.

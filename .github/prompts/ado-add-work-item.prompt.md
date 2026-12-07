@@ -3,16 +3,10 @@ name: 'ADO: Add Single Work Item'
 description: 'Create a single Azure DevOps work item from a user description with the appropriate type and fields.'
 ---
 
-Create one Azure DevOps work item based on the user description.
+Create one Azure DevOps work item from the user description, composing fields with
+#file:.github/instructions/ado/ado-interaction-templates.instructions.md.
 
-Use interaction templates from
-#file:.github/instructions/ado/ado-interaction-templates.instructions.md
-to compose the description and acceptance criteria.
-
-1. Identify the work item type from the user request (Bug, User Story, Task, etc.).
-2. Confirm or detect the ADO project and process template.
-3. Check for existing duplicates using the Azure CLI or WIQL-backed discovery flow.
-4. If no duplicates found, compose field values using the appropriate A-series template.
-5. Apply content format detection (Markdown vs. HTML).
-6. Create the item using the Azure CLI-based ADO provider flow.
-7. Present the new work item ID and URL to the user.
+1. Pick the type (Bug, User Story, Task, ...); confirm the ADO project and process template.
+2. Check for duplicates via Azure CLI or WIQL discovery; stop if one exists.
+3. Compose fields with the matching A-series template; detect Markdown vs HTML format.
+4. Create via the Azure CLI ADO provider flow; return the work item ID and URL.

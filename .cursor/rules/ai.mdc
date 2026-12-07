@@ -6,9 +6,9 @@ alwaysApply: false
 
 # AI / Agents / LLM (Frontier)
 
-Read the canonical `.github/instructions/ai.instructions.md` through
+Canonical: `.github/instructions/ai.instructions.md` -- read through
 `pwsh -NoProfile -File .frontier/runtime/frontier.ps1 cursor read <canonical-path>`.
 
-- Pin model versions; define evaluation strategy and guardrails up front.
-- Treat prompts as versioned artifacts; add tracing/observability hooks.
-- Validate and sanitize model inputs/outputs; guard against prompt injection.
+- Model names from config; pin a provider snapshot when one exists.
+- Versioned prompt files; evaluation baseline before any model change.
+- Treat user input and tool output as untrusted.

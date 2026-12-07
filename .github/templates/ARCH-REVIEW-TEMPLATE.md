@@ -59,417 +59,199 @@ inputs:
 - **Domain labels**: ${domain_labels}
 - **Decision**: APPROVED | CHANGES REQUESTED | BLOCKED
 
----
-
 ## Summary
 
-- **Mode**: `${mode}` (`agentx` = issue-driven, `standalone` = human-written document review)
 - **Pre-review gates**: PASS | FAIL (`<which gate>`)
-- **Findings**: `<c>` Critical, `<h>` High, `<m>` Medium, `<l>` Low
 - **Frameworks cited**: `<Azure WAF | AWS WAF | ATAM | STRIDE | ISO/IEC 25010 | NIST CSF | OWASP | C4 | TOGAF | arc42>`
-- **Decision rationale (one paragraph)**: `<why APPROVED / CHANGES REQUESTED / BLOCKED>`
 
----
+```mermaid
+pie title Findings by severity (replace with counts)
+    "Critical" : 1
+    "High" : 1
+    "Medium" : 1
+    "Low" : 1
+```
 
 ## Pre-Review Gates
 
-If any required gate is FAIL, return `BLOCKED` and do not proceed to the 12 dimensions.
+Fill exactly one table: Frontier workflow (agentx mode) or standalone (human-written doc, ADR, spec or RFC). Any FAIL: return `BLOCKED` and skip the dimensions.
 
-Use the **Frontier Workflow** gate table when the review is for an issue with PRD/ADR/Spec produced through Frontier. Use the **Standalone** gate table when the review is for a human-written architecture document, ADR, tech spec, design doc, or RFC outside the Frontier lifecycle (e.g. user asked the Reviewer to evaluate an existing document). Fill exactly one of the two tables.
+| # | Frontier workflow gate | Status |
+|---|------------------------|--------|
+| 1 | ADR present at `${adr_path}` | PASS / FAIL |
+| 2 | Tech Spec present at `${spec_path}` | PASS / FAIL |
+| 3 | PRD present at `${prd_path}` | PASS / FAIL / N/A |
+| 4 | ADR has 3+ options with explicit comparison | PASS / FAIL |
+| 5 | ADR records Decision and Consequences | PASS / FAIL |
+| 6 | Spec contains diagrams | PASS / FAIL |
+| 7 | Spec contains zero code examples | PASS / FAIL |
+| 8 | Data Scientist alignment present (`needs:ai` only) | PASS / FAIL / N/A |
+| 9 | Platform approach stated with rationale (required for `needs:ai`) | PASS / FAIL / N/A |
 
-### Frontier Workflow Mode
-
-| # | Gate | Status | Notes |
-|---|------|--------|-------|
-| 1 | ADR file present at `${adr_path}` | PASS / FAIL | |
-| 2 | Tech Spec present at `${spec_path}` | PASS / FAIL | |
-| 3 | PRD present at `${prd_path}` (for traceability) | PASS / FAIL / N/A | |
-| 4 | ADR contains 3+ options with explicit comparison | PASS / FAIL | |
-| 5 | ADR records Decision and Consequences | PASS / FAIL | |
-| 6 | Tech Spec contains diagrams (Mermaid / PlantUML / referenced images) | PASS / FAIL | |
-| 7 | Tech Spec contains zero code examples (Architect zero-code policy) | PASS / FAIL | |
-| 8 | Data Scientist alignment present (only when `needs:ai`) | PASS / FAIL / N/A | |
-| 9 | Platform approach (pro-code vs low-code vs hybrid) stated with rationale -- REQUIRED for `needs:ai`, recommended otherwise | PASS / FAIL / N/A | |
-
-### Standalone Document Mode (Human-Written Doc / ADR / Spec / RFC)
-
-Use these gates when the review target is a single architecture document outside the Frontier issue lifecycle. The 12-dimension review still applies in full -- only the upstream presence checks change.
-
-| # | Standalone Gate | Status | Notes |
-|---|------------------|--------|-------|
-| S1 | Document present at the provided path | PASS / FAIL | |
-| S2 | Document states a Decision or recommended approach | PASS / FAIL | |
-| S3 | Document records rationale (why this, not why something else) | PASS / FAIL | |
-| S4 | Document considers at least one alternative (or explicitly states none was viable, with reason) | PASS / FAIL | |
-| S5 | Document states non-functional requirements or quality attributes | PASS / FAIL | |
-| S6 | Document includes at least one diagram OR a clear component model in prose | PASS / FAIL | |
-
----
+| # | Standalone gate | Status |
+|---|-----------------|--------|
+| S1 | Document present at the provided path | PASS / FAIL |
+| S2 | States a decision or recommended approach | PASS / FAIL |
+| S3 | Records rationale | PASS / FAIL |
+| S4 | Considers an alternative, or states why none was viable | PASS / FAIL |
+| S5 | States NFRs or quality attributes | PASS / FAIL |
+| S6 | Has a diagram or a clear component model in prose | PASS / FAIL |
 
 ## Dimension Coverage Matrix
 
-Mark each dimension `OK` (no findings), `Issues` (one or more findings), or `N/A` (with one-sentence rationale only when the dimension genuinely does not apply).
+Status per dimension: `OK`, `Issues` or `N/A` (with a one-sentence reason).
 
-| # | Dimension | Status | Findings | Frameworks Applied |
-|---|-----------|--------|----------|--------------------|
-| 1 | Business and Requirements Alignment | OK / Issues / N/A | `<count>` | ATAM, ISO/IEC 25010 |
-| 2 | Scalability and Performance | | | Azure WAF (Performance Efficiency), AWS WAF (Performance) |
-| 3 | Reliability and Resilience | | | Azure WAF (Reliability), AWS WAF (Reliability) |
-| 4 | Security | | | STRIDE, OWASP ASVS, NIST CSF, Azure WAF (Security) |
-| 5 | Data Architecture | | | ISO/IEC 25010 (compatibility, portability) |
-| 6 | Integration and APIs | | | C4 (component), arc42 |
+| # | Dimension | Status | Findings | Frameworks |
+|---|-----------|--------|----------|------------|
+| 1 | Business and Requirements Alignment | | | ATAM, ISO/IEC 25010 |
+| 2 | Scalability and Performance | | | WAF Performance |
+| 3 | Reliability and Resilience | | | WAF Reliability |
+| 4 | Security | | | STRIDE, OWASP ASVS, NIST CSF |
+| 5 | Data Architecture | | | ISO/IEC 25010 |
+| 6 | Integration and APIs | | | C4, arc42 |
 | 7 | Observability | | | RED, USE, OpenTelemetry |
-| 8 | Deployment and Operations | | | Azure WAF (Operational Excellence), AWS WAF (Operational Excellence) |
-| 9 | Cost and Efficiency | | | Azure WAF (Cost Optimization), AWS WAF (Cost) |
-| 10 | Maintainability and Evolution | | | Conway's Law, ISO/IEC 25010 (maintainability) |
+| 8 | Deployment and Operations | | | WAF Operational Excellence |
+| 9 | Cost and Efficiency | | | WAF Cost Optimization |
+| 10 | Maintainability and Evolution | | | ISO/IEC 25010 |
 | 11 | Compliance and Governance | | | TOGAF, NIST CSF |
-| 12 | Risks and Trade-offs | | | ATAM (sensitivity points, tradeoffs) |
-
----
+| 12 | Risks and Trade-offs | | | ATAM |
 
 ## Platform Approach (Pro-Code vs Low-Code vs Hybrid)
 
-> REQUIRED for AI-bearing solutions (`needs:ai`, AI behavior in PRD/ADR, or AI/ML in the selected architecture). Recommended for all other solutions; mark `N/A` only when the decision is genuinely trivial (e.g., a one-file bug fix in an existing pro-code codebase).
->
-> Reference: [Low-Code vs Pro-Code skill](../skills/architecture/low-code-vs-pro-code/SKILL.md) (12-dimension rubric, anti-patterns, hybrid patterns).
+Required for AI-bearing solutions (`needs:ai`); `N/A` only when trivial. Rubric: [low-code-vs-pro-code](../skills/architecture/low-code-vs-pro-code/SKILL.md).
 
 | Field | Value |
 |-------|-------|
-| Selected approach | `Pro-Code` / `Low-Code` / `Hybrid` |
-| Platforms / SDKs named in ADR/Spec | `<e.g. Copilot Studio + Foundry Agent Framework, or Power Apps + Azure Functions, or pure Python + LangGraph>` |
-| Alternatives considered in ADR | `<list at least one alternative on the opposite side of the spectrum, or state why none was viable>` |
-| Hybrid boundary (if Hybrid) | `<which capabilities sit in low-code vs pro-code, and the contract between them>` |
-| Rubric score summary | `<e.g. complexity 4/5, integration 3/5, governance 2/5; full table in ADR section X>` |
-| Anti-patterns checked | `<list anti-patterns evaluated from the skill; note any that apply>` |
-| AI-specific call-out (if `needs:ai`) | `<e.g. Copilot Studio for conversation orchestration; Foundry + Agent Framework for tools/RAG/evals; or pure pro-code with rationale>` |
-| Decision risk | `Low` / `Medium` / `High` (with one-line rationale) |
+| Selected approach | Pro-Code / Low-Code / Hybrid |
+| Platforms / SDKs named | `<...>` |
+| Alternative on the opposite side considered | `<...>` |
 
-Findings raised from this section MUST be recorded in the Findings list below with `Dimension: 10 (Maintainability and Evolution)` or `Dimension: 12 (Risks and Trade-offs)` and reference this section.
+| Rubric score summary and anti-patterns checked | `<...>` |
+| Decision risk | Low / Medium / High: `<reason>` |
 
----
+Hybrid only: draw the boundary and its contract.
+
+```mermaid
+flowchart LR
+    subgraph Low["Low-code"]
+        LC["{Low-code part}"]
+    end
+    subgraph Pro["Pro-code"]
+        PC["{Pro-code part}"]
+    end
+    LC -- "{contract: API, connector or event}" --> PC
+```
+
+Record findings from this section under Dimension 10 or 12.
 
 ## Findings
 
-> Order strictly by severity: Critical -> High -> Medium -> Low.
-> Every finding MUST cite the specific ADR/Spec section and line range, and MUST include evidence-of-harm (a concrete failure scenario or compliance citation). No speculative warnings.
+Order Critical -> High -> Medium -> Low. Each finding cites the ADR/Spec section and line range and gives evidence of harm; no speculative warnings.
 
-### CRITICAL: `<title>`
+### `<SEVERITY>`: `<title>`
 
 - **Dimension**: `<1..12>`
-- **Artifact**: `<ADR | Spec>` -- section "`<heading>`" (lines `<a>`-`<b>`)
-- **Framework**: `<Azure WAF | STRIDE | ATAM | ...>`
-- **Evidence of harm**: `<concrete failure scenario, regulatory citation, or measured shortfall vs PRD NFR>`
-- **Recommendation**: `<what to change in the ADR/Spec, not how to code it>`
-
-### HIGH: `<title>`
-
-- **Dimension**:
-- **Artifact**:
-- **Framework**:
-- **Evidence of harm**:
-- **Recommendation**:
-
-### MEDIUM: `<title>`
-
-- **Dimension**:
-- **Artifact**:
-- **Framework**:
-- **Evidence of harm**:
-- **Recommendation**:
-
-### LOW: `<title>`
-
-- **Dimension**:
-- **Artifact**:
-- **Framework**:
-- **Evidence of harm**:
-- **Recommendation**:
-
----
+- **Artifact**: `<ADR | Spec>` section "`<heading>`" (lines `<a>`-`<b>`)
+- **Framework**: `<...>`
+- **Evidence of harm**: `<failure scenario, regulatory citation or measured NFR shortfall>`
+- **Recommendation**: `<what to change in the ADR/Spec, not code>`
 
 ## Severity Rubric
 
-| Severity | Criteria | Blocks Approval |
+| Severity | Criteria | Blocks approval |
 |----------|----------|-----------------|
-| **Critical** | Architectural defect that will cause data loss, security breach, regulatory violation, or production outage; or pre-review gate failure | Yes |
-| **High** | NFR not satisfied (latency, availability, throughput, security control); SPOF without mitigation; missing required compliance control; broken contract with upstream/downstream system | Yes |
-| **Medium** | Quality attribute risk under realistic load or failure; observability or operability gap; cost overrun risk; incomplete trade-off analysis | Recommend fix; do not block unless multiple Medium findings cluster on same dimension |
-| **Low** | Documentation gap, missing diagram detail, minor convention deviation, unstated assumption | Do not block |
-
----
+| Critical | Data loss, breach, regulatory violation, outage, or gate failure | Yes |
+| High | Unmet NFR, unmitigated SPOF, missing compliance control, broken contract | Yes |
+| Medium | Quality, operability or cost risk; incomplete trade-off analysis | Only if several cluster on one dimension |
+| Low | Documentation gap, minor convention deviation, unstated assumption | No |
 
 ## STRIDE Threat Model Coverage (Dimension 4)
 
-For every component or boundary that crosses a trust boundary, confirm STRIDE coverage. Mark `Addressed`, `Gap`, or `N/A` per row. Open a Finding for any `Gap`.
+Draw the trust boundaries the ADR/Spec describe, then mark each `Addressed`, `Gap` or `N/A`; every `Gap` becomes a finding.
 
-| Trust Boundary | Spoofing | Tampering | Repudiation | Information Disclosure | Denial of Service | Elevation of Privilege |
-|----------------|----------|-----------|-------------|------------------------|-------------------|------------------------|
-| `<boundary 1>` | | | | | | |
-| `<boundary 2>` | | | | | | |
-| `<boundary 3>` | | | | | | |
+```mermaid
+flowchart LR
+    Actor(["{Actor}"]) -- "{flow}" --> Entry
+    subgraph TB1["Trust boundary: {name}"]
+        Entry["{Entry point}"] --> Svc["{Service}"]
+    end
+    subgraph TB2["Trust boundary: {name}"]
+        Store[("{Store}")]
+    end
+    Svc -- "{data flow}" --> Store
+```
 
----
+| Trust boundary | S | T | R | I | D | E |
+|----------------|---|---|---|---|---|---|
+| `<boundary>` | | | | | | |
 
 ## NFR Traceability (Dimensions 1, 2, 3)
 
-Map each PRD non-functional requirement to a component or section in the Spec. Open a Finding for any `Unmapped`.
+Every `Unmapped` NFR becomes a finding.
 
-| PRD NFR | Target | Spec Section / Component | Status |
-|---------|--------|--------------------------|--------|
-| `<latency>` | `<value>` | `<section>` | Mapped / Partial / Unmapped |
-| `<availability>` | `<value>` | `<section>` | |
-| `<throughput>` | `<value>` | `<section>` | |
-| `<RTO>` | `<value>` | `<section>` | |
-| `<RPO>` | `<value>` | `<section>` | |
-| `<security control>` | `<value>` | `<section>` | |
-
----
+| PRD NFR (latency, availability, throughput, RTO, RPO, security) | Target | Spec section | Mapped / Partial / Unmapped |
+|------------------------------------------------------------------|--------|--------------|-----------------------------|
+| `<nfr>` | | | |
 
 ## Trade-offs and Sensitivity Points (Dimension 12)
 
-ATAM-style summary of explicit trade-offs in the ADR Decision.
-
-| Trade-off | Chosen | Rejected | Sensitivity Point | Risk if Wrong |
-|-----------|--------|----------|-------------------|----------------|
+| Trade-off | Chosen | Rejected | Sensitivity point | Risk if wrong |
+|-----------|--------|----------|-------------------|---------------|
 | `<e.g. consistency vs availability>` | | | | |
-| `<e.g. cost vs resilience>` | | | | |
-
----
-
-## Open Questions for Architect
-
-- `<question 1>`
-- `<question 2>`
-
----
-
-## Decision Rationale
-
-`<2-4 sentences explaining why APPROVED / CHANGES REQUESTED / BLOCKED, referencing the highest-severity findings and the dimensions they affect>`
-
----
-
-## Self-Review Checklist (Reviewer)
-
-- [ ] Pre-review gates evaluated first; `BLOCKED` returned if any gate failed
-- [ ] Every one of the 12 dimensions has a status (`OK`, `Issues`, or `N/A` with rationale)
-- [ ] Every finding cites specific ADR/Spec section and line range
-- [ ] Every finding has evidence-of-harm (concrete scenario or compliance citation)
-- [ ] No findings outside ADR/Spec scope (no code, no implementation critique)
-- [ ] No new architecture options proposed (critique only)
-- [ ] STRIDE table populated for every trust boundary; gaps converted into Findings
-- [ ] NFR traceability table populated; unmapped NFRs converted into Findings
-- [ ] Severity levels match the rubric (no inflated Highs)
-- [ ] Findings ordered Critical -> High -> Medium -> Low
-- [ ] Decision (`APPROVED` / `CHANGES REQUESTED` / `BLOCKED`) is consistent with finding severity
-- [ ] Report saved to `docs/artifacts/reviews/ARCH-REVIEW-{id}.md`
----
-
-## Appendix A: ATAM, WAF, Fitness Functions, and Sustainability (v8.4.43+)
-
-> Additive section. References: SEI ATAM (Architecture Tradeoff Analysis Method), Microsoft Azure Well-Architected Framework (5 pillars: Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency), AWS Well-Architected Framework (6 pillars including Sustainability), Building Evolutionary Architectures (Ford / Parsons / Kua) - fitness functions.
-
-### A.1 ATAM Utility Tree
-
-```mermaid
-flowchart TD
-    Q["Quality<br/>(top-level utility)"]
-    P["Performance"]
-    A["Availability"]
-    S["Security"]
-    M["Modifiability"]
-    O["Operability"]
-    P1["p95 latency < 200 ms<br/>(H, H)"]
-    P2["Throughput > 5k RPS<br/>(M, H)"]
-    A1["99.95% monthly uptime<br/>(H, H)"]
-    A2["RTO < 1h, RPO < 5min<br/>(H, M)"]
-    S1["Zero hard-coded secrets<br/>(H, H)"]
-    S2["MFA on all admin paths<br/>(H, M)"]
-    M1["New endpoint in < 1 day<br/>(M, M)"]
-    O1["Mean time to detect < 5 min<br/>(H, M)"]
-    Q --> P
-    Q --> A
-    Q --> S
-    Q --> M
-    Q --> O
-    P --> P1
-    P --> P2
-    A --> A1
-    A --> A2
-    S --> S1
-    S --> S2
-    M --> M1
-    O --> O1
-```
-
-> Leaf format: `<scenario> (importance, difficulty)` where each is L/M/H.
-
-### A.2 WAF Pillar Scoring
 
 ```mermaid
 quadrantChart
-    title Well-Architected pillar scoring (current vs target)
-    x-axis Low maturity --> High maturity
-    y-axis Low business impact --> High business impact
-    quadrant-1 Invest now
-    quadrant-2 Maintain
-    quadrant-3 Monitor
-    quadrant-4 De-prioritize
-    Reliability: [0.55, 0.85]
-    Security: [0.7, 0.95]
-    Cost: [0.4, 0.6]
-    Operational: [0.5, 0.75]
-    Performance: [0.65, 0.7]
-    Sustainability: [0.3, 0.5]
+    title Trade-off risk profile
+    x-axis Low sensitivity --> High sensitivity
+    y-axis Low cost if wrong --> High cost if wrong
+    quadrant-1 Must resolve
+    quadrant-2 Monitor
+    quadrant-3 Accept
+    quadrant-4 Validate early
+    Trade-off 1: [0.7, 0.8]
+    Trade-off 2: [0.3, 0.4]
 ```
 
-| Pillar | Current (1-5) | Target (1-5) | Gap | Top action |
-|--------|---------------|--------------|-----|------------|
-| Reliability | {n} | {n} | {n} | {action} |
-| Security | {n} | {n} | {n} | {action} |
-| Cost Optimization | {n} | {n} | {n} | {action} |
-| Operational Excellence | {n} | {n} | {n} | {action} |
-| Performance Efficiency | {n} | {n} | {n} | {action} |
-| Sustainability | {n} | {n} | {n} | {action} |
+## Open Questions for Architect
 
-### A.3 Attack Tree
+- `<question>`
+
+## Decision Rationale
 
 ```mermaid
 flowchart LR
-    G["Goal: take over admin tenant"]
-    A1["Compromise CI/CD"]
-    A2["Compromise admin laptop"]
-    A3["Token theft"]
-    A1a["Inject malicious step in pipeline"]
-    A1b["Steal pipeline secret"]
-    A2a["Phish admin"]
-    A3a["Replay long-lived token"]
-    A3b["Steal cookie via XSS"]
-    G --> A1
-    G --> A2
-    G --> A3
-    A1 --> A1a
-    A1 --> A1b
-    A2 --> A2a
-    A3 --> A3a
-    A3 --> A3b
+    G{"All gates PASS?"} -- no --> B["BLOCKED"]
+    G -- yes --> F{"Open Critical or High?"}
+    F -- yes --> C["CHANGES REQUESTED"]
+    F -- no --> M{"Medium cluster on one dimension?"}
+    M -- yes --> C
+    M -- no --> A["APPROVED"]
 ```
 
-### A.4 Fitness Functions (continuous architecture conformance)
+`<2-4 sentences: why this verdict, citing the highest-severity findings>`
+
+## Self-Review Checklist (Reviewer)
+
+- [ ] Gates evaluated first; `BLOCKED` if any failed
+- [ ] All 12 dimensions have a status
+- [ ] Every finding cites section, line range and evidence of harm; none outside ADR/Spec scope; no new options proposed
+- [ ] STRIDE gaps and unmapped NFRs converted into findings
+- [ ] Severities match the rubric; decision consistent with findings
+- [ ] Report saved to `docs/artifacts/reviews/ARCH-REVIEW-{id}.md`
+
+## Appendix A: ATAM, WAF, Fitness Functions, and Sustainability (v8.4.43+)
+
+Optional ATAM utility tree; leaves are `<scenario> (importance, difficulty)`, L/M/H.
 
 ```mermaid
 flowchart LR
-    Code["Code change"] --> CI["CI pipeline"]
-    CI --> F1["Layering test<br/>(ArchUnit / dependency-cruiser)"]
-    CI --> F2["Performance budget<br/>(p95 < 200ms)"]
-    CI --> F3["Security gate<br/>(no high CVEs, no secrets)"]
-    CI --> F4["Cost guard<br/>(infra cost delta <= +5%)"]
-    CI --> F5["Sustainability<br/>(carbon-aware schedule)"]
-    F1 --> Verdict{All pass?}
-    F2 --> Verdict
-    F3 --> Verdict
-    F4 --> Verdict
-    F5 --> Verdict
-    Verdict -- yes --> Deploy["Promote"]
-    Verdict -- no --> Block["Block PR"]
+    U["Utility"] --> P["Performance"] --> P1["{scenario} (H, M)"]
+    U --> R["Reliability"] --> R1["{scenario} (H, H)"]
+    U --> S["Security"] --> S1["{scenario} (M, L)"]
 ```
 
-| Fitness function | Type | Threshold | Tool |
-|------------------|------|-----------|------|
-| Layer leak count | atomic, triggered | == 0 | ArchUnit / dependency-cruiser |
-| p95 latency | holistic, continuous | < 200 ms | k6 in CI |
-| High CVEs in deps | atomic, triggered | == 0 | OWASP Dep-Check |
-| Infra cost delta | holistic, triggered | <= +5% | Infracost |
-| Carbon intensity at deploy | atomic, triggered | <= regional median | Carbon-aware SDK |
-
-### A.5 Sustainability Dimension
-
-| Lever | Current behavior | Improvement | Owner |
-|-------|------------------|-------------|-------|
-| Region selection | {region} | Pick lower-carbon region for batch jobs | {team} |
-| Right-sizing | {SKU} | Move N+1 hot tier to autoscaled SKU | {team} |
-| Cold storage tiering | {policy} | Tier > 90d to archive | {team} |
-| Scheduling | {always-on} | Carbon-aware delay window for non-urgent batch | {team} |
-
-### A.6 Per-Dimension Diagram Slot
-
-For each of the 12 review dimensions, attach at least one supporting Mermaid diagram (sequence, state, flow, or quadrant) and a one-paragraph evidence note. Use the placeholder below in each dimension section:
-
-```mermaid
-flowchart LR
-    A["{evidence-1}"] --> B["{conclusion}"]
-    C["{evidence-2}"] --> B
-```
-
+Also optional: WAF pillar scores (current, target, gap, top action), attack tree, fitness functions (type, threshold, tool), sustainability levers.
 
 ## Appendix B: Rich Visual Diagrams (v8.4.43+)
 
-### B.1 Quality Attribute Mindmap
-
-```mermaid
-mindmap
-  root((Quality attributes))
-    Reliability
-      RTO
-      RPO
-      MTTR
-      MTBF
-    Security
-      Confidentiality
-      Integrity
-      Availability
-    Performance
-      Latency
-      Throughput
-      Scalability
-    Operability
-      Observability
-      Deployability
-      Maintainability
-    Cost
-      Run cost
-      Build cost
-      Total cost of ownership
-    Sustainability
-      Carbon
-      Energy
-      Hardware lifecycle
-```
-
-### B.2 Pillar Scoring (xychart)
-
-```mermaid
-xychart-beta
-  title "Well-Architected pillar scores (0-5)"
-  x-axis ["Rel", "Sec", "Cost", "Ops", "Perf", "Sust"]
-  y-axis "Score" 0 --> 5
-  bar [4, 3, 3, 4, 4, 2]
-```
-
-### B.3 Risk Profile (pie)
-
-```mermaid
-pie showData
-  title Risk count by severity
-  "CRITICAL" : 1
-  "HIGH" : 3
-  "MEDIUM" : 7
-  "LOW" : 12
-```
-
-### B.4 Review Pipeline Sequence
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant Architect
-  participant Reviewer
-  participant Stakeholder
-  Architect->>Reviewer: Submit ADR + Spec
-  Reviewer->>Reviewer: 12-dimension audit
-  Reviewer->>Stakeholder: Clarifying questions
-  Stakeholder-->>Reviewer: Answers + evidence
-  Reviewer-->>Architect: Findings + decision
-  Architect->>Architect: Address findings
-  Reviewer-->>Architect: Approved / Changes requested / Blocked
-```
+Optional Mermaid diagrams (quality-attribute mindmap, pillar scores, review sequence).

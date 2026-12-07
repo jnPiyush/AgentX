@@ -1,341 +1,121 @@
 # Orchestration Patterns
 
-Guide to multi-agent orchestration patterns using Microsoft Agent Framework.
+Microsoft Agent Framework (Python). Install `agent-framework-core`, `agent-framework-foundry`
+and `agent-framework-orchestrations`; builders live in `agent_framework.orchestrations`.
 
-> **[WARN] Prompt Management Rule**: In all patterns below, `instructions` are shown inline for brevity. In production, **ALWAYS** load prompts from separate files: `Path("prompts/{agent}.md").read_text()`. See [SKILL.md](../SKILL.md#prompt--template-file-management).
+> Prompt rule: load every `instructions` value from `prompts/{agent}.md`, never inline. See
+> [SKILL.md](../SKILL.md).
 
-## Pattern Overview
+| Scenario | Pattern | API |
+|---|---|---|
+| Pipeline, each step builds on the last | Sequential | `SequentialBuilder` |
+| Independent analyses, then combine | Concurrent (fan-out/fan-in) | `ConcurrentBuilder` |
+| Route by classification | Conditional edges | `WorkflowBuilder.add_edge(..., condition=)` |
+| Triage to specialists that transfer control | Handoff | `HandoffBuilder` |
+| Collaborative discussion | Group chat | `GroupChatBuilder` |
+| Open-ended task needing a planner | Magentic | `MagenticBuilder` |
+| Human approval or feedback | Request info | `.with_request_info()` |
+| Iterate until a reviewer approves | Reflection loop | `WorkflowBuilder` cycle |
 
-| Pattern | Use Case | Complexity |
-|---------|----------|------------|
-| Sequential | Step-by-step processing | Low |
-| Parallel | Independent tasks | Medium |
-| Conditional | Decision-based routing | Medium |
-| Group Chat | Collaborative discussion | High |
-| Fan-out/Fan-in | Distribute and aggregate | High |
-| Human-in-the-Loop | Approval workflows | Medium |
-
-## Sequential Workflow
-
-Agents execute in order, passing results to the next.
+## Canonical Example (Sequential)
 
 ```python
+import os
 from pathlib import Path
-from agent_framework.workflows import SequentialWorkflow
 
-# Load prompts from files - NEVER embed as inline strings in production
-researcher = {
- "name": "Researcher",
- "instructions": Path("prompts/researcher.md").read_text(encoding="utf-8")
-}
+from agent_framework import Agent
+from agent_framework.foundry import FoundryChatClient
+from agent_framework.orchestrations import SequentialBuilder
+from azure.identity import DefaultAzureCredential
 
-writer = {
- "name": "Writer",
- "instructions": Path("prompts/writer.md").read_text(encoding="utf-8")
-}
-
-editor = {
- "name": "Editor",
- "instructions": Path("prompts/editor.md").read_text(encoding="utf-8")
-}
-
-# Create workflow
-workflow = SequentialWorkflow(
- agents=[researcher, writer, editor],
- handoff_strategy="on_completion"
+client = FoundryChatClient(
+    project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
+    model=os.environ["FOUNDRY_MODEL"],
+    credential=DefaultAzureCredential(),
 )
 
-# Execute
-result = await workflow.run(
- query="Write a report on AI trends in 2026"
-)
+
+def make_agent(name: str) -> Agent:
+    return Agent(client=client, name=name, instructions=Path(f"prompts/{name}.md").read_text(encoding="utf-8"))
+
+
+researcher, writer, editor = make_agent("researcher"), make_agent("writer"), make_agent("editor")
+
+workflow = SequentialBuilder(participants=[researcher, writer, editor], output_from="all").build()
+result = await workflow.run("Write a report on AI trends")
+for response in result.get_outputs():  # AgentResponse per participant
+    print(response.text)
 ```
 
-## Parallel Workflow
+Stream instead with `async for event in workflow.run(task, stream=True)`; handle
+`event.type` values `"output"`, `"intermediate"`, `"request_info"`, `"status"`.
 
-Multiple agents work simultaneously on different tasks.
+## Other Patterns (same agents and client)
 
 ```python
-from agent_framework.workflows import ParallelWorkflow
-
-# Define parallel agents
-market_analyst = {
- "name": "Market Analyst",
- "instructions": "Analyze market trends and opportunities."
-}
-
-tech_analyst = {
- "name": "Tech Analyst", 
- "instructions": "Analyze technical landscape and innovations."
-}
-
-risk_analyst = {
- "name": "Risk Analyst",
- "instructions": "Identify and assess potential risks."
-}
-
-# Create parallel workflow
-workflow = ParallelWorkflow(
- agents=[market_analyst, tech_analyst, risk_analyst],
- aggregator={
- "name": "Aggregator",
- "instructions": "Combine all analyses into a comprehensive report."
- }
+from agent_framework import WorkflowBuilder
+from agent_framework.orchestrations import (
+    ConcurrentBuilder, GroupChatBuilder, HandoffBuilder, MagenticBuilder,
 )
 
-# Execute (all agents run in parallel, then aggregator combines)
-result = await workflow.run(
- query="Comprehensive analysis of AI startup landscape"
+# Concurrent: same prompt to all, default aggregator returns their AgentResponses;
+# override with .with_aggregator(callback)
+workflow = ConcurrentBuilder(participants=[market, tech, risk]).build()
+
+# Conditional: condition receives the upstream AgentExecutorResponse; fail closed on parse errors
+workflow = (
+    WorkflowBuilder(start_executor=classifier)
+    .add_edge(classifier, billing, condition=lambda r: '"route": "billing"' in r.agent_response.text)
+    .add_edge(classifier, support, condition=lambda r: '"route": "support"' in r.agent_response.text)
+    .build()
 )
+
+# Handoff: auto-registers handoff tools; requests user input until termination_condition is true
+workflow = (
+    HandoffBuilder(name="support", participants=[triage, refund, order],
+                   termination_condition=lambda conv: "welcome" in conv[-1].text.lower())
+    .with_start_agent(triage)
+    .build()
+)
+
+# Group chat: speaker chosen by selection_func(state: GroupChatState) -> name, or orchestrator_agent=
+workflow = GroupChatBuilder(
+    participants=[expert, verifier, skeptic],
+    selection_func=lambda s: list(s.participants)[s.current_round % len(s.participants)],
+    termination_condition=lambda conv: len(conv) >= 6,
+).build()
+
+# Magentic: manager plans, delegates and decides completion
+workflow = MagenticBuilder(
+    participants=[researcher, coder], manager_agent=manager,
+    max_round_count=10, max_stall_count=3, max_reset_count=2,
+).build()
+
+# Human in the loop: pause after the named agents; answer with run(responses=...)
+workflow = SequentialBuilder(participants=[drafter, editor, finalizer]).with_request_info(agents=["editor"]).build()
+
+# Reflection loop: worker <-> reviewer cycle bounded by max_iterations (default 100)
+workflow = WorkflowBuilder(start_executor=worker, max_iterations=6).add_edge(worker, reviewer).add_edge(reviewer, worker).build()
 ```
 
-## Conditional Workflow
+- Human input: collect `request_info` events, then `await workflow.run(responses={event.request_id:
+  AgentRequestInfoResponse.approve()})` or `AgentRequestInfoResponse.from_strings([...])`;
+  for handoff use `HandoffAgentUserRequest.create_response(text)` / `.terminate()` (both classes in
+  `agent_framework.orchestrations`).
+- Tool approval: `@tool(approval_mode="always_require")` (`from agent_framework import tool`) in production.
+- Any workflow can act as an agent: `workflow.as_agent()`.
+- Resume after failure: `WorkflowBuilder(..., checkpoint_storage=FileCheckpointStorage(path))`, then
+  `await storage.get_latest(workflow_name=workflow.name)` and `workflow.run(checkpoint_id=...)`
+  (`InMemoryCheckpointStorage` for tests).
+- Bound every loop (`max_iterations`, `max_round_count`, `termination_condition`); give simple
+  participants cheaper models.
 
-Route to different agents based on conditions.
-
-```python
-from agent_framework.workflows import ConditionalWorkflow
-
-# Define specialized agents
-support_agent = {
- "name": "Support Agent",
- "instructions": "Handle customer support inquiries."
-}
-
-sales_agent = {
- "name": "Sales Agent",
- "instructions": "Handle sales and pricing questions."
-}
-
-technical_agent = {
- "name": "Technical Agent",
- "instructions": "Handle technical questions and troubleshooting."
-}
-
-# Define routing logic
-def route_query(query: str) -> str:
- query_lower = query.lower()
- if any(word in query_lower for word in ["price", "buy", "purchase", "cost"]):
- return "sales"
- elif any(word in query_lower for word in ["error", "bug", "fix", "issue"]):
- return "technical"
- else:
- return "support"
-
-# Create conditional workflow
-workflow = ConditionalWorkflow(
- router=route_query,
- agents={
- "support": support_agent,
- "sales": sales_agent,
- "technical": technical_agent
- }
-)
-
-# Execute
-result = await workflow.run(
- query="I'm getting an error when I try to login"
-) # Routes to technical_agent
-```
-
-## Group Chat
-
-Multiple agents collaborate through conversation.
-
-```python
-from agent_framework.workflows import GroupChat
-
-# Define participants
-ceo = {
- "name": "CEO",
- "instructions": "Provide strategic direction and final decisions."
-}
-
-cto = {
- "name": "CTO",
- "instructions": "Advise on technical feasibility and architecture."
-}
-
-cfo = {
- "name": "CFO",
- "instructions": "Advise on budget and financial implications."
-}
-
-moderator = {
- "name": "Moderator",
- "instructions": "Keep discussion focused and summarize decisions."
-}
-
-# Create group chat
-chat = GroupChat(
- participants=[ceo, cto, cfo],
- moderator=moderator,
- max_rounds=5,
- termination_condition="consensus_reached"
-)
-
-# Execute
-result = await chat.run(
- topic="Should we invest in building an AI-powered product?"
-)
-```
-
-## Fan-out/Fan-in
-
-Distribute work across multiple agents, then aggregate.
-
-```python
-from agent_framework.workflows import FanOutFanIn
-
-# Define worker agents (can be dynamically created)
-def create_analyzer(section: str):
- return {
- "name": f"Section_{section}_Analyzer",
- "instructions": f"Analyze the {section} section thoroughly."
- }
-
-sections = ["introduction", "methodology", "results", "conclusion"]
-analyzers = [create_analyzer(s) for s in sections]
-
-# Aggregator combines all results
-aggregator = {
- "name": "Report Aggregator",
- "instructions": "Synthesize all section analyses into a cohesive review."
-}
-
-# Create fan-out/fan-in workflow
-workflow = FanOutFanIn(
- workers=analyzers,
- aggregator=aggregator,
- distribute_strategy="round_robin" # or "random", "load_balanced"
-)
-
-# Execute
-result = await workflow.run(
- document="<full paper content>",
- task="Review this research paper"
-)
-```
-
-## Human-in-the-Loop
-
-Include human approval or input in the workflow.
-
-```python
-from agent_framework.workflows import HumanInTheLoop
-
-# Define agent
-code_generator = {
- "name": "Code Generator",
- "instructions": "Generate code based on requirements."
-}
-
-# Human approval callback
-async def require_approval(output: str, context: dict) -> tuple[bool, str]:
- # In production, this would send to a human reviewer
- # For now, auto-approve if code looks valid
- if "def " in output or "class " in output:
- return True, "Code looks valid"
- else:
- return False, "Please regenerate with proper Python syntax"
-
-# Create workflow with human gate
-workflow = HumanInTheLoop(
- agent=code_generator,
- approval_gate=require_approval,
- max_retries=3
-)
-
-# Execute
-result = await workflow.run(
- requirements="Create a function to validate email addresses"
-)
-```
-
-## Loop with Reflection
-
-Agent iterates on its own output using reflection.
-
-```python
-from agent_framework.workflows import ReflectiveLoop
-
-# Define worker and critic
-writer = {
- "name": "Writer",
- "instructions": "Write content based on the brief."
-}
-
-critic = {
- "name": "Critic",
- "instructions": "Review the content and provide specific improvement suggestions."
-}
-
-# Create reflective loop
-workflow = ReflectiveLoop(
- worker=writer,
- critic=critic,
- max_iterations=3,
- stop_condition=lambda feedback: "excellent" in feedback.lower()
-)
-
-# Execute
-result = await workflow.run(
- brief="Write a compelling product description for an AI assistant"
-)
-```
-
-## Best Practices
-
-### Choosing the Right Pattern
-
-| Scenario | Recommended Pattern |
-|----------|-------------------|
-| Processing pipeline | Sequential |
-| Independent analysis | Parallel |
-| Customer service routing | Conditional |
-| Brainstorming/Planning | Group Chat |
-| Large document analysis | Fan-out/Fan-in |
-| High-risk decisions | Human-in-the-Loop |
-| Quality improvement | Loop with Reflection |
-
-### Performance Considerations
-
-1. **Parallel when possible** - Independent tasks should run concurrently
-2. **Minimize handoffs** - Each handoff adds latency
-3. **Set iteration limits** - Prevent infinite loops
-4. **Use appropriate models** - Simpler agents can use faster/cheaper models
-5. **Cache intermediate results** - Avoid redundant processing
-6. **Store prompts in files** - Load from `prompts/` directory, never inline
-
-### Error Handling
-
-```python
-from agent_framework.workflows import SequentialWorkflow, WorkflowError
-
-try:
- result = await workflow.run(query="...")
-except WorkflowError as e:
- print(f"Workflow failed at step {e.failed_step}: {e.message}")
- # Access partial results
- partial = e.partial_results
- # Retry from failed step
- result = await workflow.resume(from_step=e.failed_step)
-```
-
-### Monitoring
-
-Enable tracing to visualize workflow execution:
+## Tracing
 
 ```python
 from agent_framework.observability import configure_otel_providers
 
-configure_otel_providers(
- vs_code_extension_port=4317,
- enable_sensitive_data=True
-)
-
-# Now run your workflow - traces will show agent interactions
+configure_otel_providers(vs_code_extension_port=4317, enable_sensitive_data=True)
 ```
 
-Open trace viewer: `Ctrl+Shift+P` -> `AI Toolkit: Open Trace Viewer`
-
+Open `AI Toolkit: Open Trace Viewer` (Ctrl+Shift+P) before running.

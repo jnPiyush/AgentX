@@ -1,6 +1,6 @@
 {
   "name": "frontier-core",
-  "version": "9.9.2",
+  "version": "9.10.0",
   "description": "Core Frontier pack -- full SDLC agents, workflow engine, and essential instructions for multi-agent orchestration.",
   "maturity": "stable",
   "tags": [
@@ -33,9 +33,7 @@
       ".github/instructions/csharp.instructions.md",
       ".github/instructions/python.instructions.md",
       ".github/instructions/typescript.instructions.md",
-      ".github/instructions/react.instructions.md",
-      ".github/instructions/memory.instructions.md",
-      ".github/instructions/project-conventions.instructions.md"
+      ".github/instructions/react.instructions.md"
     ],
     "templates": [
       ".github/templates/PRD-TEMPLATE.md",
