@@ -119,7 +119,7 @@ rm -rf memories  # if starter memories were installed with CLI utilities
 ## Version
 
 - Plugin: `frontier-copilot-cli`
-- Version: `9.9.2`
+- Version: `9.10.0`
 - Publisher: jnPiyush
 - License: Apache-2.0
 - Third-party notices: `NOTICE`, including the MIT-licensed `petergyang/no-ai-slop` adaptation.
