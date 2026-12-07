@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## [9.10.0](https://github.com/jnPiyush/AgentX/compare/v9.9.0...v9.10.0) (2026-12-07)
+
+
+### Features
+
+* current Agent Framework scaffolds, packable Power Platform example, template diagrams ([70deba4](https://github.com/jnPiyush/AgentX/commit/70deba4f54987b1d147a04a42025fe45099c73b3))
+
+
+### Bug Fixes
+
+* close the copy-assets file-system race and complete the plans ([#487](https://github.com/jnPiyush/AgentX/issues/487)) ([f67b5b3](https://github.com/jnPiyush/AgentX/commit/f67b5b3c4818f65bea2004043d142673d4c0845e))
+
 ## 9.10.0 - 2026-12-06
 
 Lean instructions for frontier models: Frontier now keeps only non-obvious facts,
