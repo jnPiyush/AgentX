@@ -5,7 +5,8 @@ This minor release packages the lean-context work described in the
 instructions, skills, agents and templates trimmed for frontier models,
 diagram-first templates, current Agent Framework scaffolds, a packable Power
 Platform example and the `cross-spawn` 7.1.1 fix (TD-023). It also carries the
-unpublished 9.9.1 and 9.9.2 changes.
+unpublished 9.9.1 and 9.9.2 changes. Release pull request:
+[#487](https://github.com/jnPiyush/AgentX/pull/487).
 
 ## Install
 
