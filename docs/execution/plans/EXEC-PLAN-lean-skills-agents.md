@@ -28,11 +28,25 @@ enforcement stays in git hooks and CI.
   safety, test-suite consent and council evidence.
 - Leave references/, scripts/ and assets/ as they are; they already load lazily.
 
+## Plan of Work
+Round 1 rewrites skills, agents and AGENT-PROTOCOL; round 2 trims templates,
+instructions, prompts, references and docs; round 3 updates the AI-agent scripts,
+the Power Platform example and template diagrams. Each round regenerates the
+registries, bundle and install manifest, then runs validators, the affected
+suites and an independent review before its commit.
+
 ## Validation and Acceptance
 `scripts/score-skill.ps1` per skill (score >= base, no blockers), validate-skill,
 validate-frontmatter, token-counter context, install-manifest verify -Strict,
 copy-assets --check, generate-registries, affected behavior suites, extension unit
 tests, and an independent review.
+
+Validation command: `pwsh -NoProfile -File scripts/token-counter.ps1 -Action check`
+Validation command: `pwsh -NoProfile -File scripts/validate-skill.ps1`
+
+## Artifacts and Notes
+Evidence: commits `493075df`, `d7071a2a`, `d2747026`, `70deba4f` on `feat/lean-instructions`.
+Evidence: docs/artifacts/reviews/REVIEW-freehand-lean-harness.md
 
 ## Outcome
 - Skills: 136,366 -> 58,031 tokens; average rubric score 66.6 -> 96.1 (minimum

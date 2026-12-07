@@ -33,6 +33,9 @@ parity, `npm audit --omit=dev --audit-level=high` clean for the extension and MC
 runtime, extension compile, lint and package, VSIX manifest inspection,
 independent review, and a successful auto-release run after merge.
 
+Validation command: `npm --prefix vscode-extension audit --omit=dev --audit-level=high`
+Validation command: `pwsh -NoProfile -File scripts/install-manifest.ps1 -Action verify -Strict`
+
 ## Idempotence and Recovery
 The stamper and manifest generator are idempotent. If the auto-release preflight
 fails, fix the cause on a branch and merge again; no tag exists until it passes.
@@ -44,4 +47,5 @@ files, 11.91 MB, SHA-256 `54A8222CF9AC7B096A30DB49899671F874EBAFB7D233C432C28849
 Verified: VSIX manifest, `package.json` and bundled MCP runtime report 9.10.0;
 bundled `cross-spawn` is 7.1.1; isolated install lists `jnpiyush.agentx@9.10.0`;
 extension tests 1,277 passing (86.32% lines); MCP runtime 29/29 plus smoke.
+Evidence: PR [#487](https://github.com/jnPiyush/AgentX/pull/487) checks.
 Compound Capture: skipped as duplicate mechanical release work.
