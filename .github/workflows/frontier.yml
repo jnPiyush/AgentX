@@ -298,7 +298,7 @@ jobs:
     if: needs.route.outputs.agent == 'pm'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Create PRD Scaffold
         run: |
@@ -339,7 +339,7 @@ jobs:
     if: needs.route.outputs.agent == 'ux'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Create UX Scaffold
         run: |
@@ -371,7 +371,7 @@ jobs:
     if: needs.route.outputs.agent == 'architect'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Create ADR + Spec Scaffold
         run: |
@@ -419,7 +419,7 @@ jobs:
     if: needs.route.outputs.agent == 'reviewer'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Create Review Scaffold
         run: |
@@ -451,7 +451,7 @@ jobs:
     if: needs.route.outputs.agent == 'devops'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Create Deployment Scaffold
         run: |
@@ -500,7 +500,7 @@ jobs:
     if: needs.route.outputs.agent == 'data-scientist'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Create Data Science Scaffold
         run: |
