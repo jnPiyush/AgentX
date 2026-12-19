@@ -8,7 +8,7 @@ import * as vscode from 'vscode';
 import { buildMissionControlModel } from '../../views/missionControlModel';
 import { findGraphify, readGraph, summarizeGraph } from '../../views/missionControlGraph';
 import { findExamplePlugins, isUnchangedInstall, parsePluginList, parsePluginReview } from '../../views/missionControlPacks';
-import { parseTranscript, readTelemetry, transcriptFolder } from '../../views/missionControlTelemetry';
+import { parseTranscript, readTelemetry, requestPageEnd, transcriptFolder } from '../../views/missionControlTelemetry';
 import { collectOpenableFiles, MissionControlProvider } from '../../views/missionControlProvider';
 
 const tempRoot = () => fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-mc-insights-'));
@@ -34,6 +34,49 @@ function writeTranscript(folder: string, id: string, root: string): string {
 }
 
 describe('Mission Control telemetry', () => {
+  it('pages back to the first request and distinguishes a tool update from a reply', async () => {
+    const root = tempRoot();
+    const at = '2026-12-19T10:00:00Z';
+    fs.writeFileSync(path.join(root, 'long.jsonl'), Array.from({ length: 61 }, (_, index) => [
+      event('user.message', { content: `Request ${index + 1}` }, at),
+      event('assistant.message', { content: 'Checking', toolRequests: [{ name: 'read_file' }] }, at),
+    ]).flat().join('\n'));
+    const latest = await readTelemetry(root);
+    assert.equal(latest.requests[0].index, 2);
+    const first = await readTelemetry(root, latest.sessionId, requestPageEnd(latest, true));
+    assert.deepEqual(first.requests.map(request => request.index), [1]);
+    assert.equal(first.totalRequests, 61);
+    assert.equal(first.requests[0].updateOnly, true);
+    assert.equal(first.requests[0].reply, 'Checking');
+    assert.equal(requestPageEnd(first, false), undefined);
+  });
+
+  it('keeps parallel call outcomes, skill and agent labels and the reply with their request', async () => {
+    const file = path.join(tempRoot(), 'trace.jsonl');
+    const at = '2026-12-19T10:00:00Z';
+    fs.writeFileSync(file, [
+      event('user.message', { content: 'Inspect' }, at),
+      event('tool.execution_start', { toolCallId: 'one', toolName: 'runSubagent',
+        arguments: { agentName: 'Reviewer', prompt: 'private delegation' } }, at),
+      event('tool.execution_start', { toolCallId: 'two', toolName: 'read_file',
+        arguments: { filePath: 'skills/testing/SKILL.md' } }, at),
+      event('tool.execution_complete', { toolCallId: 'two', success: true }, '2026-12-19T10:00:01Z'),
+      event('tool.execution_complete', { toolCallId: 'one', success: false }, '2026-12-19T10:00:03Z'),
+      event('assistant.message', { content: 'Review incomplete.' }, '2026-12-19T10:00:04Z'),
+      event('user.message', { content: 'Retry' }, at),
+      event('tool.execution_start', { toolName: 'run_in_terminal', arguments: { command: 'private command' } }, at),
+    ].join('\n'));
+    const { requests } = await parseTranscript(file);
+    assert.equal(requests.length, 2);
+    assert.doesNotMatch(JSON.stringify(requests), /private command|private delegation/);
+    assert.equal(requests[0].reply, 'Review incomplete.');
+    assert.deepEqual(requests[0].agents, ['Reviewer']);
+    assert.deepEqual(requests[0].activity?.map(call => [call.label, call.success, call.durationMs]),
+      [['Reviewer', false, 3000], ['testing', true, 1000]]);
+    assert.equal(requests[1].reply, '');
+    assert.equal(requests[1].activity?.[0].success, undefined);
+  });
+
   it('counts current patch inputs as edits and includes their size once', async () => {
     const root = tempRoot();
     const file = path.join(root, 'patch.jsonl');
@@ -76,6 +119,19 @@ describe('Mission Control telemetry', () => {
 });
 
 describe('Mission Control code graph', () => {
+  it('finds nodes outside the drawn hubs and follows their incoming and outgoing links', () => {
+    const root = tempRoot();
+    const graph = { nodes: [{ id: 'core' }, { id: 'leaf', file: 'src/entry.ts' }, { id: 'other' }],
+      links: [{ source: 'core', target: 'leaf', relation: 'calls' }, { source: 'other', target: 'core' }] };
+    assert.equal(summarizeGraph(graph, root, 1).shown[0].id, 'core');
+    const match = summarizeGraph(graph, root, 1, { query: 'ENTRY' });
+    assert.equal(match.shown[0].id, 'leaf');
+    const focused = summarizeGraph(graph, root, 3, { focus: 'core', query: 'entry' });
+    assert.deepEqual(focused.shown.map(node => node.id), ['core', 'leaf', 'other']);
+    assert.equal(focused.edges[0].relation, 'calls');
+    assert.equal(summarizeGraph(graph, root, 2, { query: 'absent' }).matches, 0);
+  });
+
   it('keeps the best-connected nodes, drops self-links and files outside the workspace', () => {
     const root = tempRoot();
     const graph = { nodes: [{ id: 'a', label: 'A', source_file: 'src/views/a.ts' }, { id: 'b', label: 'B', source_file: path.join(root, 'b.ts'), community: 2 },

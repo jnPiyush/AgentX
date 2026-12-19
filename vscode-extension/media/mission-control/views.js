@@ -3,7 +3,7 @@
 (function (root) {
   const { h, icon, button, plural, pill, section } = root.mcUi;
   const PAGES = [['overview', 'Overview', 'home'], ['workflow', 'Progress', 'map'],
-    ['telemetry', 'Telemetry', 'pulse'], ['visuals', 'Visuals', 'graph'], ['library', 'Skills & packs', 'box'], ['setup', 'Setup', 'gear']];
+    ['telemetry', 'Requests', 'pulse'], ['visuals', 'Code graph', 'graph'], ['library', 'Skills & packs', 'box'], ['setup', 'Setup', 'gear']];
   /** Plan approval state: label, tone, explanation. */
   const PLAN_TEXT = {
     current: ['current', 'good', 'The plan matches the approved revision.'],
@@ -24,9 +24,8 @@
       h('div', { class: 'title-row' },
         h('h1', null, 'Mission Control'),
         statusChip(model),
-        h('span', { class: 'spacer' }),
-        button('Refresh', () => act('refresh'), { kind: 'icon', icon: 'refresh', id: 'header-refresh' })),
-      workspace);
+        h('span', { class: 'spacer' }), workspace,
+        button('Refresh', () => act('refresh'), { kind: 'icon', icon: 'refresh', id: 'header-refresh' })));
   }
 
   /** Things that need the user now, most urgent first; nothing when all is well. */

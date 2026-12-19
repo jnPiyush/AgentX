@@ -28,12 +28,28 @@
     return h('dl', { class: 'facts' }, rows.filter(Boolean).map(([label, value, tone]) => [h('dt', null, label), h('dd', { class: tone ? `tone-${tone}` : '' }, value)]));
   }
 
+  function issueSignals(model, act) {
+    if (model.work.issuesLoading) return h('p', { class: 'muted', role: 'status' }, 'Loading issues...');
+    const open = model.work.issues.filter(issue => issue.state?.toLowerCase() !== 'closed');
+    const signals = [['Open issues', '', 'list'], ['Blocked', 'error', 'alert'], ['In Progress', 'info', 'play'], ['In Review', 'warn', 'eye']];
+    return h('div', { class: 'signals', role: 'group', 'aria-label': 'Open work by status' }, signals.map(([label, tone, glyph]) => {
+      const status = label === 'Open issues' ? 'Any status' : label;
+      const count = status === 'Any status' ? open.length : open.filter(issue => root.mcWorkflow.statusOf(issue) === status).length;
+      return h('button', { type: 'button', class: `signal ${count ? tone : ''}`, on: { click: () => act('page', {
+        page: 'workflow', target: '#issue-search', state: { issueScope: 'Open', issueStatus: status, issueView: 'List', issueQuery: '', issue: undefined },
+      }) } }, icon(glyph), h('strong', null, String(count)), h('span', null, label));
+    }));
+  }
+
   function overview(model, act, ui) {
     const ready = model.availability === 'ready';
+    if (ready && !model.task) return h('p', { class: 'muted loading', role: 'status' }, 'Reading tasks and quality loop...');
+    const showSteps = ready && !(model.work.issuesLoading && model.task.ok && !model.task.value && model.loop?.value?.status === 'none');
     return [V.unavailable(model, act), V.needsList(model, act, false),
-      ready ? section('Journey', V.journey(model, false), { className: 'wide' }) : null,
-      h('div', { class: 'grid' }, ready ? V.nextStep(model, act) : null, ready ? V.loopMeter(model, act, false) : null,
-        ready ? planSummary(model, act) : null, V.workSummary(model, act)),
+      model.workspace ? issueSignals(model, act) : null,
+      showSteps ? section('Journey', V.journey(model, false), { className: 'wide' }) : null,
+      h('div', { class: 'grid' }, showSteps ? V.nextStep(model, act) : null, ready ? V.loopMeter(model, act, false) : null,
+        ready ? planSummary(model, act) : null),
       ready ? loopHistory(model, act, ui) : null];
   }
 

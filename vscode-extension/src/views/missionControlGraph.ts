@@ -6,8 +6,11 @@ import { resolveFrontierStatePath } from '../utils/frontierPaths';
 
 /** Graphify code graph for the Visuals page: build on request, then summarise graph.json for the webview. */
 export interface GraphNode { readonly id: string; readonly label: string; readonly file?: string; readonly group: string; readonly degree: number }
-export interface GraphEdge { readonly source: string; readonly target: string }
+export interface GraphEdge { readonly source: string; readonly target: string; readonly relation?: string }
+export interface GraphView { readonly query?: string; readonly focus?: string }
 export interface GraphModel {
+ readonly view?: GraphView;
+ readonly matches?: number;
  readonly installed: boolean;
  readonly built: boolean;
  readonly builtAt?: string;
@@ -27,7 +30,7 @@ const SHOWN_MAX = 120;
 const BUILD_TIMEOUT_MS = 5 * 60 * 1000;
 
 type Json = Record<string, unknown>;
-const summaries = new Map<string, { key: string; summary: Pick<GraphModel, 'nodes' | 'links' | 'shown' | 'edges' | 'groups'> }>();
+const indexes = new Map<string, { key: string; index: ReturnType<typeof indexGraph> }>();
 
 /** Frontier's state folder for the graph (private state root in private-state mode). */
 export function graphFolder(root: string): string {
@@ -60,8 +63,7 @@ function relativeFile(root: string, value: unknown): string | undefined {
  return relative && !relative.startsWith('..') && !path.isAbsolute(relative) ? relative.split(path.sep).join('/') : undefined;
 }
 
-/** Keep the best-connected nodes and the edges among them; group by community, else by top folders. */
-export function summarizeGraph(graph: unknown, root: string, limit = SHOWN_MAX): Pick<GraphModel, 'nodes' | 'links' | 'shown' | 'edges' | 'groups'> {
+function indexGraph(graph: unknown, root: string) {
  const data = (graph && typeof graph === 'object' ? graph : {}) as Json;
  const nodes = (Array.isArray(data.nodes) ? data.nodes : []).filter((node): node is Json => !!node && typeof node === 'object');
  const links = (Array.isArray(data.links) ? data.links : Array.isArray(data.edges) ? data.edges : []).filter((link): link is Json => !!link && typeof link === 'object');
@@ -69,7 +71,9 @@ export function summarizeGraph(graph: unknown, root: string, limit = SHOWN_MAX):
  const known = new Set(ids);
  const endpoint = (value: unknown) => (known.has(String(value)) ? String(value) : typeof value === 'number' && ids[value] !== undefined ? ids[value] : String(value));
  const degree = new Map<string, number>();
- const pairs = links.map((link) => ({ source: endpoint(link.source), target: endpoint(link.target) })).filter((pair) => pair.source !== pair.target);
+ const pairs: GraphEdge[] = links.map(link => ({ source: endpoint(link.source), target: endpoint(link.target),
+  ...(typeof link.relation === 'string' && { relation: link.relation.slice(0, 60) }),
+ })).filter(pair => pair.source !== pair.target && known.has(pair.source) && known.has(pair.target));
  for (const pair of pairs) {
   degree.set(pair.source, (degree.get(pair.source) ?? 0) + 1);
   degree.set(pair.target, (degree.get(pair.target) ?? 0) + 1);
@@ -83,18 +87,46 @@ export function summarizeGraph(graph: unknown, root: string, limit = SHOWN_MAX):
    : folder === undefined ? 'other' : folder === '.' ? '(root)' : folder.split('/').slice(0, 2).join('/');
   return { id, label: String(node.label ?? node.name ?? id).slice(0, 80), file, group, degree: degree.get(id) ?? 0 };
  });
- const shown = [...all].sort((a, b) => b.degree - a.degree || a.label.localeCompare(b.label)).slice(0, limit);
+ all.sort((left, right) => right.degree - left.degree || left.label.localeCompare(right.label));
+ return { all, pairs };
+}
+
+function graphView({ all, pairs }: ReturnType<typeof indexGraph>, limit: number, view: GraphView) {
+ const selected = view.focus && all.find(node => node.id === view.focus);
+ const query = view.query?.trim().toLowerCase();
+ let matches = all;
+ if (selected) {
+  const near = new Set<string>();
+  for (const edge of pairs) {
+   if (edge.source === selected.id) {near.add(edge.target);}
+   if (edge.target === selected.id) {near.add(edge.source);}
+  }
+  matches = [selected, ...all.filter(node => near.has(node.id))];
+ } else if (query) {
+  matches = all.filter(node => `${node.label} ${node.file ?? ''} ${node.group}`.toLowerCase().includes(query));
+ }
+ const shown = matches.slice(0, limit);
  const keep = new Set(shown.map((node) => node.id));
+ const edges = pairs.filter(pair => keep.has(pair.source) && keep.has(pair.target));
+ if (selected && edges.length > limit * 4) {
+  const direct = (edge: GraphEdge) => Number(edge.source === selected.id || edge.target === selected.id);
+  edges.sort((left, right) => direct(right) - direct(left));
+ }
  const counts = new Map<string, number>();
  for (const node of shown) {counts.set(node.group, (counts.get(node.group) ?? 0) + 1);}
  return {
-  nodes: nodes.length, links: pairs.length, shown,
-  edges: pairs.filter((pair) => keep.has(pair.source) && keep.has(pair.target)).slice(0, limit * 4),
+  nodes: all.length, links: pairs.length, shown, matches: matches.length,
+  view: { query: view.query, focus: selected ? selected.id : undefined },
+  edges: edges.slice(0, limit * 4),
   groups: [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
  };
 }
 
-export function readGraph(root: string, installed: boolean): GraphModel {
+export function summarizeGraph(graph: unknown, root: string, limit = SHOWN_MAX, view: GraphView = {}) {
+ return graphView(indexGraph(graph, root), limit, view);
+}
+
+export function readGraph(root: string, installed: boolean, view: GraphView = {}): GraphModel {
  const empty = { installed, built: false, nodes: 0, links: 0, shown: [], edges: [], groups: [], graphFile: '' };
  const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
  let graphFile: string;
@@ -113,14 +145,15 @@ export function readGraph(root: string, installed: boolean): GraphModel {
  try {
   const stat = fs.fstatSync(fd);
   const key = `${stat.mtimeMs}:${stat.size}`;
-  let cached = summaries.get(graphFile);
+  let cached = indexes.get(graphFile);
   if (!cached || cached.key !== key) {
    const graph = JSON.parse(fs.readFileSync(fd, 'utf8')) as Json;
    if (!graph || !Array.isArray(graph.nodes)) {throw new Error('it has no nodes list (expected node-link JSON from graphify)');}
-   cached = { key, summary: summarizeGraph(graph, root) };
-   summaries.set(graphFile, cached);
+  cached = { key, index: indexGraph(graph, root) };
+  indexes.clear();
+  indexes.set(graphFile, cached);
   }
-  return { ...empty, graphFile, built: true, builtAt: stat.mtime.toISOString(), ...cached.summary };
+  return { ...empty, graphFile, built: true, builtAt: stat.mtime.toISOString(), ...graphView(cached.index, SHOWN_MAX, view) };
  } catch (error) {
   return { ...empty, graphFile, error: `graph.json cannot be read: ${message(error)}` };
  } finally {

@@ -1,106 +1,106 @@
 {
-  "version": "9.10.0",
-  "createdAt": "2026-12-07T00:18:11Z",
+  "version": "9.11.0",
+  "createdAt": "2026-12-19T20:21:31Z",
   "files": [
     {
       "path": ".cursor/commands/ado-ops.md",
-      "sha256": "e5104dc8f8ce1f267b1e989826c4e7c35b0aa0782492ce5178795ccdcfb1f628",
+      "sha256": "6a9471fd353d3a00f2c4d1f7bed5d1604516ccccbec4b8a2b7b838cd7fd69174",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/ado-prd-to-wit.md",
-      "sha256": "3a2ab8193005ba558fc3574c7641670103f17fccd77c94547a5a0e1765b51511",
+      "sha256": "2e3781a00a280d13797f123bce658700ee7aa94d7da7891eae247d93b7cce3b2",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/agile-coach.md",
-      "sha256": "97634949d98346f48824c6cf04c260c5fb11e0bd4759de463e2fceb383f9e2fe",
+      "sha256": "3b19fddfb277b8c41195d39b25353367b0157719fb3e21ba876b0133ed41ed77",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/architect.md",
-      "sha256": "1c6b93d91ffb7992971a75e63932860c0d0051c9352759072b82ddedf80f9718",
+      "sha256": "341fba8284e20549f1f06b984accbeeeb7cc65a94e501a292d5744873e383cd8",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/consulting-research.md",
-      "sha256": "ead296e5c6a0695aef1b0bf231756252ba4f2158cd3e5646952a9cc41a24e1a1",
+      "sha256": "86774c9cd12d366d58b91170fb08188b17ae930c14da567b4ff3bfcac03592d7",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/data-scientist.md",
-      "sha256": "371892f48611a2e7a577cd9e1a3609265a92ea8ff6bf0df510ab0f79d0be8d96",
+      "sha256": "1e889da2b3767f2b1833bfe842b663130948dac0ad072d9fc2bd2290a9eba4d9",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/devops.md",
-      "sha256": "7141812ee51c8c23dddf1487d1bfeb264a8a41d70c8b34f6dc19f718bfa4c8ba",
+      "sha256": "c5e7240a79b16407ea3c9e2a8ca7ad48abbc35e22914564ac2e56c9e76ba7a20",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/engineer.md",
-      "sha256": "117e2a16d4e3ecb154b9ab91a98cbbcdf1fe84dc93cbe69211d28256a4637658",
+      "sha256": "622b6e9eeb913c30167a1e3ce00537ad3d1bcbc6bf2b230746c1e9b40e1a041b",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/fabric-engineer.md",
-      "sha256": "34182c117a45628cbef55cb45a8cfc284e0bd68c4b45115165134d8e75ecba10",
+      "sha256": "d97ec4daf3d5924156f9c1ad3da51fb35bbf096a7dacc194968b83f4f7db58ec",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/frontier.md",
-      "sha256": "c4cdb487902b8de62ec18f5a288eaf2365c0f6e9fcde06c07c3bff7587b5c67c",
+      "sha256": "3082aa676b79b0fde2df538699fc050509441cd343bd6d6efcd0166a9056c1bd",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/github-ops.md",
-      "sha256": "0f794dac1c423afdd619b9a44ac43e2621f2b59f22188cf400268b54d64ccdfa",
+      "sha256": "0d4095f2ab04f066bcae8ce35b12dfdc4d7471b981c6a762fa49dcc707a9496f",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/power-platform-builder.md",
-      "sha256": "7cc8d68633444d0e3f0c4ba4750213ee8ad2516915a423298ba69226863baa73",
+      "sha256": "5a6ef0137d7be35085031c36d1669b5ece542565298b133302b29c3300f666f3",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/powerbi-analyst.md",
-      "sha256": "b2d7fe133630196878f73915a21da8d365006031a422654a43a7bc7b61ba9fe6",
+      "sha256": "65f20cafd0d44c6adafab001a6980a3ac9d12ad2d1370424ea1919cdd5730a76",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/product-manager.md",
-      "sha256": "fb06db3dafc39b81900b7b9f84d8b6f1f4673bda5bef147a3964ba7b05ceeffc",
+      "sha256": "c7c7da04e766a376779ac951a6a68cb571e049d62569cf94bb4a596bb80aa498",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/reviewer-auto.md",
-      "sha256": "9c84d09fda3dfc2e54b2e49f7c992eb61ca0bae0ae4ad711c822092f14179fbc",
+      "sha256": "1c9b16fd60ec77448236844f3a7f8c4ae5cbf41b3619c3387bb70bc14e1f2a9b",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/reviewer.md",
-      "sha256": "a6f5873ebb7b72bcf14f2bf338b1f5989a63d3870a1c6fe463a0b8ed9a13b937",
+      "sha256": "2986b5bc6beac352e129226b924d60d05233c88698984c9d35b529beaecc77ab",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/tester.md",
-      "sha256": "2efc400b89ea658675f0f4dc9e15c6a86ca4a74b22a31364f521b8f262073d82",
+      "sha256": "f42ccedeed1f577a12bc62f01f77d5fca343d163f6876207fce130bed1f7dfd2",
       "category": "prompt"
     },
     {
       "path": ".cursor/commands/ux-designer.md",
-      "sha256": "290640fe2a9b1a9ced243bec0691f96c1ac5731f907525cc8a001509deac8a87",
+      "sha256": "a8fbab89269b4a6d3e752f361b86acb182cf12b7279d9af77eb3f42b6970572a",
       "category": "prompt"
     },
     {
       "path": ".cursor/hooks.json",
-      "sha256": "8f4f96c1a50a82e1f0dd80557d1d2d2a759a0eae90d046814c1357cf1b912ef6",
+      "sha256": "6d9d111bfec241abdb50d404883d8d405cec44bb26b0e348c4b6c25a5b38297d",
       "category": "hook",
       "shared": true
     },
     {
       "path": ".cursor/mcp.json",
-      "sha256": "f13a32b4ad7f16b4abf99ab49d290d90f8d1b39c7f02d1a0782e298cb564a177",
+      "sha256": "57391913f993f182508a8a02849118efcab91b49e3cc9dac0560e04ed2afe8db",
       "category": "config",
       "shared": true
     },
@@ -136,12 +136,12 @@
     },
     {
       "path": ".frontier/runtime/adapters/cursor/protocol.js",
-      "sha256": "fa62cc4781a4d595527722094c8dfba7a3680941dca4e4da99d09f611bc7eb09",
+      "sha256": "b73dcdf98b2e6e9c8ee29d9829d47b2221660a0a80d3235fe63ac751057bd9f8",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/adapters/cursor/setup.js",
-      "sha256": "ec71e765406585124c24421abbdb7aa333e0b7e3fd0df03e17bfd5b6456aa531",
+      "sha256": "688e5889520e06585b782a97bc8f8a848628df8ee4e876fe7e6f01e1f9c48325",
       "category": "cli"
     },
     {
@@ -151,412 +151,412 @@
     },
     {
       "path": ".frontier/runtime/agentic-runner-api.ps1",
-      "sha256": "de82d23e1c34c70b27d02a1318dee012f202c044d13b6eb488ca8ebf00fa0d9f",
+      "sha256": "2ef13625782a674fa3f9f405bf6dca982717574d17c535b09da2b605e6e608e1",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-boundaries.ps1",
-      "sha256": "a66a07541adaa76e6f33183f4809e0c4016cb5fda5c8e0d7625622acf1546a65",
+      "sha256": "f239911da3d1cdc045f4336d1e38e00aac362c1731e9c78900b84eaed2bb5707",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-clarification-loop.ps1",
-      "sha256": "eb499622d28f22c1ba83abd42421f80749e97380f9311153ede6d84807b19287",
+      "sha256": "67cc83974ab1b753b29692c163aa4c6b30e2f96793208d7f33b2e47dcacee36a",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-clarification.ps1",
-      "sha256": "4342f969b0f61caebb5b1a73248459182f5ac61bc19828c6effdae877c45ca18",
+      "sha256": "1b05ef9c30324e4d94073dc7829fdf4bb41d34366e048620bd179917e9e00015",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-claude-code.ps1",
-      "sha256": "c026ee7a16fcc536bd37d8c7f86bcbc1b8aff05f6bdc59e808089ad10907c756",
+      "sha256": "a0b4448fe9535388f1afa61c61da5689619b81a3fa7f95a7bf07a38b0dd99cd4",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-core.ps1",
-      "sha256": "b387a6aff39928ecc931efcef1eb2f16e3c0ade253afdc73a6a15baadd760736",
+      "sha256": "255c31f39c18c469a041ee840a6bf8ab0d5c5bac5a82b7c2c166d1d60f7eba12",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-hydrafusion.ps1",
-      "sha256": "9400ef572a429730e9c1386f4f5c7b0775cb7d4dd06efd406d00ececcc855ad0",
+      "sha256": "6a6ce3b0942169316728322a6fb471e4a2a2d101b39513753984f77ecba77eee",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-learnings.ps1",
-      "sha256": "32b494e05a2406a31757a6a34148867d84534943c31cc39d8b03bb810d6fe9ac",
+      "sha256": "86c32a07b169ce2bc9a5e636bb88ed10c6e699ab113e116b0054f75ade69a836",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-llm.ps1",
-      "sha256": "517e441dd6c4a436899d8a26919925161a2f3aa2402874679f64c6e7aea50674",
+      "sha256": "b621508acf82534849a41236dbb6e9a949695b581cbeb69d5dd6a914d624c3f7",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-loop-state.ps1",
-      "sha256": "83fb3d2f9c41bcd4e9b96e3de6129b74eaa04ee2ad9fa14493a97e0755645edb",
+      "sha256": "2ee12ad79bd044bdf0aa2754bac7914a5321b192da8fa32fb3a35c9ae1fcf80e",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-loop.ps1",
-      "sha256": "0a4909dceda666a6f6b8d3a83f4eb6dd75ce488e245513f8ad15f07a43e3c394",
+      "sha256": "c2fdebc21904d332b78458e1b3a60b044a8dcbd8acea8485ae5ffc3dd58faffd",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-models.ps1",
-      "sha256": "730bbf6cab4b702020f395e34c0fb68f8fb6ce0f17e60208b65f3bd2876677b7",
+      "sha256": "8018e0a024c6754eedebebd012d3d848fd1a8fd04e7a5dd249735c33221262a9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-providers.ps1",
-      "sha256": "37fc89b9d1b2b890fb17af72d9630432dfedef2c7c88b0f6ac199aef7acad18a",
+      "sha256": "2e2225d953a17831f4cd7be39eaa7b86dd49742ca2b11a7fb084f51e5adafd50",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-self-review.ps1",
-      "sha256": "172935fdc589aa4e8473c505b134b826ce44f13b532c1bfad3d79638f7b28a2b",
+      "sha256": "8911db101fc2a7079d2581f98d3d4da88c241b582c38cd117352270342de5b5e",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-session-summary.ps1",
-      "sha256": "59ef812fbcde1455ff132f7ae542d3146ee1ca2b6199b91fe1a8b052d7a60d98",
+      "sha256": "e59b28de80c2b3146387a3d4c0613a9a1803906fc3bb46df2efd209c64dfa211",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-sessions.ps1",
-      "sha256": "2aabbb50f19404dc3606861ee361ff145f7b4152ef6724f06532aa9dc12a6255",
+      "sha256": "e16a01f8716fd95cdc387b09480adb64accc720d20b2d18058e1349d3b11f710",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-tools.ps1",
-      "sha256": "d9dc0c3349180b0b17b97213558d7c8547d268c1cd8c83ce9d60fd6d2b839ec1",
+      "sha256": "56cfc6fd6f77ea0d084f24fa447144bd46e297968bf09a999e69af1d0bf9bd25",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner-usage.ps1",
-      "sha256": "3a4fc5ff29901e3a4384a0e5a293215d9f90d74cca3abcdded28bca02362c2b9",
+      "sha256": "ce725ea496eac5c28105a56e078c3a5e958c40970934d2a87d52442e970abf00",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/agentic-runner.ps1",
-      "sha256": "33f0689a2f469c2a25c8b9b284061970d595569e69e84b77def393408499c1a1",
+      "sha256": "0fff2e71ba5505a996a5f8dd5bddf9037482587b39e51068c8908301167a5e07",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/ado.ps1",
-      "sha256": "0caf066afff1e8c201219fc8cb9e320a9187993ab4e27fd40037daf110bb879f",
+      "sha256": "24c64d04ac9f88ee688697a2603ce1697b96901b0ee7d660d8e4558aa8f52955",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/agent-hooks.ps1",
-      "sha256": "fe9c5c7814680dcdf4f0c01fd40c07d0042b76b7e00691e97d3879554ddb21d4",
+      "sha256": "a62f70970ad78ce0a69c9de4007c4d2d0522c25617b3d2bccfc818dcb3f5022c",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/agents.ps1",
-      "sha256": "8dc1ecc960f94b67502a9a6adffd9045735c55d60e2e92042986626b348de520",
+      "sha256": "8c2b72b67cf3bb21c9e4c90da85da1fe5ed01bfd19fa5bd04d06e55abdc75dfc",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/audit.ps1",
-      "sha256": "48339d531a3387ca12d708445259acf553fd37098d96fe9bc5817dd457d87131",
+      "sha256": "6dbdf63a07ff9cd6a911c524c109476732144490aa9af48867a647330c2fadf8",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/backlog-1.ps1",
-      "sha256": "c8ef2cc179301300aac85109d0f312a52ee2b65f23b86cb0c86d229e7b97b42a",
+      "sha256": "7a967498be3a84f911d1def9d8db7aca4abee3d19d84928a48206a03e465e681",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/backlog-2.ps1",
-      "sha256": "fd0cb447990aac1cf5b747bb42dc1b68034b163bf7a2af7d5174af17ca730ceb",
+      "sha256": "61cf0f1145dcb919840498cd187df4a49dc544061ded85b6d054dbc50aad51ca",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/bundles-1.ps1",
-      "sha256": "de538b713a10fb9586378b50f035b8ffb111f5b442b14cafb32f27be84e4b7df",
+      "sha256": "b0ded1da504e7024e37393e393721d800be34bd00c1abfa6001cc4fdb1f71d87",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/bundles-2.ps1",
-      "sha256": "82c3a0dcf55749d97f51efe237f09fdc6ab4277b91644935a7f1cd881a12c1a9",
+      "sha256": "4231516064e825252c2b84c0e6269e90c873368f2fc1fe819e417074fb3f2723",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/config.ps1",
-      "sha256": "7a05b9f50a18001c79627c912e8b26fd9e73ace77807455b514016a9f26a894a",
+      "sha256": "0c4fbe7bce466637a5da3241e654e26b986acaf3347624677ce78251aecfecd0",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/core.ps1",
-      "sha256": "d333129a801902eba7906894626683ca32673d05aab322fd451bc324dbbd1922",
+      "sha256": "042185b0cf117dd55485349d779230b088ce0bc4e19bb211bb0ce9d48e8e34a0",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/diagnose.ps1",
-      "sha256": "2963fc30fd2245148b32d822b3bb82a9384059e40930c65f22461e8c274bb0a7",
+      "sha256": "5b0bc8b0dadbf1721a62e9bc0aef9ecfc2e9c77ad06581b3d439967a8150111a",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/discover.ps1",
-      "sha256": "ab49abe0b56c1b8a53c0f99f4840046331b43a9605d51ddbab578b6f965178dc",
+      "sha256": "9b3c0f0c2c48b9d5264ae2b149433f4472d6af6305325e848f3a909f9a61655f",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/engine-run.ps1",
-      "sha256": "1710bc42972c4dc7cd4ae4976804bc7e977b82f4160715a57d47e4fe45cffdbe",
+      "sha256": "9a4f8fd65fe335c8e5f9b3f2b1bc96ee9358a8ac329517444ec73e8853ee65d2",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/git-data.ps1",
-      "sha256": "a4424a3146fea6bafc53711e70e579a0bfe5946da56df4de430ee9ef2c99ee09",
+      "sha256": "502d221e0a5c288037fd691623260ed28ff6ca7a81c71fa7c9324575e92a27cb",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/git-hooks.ps1",
-      "sha256": "f244d9d3cc524f198763622eae9ad86e36c8add21b6bba15386eed68b7aec463",
+      "sha256": "431908583106324bf18413f21541e2591c8ad031b4f92a946b2dbab29130a86f",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/graduate.ps1",
-      "sha256": "7d48c46e76f097aff959100ef1888a6fa5777c4ba7fbe6cf7ee21e1d6f7b3329",
+      "sha256": "1441ea89caa0fb29a44d068c1fe9f3232df937118b735d71e0ff269ee7305e97",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/info.ps1",
-      "sha256": "0e6cd010cbc56e02a45cb7932bb3b31671235d57be17a167b64253a1db6acce8",
+      "sha256": "d38dde0415f85b1a8866122a142d83efada2d5a5aa86fbee062c43ddcfda7880",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/issue-sync.ps1",
-      "sha256": "0643092fe1fe7398ce7383569c5eadd0f68cb0bf735f833caf192dfd627bf8a8",
+      "sha256": "3c717d8fe943234da2b248d626e6711dbacd014c0e9c24289d6efcf6d5ed5630",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/issues-1.ps1",
-      "sha256": "021b06fd8b69b47e0643a94f711ca3d08a98a38144995e6ba5e780610b975aec",
+      "sha256": "24d79494a1ad943858851e3c863295899f421523dbfa54024219b064248ecaa5",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/issues-2.ps1",
-      "sha256": "6283436d380260fd083aceb1fe814abc3935821b576683b398a3d4d9c5f79a03",
+      "sha256": "829738e8f0fce87cc63a194beeb97d682169861649b41cac727b23d782c29437",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/lessons-1.ps1",
-      "sha256": "dd18d5301dfc80d7101f142fff5bf5769f9e6d4ff3cd7fb0c88899af4260a4a0",
+      "sha256": "76761fdb8707c952fc8eb5916532d1813228b3840d10ecd204aaba137ecbe5b7",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/lessons-2.ps1",
-      "sha256": "b89e703eac4966de804d7372fea7df3579957eeae9eb96729264b141bfe29337",
+      "sha256": "85137fd369c2ab51cca91030f8f4c8cec7de15953c6ba125c9aff4b1dafca8b5",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-1.ps1",
-      "sha256": "f888f0e8a52d99005df9c0d1492bbf2efbba1cfc78663a7d70fc1b2bff958af9",
+      "sha256": "b1cbd31fc0004e6153c0d00bfaa2e884369e5772f0180eec879827d20d39208f",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-2.ps1",
-      "sha256": "b266620617b1c2d0389e9b962d29555c5eae8253777e34c754d35d23605d45f0",
+      "sha256": "e48bec3ac9c665eb1a738d587ad308ebaed92a2c55cec3780bbfccf9f1ef3eb5",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-3.ps1",
-      "sha256": "cbc34d531f240978bcaae39ca1223f6a74935c8da933e9791caa411780ff3355",
+      "sha256": "eb426f8c5ebac5fe5712e5b9716b658de8e7bc06cd10d96fa73ff8a7487a1500",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-4.ps1",
-      "sha256": "e2d332ab874688b5a9807a5e7050a43854181a8dbbdfcd0d291b8ad7d15d7926",
+      "sha256": "0ffa0fa273c8ef7e0ad02cec6e907a90f177b83257c514f0288b8691271ec5dc",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-5.ps1",
-      "sha256": "84176b55570a18a21ff224cba8b6f618e400a596592ac0304a3bad9f65472107",
+      "sha256": "8b9b7cae3eb03bae1a543af1f311524ace1787ed2f93a5bc952d1a8f00c2f19b",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/loop-6.ps1",
-      "sha256": "05f00188a0da05cd403c70f1ef588dd9747652891e0e924c94839079fcd21f75",
+      "sha256": "5e7fc6d3926c845b3467e00532b0e446eb98f1614667c7d8ba7b436f9c9be1d3",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/parallel.ps1",
-      "sha256": "9cf38ffa68c21b6c4c1095189ebd58988438724ec89c7debf01a223fc5edb93c",
+      "sha256": "3170999a1b47032d9833df45f0c05813e77512515853d5281aba69d81dda31e6",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/policy-hook-1.ps1",
-      "sha256": "ee0cc6715d657ea2eedba03e40a94152a535e87ebbd93a1981fddec61ee60642",
+      "sha256": "09972e0d9e60de35b59c4ffe5dd65b864aa1c9d8ba7d6b6cfe3f609c247e6ce9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/policy-hook-2.ps1",
-      "sha256": "f1fff4fc5d174d8b6d66f82587b718d4a19f59965852819680cbb6a98ae361dd",
+      "sha256": "2d64f15950fd6483056bed850e43bf92f10a04c73440539913390d473490adc9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/providers.ps1",
-      "sha256": "e6624228c036ecc717b2e4f836d8f8d6c26e0680b2c48b4ddd6df938b6cb0b1c",
+      "sha256": "c96d60bc395c2c9cf5e653810dd0e8dafa5c85ea155a8ceea0333f27e7654ae9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/sprint.ps1",
-      "sha256": "bb41fe2c80728a38d62af9b8d7dd83a951c663c0dab6efa32b0510d2c1f846a1",
+      "sha256": "f57429468e49ff024c545374f3856475e0c33c996d3367138cf345fb4258b69a",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/validate.ps1",
-      "sha256": "991f0f2b40d157c9dd5128b5f0296952a54fe01d1cb57c04bd42898d31ed2427",
+      "sha256": "555bba8c9baf30bd18c158914f195df3778c5416033b5324ec69c23950077816",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/work.ps1",
-      "sha256": "520f22c047124fdd5b4cdaab301a30a8524aa6b7405aeea4791e51c819b31703",
+      "sha256": "33b0bfb84ae8ff6a9c608e9ac05a680b6eaee15c103ed9bbab9b2e65c60394cf",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cli/wrappers.ps1",
-      "sha256": "b2ddcafcf4d046c9cbd98b41cf4bc69d86fdf460ad8c81b0caa129d14d55eba2",
+      "sha256": "5a914fac595f453a0a63d82d959c4cc9c487d678e6b5d9dbc691480b9f278aee",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cursor-hook.js",
-      "sha256": "ec56ac8eddb83894e0c4db8b07a3cb800b8c377b26ee75ecf8129e1beb22f7e9",
+      "sha256": "a5b943f24fba4139777ebe9a9ae22d0804a9a82db313c272ac01ef2d2e5cf7c4",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cursor-mcp.js",
-      "sha256": "43c60810b1ebdbcf1fadb6e2e5c15cb375a170789096b23dabbe0e6f4ab456cd",
+      "sha256": "a7a7bc4088e452e0ff00c0ba9a08a513eeb07987944684a12fa0f4f7152aa4d9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/cursor.js",
-      "sha256": "5475c223403ce8afc5af0ecc9b6feec67b4c4bb2353e1edc52e9d51764e344c0",
+      "sha256": "d38fabd864c4070d82157a996774383ab8a06859869e8304dc31cdff2e10ec5f",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/frontier-cli.ps1",
-      "sha256": "1e6baafc1e62535b701c45d38a863c78dc7a42d145f3d56936104a228b399e5e",
+      "sha256": "d32db87b3c645bc20297b7db9f81f6ec2d06753fa97ed2637e147bcd1b3690e2",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/frontier.ps1",
-      "sha256": "0706e554f53c55e091024d6dbfe09ef25d4b359064b6cfb45d392fc092e9276e",
+      "sha256": "4eaa3e995a819b6b391feb565da749429be6a5adcd184197a08bd248e0ddc2bb",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/frontier.sh",
-      "sha256": "0740de05b34d8293525d7bf13483e6528fc62bf8346ad5d61f84efdc0bfc332a",
+      "sha256": "806e2b1f4a61e75da0ac43850bb8e88a0ac94417f7cbe08ac46bc72245b995f0",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/guided-interaction.ps1",
-      "sha256": "2a6c4d7e460852abcbb24e381c55ab43670821f48ae5dfe819d2f647a32bc423",
+      "sha256": "0df02a09aa311e3979a1b032a19d438284109d7a331d8bfadf4ddc05d688f440",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/hydrafusion-policy.ps1",
-      "sha256": "3928e132b0faf7e5238f650f2487bf4ccf9d82fdee18c5be653c07f984c23418",
+      "sha256": "b09b40b35bd4d090467de271d61c41ca6f4cd242683a5137fd12336472f4dda7",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/hydrafusion-protocol.ps1",
-      "sha256": "a90074835a5a5bfbfc2e54310000713742ed5b1b02b9cc5801253193da7d1c27",
+      "sha256": "e8fd813a0df911496e2671db78a63b199c97f9d1292178679a31baff826485b4",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/hydrafusion-workspace.ps1",
-      "sha256": "1dbd6f513d442a3a21dbec4dad899a72674b7f137279a8b20500a9ef14e3b39f",
+      "sha256": "3c300d8a57e43771705eb471c2334a5848bec0b01a2038e36242994aba7229e4",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/hydrafusion.ps1",
-      "sha256": "b1d5ddb77f66d461a2ec06a3859b67db3312e0bfebe6e13f5094602c4afe30fa",
+      "sha256": "bd7554d4536d2eb7e930feeee59faf6ed9137103fae8ef6756967d39a5ac3ffd",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/loop-engineering.ps1",
-      "sha256": "3f23b711db33d6a8d08e50251e1d4cb8539b0edbcb031ca8744fc430dc5375f9",
+      "sha256": "280038816a0fbf6fef8309e0e237827634751db7044e1a2441a3a555bf414a7a",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/loop-static-checks.js",
-      "sha256": "e29d46d981e9233c06c8142bd3bb9116bd951991efae634aaa37bb60bc869cfc",
+      "sha256": "4b012903a91e3146b6ee96ce2db5a8041633922d5d99cdd97195bfdc570272a5",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/mcp-server/index.js",
-      "sha256": "87c96d1d854472f5750cd30bf9dcfa78a5a0f34e7d7b198b3325c14e6943dc53",
+      "sha256": "5381a2c8c0d51e601064111c64af92aeb67669466533b453469149c7410a4b70",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/mcp-server/package-lock.json",
-      "sha256": "7c9ca86ccb6c8cb797deb618c80e2ca3be3e5cd56f6e6b3c29b2bfeb37a3ddc5",
+      "sha256": "acf6726e730a0a410cbc29552cd9592b4211fa4f1dea1e9ebd148b67a821efba",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/mcp-server/package.json",
-      "sha256": "d301a4b93a1555fd0d75310c71378766b37d75841c9647fc8abbf304babd56b3",
+      "sha256": "da19c2ff94971dfbba7fc50c5872889aae748d3145f607700e893260bd8c80f1",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/policy-hook.js",
-      "sha256": "f7eaa6da8dac3d0e6cc898253baba3125e69ff3710295af8b1bc5294e17758dc",
+      "sha256": "c2a6f0bcbf7629adaef42f5ad07e6f154fbbfc1450430058fc3be0b8a09f77aa",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/repository-context.ps1",
-      "sha256": "806cc9c2a3c8269151a5e4c9decf04f14573cccfc84bb19d9ab0dbf698495b06",
+      "sha256": "2eb91da2557cce57f1585844027db5cb547d68475d9382b9adad2acc7a883f81",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/repository-parser-worker.ps1",
-      "sha256": "0b3c4addf14ec5fce5ce1a9dca78a1828fb7889ac686487566746688af7c864d",
+      "sha256": "ab2374580292c4b1f2f1016eb0b3ac2aa247122e9aae0481a7da4cb55977e8ae",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/repository-parser/index.js",
-      "sha256": "5ae614a09244c5509eabc4775bf6b969e7e4ffe4b575a5fd9f71af393a96a28b",
+      "sha256": "a9f2272349c0cd0a3d13b839dac552b4ca3746cc8b703d1a7fbcdf85cfc32d0c",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/repository-parser/package-lock.json",
-      "sha256": "435dcdfd7a4b7e524e49ecfd6cec3861fac9cd6202bc08241a5617bb9860e649",
+      "sha256": "a52e84685b87bda7f60fbdc1fad95c1bd93bde35ed24126772f0cd9a2e0a4ccb",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/repository-parser/package.json",
-      "sha256": "10313a6a336fcb6be90571d1b584336906b94cbd1753f313bcb4d4852f447338",
+      "sha256": "acacdb4a895bb7a7ec3c6ceb95a383dd7c56291ea7b4c93bfdfa369c42cfa0ed",
       "category": "config"
     },
     {
       "path": ".frontier/runtime/repository-process.cs",
-      "sha256": "35a131f5b74622c4efc86987b7d455d77f0b0216929610eeb8e46d30f9264461",
+      "sha256": "5ebb3dc93697b31ae4feffc47e14fb3ad89f4e40d2827d43876b358d983200f5",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/repository-retrieval.ps1",
-      "sha256": "a81630742c7c1be6fb7335590ac7226d728f1dda5e56029fd34cd8b34bc79974",
+      "sha256": "d7590901dead70ae997e3de6e0901794deb7d0ff8d51c7c0fcc41ab1643d23fc",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/repository-symbols.ps1",
-      "sha256": "74f0a1ad24ced9c05bd9287436af1b74f9a68b22a187c59e9694e2e10c71a8f9",
+      "sha256": "1530cedb4b2aaba4446f84c1a84764db56d15325446f14f3dbcaf8fd5d102492",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/workspace-sandbox.ps1",
-      "sha256": "b3c07832c69ade821e098dcdfd6d55f5f4308f2e3296e5700e1ec15fb7b02d1e",
+      "sha256": "beaf8bd95290322d74e9ee226fcc11ace841df065a7e92c47d9f4ec99799f0c9",
       "category": "cli"
     },
     {
       "path": ".frontier/runtime/workspace-state.ps1",
-      "sha256": "f289e28a0e17243dcc37411a600755ad9b8e7146d50b462f6ede9bdb1b344e92",
+      "sha256": "3075a5e4726da9dd41a70479523f17044da8de6bef9039ccb2c436a0bc56b41f",
       "category": "cli"
     },
     {
@@ -691,12 +691,12 @@
     },
     {
       "path": ".github/hooks/copilot-hooks.json",
-      "sha256": "eff26d7e792da1245c5b603f392a7a4d9da187e8fc6270115c3db879894fcf87",
+      "sha256": "af5b8100a44612dba33fd42eab4f6da5eae5fa3b750343bba6a62e9d6bbde0a6",
       "category": "hook"
     },
     {
       "path": ".github/hooks/scripts/signal-capture.js",
-      "sha256": "88ce7ad55f509f1ea38528fd9a26631c82aaf659a707ed00007fe3e342f3d2d9",
+      "sha256": "38fd8c206f7f08ac112fda6d4ed84f34a1e9ac4fd49437aaa37902202792f6fc",
       "category": "hook"
     },
     {
@@ -886,67 +886,67 @@
     },
     {
       "path": ".github/registries/pipelines.json",
-      "sha256": "19e7f16e30ed24ed584d0047a8297e20dc15ee69314c0558679585896a7a9873",
+      "sha256": "fdb1a07521a1959c3794b7d45e786daa2c1589c270f5323a086d26a697da90ff",
       "category": "registry"
     },
     {
       "path": ".github/registries/routing.json",
-      "sha256": "6e3874ea3c00997478681caee569a8375e4ae2f5fcca0b22cb455b47cefee606",
+      "sha256": "5eb62ea27c4fa4cae51d5228d4e6bd4770f110ddb77f921f8caa486a40e9b5b4",
       "category": "registry"
     },
     {
       "path": ".github/registries/skills.json",
-      "sha256": "3c91bd07b4f4001d7cc4f3d816b660ee7a2145bf8fa0c52cc8c1bc88ad8ab317",
+      "sha256": "0486e13ea20da838589d9447124fdd84db227b2f1d8635f81b2d9016feb6640a",
       "category": "registry"
     },
     {
       "path": ".github/registries/templates.json",
-      "sha256": "9c8f29e65d7db193eb2a75a98e7511529efa7e13c71aa6615f661cb05c4da04b",
+      "sha256": "035299c4b3aa7cab5e56a6459f847a75e6bc4927762ac0f6ab37396584be915d",
       "category": "registry"
     },
     {
       "path": ".github/schemas/agent-frontmatter.schema.json",
-      "sha256": "2e43e793b1ae19d3a0e82c819c1824aef3f8694699846e94ceeb3ce55a7a4f87",
+      "sha256": "1dcc351f023c6bfc197b986c13bb22b2f90b8ff5780c0c4f049a01587622547c",
       "category": "schema"
     },
     {
       "path": ".github/schemas/clarification-ledger.schema.json",
-      "sha256": "e8ecab1c443af8a0828e945ddccacdcd22c3adc24e13dfaf583c23a36609f2ed",
+      "sha256": "71bfc7a2d8c08d500980806d643b07647814171f7541a60db33218d2a916950d",
       "category": "schema"
     },
     {
       "path": ".github/schemas/frontier-plugin.schema.json",
-      "sha256": "6d14c7c07f873cab875ab42e0886c33e6c8448817c91e3adca695b0c7cebd617",
+      "sha256": "d47c4f1d9de061883f29b250ada6cb31e53411dc746a25ebd4691bc227d778b7",
       "category": "schema"
     },
     {
       "path": ".github/schemas/handoff-message.schema.json",
-      "sha256": "baa4c9c4ca85edd5ff8e5b18e92a7b16d04018b3d138313676fc09f8214fc002",
+      "sha256": "995b74a3a4967e0ed05214e5009cff18f812e9340bf640cddcd4a8e0e289fc67",
       "category": "schema"
     },
     {
       "path": ".github/schemas/instruction-frontmatter.schema.json",
-      "sha256": "f154714778122612d91db1771f586f9504f964f8448ae9653ef5bb2d4c6e5fc9",
+      "sha256": "08b3b99f70f84e5053a7111d4a2b4a6f97c00b26249a66d3a2fc6f9f3337967b",
       "category": "schema"
     },
     {
       "path": ".github/schemas/pack-manifest.schema.json",
-      "sha256": "ae2f1353eae9146d3c6d965d171309028a2de02356a4a102f04a9aea347d0720",
+      "sha256": "cda8d30c4d1ba7bbe8676b3ebb4af81ba80de3f605f9c9f5c6078f8a2b3d2a6d",
       "category": "schema"
     },
     {
       "path": ".github/schemas/plugin-manifest.schema.json",
-      "sha256": "b1055556e1d580cb96b0464b87abf1768b4ede3a939115c72f719d2490f60e89",
+      "sha256": "817f1bf9e8baf4c30575a5cb25f7a37d478b97991a8b9d1a9d0674309306c339",
       "category": "schema"
     },
     {
       "path": ".github/schemas/skill-frontmatter.schema.json",
-      "sha256": "2a8880494b3b0d428f46dd6cc00ec497b58cc042efd798f57daf400852e1cb04",
+      "sha256": "bd28c8f4720516adb22914e1fe646f3fa4aaa59f9b4466f1f3141977b44ee1db",
       "category": "schema"
     },
     {
       "path": ".github/security/allowed-commands.json",
-      "sha256": "89be8390e188e6b1c0990696861339dd62fee963b7dfc3f143887583f314e937",
+      "sha256": "fb74795a121c8a27c98dcfe2c0758136f44488bc61abd7d8396b398677937c25",
       "category": "config"
     },
     {
@@ -956,12 +956,12 @@
     },
     {
       "path": ".github/skills/ai-systems/ai-agent-development/scripts/check-model-drift.ps1",
-      "sha256": "0494adb569ab525adfb5c57692b4e4241501d4a3cef00da23276c2055ecdbb27",
+      "sha256": "662fdea78c61b7544f439fe9e3c28842b1e0e79b1f11c6dfab430c01cea42b59",
       "category": "script"
     },
     {
       "path": ".github/skills/ai-systems/ai-agent-development/scripts/validate-agent-checklist.ps1",
-      "sha256": "7129598ebc2b7001b310e7bb03b6f103742e83e67f85b45fc3af8edab2d31f5f",
+      "sha256": "e2d17c2051c2de7f5d2f396df0c9e6d56baea75fb981342cf350df2a183abdbe",
       "category": "script"
     },
     {
@@ -1021,7 +1021,7 @@
     },
     {
       "path": ".github/skills/architecture/cost-analysis/scripts/estimate-cost.ps1",
-      "sha256": "9cd680f229314d268c8e85ee746613635d4f75bb730bb00e82bfe6ab2eacd1b3",
+      "sha256": "813737dded769e0dd190bb29c8b70dc93c9a49703413d5a6f4ccbb7d2ee26edf",
       "category": "script"
     },
     {
@@ -1031,12 +1031,12 @@
     },
     {
       "path": ".github/skills/architecture/infra-governance/scripts/check-infra-governance.ps1",
-      "sha256": "16ec2b20b2b3f96dc6c0a42eab3e501f07d12125ec2dc3f2e50d169587fb7937",
+      "sha256": "65e9fb3de555e1c70a026fcdfa1859b687214df5a2a9b2bf09c8c7d45c5a5770",
       "category": "script"
     },
     {
       "path": ".github/skills/architecture/infra-governance/scripts/resolve-resource-name.ps1",
-      "sha256": "ca62f257f471805456eacedb4eddbbed15071d91597ccab8b5aa8cb8b2fb0dc6",
+      "sha256": "dd89f79682a36a11180aa7b0801944d4f58c8b5a7d67276ca5d0c32bc25a652c",
       "category": "script"
     },
     {
@@ -1051,12 +1051,12 @@
     },
     {
       "path": ".github/skills/architecture/security/scripts/scan-secrets.ps1",
-      "sha256": "3da07c2942dd8856f4f210263843b5de6cfe2b7db8c0362f40f514eb8e7dcdce",
+      "sha256": "3e3e0ad64912dcaf323b05203e2d367dc4c510269dd1c6e420b73735d9f7cf54",
       "category": "script"
     },
     {
       "path": ".github/skills/architecture/security/scripts/scan-security.ps1",
-      "sha256": "dacc4c4d7fb0ddcd299afb3204604215f8ca32a2c672887f94dd170bb8dd4ee2",
+      "sha256": "1e4100a05fd4563d40daf6f3d1bd849f73152d7a8c560e75e0686af199126701",
       "category": "script"
     },
     {
@@ -1091,7 +1091,7 @@
     },
     {
       "path": ".github/skills/design/design-system-reasoning/scripts/scaffold-theme.ps1",
-      "sha256": "36f0b80c0161a17fec7349cdb49cbf3578fe639005be16ddc94d74c7ebd16d33",
+      "sha256": "d06ee65034b90ca90a179c28cda427aeeb5e4d15091ac9f2580a5d0d5a28cdc4",
       "category": "script"
     },
     {
@@ -1141,7 +1141,7 @@
     },
     {
       "path": ".github/skills/development/code-review/scripts/run-checklist.ps1",
-      "sha256": "d591d9b9af5c8a742dfe8b38bf506babed904321fec66568e232e533db13967a",
+      "sha256": "8ac2265ceb7ca395b74aea419e8a8dc23242e480299df010b8340907bc72061b",
       "category": "script"
     },
     {
@@ -1151,7 +1151,7 @@
     },
     {
       "path": ".github/skills/development/cowork-plugin-creator/scripts/New-CoworkPluginPackage.ps1",
-      "sha256": "17eaa5ff1977b3150ca457605065139150c4378b494b105af4a80a76ce405d95",
+      "sha256": "10f1066a7f227c6b6bf8fd36037e08de6877a87487c0ac897d222a01c90ffc0b",
       "category": "script"
     },
     {
@@ -1161,7 +1161,7 @@
     },
     {
       "path": ".github/skills/development/cowork-skill-creator/scripts/New-CoworkSkillPackage.ps1",
-      "sha256": "eba4624e08429ae965b6ddde1996de9e18d97167eb4ccfbba1e63bb0d11c2e5c",
+      "sha256": "4fb96f55cafd30d9d52f65697ebaf59d621c1ff8b3a0685e9d9f635dbd37f023",
       "category": "script"
     },
     {
@@ -1196,7 +1196,7 @@
     },
     {
       "path": ".github/skills/development/skill-creator/scripts/init-skill.ps1",
-      "sha256": "496f84e56e4cfbd2f1cac308f18b942f88f73f170a72b7e922606cb661462589",
+      "sha256": "393a1d31528bba4cb36b5d913bea39d30f3bd3c71ef483a0b89e637487694498",
       "category": "script"
     },
     {
@@ -1211,12 +1211,12 @@
     },
     {
       "path": ".github/skills/development/testing/scripts/check-coverage.ps1",
-      "sha256": "917d930d1744218631ff81bceda0a01010dbe13938866d5764c59a4ad1ee2376",
+      "sha256": "56850cebc26deac5f91fa5ad950160f03664c13fa3542b90bc062bcab278aee7",
       "category": "script"
     },
     {
       "path": ".github/skills/development/testing/scripts/check-test-pyramid.ps1",
-      "sha256": "b654ef1a8ad502b402188f272c173d9d7e4b455bfa53c893288358f342605145",
+      "sha256": "3d5b677364bd2ff085be27cb063dea9672317ada3a34e908f475a4c496dc8d20",
       "category": "script"
     },
     {
@@ -1421,32 +1421,32 @@
     },
     {
       "path": "packs/frontier-copilot-cli/install-user.ps1",
-      "sha256": "35087f7c841d59c1f6802089aa67a0c4cc7788459b163bc7c557ca677f65dcaa",
+      "sha256": "27b93fa1d9e6556a5dd0dda671e70eb15caf86433f6de9a4c4aa65ec8e5b553a",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.ps1",
-      "sha256": "65c0de3209171fedc2ea55b31455e64d40893fe0a78112552f2b786c4c01e97c",
+      "sha256": "5ed094f3f668a72b173a5f10d732b1cae9a8b247dd0470a04e2b655d55c94371",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/install.sh",
-      "sha256": "fc8bd0f0c9a89d8168f03e7d6330fd310e1425b84835f7caabeb5ec2a9c61f12",
+      "sha256": "4d0ba614fb7f6d437c370159989573ae0d2f0e1867d35ca730d6c8d94ba681e1",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/manifest.json",
-      "sha256": "cb3b3229bd64b978a69c1c2996e145c6a86078ac733846ba59116daa79acbd7e",
+      "sha256": "2133653399ff64875ce8cac2a5d6939ec427164b8b7ab3f4d2f95476544da785",
       "category": "pack"
     },
     {
       "path": "packs/frontier-copilot-cli/README.md",
-      "sha256": "7fba39bee58584264e667786749439e3421188f75be02ae8c2866324fa841513",
+      "sha256": "70b882d378ee52c8df6a8e9d0d4e7202d2c8f9fa4ff3bf16e4191d988cc63228",
       "category": "pack"
     },
     {
       "path": "packs/frontier-core/manifest.json",
-      "sha256": "63d79cf2f7b7aa5e8e9a2c6f04b5423e5c0f608b37cae26bb59edd6bc1f47e05",
+      "sha256": "a0ab961b0fcc32b83860813116f787ade09fcd266141f96ea099de4c867518e1",
       "category": "pack"
     },
     {
@@ -1476,232 +1476,232 @@
     },
     {
       "path": "scripts/audit-vscode-mock.ps1",
-      "sha256": "7683fa23b2657abd35316034805fc37e8ce79e0d90d09e38d6e53f63875e840e",
+      "sha256": "5d0d00ee9d37c5abe43cbb78b71cfd8b51587a52beb0bf7606ccd4dbeb3d8f24",
       "category": "script"
     },
     {
       "path": "scripts/budget.ps1",
-      "sha256": "23c9cd53077b3e1b963837d367c17ca29e0d5dc1beb7af7bff9df14f8ed5dbe6",
+      "sha256": "ded9346844c836e4fe299e3dfa9b0c6b97b3c8233d94ab1d30ab521742d812ce",
       "category": "script"
     },
     {
       "path": "scripts/build-landing.js",
-      "sha256": "ae02bad2f000334fe805c6e72d9ebdc817f41b9bc4a85af6b3b8b48c70968457",
+      "sha256": "c6f79f3bb4a25f6bf685bf202c4d27db0ad2516fb85a38e04bd9e60b938290c6",
       "category": "script"
     },
     {
       "path": "scripts/check-coverage.ps1",
-      "sha256": "6143be29a1aa6b60d3086433990eba740b33d4422bdf4340b5b0acecbd56bdb6",
+      "sha256": "214202e38feb6b78f4c0d847f40850e28584119ca22feda4e9cdf8b1f565e9d2",
       "category": "script"
     },
     {
       "path": "scripts/check-harness-compliance.ps1",
-      "sha256": "e737389d456dfce868766141923c0cb27e5b14d040d1f487074682f96529e669",
+      "sha256": "75d7a5483bf0cf8b58508cb4333505173a3de32c8d7f112bc603215a46de52ab",
       "category": "script"
     },
     {
       "path": "scripts/classify-issue.js",
-      "sha256": "e6feb74cb174067dc9ee2975f4d201731aa857cb32771ae0e3a3aab7739a3735",
+      "sha256": "1f3277129a6e917f53d978a38f29d914017ac7a072f014db038badf5e6038ace",
       "category": "script"
     },
     {
       "path": "scripts/dream.ps1",
-      "sha256": "857fb26f65323e093180ec4b6c748d88ef02005b88a86272d96fbcb139bf1752",
+      "sha256": "d593c59e9952a7da79f4b4fa686e518fa0c07e56cbc67901c9c2814532c5fbe1",
       "category": "script"
     },
     {
       "path": "scripts/evaluate-repository-context.ps1",
-      "sha256": "79ffbdbb5ad8a86c2171fb2fbd5e5550102f52da5621542d5a332367fd0ca130",
+      "sha256": "c3f33972e5192519e5b52bd017fa2b4f4ad18a2f618bed438fcd42f2c13543fc",
       "category": "script"
     },
     {
       "path": "scripts/export-portable-skill.ps1",
-      "sha256": "1162a5651b2f49caa5df132cca8c5c466e7057182925277cc8adbd8ba056b6ca",
+      "sha256": "4a232c0d74a25ca8121eb1a1aea45159916285043e22d692d18bbf1ec8725246",
       "category": "script"
     },
     {
       "path": "scripts/generate-registries.ps1",
-      "sha256": "130c9b6328f4e378c3ba0dcc076961e0730632a9c46d4318205f349fa6a7ec30",
+      "sha256": "7f040345673962a55effff5fa474039a9a4bf4fabc4123dcb930609567e60871",
       "category": "script"
     },
     {
       "path": "scripts/ghcp-review-resolve.ps1",
-      "sha256": "750693256041615cd2839b43b13ba8b7833418af5fe5af0d58a4dc79cd4844e9",
+      "sha256": "460ebd98f83d4b3c24c60396adc586ba8d1a84238e16708b11b2b964e35842f9",
       "category": "script"
     },
     {
       "path": "scripts/install-manifest.ps1",
-      "sha256": "cc71b93fc9cac1e3620ddbd5749ff64712298d932f11ad5387d32b1aa886fe55",
+      "sha256": "410f436e01b6d8183b9339d3534cdd962117398252710dd8221d59a822874d9e",
       "category": "script"
     },
     {
       "path": "scripts/land.ps1",
-      "sha256": "bf26a2e982559e05924b8201959bdaadcafacfbdc8b9b4183934fe34fafe014a",
+      "sha256": "9f37d14c7e656ab94cc88766a211598585ea503b2c13ca743dbe5f1aaa01406d",
       "category": "script"
     },
     {
       "path": "scripts/meta-harness-inventory.js",
-      "sha256": "ccb0adac3f8839e51261ef9e190b893cde2f749bf0993a051de13a09c935e631",
+      "sha256": "37fe83cf71f428246347f86c2c6f5957587d26385a4d8d8af9e67d070356d3dd",
       "category": "script"
     },
     {
       "path": "scripts/model-council.ps1",
-      "sha256": "5d339ff1d0ebc62f76664e4bf705bc9d4b262f6af6f3d4a846f732a74c456d1b",
+      "sha256": "3ca91207dfb2d754afc4aaacda00fe7bdae420074c7dcc6e9e9cdea3d1e6ac63",
       "category": "script"
     },
     {
       "path": "scripts/model-route.ps1",
-      "sha256": "6bc54ef461911496c21e43b7c87d6bbaefeb245812d59ef6cc80c3c5e10cf2e6",
+      "sha256": "56a957ecd044110f95b938a7acff546c197ef813981eae9ea8be65c3146a3a9b",
       "category": "script"
     },
     {
       "path": "scripts/modules/CIHelpers.psm1",
-      "sha256": "fb54e5d1f346f0f1a8a56187508815c74e7afa9328ede0ada8ba5914bac15cfd",
+      "sha256": "956e493cb076e80c3b2b169bbf6222f519920ae5d1ccb5949ab8675d73b2022d",
       "category": "script"
     },
     {
       "path": "scripts/modules/SecurityHelpers.psm1",
-      "sha256": "ca4a3ee5553913cb6083fa208ba7d3b305c9e4046285f1edf34f3def53e8be4a",
+      "sha256": "d51ae494450058b0326265c0b3ffce7908d3b76836492f0bba0920b01fa34c34",
       "category": "script"
     },
     {
       "path": "scripts/parse-yaml.js",
-      "sha256": "629f39318447999c6c4402ec64dee5ad0c13b31bda80dabf4d2465ee9befe928",
+      "sha256": "65ec288a1c13355b9a3f3f1ad015503621cb148481ebfedc1fae787a93c3c61a",
       "category": "script"
     },
     {
       "path": "scripts/plugins.ps1",
-      "sha256": "980e9c76d36ca25eef50b56bffceb685e3d0420595c218a9045591135bdf8bd2",
+      "sha256": "9f62dde9ddb60b56fa5462f24f70bfb4873ee96f44340b671f288b651606c89a",
       "category": "script"
     },
     {
       "path": "scripts/provenance.ps1",
-      "sha256": "7e4dc2e2fb2dcb33d2b6ba8e2d5ce5bb28aa19f5525c703fae51ea8673e7cb1e",
+      "sha256": "01528454f9a110978fbb78fa4e1ac72cfcd713960a705be4754da4ed72f3991a",
       "category": "script"
     },
     {
       "path": "scripts/recommend-skills.ps1",
-      "sha256": "a93fa2e402dfaaf5a8057ad40a3975212cdc36a333922eee9395d3d23c32ec99",
+      "sha256": "fc537d57d5596b6ce2c8fa61a5de77587f5980a8754117cdad91935dcd7e6561",
       "category": "script"
     },
     {
       "path": "scripts/repository-context-evaluation.ps1",
-      "sha256": "47eb347c56c693679a185505b003356eb2fdf888d74d87c07ed02ec6cf877f6f",
+      "sha256": "110c1a50989b8c41f0f379f11bd75b2d0a1fa30f2e03fa897c226f4474e3a1f4",
       "category": "script"
     },
     {
       "path": "scripts/research.ps1",
-      "sha256": "331c3db2848f1ebb027a9f4ddd36ac3edbccfa994f24afe8cc0b15fb5f0bc1ee",
+      "sha256": "10cc9696ce2f8549f7fbc72545576a0175f433c9f42e29e6e7839a43c43becb8",
       "category": "script"
     },
     {
       "path": "scripts/run-ai-eval-sample.ps1",
-      "sha256": "6cca93968dd595de3d39bc2c534422b2335d1f27bdfb21560b14f7de32d44058",
+      "sha256": "a59e83bdfe30b7aff10ab9e4f399fd2f3079c68e5489beee29ddd74d0e48fd36",
       "category": "script"
     },
     {
       "path": "scripts/run-psscriptanalyzer.ps1",
-      "sha256": "82821390f933cd858dbde3a5d4fdff382e6d7fb48a5ac124dc51c731089f17e6",
+      "sha256": "f90f74d7fd8816a3114b7f564fd7a779ec802df6a2efa02955712d8d543978ef",
       "category": "script"
     },
     {
       "path": "scripts/scan.ps1",
-      "sha256": "5b3b189906d385b7a194ec025cbc0999dc05306df95e700b3429c65c32647b6b",
+      "sha256": "0fd4a94305ef9683e99970d70b273f61ffe08c0133a20db6bf2768722a290dd8",
       "category": "script"
     },
     {
       "path": "scripts/score-code-quality.ps1",
-      "sha256": "09d7fa12018b6a052615b22f2c97bbb64300329b038100424c1f262e8e89661a",
+      "sha256": "5ae50b737c4b3adb735b91e4948baa11b510b65c2de5216e96dc3507db335035",
       "category": "script"
     },
     {
       "path": "scripts/score-output.ps1",
-      "sha256": "77d088285d7270d6a7007feed1b00d9076ce930bc66e3ee0001a306178c87cc3",
+      "sha256": "02ca6c5f738268fc4e96489be1f94b0a1d2530eb8db412fd73db144973dc07dc",
       "category": "script"
     },
     {
       "path": "scripts/score-skill.ps1",
-      "sha256": "72affcada58533bac88f1a065a955e9c2b46f38ede98866f8f4ad39b230cafaa",
+      "sha256": "8317a4aa26711614cd18e14176df2331d46a102c35260770a157a0f68a3cba35",
       "category": "script"
     },
     {
       "path": "scripts/score-stage-gate.ps1",
-      "sha256": "f5e2dc8f3a084ba969a8a859a60edc385b6ca56db0595679dde3734b6267625b",
+      "sha256": "32b947621401517fd2136b2c8f1481b0172da6027a6279f57d25324253c41bfa",
       "category": "script"
     },
     {
       "path": "scripts/scrub.ps1",
-      "sha256": "64103fdbc73d0a5dbccc5d5ba3ca9f05ce854bd31d16f4b692f150ff4d688162",
+      "sha256": "04619cfbdcdb5b843d2ee1929819c2cbb19d6e9439ea30d5435d207ad665a972",
       "category": "script"
     },
     {
       "path": "scripts/ship.ps1",
-      "sha256": "9487dbc58c5c3460f6589d220cfc7dc0d720f6131ff4f30b75f280e2f750798a",
+      "sha256": "9a3712865bbc4f605fe6b8b4c64d916c70b1c6aaca877a45302e0d32c4c78fbf",
       "category": "script"
     },
     {
       "path": "scripts/stamp-package-version.js",
-      "sha256": "40fad6ca5d3ab38c023a3bfb4b99630c7a45e5185cb476002867cdfad70f4f54",
+      "sha256": "46e7a787c19cdd989abf3d3e5041b7f8797dd428f40ba86ef6385dd0008d6408",
       "category": "script"
     },
     {
       "path": "scripts/stamp-version.js",
-      "sha256": "307bdf3874533fb940e6f80d2eb6dc11bc3114cf50e9b2b09077ac83cca90076",
+      "sha256": "b948c5f6a33f6240a670dc3f3b1846cca5307de62c8f683a144978515271739c",
       "category": "script"
     },
     {
       "path": "scripts/stocktake.ps1",
-      "sha256": "b0b12584f0a951bde9bb594d2475d80da0303ce86252f79c8bf02ff995579462",
+      "sha256": "4c0f9ff01de21c80c118aea038793a9e64d0acd20269adee1881db63644e42c9",
       "category": "script"
     },
     {
       "path": "scripts/takeoff.ps1",
-      "sha256": "e50362ac49fcac6af8d41f4d90cf798945bece343966ae1bed630a88bed50a6c",
+      "sha256": "fc7392321ba9b949249065e85046e9ca7171d5dc12e4acc0409e0082bc0bb2f6",
       "category": "script"
     },
     {
       "path": "scripts/task-records-store.ps1",
-      "sha256": "bd4fecdb0aec3d0ef8b8de8e662df8de54d464c604ef3709aed9bd96553463ee",
+      "sha256": "e67e34ac210c3e1bb8de56a60434ffe1333d83fa9213b69ec90e12dc2df16a34",
       "category": "script"
     },
     {
       "path": "scripts/task-records.ps1",
-      "sha256": "04014456eca33d94397dcc892bb5f86cc9dee9b3598e65fa44a7334e4a5625a9",
+      "sha256": "d722fa271f59ba86f99e075aed4d3138f29bbaee3d262897e54c32c953957206",
       "category": "script"
     },
     {
       "path": "scripts/templates.ps1",
-      "sha256": "ea10f802f5a6d1294551018148537e373b3270f4534322b1db21767fd5a5589e",
+      "sha256": "72e68c1094e11dbf9aed368740041ff90b61825eeb634376a8b169461ce871ff",
       "category": "script"
     },
     {
       "path": "scripts/token-counter.ps1",
-      "sha256": "e76e75278e221f79d58f70c1790719fd888e436048465cdf8ec178fe1339cabe",
+      "sha256": "f3b273a028b4ab00ff27c48060a42d3a893aa34110848d9c5b0c6e80b84d0b11",
       "category": "script"
     },
     {
       "path": "scripts/validate-changed-skills.ps1",
-      "sha256": "af646f9918bb16010ecb71ae36edc4205b33eaa49b7827fdc23d359af7020a24",
+      "sha256": "49947d60f6ee2ac46a94ac7ad68cdd5bfdc90169f95dbc814c4a9ce57e6d51e7",
       "category": "script"
     },
     {
       "path": "scripts/validate-frontmatter.ps1",
-      "sha256": "5c928d090c679779d6ca9c7d150d9053cd2a4d662d30004934bffb4946207f2f",
+      "sha256": "1714b2c932fe93ca90719684d455a1c9465bb90902aeb89acd0f9d8e54280ee4",
       "category": "script"
     },
     {
       "path": "scripts/validate-handoff.ps1",
-      "sha256": "63a3e24bd73ba1076ac7daa5e3ed63bcef4baea51ad26ae312c352eff38fe080",
+      "sha256": "985ea68a3f7eab836d5b41eeb9a85efd99cadd0c756a8365ab4d4b66e9519f6f",
       "category": "script"
     },
     {
       "path": "scripts/validate-references.ps1",
-      "sha256": "e5df2c36e0bb982e32185d2ec12bacd3bf1ea0425a5f6d3755adf77894a62497",
+      "sha256": "baa74c600373ecffd992dcc0c74e71d112ff799cd7fbff4bcf4da44dd0f7a4da",
       "category": "script"
     },
     {
       "path": "scripts/validate-skill.ps1",
-      "sha256": "6dd725a5d46806bcafe02b5a306b189909bfdfe8cc84ca56fb0744f4d1932614",
+      "sha256": "f98c10473e70e0f9b538620215615b1e2bdd99a609275f30cfa0911135b4ba23",
       "category": "script"
     },
     {

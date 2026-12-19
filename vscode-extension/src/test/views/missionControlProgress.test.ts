@@ -74,6 +74,40 @@ describe('Mission Control Progress', () => {
  const page = (value: MissionControlModel, act = ignore, ui = {}) => render.mcWorkflow.page(value, act, ui);
  const section = (tree: Child, label: string) => nodes(tree).find(node => node.attrs['aria-label'] === label);
 
+ it('filters issue state, status and description without losing linked detail context', () => {
+  const value = model({ issues: [
+   { number: 1, title: 'Feature', state: 'closed', source: 'local' },
+   { number: 2, title: 'Release', state: 'open', status: ' In REVIEW ', parent: 1,
+    source: 'local', body: `Deployment${'\n'.repeat(65536)}- [x] Package\n\t- [ ] Verify` },
+   { number: 3, title: 'Other release', state: 'open', status: 'Blocked', body: 'Deployment' },
+  ] });
+  const tree = page(value, ignore, { issueScope: 'Open', issueView: 'List', issueStatus: 'In Review',
+   issueQuery: 'deployment', issue: '2' });
+  const results = text(section(tree, 'Backlog'));
+  assert.match(results, /#2 Release/);
+  assert.doesNotMatch(results, /Feature|Other release/);
+  assert.match(text(section(tree, 'Issue details')), /Parent: #1 Feature.*1 of 2 checklist items done/);
+  assert.match(text(page(value, ignore, { issueScope: 'Closed', issueStatus: 'In Review' })), /No matching issues/);
+ });
+
+ it('shows the requested reply and only failed calls in a filtered execution timeline', () => {
+  const request = { index: 1, at: '', durationMs: 100, turns: 1, prompt: 'Check', reply: 'Review recorded',
+   toolCalls: 2, failures: 1, promptTokens: 10, replyTokens: 4, groups: [], filesRead: [],
+   skills: ['testing'], agents: ['Reviewer'], activity: [
+    { group: 'subagents' as const, name: 'runSubagent', label: 'Reviewer', success: true, at: '' },
+    { group: 'commands' as const, name: 'run_in_terminal', success: false, at: '' },
+   ] };
+  const value = model({ workspace: { name: 'Sample', root: '/sample' }, telemetry: { available: true,
+   sessionId: 'current', sessions: [], skippedLines: 0, requests: [request, { ...request, index: 2, reply: 'Last reply' }] } });
+  const tree = render.mcTelemetry.page(value, ignore, { request: 1, requestSession: 'current', traceFilter: 'failed' });
+  assert.match(text(section(tree, 'Request 1')), /Reviewer.*testing.*Review recorded/);
+  const timeline = text(section(tree, 'Calls in execution order'));
+  assert.match(timeline, /run_in_terminal.*Failed/);
+  assert.doesNotMatch(timeline, /Reviewer|Succeeded/);
+  const switched = render.mcTelemetry.page(value, ignore, { request: 1, requestSession: 'different' });
+  assert.match(text(section(switched, 'Request 2')), /Last reply/);
+ });
+
  it('labels the tab and sidebar link Progress while retaining the workflow page id', () => {
   const tab = render.mcViews.PAGES.find(([id]) => id === 'workflow');
   assert.equal(tab?.[1], 'Progress');

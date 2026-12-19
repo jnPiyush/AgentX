@@ -73,7 +73,7 @@
   }
 
   function positions(graph) {
-    const key = `${graph.builtAt}:${graph.shown.length}:${graph.edges.length}`;
+    const key = JSON.stringify([graph.builtAt, graph.shown.map(node => node.id), graph.edges.length]);
     if (!cached || cached.key !== key) cached = { key, pos: layout(graph.shown, graph.edges) };
     return cached.pos;
   }
@@ -84,7 +84,7 @@
   }
 
   /** The drawing is for the eye; the hub, search and neighbour lists are the keyboard and screen-reader way in. */
-  function drawing(graph, selected, act) {
+  function drawing(graph, selected, act, ui) {
     const pos = positions(graph);
     const groupIndex = new Map(graph.groups.map((group, i) => [group.name, i]));
     const at = new Map(graph.shown.map((node, i) => [node.id, pos[i]]));
@@ -119,37 +119,55 @@
       const dot = svg('circle', { cx: pos[i].x.toFixed(1), cy: pos[i].y.toFixed(1), r: (3 + Math.min(9, Math.sqrt(node.degree) * 1.4)).toFixed(1),
         class: `node g${group < PALETTE ? group : 'x'}${state}` });
       dot.appendChild(svg('title', {})).textContent = `${node.label} (${plural(node.degree, 'link')})`;
-      dot.addEventListener('click', () => act('local', { state: { node: node.id } }));
+      dot.addEventListener('click', () => act('exploreGraph', { id: node.id }));
       picture.appendChild(dot);
       if ((labelled.has(node.id) || state === ' near') && state !== ' selected') labels.push(label(node, pos[i], false));
     });
     labels.filter(Boolean).forEach(text => picture.appendChild(text));
-    return h('div', { class: 'graph-wrap' }, picture);
+    const zoom = h('input', { type: 'range', min: '100', max: '300', step: '25', value: ui.zoom || 100, 'aria-label': 'Graph zoom' });
+    const value = h('output', null, `${zoom.value}%`);
+    const resize = () => {
+      picture.style.width = `${zoom.value}%`;
+      value.textContent = `${zoom.value}%`;
+    };
+    const update = () => { resize(); act('remember', { key: 'zoom', value: zoom.value }); };
+    zoom.addEventListener('input', update);
+    resize();
+    return [h('div', { class: 'toolbar graph-zoom' }, h('span', { class: 'muted' }, `${graph.shown.length} of ${graph.matches ?? graph.nodes} nodes / ${graph.edges.length} visible links`),
+      h('span', { class: 'spacer' }), zoom, value, button('Fit graph', () => { zoom.value = '100'; update(); }, { kind: 'icon', icon: 'expand' })),
+    h('div', { class: 'graph-wrap', tabindex: '0', role: 'region', 'aria-label': 'Code map' }, picture)];
   }
 
   function nodeButton(node, act) {
-    return button(`${node.label} (${node.degree})`, () => act('local', { state: { node: node.id }, focus: '#node-detail' }), { kind: 'link' });
+    return button(node.label, () => act('exploreGraph', { id: node.id }), { kind: 'link', title: node.file || node.group });
   }
 
   function nodePanel(graph, selected, act) {
-    if (!selected) return section('Node', h('p', { class: 'muted' }, 'Pick a node in the drawing or from the lists to see its links.'));
-    const near = neighboursOf(graph, selected.id);
-    return section('Node', [h('p', { id: 'node-detail', class: 'task-title', tabindex: '-1' }, selected.label),
+    if (!selected) return section(graph.view?.query ? 'Matches' : 'Most connected',
+      h('ul', { class: 'rows graph-list' }, graph.shown.map(node => h('li', null, nodeButton(node, act),
+        h('span', { class: 'muted' }, node.file || node.group), pill(plural(node.degree, 'link'))))), { count: graph.shown.length });
+    const nodes = new Map(graph.shown.map(node => [node.id, node]));
+    const links = (label, from, to) => {
+      const edges = graph.edges.filter(edge => edge[from] === selected.id);
+      return [h('h3', { class: 'section-label' }, `${label} (${edges.length})`),
+        edges.length ? h('ul', { class: 'rows graph-list' }, edges.map(edge => h('li', null,
+          nodeButton(nodes.get(edge[to]), act), h('span', { class: 'muted' }, edge.relation || 'Linked')))) : null];
+    };
+    return section('Connections', [h('p', { id: 'node-detail', class: 'task-title', tabindex: '-1' }, selected.label),
       h('dl', { class: 'facts' }, h('dt', null, 'Group'), h('dd', null, selected.group), h('dt', null, 'Links'), h('dd', null, String(selected.degree)),
         h('dt', null, 'File'), h('dd', null, selected.file ? button(selected.file, () => act('openFile', { path: selected.file }), { kind: 'link', icon: 'file' }) : 'none')),
-      near.length ? h('ul', { class: 'rows' }, near.slice(0, 15).map(node => h('li', null, nodeButton(node, act)))) : h('p', { class: 'muted' }, 'No links among the nodes shown.')],
-    { count: near.length });
+      links('Incoming shown', 'target', 'source'), links('Outgoing shown', 'source', 'target')]);
   }
 
   function finder(graph, act, ui) {
-    const query = (ui.nodeFilter || '').trim().toLowerCase();
-    const search = h('input', { type: 'search', id: 'node-search', class: 'search', placeholder: 'Find a node', 'aria-label': 'Find a node', value: ui.nodeFilter || '' });
-    const filter = () => act('local', { state: { nodeFilter: search.value }, focus: '#node-search' });
-    search.addEventListener('input', event => { if (!event.isComposing) filter(); });
-    search.addEventListener('compositionend', filter);
-    const list = query ? graph.shown.filter(node => `${node.label} ${node.file || ''}`.toLowerCase().includes(query)).slice(0, 10) : graph.shown.slice(0, 10);
-    return section(query ? 'Matches' : 'Hubs', [search, list.length ? h('ul', { class: 'rows' }, list.map(node => h('li', null, nodeButton(node, act), h('span', { class: 'spacer' }),
-      h('span', { class: 'muted' }, node.group)))) : h('p', { class: 'muted' }, 'Nothing matches.')]);
+    const query = graph.view?.query || '';
+    const search = h('input', { type: 'search', id: 'node-search', class: 'search', maxlength: '120', placeholder: 'Symbol, file or group', 'aria-label': 'Search code graph', value: ui.graphDraft ?? query });
+    const submit = () => act('exploreGraph', { query: search.value });
+    search.addEventListener('input', () => act('remember', { key: 'graphDraft', value: search.value }));
+    search.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) submit(); });
+    return h('div', { class: 'toolbar' }, search, button('Search', submit, { icon: 'search' }),
+      graph.view?.focus && query ? button('Back to matches', () => act('exploreGraph', { query }), { kind: 'link' }) : null,
+      graph.view?.focus || query ? button('All hubs', () => act('exploreGraph', { query: '' }), { icon: 'graph' }) : null);
   }
 
   function legend(graph) {
@@ -161,7 +179,7 @@
     const actions = [graph.installed ? button(graph.built ? 'Rebuild graph' : 'Build graph', () => act('buildGraph'), { kind: graph.built ? 'secondary' : 'primary', icon: 'play', id: 'graph-build' })
       : button('Install graphify', () => act('installGraphify'), { kind: 'primary', icon: 'download', id: 'graph-install' }),
     graph.built ? button('Open graph.json', () => act('openFile', { path: graph.graphFile }), { icon: 'file' }) : null];
-    const text = graph.built ? `${plural(graph.nodes, 'node')} and ${plural(graph.links, 'link')}, built ${ago(graph.builtAt, now)}. Showing the ${graph.shown.length} best-connected nodes.`
+    const text = graph.built ? `${plural(graph.nodes, 'node')} / ${plural(graph.links, 'link')} / Built ${ago(graph.builtAt, now)}`
       : graph.installed ? 'No graph yet. Building reads the code only (no docs or media) and keeps graph.json in Frontier\'s state folder.'
         : 'graphify maps files, symbols and their links into a graph. Installation requires your confirmation and may also install uv.';
     return section('Code graph', [h('div', { class: 'review-line' }, 'graphify ', pill(graph.installed ? 'available' : 'not found', graph.installed ? 'good' : 'warn')),
@@ -174,10 +192,11 @@
     const graph = model.graph;
     if (!graph) return h('p', { class: 'muted loading', role: 'status' }, 'Looking for the code graph...');
     const now = Date.parse(model.generatedAt) || Date.now();
-    if (!graph.built || !graph.shown.length) return status(graph, act, now);
-    const selected = graph.shown.find(node => node.id === ui.node);
-    return [status(graph, act, now), section('Map', [drawing(graph, selected, act), legend(graph)], { className: 'wide' }),
-      h('div', { class: 'grid' }, nodePanel(graph, selected, act), finder(graph, act, ui))];
+    if (!graph.built) return status(graph, act, now);
+    const selected = graph.shown.find(node => node.id === graph.view?.focus);
+    return [status(graph, act, now), finder(graph, act, ui), graph.shown.length
+      ? h('div', { class: 'map-layout' }, h('div', { class: 'map-main' }, drawing(graph, selected, act, ui), legend(graph)), nodePanel(graph, selected, act))
+      : h('p', { class: 'muted', role: 'status' }, graph.nodes ? 'No matching nodes.' : 'The graph has no nodes.')];
   }
 
   root.mcVisuals = { page, layout };

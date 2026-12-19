@@ -9,14 +9,14 @@
     if (!telemetry) return section('Skills used', h('p', { class: 'muted', role: 'status' }, 'Reading chat transcripts...'));
     if (!telemetry.available) return section('Skills used', h('p', { class: 'muted' }, telemetry.reason || 'No chat transcripts yet.'));
     const requests = telemetry.requests;
-    const selected = requests.find(request => request.index === ui.request) || requests[requests.length - 1];
+    const selected = requests.find(request => ui.requestSession === telemetry.sessionId && request.index === ui.request) || requests[requests.length - 1];
     const counts = new Map();
     for (const request of requests) for (const name of request.skills) counts.set(name, (counts.get(name) || 0) + 1);
     const chat = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     return section('Skills used', [
       h('p', { class: 'muted' }, selected ? `Request ${selected.index}: ${selected.prompt.slice(0, 90)}` : 'This chat has no requests yet.'),
       selected && selected.skills.length ? h('div', { class: 'chips' }, selected.skills.map(name => pill(name, 'good'))) : h('p', { class: 'muted' }, 'No skills were read in this request.'),
-      h('p', { class: 'muted' }, `Across this chat: ${plural(chat.length, 'skill')} in ${plural(requests.length, 'request')}. Pick another request on the Telemetry page.`),
+      h('p', { class: 'muted' }, `${plural(chat.length, 'skill')} in ${plural(requests.length, 'request')} shown.`),
       chat.length ? h('div', { class: 'chips' }, chat.map(([name, count]) => pill(`${name} x${count}`))) : null], { count: chat.length });
   }
 

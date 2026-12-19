@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 9.11.0 - 2026-12-19
+
+### Changed
+
+- Mission Control links Overview counts to a searchable Progress board and list with issue details and checklist progress.
+- Requests shows local chat replies, subagents, skills and a filterable tool timeline. Code graph searches the full index and shows incoming and outgoing connections.
+
+### Fixed
+
+- Mission Control opens before the issue list finishes loading. First visits to other tabs no longer restart that read. Failed reads offer Retry, and stale results from a closed dashboard are ignored.
+
 ## 9.10.0 - 2026-12-06
 
 Lean instructions for frontier models: Frontier now keeps only non-obvious facts,

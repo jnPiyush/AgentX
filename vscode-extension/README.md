@@ -4,11 +4,20 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.10.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.11.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
+
+## 9.11.0 - Mission Control
+
+Open **Frontier: Open Mission Control** to follow work from Overview to the
+filtered backlog, inspect a request's reply and tool timeline, or search the
+workspace code graph. Navigation is available while issues load.
+
+Install `agentx-9.11.0.vsix` with **Extensions: Install from VSIX...** and
+reload VS Code. See the [9.11.0 release guide](../docs/guides/RELEASE-9.11.0.md).
 
 ## 9.10.0 - Lean Context for Frontier Models
 
@@ -445,14 +454,18 @@ The Frontier activity bar holds one view, **Mission Control**. Its dashboard (`F
 
 | Page | Contents |
 |:-----|:---------|
-| **Overview** | Needs you, the journey strip with "you are here", the next step, the quality loop (iterations against the minimum, last review, and the iteration history folded underneath) and work at a glance. |
-| **Workflow** | The request (task, plan and approval state) with progress over stages and tasks; each stage opens into its tasks like a backlog (done, open, the next one), and each task opens the plan at its line; then the backlog of pending clarification and open issues. Tasks are the plan's checklist items (`- [ ]`, `- [x]`) under a heading or list item that names the stage. |
-| **Telemetry** | Per-request activity of a Copilot chat in this workspace, read from its local transcript: requests as bars, then one request's time, model turns, tool calls, failed calls, where the tokens went, and the skills and files it read. Token figures are estimates (about four characters per token). |
-| **Visuals** | The graphify code graph of the workspace: build it on request (code only, kept in Frontier's state folder: `.frontier/state/graph/`, or the private state root), see the best-connected nodes coloured by group, pick a node for its links and file. Install graphify prepares `uv tool install "graphifyy[mcp]==0.9.71"; uv tool update-shell` in a terminal for you to run. |
-| **Skills & packs** | Skills the selected request and the whole chat read; installed plugins (expertise packs) with Enable, Disable and Uninstall; Install plugin from a folder or a workspace example after reviewing its id, version, SHA-256 and tools; the 63 production skills and the output templates with a filter, Add skill and Add agent. |
+| **Overview** | Review pending decisions, the current step, plan and quality loop. Select an open, blocked, in-progress or in-review count to see the matching issues. |
+| **Progress** | Inspect stages and checklist items, jump to plan lines, and search the issue board or list by number, title or description. Filter by state and status. Select an issue to see its source, description, checklist, parent and children. |
+| **Requests** | Pick a local Copilot chat and request. Review the latest reply or update, skills read, subagents and the execution timeline. Filter calls by outcome or type. Expand the estimates for token usage and files read. |
+| **Code graph** | Build the graphify map on demand in the Frontier state folder. Search all indexed symbols, files and groups. Select a node to see incoming and outgoing links, open its file, zoom or fit the map, and return to matches or all hubs. |
+| **Skills & packs** | Review skills for the selected request and the displayed requests. Filter the skill and template library, add skills or agents and manage plugins. Review a plugin's id, version, SHA-256 and tools before installing it. |
 | **Setup** | Workspace, version, mode, LLM adapter, MCP connections, Azure skills. |
 
-Workflow, Telemetry, Visuals and Skills & packs read their data from the first time their page is opened, and on each refresh while the dashboard stays open.
+Progress, Requests, Code graph and Skills & packs load on first visit. Refresh reads the visited pages again.
+
+Requests lists the 12 most recently updated local chats, with 60 requests per page. Use Older and Newer to move through a chat. Each request shows up to 8,000 characters of the latest assistant text and its last 200 calls. The timeline uses recorded tool results, not raw tool arguments or command output. **No result** means the transcript did not confirm an outcome. Token counts are estimates, not billed usage.
+
+The graph shows up to 120 nodes and 480 links at once. Searching the index can find nodes outside the current map. The graph is stored under `.frontier/state/graph/` or the private state root.
 
 ---
 
