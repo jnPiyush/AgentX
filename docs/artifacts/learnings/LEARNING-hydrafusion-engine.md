@@ -90,6 +90,6 @@ release evidence and report its credits.
 
 ## Sources
 
-- [Execution plan](../../execution/plans/EXEC-PLAN-hydrafusion-engine.md)
+- Execution plan (in git history)
 - [Guide section](../../GUIDE.md)
 - [HydraFusion announcement](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)

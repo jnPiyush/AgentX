@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Frontier Copilot CLI Plugin v9.10.0 - Installer (Bash)
+# Frontier Copilot CLI Plugin v9.12.0 - Installer (Bash)
 # Standalone plugin for GitHub Copilot CLI.
 # Does NOT require the Frontier VS Code extension or the core install.
 #
@@ -15,7 +15,7 @@
 #   -h, --help             Show this help
 set -euo pipefail
 
-VERSION="9.10.0"
+VERSION="9.12.0"
 TARGET="$(pwd)"
 SOURCE=""
 INCLUDE_CLI=false
@@ -28,42 +28,14 @@ RUNTIME_BUNDLE_FILES=(
   "frontier.sh"
   "frontier-cli.ps1"
   "agentic-runner.ps1"
-  "agentic-runner-core.ps1"
-  "agentic-runner-providers.ps1"
-  "agentic-runner-session-summary.ps1"
-  "agentic-runner-loop-state.ps1"
-  "agentic-runner-models.ps1"
-  "agentic-runner-usage.ps1"
-  "agentic-runner-tools.ps1"
-  "agentic-runner-api.ps1"
-  "agentic-runner-claude-code.ps1"
-  "agentic-runner-llm.ps1"
-  "agentic-runner-agents.ps1"
-  "agentic-runner-sessions.ps1"
-  "agentic-runner-boundaries.ps1"
-  "agentic-runner-clarification.ps1"
-  "agentic-runner-self-review.ps1"
-  "agentic-runner-clarification-loop.ps1"
-  "agentic-runner-learnings.ps1"
-  "agentic-runner-hydrafusion.ps1"
-  "agentic-runner-loop.ps1"
   "guided-interaction.ps1"
-  "repository-context.ps1"
-  "repository-symbols.ps1"
-  "repository-retrieval.ps1"
-  "repository-parser-worker.ps1"
-  "repository-process.cs"
   "workspace-sandbox.ps1"
   "workspace-state.ps1"
   "loop-engineering.ps1"
   "loop-static-checks.js"
-  "repository-parser/index.js"
-  "repository-parser/package.json"
-  "repository-parser/package-lock.json"
-  "hydrafusion.ps1"
-  "hydrafusion-policy.ps1"
-  "hydrafusion-protocol.ps1"
-  "hydrafusion-workspace.ps1"
+  "repository/parser/index.js"
+  "repository/parser/package.json"
+  "repository/parser/package-lock.json"
   "local-issue-manager.ps1"
   "local-issue-manager.sh"
 )
@@ -246,10 +218,12 @@ install_cli_runtime_bundle() {
   for file_name in "${RUNTIME_BUNDLE_FILES[@]}"; do
     copy_file ".frontier/runtime/$file_name" "$RUNTIME_BUNDLE_ROOT/$file_name"
   done
-  for module_path in "$SOURCE"/.frontier/runtime/cli/*.ps1; do
-    [ -f "$module_path" ] || continue
-    module_name="$(basename "$module_path")"
-    copy_file ".frontier/runtime/cli/$module_name" "$RUNTIME_BUNDLE_ROOT/cli/$module_name"
+  for module_dir in cli runner repository hydrafusion; do
+    for module_path in "$SOURCE"/.frontier/runtime/"$module_dir"/*.ps1 "$SOURCE"/.frontier/runtime/"$module_dir"/*.cs; do
+      [ -f "$module_path" ] || continue
+      module_name="$(basename "$module_path")"
+      copy_file ".frontier/runtime/$module_dir/$module_name" "$RUNTIME_BUNDLE_ROOT/$module_dir/$module_name"
+    done
   done
   copy_file "scripts/scrub.ps1" ".github/frontier/scripts/scrub.ps1"
   copy_file "scripts/score-code-quality.ps1" ".github/frontier/scripts/score-code-quality.ps1"
@@ -548,9 +522,9 @@ echo " Files copied  : $TOTAL_COPIED"
 echo -e " Files skipped : $TOTAL_SKIPPED ${GRAY}(already exist, use -f to overwrite)${NC}"
 echo ""
 echo " Agents        : 26 (15 external + 11 internal)"
-echo " Skills        : 63 across 10 categories"
-echo " Instructions  : 15 (auto-applied by file pattern)"
-echo " Prompts       : 24 reference templates"
+echo " Skills        : 54 across 10 categories"
+echo " Instructions  : 9 (auto-applied by file pattern)"
+echo " Prompts       : 22 reference templates"
 if [ "$INCLUDE_CLI" = true ]; then
   echo " CLI utilities : 4 Frontier wrappers + bundled runtime (.github/frontier/.frontier/runtime)"
 fi

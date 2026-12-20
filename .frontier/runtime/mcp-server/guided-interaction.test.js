@@ -162,11 +162,12 @@ test('real direct CLI with workspace state reaches MCP elicitation and preserves
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-guided-mcp-'));
     const runtime = path.join(root, '.frontier', 'runtime');
     fs.mkdirSync(runtime, { recursive: true });
-    const runnerModules = fs.readdirSync(path.join(__dirname, '..')).filter((name) => /^agentic-runner-[a-z0-9-]+\.ps1$/.test(name));
-    for (const name of ['frontier-cli.ps1', 'agentic-runner.ps1', ...runnerModules, 'guided-interaction.ps1', 'workspace-sandbox.ps1', 'workspace-state.ps1']) {
+    for (const name of ['frontier-cli.ps1', 'agentic-runner.ps1', 'guided-interaction.ps1', 'workspace-sandbox.ps1', 'workspace-state.ps1']) {
       fs.copyFileSync(path.join(__dirname, '..', name), path.join(runtime, name));
     }
-    fs.cpSync(path.join(__dirname, '..', 'cli'), path.join(runtime, 'cli'), { recursive: true });
+    for (const directory of ['cli', 'runner']) {
+      fs.cpSync(path.join(__dirname, '..', directory), path.join(runtime, directory), { recursive: true });
+    }
     fs.writeFileSync(path.join(root, '.frontier', 'config.json'), '{"mode":"local"}');
     const setup = path.join(root, 'setup.ps1');
     fs.writeFileSync(setup, [

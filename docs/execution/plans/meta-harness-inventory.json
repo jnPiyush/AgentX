@@ -297,7 +297,7 @@
     },
     "solution-map": {
       "disposition": "Extend",
-      "destination": ".frontier/runtime/repository-context.ps1",
+      "destination": ".frontier/runtime/repository/context.ps1",
       "concepts": [
         "C16"
       ]

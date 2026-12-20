@@ -194,8 +194,6 @@ if ($pluginRouting.status -eq 'missing-plugin') {
 
 $pluginHome = if ($env:FRONTIER_PLUGIN_HOME) {
     [IO.Path]::GetFullPath($env:FRONTIER_PLUGIN_HOME)
-} elseif ($env:HVE_PLUGIN_HOME) {
-    [IO.Path]::GetFullPath($env:HVE_PLUGIN_HOME)
 } else {
     [IO.Path]::Combine([Environment]::GetFolderPath('UserProfile'), '.frontier', 'plugins-store')
 }
@@ -305,7 +303,7 @@ foreach ($s in $skillsList) {
         }
     }
 
-    if ($queryTokens.Count -eq 0 -and $s.name -in @('karpathy-guidelines', 'iterative-loop', 'scrub', 'code-review')) {
+    if ($queryTokens.Count -eq 0 -and $s.name -in @('iterative-loop', 'scrub', 'code-review')) {
         $relevance += 20
     }
 

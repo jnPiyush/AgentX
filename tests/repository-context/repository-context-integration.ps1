@@ -188,7 +188,7 @@ try {
     $role = @{ tools = @('codebase') }
     Assert-True (Test-AgentToolAllowed -ToolName 'repository_context' -AgentDef $role) 'Codebase-capable roles can query repository context'
     Assert-True (-not (Test-AgentToolAllowed -ToolName 'repository_context' -AgentDef @{tools=@('fetch')})) 'Roles without source access do not receive the graph tool'
-    Assert-True (-not (Test-SandboxPath -Path '.frontier/runtime/repository-context.ps1' -WorkspaceRoot $workspace).allowed) 'Agents cannot rewrite the graph implementation used by trusted context commands'
+    Assert-True (-not (Test-SandboxPath -Path '.frontier/runtime/repository/context.ps1' -WorkspaceRoot $workspace).allowed) 'Agents cannot rewrite the graph implementation used by trusted context commands'
     $toolResult = Invoke-Tool -name 'repository_context' -params @{query='provider';maxChars=900} -workspaceRoot $workspace -agentDef $role
     Assert-True ($toolResult.text.Length -le 900 -and $toolResult.ContainsKey('error') -and $toolResult.error -eq $false) 'Native graph tool returns bounded source pointers with the standard tool result contract'
     $outside = Join-Path ([IO.Path]::GetTempPath()) ('frontier context outside ' + [guid]::NewGuid().ToString('N'))

@@ -90,4 +90,3 @@ warnings; reserve MUST for gate-enforced invariants and state each rule once.
 
 Fixture tests prove arithmetic, routing and gate behavior, not production savings
 or model task performance. Never relabel old evidence or change its timestamp.
-See [research and council](HARNESS-RESEARCH-20260905.md).

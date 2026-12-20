@@ -29,7 +29,7 @@ constraints:
   - "MUST sanitize content before GitHub API calls (strip internal tracking paths and IDs)"
   - "MUST NOT create issues without a duplicate check, or close issues without verifying acceptance criteria"
   - "MUST NOT modify source code, PRD, ADR, UX, or architecture documents"
-  - "MUST create all files locally using editFiles -- MUST NOT use mcp_github_create_or_update_file or mcp_github_push_files to push files directly to GitHub"
+  - "MUST edit files in the workspace; MUST NOT write to the remote repository directly"
 boundaries:
   can_modify:
     - "GitHub Issues (create, update, close, label, assign, comment)"
@@ -66,7 +66,7 @@ agents:
 Classify each request as triage, discovery, sprint planning, execution or single issue (ask if ambiguous), run it, and hand specialist-ready issues to Frontier.
 
 - Labels: `type:bug|story|feature|epic|docs|spike`, `priority:p0`-`p3`, `needs:ai|ux|realtime|mobile`; flag duplicates and issues inactive > 30 days.
-- Search with `mcp_github_search_issues` or `mcp_github_list_issues`; check blockers with `.frontier/runtime/frontier.ps1 deps <issue>`. Local mode uses `.frontier/runtime/local-issue-manager.ps1`.
+- Search issues with the GitHub tools or `gh issue list`; check blockers with `.frontier/runtime/frontier.ps1 deps <issue>`. Local mode uses `.frontier/runtime/local-issue-manager.ps1`.
 - Sprint: Ready or Backlog candidates by priority, minus blocked; move to In Progress only after approval.
 - State: `.copilot-tracking/github-issues/{triage,discovery,sprint,execution}/{date}-*.md` and `session-state.md`; resume from it.
 - On API failure retry once, then report the actual response; never fabricate issue data.

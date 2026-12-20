@@ -1,0 +1,19 @@
+{
+  "skills": [
+    {
+      "name": "legacy-assessment",
+      "description": "Inventory a legacy estate: components, dependencies, runtime versions, data stores, coupling hot spots and 6R disposition per component.",
+      "task_categories": ["assessment", "architecture"]
+    },
+    {
+      "name": "incremental-migration",
+      "description": "Strangler fig, branch by abstraction and parallel run patterns for moving a live system in reversible slices.",
+      "task_categories": ["architecture", "implementation"]
+    },
+    {
+      "name": "modernization-testing",
+      "description": "Characterization tests, golden-master comparison and parity checks that prove migrated behavior matches the legacy system.",
+      "task_categories": ["testing", "implementation"]
+    }
+  ]
+}

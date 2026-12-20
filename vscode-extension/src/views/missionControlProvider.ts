@@ -4,9 +4,11 @@ import { FrontierContext } from '../frontierContext';
 import { safeQuoteArg } from '../frontierContextInternals';
 import { MissionControlModel, Page, PAGES } from './missionControlModel';
 import { renderMissionControlHtml } from './missionControlHtml';
-import { readMissionControlModel } from './missionControlSources';
+import { readMissionControlModel, readPageData, ReadOptions } from './missionControlSources';
+import { readWorkflow } from './missionControlWorkflow';
+import { GraphView, readGraph } from './missionControlGraph';
 import { buildCodeGraph, installCodeGraph, installPlugin, installPluginFromFolder, setPlugin } from './missionControlActions';
-import { transcriptFolder } from './missionControlTelemetry';
+import { requestPageEnd, transcriptFolder } from './missionControlTelemetry';
 import { resolveFrontierStatePath } from '../utils/frontierPaths';
 
 /** VS Code commands the webview may request; every other id is ignored. */
@@ -16,6 +18,7 @@ export const MISSION_CONTROL_COMMANDS: ReadonlySet<string> = new Set([
 ]);
 
 type Message = {
+ readonly query?: unknown;
  readonly type?: unknown; readonly page?: unknown; readonly id?: unknown; readonly path?: unknown; readonly number?: unknown;
  readonly name?: unknown; readonly action?: unknown; readonly from?: unknown; readonly line?: unknown;
 };
@@ -68,10 +71,13 @@ export class MissionControlProvider {
  private terminal?: vscode.Terminal;
  private terminalEnv?: string;
  private reading?: Promise<void>;
+ private revision = 0;
  private readAgain = false;
  private readonly visited = new Set<Page>();
  private sessionId?: string;
+ private requestEnd?: number;
  private selectedPlan?: string;
+ private graphView: GraphView = {};
  private artifactWatchers: vscode.Disposable[] = [];
  private watchedRoots?: string;
  private refreshTimer?: ReturnType<typeof setTimeout>;
@@ -99,7 +105,7 @@ export class MissionControlProvider {
    if (this.panel === panel) {
     this.panel = undefined;
     this.disposeArtifactWatchers();
-    this.readAgain = false;
+    this.visited.clear();
    }
   });
  }
@@ -112,7 +118,9 @@ export class MissionControlProvider {
    this.readAgain = true;
    return;
   }
-  this.reading = this.read().finally(() => {
+  const revision = ++this.revision;
+  this.reading = this.read(revision).finally(() => {
+   if (revision !== this.revision) {return;}
    this.reading = undefined;
    if (this.readAgain) {
     this.readAgain = false;
@@ -154,6 +162,14 @@ export class MissionControlProvider {
  }
 
  private disposeArtifactWatchers(): void {
+  this.revision++;
+  this.reading = undefined;
+  this.readAgain = false;
+  this.model = undefined;
+  this.graphView = {};
+  this.sessionId = undefined;
+  this.requestEnd = undefined;
+  this.openable.clear();
   if (this.refreshTimer) {clearTimeout(this.refreshTimer);}
   this.refreshTimer = undefined;
   for (const disposable of this.artifactWatchers) {disposable.dispose();}
@@ -161,22 +177,48 @@ export class MissionControlProvider {
   this.watchedRoots = undefined;
  }
 
- private async read(): Promise<void> {
+ private options(page?: Page): ReadOptions {
+  const include = (name: Page) => page ? page === name : this.visited.has(name);
+  const library = include('library');
+  return {
+   library, workflow: include('workflow'), planPath: this.selectedPlan,
+   telemetry: include('telemetry') || library
+    ? { folder: transcriptFolder(this.agentx.extensionContext.storageUri?.fsPath), sessionId: this.sessionId, endAt: this.requestEnd } : undefined,
+   graph: include('visuals'), packs: library,
+  };
+ }
+
+ private publish(model: MissionControlModel): void {
+  const task = model.task?.ok ? model.task.value : undefined;
+  const graph = model.graph ?? this.model?.graph;
+  const changedView = graph?.view?.focus !== this.graphView.focus || graph?.view?.query !== this.graphView.query;
+  this.model = {
+   ...model,
+   workflow: !model.workflow && task && model.workspace && this.visited.has('workflow')
+    ? readWorkflow(model.workspace.root, task) : model.workflow,
+  graph: changedView && graph?.built && model.workspace && vscode.workspace.isTrusted
+   ? readGraph(model.workspace.root, graph.installed, this.graphView) : graph,
+   telemetry: model.telemetry ?? this.model?.telemetry,
+   library: model.library ?? this.model?.library,
+   packs: model.availability === 'ready' ? model.packs ?? this.model?.packs : undefined,
+  };
+  this.openable = collectOpenableFiles(this.model);
+  void this.panel?.webview.postMessage({ type: 'model', model: this.model });
+ }
+
+ private async read(revision: number): Promise<void> {
   try {
-   const skillsPage = !!this.panel && this.visited.has('library');
-   const model = await readMissionControlModel(this.agentx, {
-    library: skillsPage,
-    workflow: !!this.panel && this.visited.has('workflow'),
-    planPath: this.selectedPlan,
-    telemetry: this.panel && (this.visited.has('telemetry') || skillsPage)
-     ? { folder: transcriptFolder(this.agentx.extensionContext.storageUri?.fsPath), sessionId: this.sessionId } : undefined,
-    graph: !!this.panel && this.visited.has('visuals'),
-    packs: skillsPage,
+   const model = await readMissionControlModel(this.agentx, this.options(), partial => {
+    if (revision === this.revision && (!this.model || this.model.work.issuesLoading)) {this.publish(partial);}
    });
-   this.model = model;
-   this.openable = collectOpenableFiles(model);
-  if (this.panel) {void this.panel.webview.postMessage({ type: 'model', model });}
+   if (revision === this.revision) {this.publish(model);}
   } catch (error) {
+   if (revision !== this.revision) {return;}
+    if (this.model?.work.issuesLoading) {
+     this.model = undefined;
+     this.openable.clear();
+    }
+   void this.panel?.webview.postMessage({ type: 'readError' });
    void vscode.window.showWarningMessage(`Mission Control could not read the workspace: ${error instanceof Error ? error.message : String(error)}`);
   }
  }
@@ -237,16 +279,36 @@ export class MissionControlProvider {
    case 'selectSession':
     if (typeof message.id === 'string' && this.model?.telemetry?.sessions.some((session) => session.id === message.id)) {
      this.sessionId = message.id;
+     this.requestEnd = undefined;
      this.refresh();
     }
     return;
+   case 'requestPage': {
+    const telemetry = this.model?.telemetry;
+    if (!telemetry?.available || (message.action !== 'older' && message.action !== 'newer')) {return;}
+    this.sessionId = telemetry.sessionId;
+    this.requestEnd = requestPageEnd(telemetry, message.action === 'older');
+    this.refresh();
+    return;
+   }
     case 'selectPlan':
      if (typeof message.path === 'string' && this.model?.workflow?.plans?.includes(message.path)) {
       this.selectedPlan = message.path;
       this.refresh();
      }
      return;
-   case 'buildGraph':
+  case 'exploreGraph': {
+   const graph = this.model?.graph;
+   if (!root || !vscode.workspace.isTrusted || !this.model || this.model.workspace?.root !== root || !graph?.built) {return;}
+   if (typeof message.id === 'string' && graph.shown.some(node => node.id === message.id)) {
+    this.graphView = { query: graph.view?.query, focus: message.id };
+   } else if (typeof message.query === 'string') {
+    this.graphView = { query: message.query.trim().slice(0, 120) || undefined };
+   } else {return;}
+   this.publish(this.model);
+   return;
+  }
+  case 'buildGraph':
     if (root && await buildCodeGraph(root)) {this.refresh();}
     return;
    case 'installGraphify':
@@ -269,12 +331,26 @@ export class MissionControlProvider {
   }
  }
 
- /** Pages with their own data (Telemetry, Visuals, Skills & packs) are read from their first visit on. */
+ /** A first visit must not wait for, or restart, a workspace refresh. */
  private visit(page: Page): void {
-  if (!this.visited.has(page)) {
-   this.visited.add(page);
-   this.refresh();
+  if (this.visited.has(page)) {return;}
+  this.visited.add(page);
+  const revision = this.revision;
+  const root = this.model?.workspace?.root;
+  if (page === 'overview' || page === 'setup') {return;}
+  if (!root) {
+   if (this.reading) {this.readAgain = true;}
+   return;
   }
+  void readPageData(this.agentx, root, this.options(page)).then(data => {
+   if (revision === this.revision && this.model) {
+    this.publish({ ...this.model, ...data });
+   }
+  }).catch((error: unknown) => {
+   if (revision !== this.revision) {return;}
+    void this.panel?.webview.postMessage({ type: 'readError', page });
+   void vscode.window.showWarningMessage(`Mission Control could not read ${page}: ${String(error)}`);
+  });
  }
 
  /** Type a command into a Frontier terminal without pressing Enter, so the user edits placeholders and runs it.

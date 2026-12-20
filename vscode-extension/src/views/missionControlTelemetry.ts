@@ -6,6 +6,14 @@ import * as readline from 'readline';
 export type ToolGroup = 'reads' | 'skills' | 'searches' | 'edits' | 'commands' | 'subagents' | 'web' | 'questions' | 'images' | 'other';
 
 export interface GroupUse { readonly group: ToolGroup; readonly calls: number; readonly tokens: number }
+export interface ToolActivity {
+ readonly name: string;
+ readonly group: ToolGroup;
+ readonly label?: string;
+ readonly at: string;
+ success?: boolean;
+ durationMs?: number;
+}
 export interface RequestTelemetry {
  readonly index: number;
  readonly at: string;
@@ -19,6 +27,11 @@ export interface RequestTelemetry {
  readonly groups: readonly GroupUse[];
  readonly filesRead: readonly string[];
  readonly skills: readonly string[];
+ readonly activity?: readonly ToolActivity[];
+ readonly agents?: readonly string[];
+ readonly reply?: string;
+ readonly updateOnly?: boolean;
+ readonly replyTruncated?: boolean;
 }
 export interface SessionSummary { readonly id: string; readonly title: string; readonly updatedAt: string; readonly sizeBytes: number }
 export interface TelemetryModel {
@@ -27,6 +40,7 @@ export interface TelemetryModel {
  readonly sessions: readonly SessionSummary[];
  readonly sessionId?: string;
  readonly requests: readonly RequestTelemetry[];
+ readonly totalRequests?: number;
  readonly skippedLines: number;
 }
 
@@ -39,6 +53,8 @@ const GROUP_OF: Record<string, ToolGroup> = {
 };
 const MAX_SESSIONS = 12;
 const MAX_REQUESTS = 60;
+const MAX_ACTIVITY = 200;
+const MAX_REPLY = 8000;
 const CHARS_PER_TOKEN = 4;
 const CHARS_PER_LINE = 80;
 
@@ -46,9 +62,10 @@ type Json = Record<string, unknown>;
 interface Draft {
  index: number; at: string; prompt: string; last: string; turns: number; toolCalls: number; failures: number; promptChars: number; replyChars: number;
  groups: Map<ToolGroup, { calls: number; chars: number }>; files: Set<string>; skills: Set<string>;
+ agents: Set<string>; activity: ToolActivity[]; pending: Map<string, ToolActivity>; reply: string; updateOnly: boolean;
 }
 
-const cache = new Map<string, { key: string; requests: RequestTelemetry[]; skipped: number }>();
+const cache = new Map<string, { key: string; requests: RequestTelemetry[]; skipped: number; total: number }>();
 const titles = new Map<string, { key: string; title: string }>();
 
 const tokens = (chars: number) => Math.round(chars / CHARS_PER_TOKEN);
@@ -76,17 +93,46 @@ function argumentChars(args: Json): number {
   + (Array.isArray(args.replacements) ? JSON.stringify(args.replacements).length : 0);
 }
 
-function addTool(draft: Draft, name: string, args: Json): void {
+function addTool(draft: Draft, name: string, args: Json, id: string, at: string): void {
  const filePath = text(args.filePath);
  const isSkill = name === 'read_file' && /[\\/]SKILL\.md$/i.test(filePath);
- const group: ToolGroup = isSkill ? 'skills' : GROUP_OF[name] ?? 'other';
+ const group: ToolGroup = isSkill ? 'skills' : Object.hasOwn(GROUP_OF, name) ? GROUP_OF[name] : 'other';
  const use = draft.groups.get(group) ?? { calls: 0, chars: 0 };
  use.calls += 1;
  use.chars += group === 'reads' || group === 'skills' ? fileChars(filePath, args) : argumentChars(args);
  draft.groups.set(group, use);
  draft.toolCalls += 1;
- if (isSkill) {draft.skills.add(path.basename(path.dirname(filePath)));}
- else if (group === 'reads' && filePath) {draft.files.add(filePath);}
+ let label: string | undefined;
+ if (isSkill) {
+  label = filePath.split(/[\\/]/).at(-2)?.slice(0, 120);
+  if (label) {draft.skills.add(label);}
+ } else if (group === 'subagents') {
+  label = text(args.agentName).trim().slice(0, 120) || 'Default agent';
+  draft.agents.add(label);
+ } else if (group === 'reads' && filePath) {
+  draft.files.add(filePath);
+  label = filePath.split(/[\\/]/).at(-1)?.slice(0, 120);
+ }
+ const call = { name: name.slice(0, 120), group, label, at };
+ if (draft.activity.length === MAX_ACTIVITY) {
+  const removed = draft.activity.shift();
+  for (const [key, entry] of draft.pending) {
+   if (entry === removed) {draft.pending.delete(key); break;}
+  }
+ }
+ draft.activity.push(call);
+ if (id) {draft.pending.set(id, call);}
+}
+
+function completeTool(draft: Draft, data: Json, at: string): void {
+ if (data.success === false) {draft.failures += 1;}
+ const id = text(data.toolCallId);
+ const call = draft.pending.get(id);
+ if (!call) {return;}
+ draft.pending.delete(id);
+ if (typeof data.success === 'boolean') {call.success = data.success;}
+ const elapsed = Date.parse(at) - Date.parse(call.at);
+ if (Number.isFinite(elapsed) && elapsed >= 0) {call.durationMs = elapsed;}
 }
 
 function finish(draft: Draft): RequestTelemetry {
@@ -97,13 +143,16 @@ function finish(draft: Draft): RequestTelemetry {
   promptTokens: tokens(draft.promptChars), replyTokens: tokens(draft.replyChars),
   groups: [...draft.groups].map(([group, use]) => ({ group, calls: use.calls, tokens: tokens(use.chars) })).sort((a, b) => b.tokens - a.tokens),
   filesRead: [...draft.files].slice(0, 40), skills: [...draft.skills],
+  activity: draft.activity, agents: [...draft.agents],
+  reply: draft.reply.slice(0, MAX_REPLY), replyTruncated: draft.reply.length > MAX_REPLY, updateOnly: draft.updateOnly,
  };
 }
 
 /** Split one transcript into requests (a user message and everything until the next one). */
-export async function parseTranscript(filePath: string): Promise<{ requests: RequestTelemetry[]; skipped: number }> {
+export async function parseTranscript(filePath: string, endAt?: number): Promise<{ requests: RequestTelemetry[]; skipped: number; total: number }> {
  const requests: RequestTelemetry[] = [];
  let draft: Draft | undefined;
+ let index = 0;
  let skipped = 0;
  const lines = readline.createInterface({ input: fs.createReadStream(filePath, { encoding: 'utf8' }), crlfDelay: Infinity });
  for await (const line of lines) {
@@ -115,23 +164,43 @@ export async function parseTranscript(filePath: string): Promise<{ requests: Req
    skipped += 1;
    continue;
   }
+  if (!event || typeof event !== 'object') {skipped += 1; continue;}
   const data = (event.data && typeof event.data === 'object' ? event.data : {}) as Json;
   const at = text(event.timestamp);
   if (event.type === 'user.message') {
-   if (draft) {requests.push(finish(draft));}
-   draft = { index: requests.length + 1, at, prompt: text(data.content), last: at, turns: 0, toolCalls: 0, failures: 0, promptChars: text(data.content).length,
-    replyChars: 0, groups: new Map(), files: new Set(), skills: new Set() };
+  if (draft) {requests.push(finish(draft));}
+   index++;
+   if (endAt !== undefined && index > endAt) {draft = undefined; continue;}
+  if (requests.length >= MAX_REQUESTS) {requests.shift();}
+   draft = { index, at, prompt: text(data.content), last: at, turns: 0, toolCalls: 0, failures: 0, promptChars: text(data.content).length,
+    replyChars: 0, groups: new Map(), files: new Set(), skills: new Set(), agents: new Set(), activity: [], pending: new Map(), reply: '', updateOnly: false };
    continue;
   }
   if (!draft) {continue;}
   if (at) {draft.last = at;}
   if (event.type === 'assistant.turn_start') {draft.turns += 1;}
-  else if (event.type === 'assistant.message') {draft.replyChars += text(data.content).length;}
-  else if (event.type === 'tool.execution_start') {addTool(draft, text(data.toolName), (data.arguments && typeof data.arguments === 'object' ? data.arguments : {}) as Json);}
-  else if (event.type === 'tool.execution_complete' && data.success === false) {draft.failures += 1;}
+  else if (event.type === 'assistant.message') {
+   const content = text(data.content);
+   draft.replyChars += content.length;
+  if (content.trim()) {
+   draft.updateOnly = Array.isArray(data.toolRequests) && data.toolRequests.length > 0;
+    draft.reply = content.trim().slice(0, MAX_REPLY + 1);
+   }
+  } else if (event.type === 'tool.execution_start') {
+   const args = (data.arguments && typeof data.arguments === 'object' ? data.arguments : {}) as Json;
+   addTool(draft, text(data.toolName), args, text(data.toolCallId), at);
+  } else if (event.type === 'tool.execution_complete') {completeTool(draft, data, at);}
  }
  if (draft) {requests.push(finish(draft));}
- return { requests: requests.slice(-MAX_REQUESTS), skipped };
+ return { requests, skipped, total: index };
+}
+
+export function requestPageEnd(model: TelemetryModel, older: boolean): number | undefined {
+ const first = model.requests[0]?.index;
+ const last = model.requests.at(-1)?.index;
+ if (older && first && first > 1) {return first - 1;}
+ if (!older && last && last + MAX_REQUESTS < (model.totalRequests ?? 0)) {return last + MAX_REQUESTS;}
+ return undefined;
 }
 
 async function firstPrompt(filePath: string, key: string): Promise<string> {
@@ -174,7 +243,7 @@ function listTranscripts(folder: string): { id: string; file: string; mtime: num
 }
 
 /** Recent chats of this workspace and the requests of the chosen (default: most recent) chat. */
-export async function readTelemetry(folder: string | undefined, sessionId?: string): Promise<TelemetryModel> {
+export async function readTelemetry(folder: string | undefined, sessionId?: string, endAt?: number): Promise<TelemetryModel> {
  const none = (reason: string, sessions: SessionSummary[] = []): TelemetryModel => ({ available: false, reason, sessions, requests: [], skippedLines: 0 });
  if (!folder || !fs.existsSync(folder)) {return none('No Copilot Chat transcripts were found for this workspace yet.');}
  let files: ReturnType<typeof listTranscripts>;
@@ -188,15 +257,16 @@ export async function readTelemetry(folder: string | undefined, sessionId?: stri
  })));
  const chosen = files.find((entry) => entry.id === sessionId) ?? files[0];
  if (!chosen) {return none('No Copilot Chat transcripts were found for this workspace yet.', sessions);}
- const key = `${chosen.mtime}:${chosen.size}`;
+ const end = chosen.id === sessionId ? endAt : undefined;
+ const key = `${chosen.mtime}:${chosen.size}:${end ?? 'latest'}`;
  let parsed = cache.get(chosen.file);
  if (!parsed || parsed.key !== key) {
   try {
-   parsed = { key, ...(await parseTranscript(chosen.file)) };
+  parsed = { key, ...(await parseTranscript(chosen.file, end)) };
   } catch (error) {
    return { ...none(`This chat's transcript cannot be read: ${error instanceof Error ? error.message : String(error)}`, sessions), sessionId: chosen.id };
   }
   cache.set(chosen.file, parsed);
  }
- return { available: true, sessions, sessionId: chosen.id, requests: parsed.requests, skippedLines: parsed.skipped };
+ return { available: true, sessions, sessionId: chosen.id, requests: parsed.requests, skippedLines: parsed.skipped, totalRequests: parsed.total };
 }

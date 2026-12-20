@@ -128,7 +128,7 @@ More: [advisory lint and optional cleanup](guides/LOOP-OPERATIONS.md#advisory-li
 
 ### 1. VS Code extension (default)
 
-Contributes all 26 agents, 63 skills and instructions without copying them;
+Contributes all 26 agents, 54 skills and instructions without copying them;
 initialization writes only config, state and launchers. For launchers run
 `Frontier: Initialize Repository Support` (not `Initialize CLI`), then
 `pwsh -NoProfile -File .\.frontier\runtime\frontier.ps1 help`.

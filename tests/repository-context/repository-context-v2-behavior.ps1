@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-. (Join-Path $repo '.frontier' 'runtime' 'repository-context.ps1')
+. (Join-Path $repo '.frontier' 'runtime' 'repository/context.ps1')
 $passed = 0
 function Assert-Graph([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw "[FAIL] $Message" }

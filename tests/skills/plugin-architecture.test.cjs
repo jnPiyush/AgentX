@@ -193,3 +193,155 @@ test('global store lifecycle, routing, reconcile, recommend-skills, and template
     fs.rmSync(workspace, { recursive: true, force: true });
   }
 });
+
+const modernizationDir = path.join(root, 'examples', 'plugins', 'modernization-offering');
+
+test('plugin engine activates the matching plugin packed logic and scores deliverables with its rubric', () => {
+  const storeHome = fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-plugin-engine-'));
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-plugin-engine-ws-'));
+  const env = { FRONTIER_PLUGIN_HOME: storeHome };
+  try {
+    fs.mkdirSync(path.join(workspace, '.frontier', 'state'), { recursive: true });
+    fs.writeFileSync(path.join(workspace, '.frontier', 'config.json'), '{"provider":"local"}\n');
+
+    const val = runPluginCmd(['-Action', 'validate', '-Target', modernizationDir]);
+    assert.equal(val.status, 0, val.stderr);
+    assert.equal(val.json.workflows[0].steps.length, 5);
+    assert.equal(val.json.rubric.name, 'modernization-quality');
+
+    const inspected = runPluginCmd(['-Action', 'inspect', '-Target', modernizationDir], env);
+    const installed = runPluginCmd(['-Action', 'install', '-Target', modernizationDir, '-ConfirmHash', inspected.json.sha256], env);
+    assert.equal(installed.status, 0, installed.stderr);
+
+    const act = runPluginCmd(['-Action', 'activate', '-Target', 'Assess our legacy COBOL mainframe billing system', '-WorkspaceRoot', workspace], env);
+    assert.equal(act.status, 0, act.stderr);
+    assert.equal(act.json.status, 'selected');
+    const bundle = act.json.plugins[0];
+    assert.equal(bundle.leadAgent.name, 'modernization-architect');
+    assert.deepEqual(bundle.workflow.steps.map(s => s.id), ['assess', 'design', 'plan', 'execute', 'evaluate']);
+    assert.equal(bundle.skills.length, 3);
+    assert.ok(bundle.templates.some(t => t.type === 'modernization-offering:migrationPlan'));
+    assert.match(act.json.contract, /Active plugin: Application Modernization/);
+    assert.match(act.json.contract, /1\. Assess the legacy estate/);
+    assert.match(act.json.contract, /frontier plugin -Action evaluate/);
+    const state = JSON.parse(fs.readFileSync(act.json.statePath, 'utf8'));
+    assert.deepEqual(state.selected, ['modernization-offering']);
+
+    const engineerLead = runPluginCmd(['-Action', 'activate', '-Target', 'Refactor and implement the monolith modernization slice', '-WorkspaceRoot', workspace, '-NoState'], env);
+    assert.equal(engineerLead.json.plugins[0].leadAgent.name, 'modernization-engineer');
+    assert.equal(engineerLead.json.statePath, null);
+
+    const coreOnly = runPluginCmd(['-Action', 'activate', '-Target', 'Fix the CSS padding on the nav bar', '-WorkspaceRoot', workspace, '-NoState'], env);
+    assert.equal(coreOnly.json.status, 'core-only');
+    assert.equal(coreOnly.json.contract, '');
+
+    runPluginCmd(['-Action', 'disable', '-Target', 'modernization-offering'], env);
+    const disabled = runPluginCmd(['-Action', 'activate', '-Target', 'Modernize the legacy monolith', '-WorkspaceRoot', workspace, '-NoState'], env);
+    assert.equal(disabled.json.status, 'core-only', 'disabled plugins must not activate');
+    runPluginCmd(['-Action', 'enable', '-Target', 'modernization-offering'], env);
+
+    const init = spawnSync('pwsh', ['-NoProfile', '-File', path.join(root, 'scripts', 'templates.ps1'),
+      '-Action', 'init', '-Type', 'modernization-offering:migrationPlan', '-Slug', 'billing', '-WorkspaceRoot', workspace, '-Json'],
+    { env: { ...process.env, ...env }, encoding: 'utf8', timeout: 30000 });
+    assert.equal(init.status, 0, init.stderr);
+    const planRel = JSON.parse(init.stdout.trim()).path;
+
+    const fresh = runPluginCmd(['-Action', 'evaluate', '-Target', planRel, '-WorkspaceRoot', workspace], env);
+    assert.equal(fresh.status, 1, 'unfilled template must fail the rubric');
+    assert.equal(fresh.json.passed, false);
+    assert.ok(fresh.json.failed.some(c => c.id === 'no-placeholders'));
+    assert.ok(!fresh.json.criteria.some(c => c.id === 'six-r-disposition'), 'assessment-only criteria must not apply to a migration plan');
+    assert.deepEqual(fresh.json.manual.map(c => c.id), ['evidence-cited']);
+
+    const planPath = path.join(workspace, planRel);
+    const header = fs.readFileSync(planPath, 'utf8').split('\n')[0];
+    fs.writeFileSync(planPath, [header, '# Migration Plan', '## Waves',
+      'Wave one replatforms the invoice service into containers because it has the fewest shared tables and callers in the workspace.',
+      'Wave two strangles the nightly COBOL billing batch behind a facade so the new Java service can take traffic per customer segment.',
+      '## Rollback', 'Each wave keeps the legacy path live behind a feature flag; rollback flips the flag and replays the queued invoices.',
+      '## Parity Verification', 'Characterization suites and golden-master invoice files run against both paths; any diff blocks cutover.',
+      '## Cutover', 'The platform team switches traffic per segment and observes error rates and invoice totals for two billing cycles.', ''].join('\n'));
+    const filled = runPluginCmd(['-Action', 'evaluate', '-Target', planRel, '-WorkspaceRoot', workspace], env);
+    assert.equal(filled.status, 0, filled.stdout);
+    assert.equal(filled.json.passed, true);
+    assert.equal(filled.json.score, 1);
+  } finally {
+    fs.rmSync(storeHome, { recursive: true, force: true });
+    fs.rmSync(workspace, { recursive: true, force: true });
+  }
+});
+
+test('plugin engine fails closed: headerless deliverables, private-state errors, and long prompts over stdin', () => {
+  const storeHome = fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-plugin-closed-'));
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-plugin-closed-ws-'));
+  const env = { FRONTIER_PLUGIN_HOME: storeHome };
+  try {
+    fs.mkdirSync(path.join(workspace, '.frontier'), { recursive: true });
+    fs.writeFileSync(path.join(workspace, '.frontier', 'config.json'), '{"provider":"local"}\n');
+    const inspected = runPluginCmd(['-Action', 'inspect', '-Target', modernizationDir], env);
+    assert.equal(runPluginCmd(['-Action', 'install', '-Target', modernizationDir, '-ConfirmHash', inspected.json.sha256], env).status, 0);
+
+    // Scoped criteria cannot be skipped by dropping the provenance header.
+    const doc = path.join(workspace, 'hand-written.md');
+    fs.writeFileSync(doc, `# Plan\n\n${'Substantive words about the billing estate and its owners. '.repeat(20)}\n`);
+    const headerless = runPluginCmd(['-Action', 'evaluate', '-Target', 'hand-written.md', '-Name', 'modernization-offering', '-WorkspaceRoot', workspace], env);
+    assert.equal(headerless.status, 1, 'headerless deliverable must not pass');
+    const sixR = headerless.json.failed.find(c => c.id === 'six-r-disposition');
+    assert.ok(sixR && /Document type unknown/.test(sixR.reason));
+
+    // A broken private-state binding must surface instead of writing into the repository.
+    const brokenEnv = { ...env, FRONTIER_STATE_WORKSPACE: workspace };
+    delete brokenEnv.FRONTIER_STATE_ROOT;
+    const childEnv = { ...process.env, ...brokenEnv };
+    delete childEnv.FRONTIER_STATE_ROOT;
+    delete childEnv.FRONTIER_STATE_AUTHORITY;
+    const broken = spawnSync('pwsh', ['-NoProfile', '-File', path.join(root, 'scripts', 'plugins.ps1'),
+      '-Action', 'activate', '-Target', 'Modernize the legacy monolith', '-WorkspaceRoot', workspace, '-Json'],
+    { env: childEnv, encoding: 'utf8', timeout: 30000 });
+    assert.notEqual(broken.status, 0);
+    assert.match(broken.stderr, /without FRONTIER_STATE_ROOT/);
+    assert.equal(fs.existsSync(path.join(workspace, '.frontier', 'state', 'active-plugins.json')), false);
+
+    // Prompts larger than command-line limits route through stdin.
+    const longPrompt = `${'context line from a pasted log. '.repeat(2500)} Modernize the legacy monolith`;
+    const viaStdin = spawnSync('pwsh', ['-NoProfile', '-File', path.join(root, 'scripts', 'plugins.ps1'),
+      '-Action', 'activate', '-Target', '-', '-WorkspaceRoot', workspace, '-NoState', '-Json'],
+    { env: { ...process.env, ...env }, input: longPrompt, encoding: 'utf8', timeout: 30000 });
+    assert.equal(viaStdin.status, 0, viaStdin.stderr);
+    assert.deepEqual(JSON.parse(viaStdin.stdout.trim()).selected, ['modernization-offering']);
+  } finally {
+    fs.rmSync(storeHome, { recursive: true, force: true });
+    fs.rmSync(workspace, { recursive: true, force: true });
+  }
+});
+
+test('plugin validator rejects workflows and rubrics that reference undeclared assets', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'frontier-plugin-engine-neg-'));
+  try {
+    const pkg = path.join(tmpDir, 'pkg');
+    fs.cpSync(modernizationDir, pkg, { recursive: true });
+    const flowFile = path.join(pkg, 'flows', 'modernization-delivery.flow.json');
+    const rubricFile = path.join(pkg, 'evaluation', 'modernization-rubric.json');
+    const flow = fs.readFileSync(flowFile, 'utf8');
+    const rubric = fs.readFileSync(rubricFile, 'utf8');
+
+    fs.writeFileSync(flowFile, flow.replace('"agent": "modernization-engineer"', '"agent": "ghost-agent"'));
+    const badAgent = runPluginCmd(['-Action', 'validate', '-Target', pkg]);
+    assert.notEqual(badAgent.status, 0);
+    assert.match(badAgent.stderr, /unknown agent 'ghost-agent'/);
+
+    fs.writeFileSync(flowFile, flow.replace('"template": "migrationPlan"', '"template": "ghostDoc"'));
+    assert.notEqual(runPluginCmd(['-Action', 'validate', '-Target', pkg]).status, 0, 'unknown template must be rejected');
+    fs.writeFileSync(flowFile, flow);
+
+    fs.writeFileSync(rubricFile, rubric.replace('"type": "min-words"', '"type": "llm-vibes"'));
+    const badCheck = runPluginCmd(['-Action', 'validate', '-Target', pkg]);
+    assert.notEqual(badCheck.status, 0);
+    assert.match(badCheck.stderr, /check\.type must be one of/);
+
+    fs.writeFileSync(rubricFile, rubric.replace('"appliesTo": ["migrationPlan"],', '"appliesTo": ["ghostDoc"],'));
+    assert.notEqual(runPluginCmd(['-Action', 'validate', '-Target', pkg]).status, 0, 'unknown appliesTo template must be rejected');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

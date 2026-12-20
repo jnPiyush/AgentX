@@ -161,7 +161,7 @@ function Get-LoopEngineeringToolIdentity($Context, [switch]$ForDelivery) {
     }
     $node = Get-Command $(if ($IsWindows) { 'node.exe' } else { 'node' }) -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($node) { $paths += $node.Source }
-    foreach ($base in @('.frontier/runtime/repository-parser', 'vscode-extension')) {
+    foreach ($base in @('.frontier/runtime/repository/parser', 'vscode-extension')) {
         $paths += Join-Path $Context.installRoot "$base/node_modules/typescript/lib/typescript.js"
     }
     $identities = @($paths | ForEach-Object {

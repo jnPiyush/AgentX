@@ -1,0 +1,47 @@
+{
+  "name": "modernization-delivery",
+  "description": "Assess, design, plan and execute a modernization in reversible waves.",
+  "steps": [
+    {
+      "id": "assess",
+      "title": "Assess the legacy estate",
+      "agent": "modernization-architect",
+      "skills": ["legacy-assessment"],
+      "template": "assessment",
+      "instructions": "Inventory the workspace and write the assessment with a 6R disposition per component.",
+      "gate": "Every component has a disposition backed by file evidence."
+    },
+    {
+      "id": "design",
+      "title": "Design the target state",
+      "agent": "modernization-architect",
+      "skills": ["incremental-migration"],
+      "template": "technicalDesign",
+      "instructions": "Design the target architecture and the seams that let old and new run side by side.",
+      "gate": "Each seam and data ownership change is named."
+    },
+    {
+      "id": "plan",
+      "title": "Plan migration waves",
+      "agent": "modernization-architect",
+      "skills": ["incremental-migration"],
+      "template": "migrationPlan",
+      "instructions": "Order the waves, define rollback per wave and the parity evidence needed before cutover.",
+      "gate": "Every wave has a rollback path and a parity check."
+    },
+    {
+      "id": "execute",
+      "title": "Execute the first wave",
+      "agent": "modernization-engineer",
+      "skills": ["modernization-testing", "incremental-migration"],
+      "instructions": "Add characterization tests, introduce the seam, migrate the slice behind a flag and prove parity.",
+      "gate": "Characterization suite passes on both paths."
+    },
+    {
+      "id": "evaluate",
+      "title": "Score deliverables",
+      "instructions": "Run the plugin rubric on every deliverable and fix failures until each passes.",
+      "gate": "Every deliverable meets the rubric pass threshold."
+    }
+  ]
+}

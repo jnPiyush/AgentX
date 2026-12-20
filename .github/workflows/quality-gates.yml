@@ -385,7 +385,9 @@ jobs:
 
           check_count "README.md" '\*\*[0-9]+ total\*\*' "**$AGENT_COUNT total**" "agent count"
           check_count "README.md" '\*\*[0-9]+ skills\*\*' "**$SKILL_COUNT skills**" "skill count"
-          check_count "README.md" '\*\*[0-9]+ root instruction files\*\*' "**$INSTRUCTION_COUNT root instruction files**" "instruction count"
+          INSTRUCTION_NOUN=files
+          if [ "$INSTRUCTION_COUNT" = 1 ]; then INSTRUCTION_NOUN=file; fi
+          check_count "README.md" '\*\*[0-9]+ root instruction files?\*\*' "**$INSTRUCTION_COUNT root instruction $INSTRUCTION_NOUN**" "instruction count"
           check_count "README.md" '\*\*[0-9]+ templates\*\*' "**$TEMPLATE_COUNT templates**" "template count"
           check_count "README.md" '\*\*[0-9]+ reusable prompt templates\*\*' "**$PROMPT_COUNT reusable prompt templates**" "prompt count"
 

@@ -2,6 +2,57 @@
 
 ## Unreleased
 
+## 9.12.0 - 2026-12-20
+
+### Added
+
+- Plugin engine: `frontier plugin activate` turns a request into the matching
+  enabled plugin's contract (lead agent, workflow, skills, templates, rubric) and
+  `frontier run` injects it automatically; `frontier plugin evaluate` scores a
+  deliverable against the plugin rubric. Reference plugin:
+  `examples/plugins/modernization-offering`.
+
+### Changed
+
+- Removed content current frontier models handle without help: 9 generic skills
+  (`api-design`, `code-optimization`, `core-principles`, `documentation`,
+  `frontend-ui`, `iterative-retrieval`, `karpathy-guidelines`, `reasoning-models`,
+  `systematic-debugging`; 63 to 54 skills), the Python, C#, TypeScript and React
+  instruction files and their Cursor rules, and the generic `refactor` and
+  `test-gen` prompts. Per-request metadata drops from about 4,400 to 3,900 tokens.
+- The AI instruction file now attaches only to agent, LLM and prompt paths, not
+  to every file whose name contains `ai` or `model`.
+- Runtime modules are grouped by subsystem: `.frontier/runtime/runner/`,
+  `repository/` (with the offline `parser/`) and `hydrafusion/`. Numbered CLI
+  modules carry descriptive names (`loop-start`, `loop-iterate`,
+  `issues-commands`, ...). Packaging, the install manifest, pack installers and
+  the sandbox protect and copy these folders as directories.
+- Completed execution plans, archived plans, superseded release guides and
+  research notes are removed (they remain in git history); README files keep
+  only the current release and point to this changelog.
+- Agent constraints name the remote-write boundary without obsolete tool names.
+- The plugin store resolves only `FRONTIER_PLUGIN_HOME` (default
+  `~/.frontier/plugins-store`); rename a legacy `HVE_PLUGIN_HOME` to
+  `FRONTIER_PLUGIN_HOME`. Installed plugins are not removed.
+
+### Fixed
+
+- `install-manifest.ps1 generate` records LF-normalized hashes, so a manifest
+  generated on Windows matches one generated on Linux.
+- Retiring historical execution plans no longer invalidates a replacement
+  plan. Complex changes still require a current plan with evidence.
+
+## 9.11.0 - 2026-12-19
+
+### Changed
+
+- Mission Control links Overview counts to a searchable Progress board and list with issue details and checklist progress.
+- Requests shows local chat replies, subagents, skills and a filterable tool timeline. Code graph searches the full index and shows incoming and outgoing connections.
+
+### Fixed
+
+- Mission Control opens before the issue list finishes loading. First visits to other tabs no longer restart that read. Failed reads offer Retry, and stale results from a closed dashboard are ignored.
+
 ## 9.10.0 - 2026-12-06
 
 Lean instructions for frontier models: Frontier now keeps only non-obvious facts,
@@ -164,7 +215,7 @@ Prepared for manual publication; this entry does not assert Marketplace availabi
 - The mock audit misclassifies two type-only VS Code references, and three
   skill-registry descriptions remain behind their source frontmatter.
 - Fresh runtime, integration and manual extension smoke tests are not implied
-  by packaging success. See the [manual release guide](docs/guides/RELEASE-9.9.0.md).
+  by packaging success. See the manual release guide (in git history).
 
 ## 9.8.1 - 2026-10-09
 

@@ -219,7 +219,7 @@ function Test-ApplicabilityParity {
         } finally { $process.Dispose() }
         $runnerTokens = $null
         $runnerErrors = $null
-        $runnerSource = (Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.frontier/runtime') -Filter 'agentic-runner*.ps1' -File | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
+        $runnerSource = (@(Get-Item -LiteralPath (Join-Path $script:repoRoot '.frontier/runtime/agentic-runner.ps1')) + @(Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.frontier/runtime/runner') -Filter '*.ps1' -File) | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
         $runnerAst = [Management.Automation.Language.Parser]::ParseInput($runnerSource, [ref]$runnerTokens, [ref]$runnerErrors)
         $runnerPolicy = $runnerAst.Find({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Test-RunnerLoopCoveredPath' }, $false)
         . ([scriptblock]::Create($runnerPolicy.Extent.Text))

@@ -2,7 +2,7 @@
   "name": "agentx",
   "displayName": "Frontier - Hypervelocity Engineering",
   "description": "Frontier Corp deploys a fleet of specialized AI Forward Deployed Engineers that plan, build, review, test, and operate software through governed, evidence-backed workflows.",
-  "version": "9.10.0",
+  "version": "9.12.0",
   "publisher": "jnPiyush",
   "extensionKind": [
     "workspace",
@@ -708,18 +708,6 @@
         "path": "./.github/frontier/instructions/ai.instructions.md"
       },
       {
-        "path": "./.github/frontier/instructions/csharp.instructions.md"
-      },
-      {
-        "path": "./.github/frontier/instructions/python.instructions.md"
-      },
-      {
-        "path": "./.github/frontier/instructions/react.instructions.md"
-      },
-      {
-        "path": "./.github/frontier/instructions/typescript.instructions.md"
-      },
-      {
         "path": "./.github/frontier/copilot-instructions.md"
       },
       {
@@ -785,16 +773,10 @@
         "path": "./.github/frontier/prompts/prd-gen.prompt.md"
       },
       {
-        "path": "./.github/frontier/prompts/refactor.prompt.md"
-      },
-      {
         "path": "./.github/frontier/prompts/roadmap-gen.prompt.md"
       },
       {
         "path": "./.github/frontier/prompts/security-review.prompt.md"
-      },
-      {
-        "path": "./.github/frontier/prompts/test-gen.prompt.md"
       },
       {
         "path": "./.github/frontier/prompts/ux-design.prompt.md"
@@ -820,22 +802,10 @@
         "path": "./.github/frontier/skills/ai-systems/foundry-sdk/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/ai-systems/iterative-retrieval/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/ai-systems/mcp-apps-development/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/ai-systems/mcp-server-development/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/ai-systems/reasoning-models/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/architecture/api-design/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/architecture/core-principles/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/architecture/cost-analysis/SKILL.md"
@@ -868,9 +838,6 @@
         "path": "./.github/frontier/skills/design/design-system-reasoning/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/design/frontend-ui/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/design/impeccable-integration/SKILL.md"
       },
       {
@@ -889,9 +856,6 @@
         "path": "./.github/frontier/skills/design/working-prototype-app/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/development/code-optimization/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/development/code-review/SKILL.md"
       },
       {
@@ -901,13 +865,7 @@
         "path": "./.github/frontier/skills/development/cowork-skill-creator/SKILL.md"
       },
       {
-        "path": "./.github/frontier/skills/development/documentation/SKILL.md"
-      },
-      {
         "path": "./.github/frontier/skills/development/iterative-loop/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/karpathy-guidelines/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/development/no-ai-slop/SKILL.md"
@@ -917,9 +875,6 @@
       },
       {
         "path": "./.github/frontier/skills/development/skill-creator/SKILL.md"
-      },
-      {
-        "path": "./.github/frontier/skills/development/systematic-debugging/SKILL.md"
       },
       {
         "path": "./.github/frontier/skills/development/testing/SKILL.md"
@@ -1095,7 +1050,7 @@
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\"",
     "sync:version": "node ../scripts/stamp-version.js",
-    "postinstall": "npm ci --prefix ../.frontier/runtime/repository-parser --ignore-scripts --no-audit --no-fund",
+    "postinstall": "npm ci --prefix ../.frontier/runtime/repository/parser --ignore-scripts --no-audit --no-fund",
     "copy:assets": "node scripts/copy-assets.js",
     "prepare:chat": "node scripts/prepare-chat-contributions.js",
     "vscode:prepublish": "npm run sync:version && npm run prepare:chat && npm run clean && tsc -p ./",

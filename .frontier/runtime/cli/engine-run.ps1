@@ -5,7 +5,7 @@
 # ---------------------------------------------------------------------------
 
 function Invoke-EngineCmd {
-    . (Join-Path $Script:INSTALL_RUNTIME_DIR 'hydrafusion.ps1')
+    . (Join-Path $Script:INSTALL_RUNTIME_DIR 'hydrafusion/engine.ps1')
     $global:LASTEXITCODE = 0
     $action = if ($Script:SubArgs.Count -gt 0 -and $Script:SubArgs[0] -notmatch '^-') { $Script:SubArgs[0] } else { 'status' }
     if ($action -in @('inspect', 'accept', 'discard', 'recover')) {

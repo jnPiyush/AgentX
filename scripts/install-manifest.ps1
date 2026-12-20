@@ -88,7 +88,7 @@ function Get-ManifestEntries {
                 # Gitignored scratch output (release candidates, review copies) is not
                 # installed content; matching it doubled the manifest with missing files.
                 if ($rel -like 'build/*' -or $rel -like 'tests/.scratch/*') { continue }
-                $hash = (Get-FileHash -LiteralPath $abs -Algorithm SHA256).Hash.ToLowerInvariant()
+                $hash = Get-LfNormalizedHash $abs
                 $entries.Add([pscustomobject]@{ path = $rel; sha256 = $hash; category = $Category }) | Out-Null
             } catch { }
         }
@@ -126,46 +126,22 @@ function Get-ManifestEntries {
     Add-Group -Pattern '.frontier/runtime/cursor-assets/commands/*.md' -Category 'prompt'
     Add-Group -Pattern '.frontier/runtime/cursor-assets/rules/*.mdc' -Category 'instruction'
     Add-Group -Pattern '.frontier/runtime/cli/*.ps1' -Category 'cli'
+    Add-Group -Pattern '.frontier/runtime/runner/*.ps1' -Category 'cli'
+    Add-Group -Pattern '.frontier/runtime/hydrafusion/*.ps1' -Category 'cli'
+    Add-Group -Pattern '.frontier/runtime/repository/*.ps1' -Category 'cli'
+    Add-Group -Pattern '.frontier/runtime/repository/*.cs' -Category 'cli'
 
     $singletons = @(
         @{ path = '.frontier/runtime/frontier.ps1';       category = 'cli' },
         @{ path = '.frontier/runtime/frontier.sh';        category = 'cli' },
         @{ path = '.frontier/runtime/frontier-cli.ps1';   category = 'cli' },
         @{ path = '.frontier/runtime/agentic-runner.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-core.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-providers.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-session-summary.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-loop-state.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-models.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-usage.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-tools.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-api.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-claude-code.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-llm.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-agents.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-sessions.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-boundaries.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-clarification.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-self-review.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-clarification-loop.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-learnings.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-hydrafusion.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/agentic-runner-loop.ps1'; category = 'cli' },
         @{ path = '.frontier/runtime/guided-interaction.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/repository-context.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/repository-symbols.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/repository-retrieval.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/repository-parser-worker.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/repository-process.cs'; category = 'cli' },
         @{ path = '.frontier/runtime/workspace-sandbox.ps1'; category = 'cli' },
         @{ path = '.frontier/runtime/workspace-state.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/repository-parser/index.js'; category = 'cli' },
-        @{ path = '.frontier/runtime/repository-parser/package.json'; category = 'config' },
-        @{ path = '.frontier/runtime/repository-parser/package-lock.json'; category = 'config' },
-        @{ path = '.frontier/runtime/hydrafusion.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/hydrafusion-policy.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/hydrafusion-protocol.ps1'; category = 'cli' },
-        @{ path = '.frontier/runtime/hydrafusion-workspace.ps1'; category = 'cli' },
+        @{ path = '.frontier/runtime/repository/parser/index.js'; category = 'cli' },
+        @{ path = '.frontier/runtime/repository/parser/package.json'; category = 'config' },
+        @{ path = '.frontier/runtime/repository/parser/package-lock.json'; category = 'config' },
         @{ path = '.frontier/runtime/cursor.js'; category = 'cli' },
         @{ path = '.frontier/runtime/cursor-mcp.js'; category = 'cli' },
         @{ path = '.frontier/runtime/cursor-hook.js'; category = 'cli' },
@@ -187,7 +163,7 @@ function Get-ManifestEntries {
     )
     foreach ($s in $singletons) {
         if (Test-Path $s.path) {
-            $hash = (Get-FileHash -LiteralPath $s.path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $hash = Get-LfNormalizedHash $s.path
             $entry = [ordered]@{ path = ($s.path -replace '\\','/'); sha256 = $hash; category = $s.category }
             if ($s.path -in @('.cursor/mcp.json', '.cursor/hooks.json')) {
                 $entry['shared'] = $true

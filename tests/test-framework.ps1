@@ -215,8 +215,8 @@ foreach ($moduleFile in $cliModuleFiles) {
 Assert-True ($cliNonFunctions -eq 0 -and @($cliEntryAst.EndBlock.Statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] }).Count -eq 0) "CLI modules hold function definitions only and the entry point defines none"
 Assert-True (@($cliFunctionNames | Group-Object | Where-Object Count -gt 1).Count -eq 0) "Each of the $($cliFunctionNames.Count) CLI functions is defined once"
 
-# Agentic runner has tool definitions (the entry plus its agentic-runner-*.ps1 modules)
-$agenticRunnerSource = (Get-ChildItem -LiteralPath (Join-Path $script:root '.frontier/runtime') -Filter 'agentic-runner*.ps1' -File | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
+# Agentic runner has tool definitions (the entry plus its runner/*.ps1 modules)
+$agenticRunnerSource = (@(Get-Item -LiteralPath (Join-Path $script:root '.frontier/runtime/agentic-runner.ps1')) + @(Get-ChildItem -LiteralPath (Join-Path $script:root '.frontier/runtime/runner') -Filter '*.ps1' -File) | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }) -join "`n"
 Assert-True ($agenticRunnerSource -match "Invoke-AgenticLoop") "Agentic runner has main loop function"
 Assert-True ($agenticRunnerSource -match "file_read") "Agentic runner has file_read tool"
 Assert-True ($agenticRunnerSource -match "Autonomous terminal execution is disabled") "Agentic runner blocks autonomous terminal execution"
@@ -413,7 +413,7 @@ Assert-True ($LASTEXITCODE -eq 0 -and @($prototypeAuditScore.skills)[0].blockers
 # Verify new skills and instructions
 Assert-FileExists ".github/skills/ai-systems/cognitive-architecture/SKILL.md" "Cognitive Architecture skill"
 Assert-FileExists ".github/skills/ai-systems/cognitive-architecture/scripts/scaffold-cognitive.py" "Cognitive scaffold script"
-Assert-FileExists ".github/instructions/typescript.instructions.md" "TypeScript instruction file"
+Assert-FileExists ".github/instructions/ai.instructions.md" "AI instruction file"
 Assert-FileExists ".github/skills/architecture/infra-governance/SKILL.md" "Infrastructure governance skill"
 
 # Verify enterprise validation

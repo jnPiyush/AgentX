@@ -174,11 +174,11 @@ $RUNTIME_FILES = @(
  ".frontier/runtime/frontier-cli.ps1",
  ".frontier/runtime/cli/core.ps1",
  ".frontier/runtime/cli/wrappers.ps1",
- ".frontier/runtime/repository-context.ps1",
- ".frontier/runtime/hydrafusion.ps1",
- ".frontier/runtime/hydrafusion-policy.ps1",
- ".frontier/runtime/hydrafusion-protocol.ps1",
- ".frontier/runtime/hydrafusion-workspace.ps1"
+ ".frontier/runtime/repository/context.ps1",
+ ".frontier/runtime/hydrafusion/engine.ps1",
+ ".frontier/runtime/hydrafusion/policy.ps1",
+ ".frontier/runtime/hydrafusion/protocol.ps1",
+ ".frontier/runtime/hydrafusion/workspace.ps1"
 )
 $GIT_ARTIFACTS = @(".git", ".git/hooks/pre-commit", ".git/hooks/commit-msg")
 $TEMP_FILES = @(".frontier-install-tmp", ".frontier-install-raw", ".frontier-install.zip")

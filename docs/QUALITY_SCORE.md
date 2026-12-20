@@ -20,7 +20,7 @@
 
 ---
 
-## Component Scores (v9.10.0)
+## Component Scores (v9.12.0)
 
 ### Agent Definitions (.github/agents/)
 
@@ -71,10 +71,6 @@
 | File | Grade | Notes |
 |------|-------|-------|
 | ai.instructions.md | A | Comprehensive AI/ML patterns |
-| python.instructions.md | A | Type hints, pytest, project layout |
-| csharp.instructions.md | A | .NET, async, EF Core, DI |
-| typescript.instructions.md | A | Backend TS patterns |
-| react.instructions.md | A | React 19+, hooks, server components |
 
 ### CLI Utilities (.frontier/runtime/)
 
@@ -111,7 +107,7 @@
 
 | Document | Grade | Notes |
 |----------|-------|-------|
-| AGENTS.md | A | Slim TOC/map (v9.10.0) |
+| AGENTS.md | A | Slim TOC/map (v9.12.0) |
 | WORKFLOW.md | A- | Complete workflow reference with harness-oriented policy additions; enforcement is still partial |
 | Skills.md | A | Compressed index, Quick Reference table |
 | GUIDE.md | B | Quickstart solid, troubleshooting section could expand |
@@ -170,4 +166,4 @@
 
 ---
 
-**Last updated**: v9.10.0
+**Last updated**: v9.12.0

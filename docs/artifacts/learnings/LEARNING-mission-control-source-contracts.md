@@ -33,4 +33,4 @@ Evidence and validation limits:
   before subsequent bootstrap phases; never emit success after cancellation.
 
 Repair evidence and limits:
-[Functional repair plan](../../execution/plans/EXEC-PLAN-mission-control-functional-repairs.md).
+Functional repair plan (in git history).

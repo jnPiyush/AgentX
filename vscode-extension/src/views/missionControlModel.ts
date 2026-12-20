@@ -38,6 +38,7 @@ export interface MissionControlInput extends PageData {
  readonly loop?: CliRead<LoopSnapshot>;
  readonly pending?: Pending;
  readonly issues: readonly WorkIssue[];
+ readonly issuesLoading?: boolean;
  readonly setup: readonly SetupFact[];
  readonly now: Date;
 }
@@ -53,7 +54,7 @@ export interface MissionControlModel extends PageData {
  readonly journey: readonly JourneyStep[];
  readonly next: NextAction;
  readonly needs: readonly Need[];
- readonly work: { readonly pending?: Pending; readonly issues: readonly WorkIssue[] };
+ readonly work: { readonly pending?: Pending; readonly issues: readonly WorkIssue[]; readonly issuesLoading?: boolean };
  readonly setup: readonly SetupFact[];
 }
 
@@ -160,6 +161,7 @@ export function buildMissionControlModel(input: MissionControlInput): MissionCon
  const needs = ready ? buildNeeds(input) : input.pending ? buildNeeds({ ...input, task: undefined, loop: undefined }) : [];
  const loopActive = !!input.loop?.ok && input.loop.value.active;
  const status = input.availability !== 'ready' ? { key: 'idle' as const, label: UNAVAILABLE_STATUS[input.availability] }
+  : !ready ? { key: 'idle' as const, label: 'Loading' }
   : needs.some((need) => need.tone === 'error') ? { key: 'blocked' as const, label: 'Blocked' }
    : needs.some((need) => need.tone === 'warn') ? { key: 'attention' as const, label: 'Needs you' }
     : loopActive ? { key: 'working' as const, label: 'Working' } : { key: 'idle' as const, label: 'Idle' };
@@ -174,7 +176,7 @@ export function buildMissionControlModel(input: MissionControlInput): MissionCon
   journey: ready ? buildJourney(input.task, input.loop, work) : [],
   next: ready && input.task && input.loop ? computeNextAction(input.task, input.loop, work) : { label: 'No action needed', why: 'Task and loop data are not available here.' },
   needs,
-  work: { pending: input.pending, issues: input.issues },
+  work: { pending: input.pending, issues: input.issues, issuesLoading: input.issuesLoading },
   setup: input.setup,
   workflow: ready || input.availability === 'no-runtime' ? input.workflow : undefined,
   library: input.library,

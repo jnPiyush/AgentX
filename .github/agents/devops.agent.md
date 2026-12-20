@@ -27,7 +27,7 @@ constraints:
   - "MUST pin actions to commit SHAs, not tags, and grant least-privilege permissions"
   - "MUST NOT modify application source code, tests, PRD, ADR or UX documents"
   - "MUST NOT deploy prompt or model changes without a passing eval regression gate"
-  - "MUST create files locally; MUST NOT push files to GitHub with mcp_github_create_or_update_file or mcp_github_push_files"
+  - "MUST edit files in the workspace; MUST NOT write to the remote repository directly"
 boundaries:
   can_modify:
     - ".github/workflows/**"

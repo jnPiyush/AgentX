@@ -10,7 +10,7 @@ import { parseTemplate, resolveTemplateFiles } from './templateTreeProviderInter
 import { getLocalIssues, LocalIssue, normalizeIssues, readJsonFile } from './workTreeProviderInternals';
 import { CliRead, describeCliError, LoopSnapshot, parseLoopStatus, parseTaskShow, pickOpenTaskId, TaskSnapshot } from './missionControlData';
 import { findGraphify, readGraph } from './missionControlGraph';
-import { buildMissionControlModel, Library, MissionControlModel, SetupFact, WorkIssue } from './missionControlModel';
+import { buildMissionControlModel, Library, MissionControlModel, PageData, SetupFact, WorkIssue } from './missionControlModel';
 import { readPacks } from './missionControlPacks';
 import { readTelemetry } from './missionControlTelemetry';
 import { readLocalWorkflow, readWorkflow } from './missionControlWorkflow';
@@ -20,7 +20,7 @@ export interface ReadOptions {
  readonly library: boolean;
  readonly workflow?: boolean;
  readonly planPath?: string;
- readonly telemetry?: { readonly folder?: string; readonly sessionId?: string };
+ readonly telemetry?: { readonly folder?: string; readonly sessionId?: string; readonly endAt?: number };
  readonly graph?: boolean;
  readonly packs?: boolean;
 }
@@ -115,8 +115,22 @@ export function readLibrary(agentx: FrontierContext): Library {
  return { skills, templates };
 }
 
+export async function readPageData(agentx: FrontierContext, root: string, options: ReadOptions): Promise<PageData> {
+ const [telemetry, packs] = await Promise.all([
+  options.telemetry ? readTelemetry(options.telemetry.folder, options.telemetry.sessionId, options.telemetry.endAt) : undefined,
+  options.packs && vscode.workspace.isTrusted && agentx.hasCliRuntime() ? readPacks(agentx, root) : undefined,
+ ]);
+ return {
+  ...(options.library && { library: readLibrary(agentx) }),
+  ...(options.graph && { graph: readGraph(root, !!findGraphify()) }),
+  ...(options.telemetry && { telemetry }),
+  ...(options.packs && { packs }),
+ };
+}
+
 /** Read everything Mission Control shows. Only read-only CLI commands run here. */
-export async function readMissionControlModel(agentx: FrontierContext, options: ReadOptions): Promise<MissionControlModel> {
+export async function readMissionControlModel(agentx: FrontierContext, options: ReadOptions,
+ onUpdate?: (model: MissionControlModel) => void): Promise<MissionControlModel> {
  const now = new Date();
  const root = agentx.workspaceRoot;
  if (!root) {
@@ -124,29 +138,34 @@ export async function readMissionControlModel(agentx: FrontierContext, options: 
  }
  const trusted = vscode.workspace.isTrusted;
  const cliReady = trusted && agentx.hasCliRuntime();
- const [pending, issues, task, loop, telemetry, packs] = await Promise.all([
-  agentx.getPendingClarification(),
-  readOpenIssues(agentx, root, cliReady, true),
-  cliReady ? readTask(agentx, root) : undefined,
-  cliReady ? readLoop(agentx, root) : undefined,
-  options.telemetry ? readTelemetry(options.telemetry.folder, options.telemetry.sessionId) : undefined,
-  options.packs && cliReady ? readPacks(agentx, root) : undefined,
- ]);
- return buildMissionControlModel({
+ const base = {
   availability: !trusted ? 'untrusted' : cliReady ? 'ready' : 'no-runtime',
   workspace: { name: path.basename(root), root },
-  task,
-  loop,
-  pending: pending ? { agentName: pending.agentName, kind: pending.interaction?.kind } : undefined,
-  issues,
-  setup: readSetupFacts(root, agentx.githubConnected, agentx.adoConnected),
-  workflow: trusted ? task?.ok && task.value
-   ? options.workflow ? readWorkflow(root, task.value) : undefined
-  : readLocalWorkflow(root, options.planPath ?? readHarnessState(root).threads.find((thread) => thread.status === 'active' && thread.planPath)?.planPath) : undefined,
-  library: options.library ? readLibrary(agentx) : undefined,
-  telemetry,
-  graph: options.graph ? readGraph(root, !!findGraphify()) : undefined,
-  packs,
-  now,
+  setup: readSetupFacts(root, agentx.githubConnected, agentx.adoConnected), now,
+ } as const;
+ if (cliReady && onUpdate) {
+  onUpdate(buildMissionControlModel({ ...base, issues: [], issuesLoading: true }));
+ }
+ let boardPending = true;
+ const board = readOpenIssues(agentx, root, cliReady, true).finally(() => { boardPending = false; });
+ const workspace = Promise.all([
+  agentx.getPendingClarification(),
+  cliReady ? readTask(agentx, root) : undefined,
+  cliReady ? readLoop(agentx, root) : undefined,
+  readPageData(agentx, root, options),
+ ]).then(([pending, task, loop, pages]) => {
+  const input = {
+   ...base, ...pages, task, loop,
+   pending: pending ? { agentName: pending.agentName, kind: pending.interaction?.kind } : undefined,
+   workflow: trusted ? task?.ok && task.value
+    ? options.workflow ? readWorkflow(root, task.value) : undefined
+    : readLocalWorkflow(root, options.planPath ?? readHarnessState(root).threads.find((thread) => thread.status === 'active' && thread.planPath)?.planPath) : undefined,
+  };
+  if (boardPending && onUpdate) {
+   onUpdate(buildMissionControlModel({ ...input, issues: [], issuesLoading: true }));
+  }
+  return input;
  });
+ const [input, records] = await Promise.all([workspace, board]);
+ return buildMissionControlModel({ ...input, issues: records });
 }

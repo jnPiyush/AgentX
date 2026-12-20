@@ -103,8 +103,6 @@ function Assert-SafeRelativePath([string]$RelPath, [string]$Label) {
 function Get-EnabledPluginsByName {
     $pluginHome = if ($env:FRONTIER_PLUGIN_HOME) {
         [IO.Path]::GetFullPath($env:FRONTIER_PLUGIN_HOME)
-    } elseif ($env:HVE_PLUGIN_HOME) {
-        [IO.Path]::GetFullPath($env:HVE_PLUGIN_HOME)
     } else {
         [IO.Path]::Combine([Environment]::GetFolderPath('UserProfile'), '.frontier', 'plugins-store')
     }

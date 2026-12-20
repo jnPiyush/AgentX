@@ -1,0 +1,62 @@
+[
+  {
+    "id": "positive_owasp_review",
+    "prompt": "Review the login endpoint for OWASP Top 10 vulnerabilities",
+    "should_trigger": true,
+    "expected_keywords": ["OWASP", "security"]
+  },
+  {
+    "id": "positive_sql_injection",
+    "prompt": "Fix the SQL injection risk in the report query builder",
+    "should_trigger": true,
+    "expected_keywords": ["injection", "SQL"]
+  },
+  {
+    "id": "positive_secrets",
+    "prompt": "Move hardcoded API keys out of the config into a secret store",
+    "should_trigger": true,
+    "expected_keywords": ["secrets", "keys"]
+  },
+  {
+    "id": "positive_auth_hardening",
+    "prompt": "Harden session handling and add CSRF protection to the web app",
+    "should_trigger": true,
+    "expected_keywords": ["CSRF", "session"]
+  },
+  {
+    "id": "positive_input_validation",
+    "prompt": "Add server-side input validation to the file upload handler",
+    "should_trigger": true,
+    "expected_keywords": ["validation", "input"]
+  },
+  {
+    "id": "positive_tls",
+    "prompt": "Enforce TLS 1.2 or later and HSTS for the public API",
+    "should_trigger": true,
+    "expected_keywords": ["TLS", "HSTS"]
+  },
+  {
+    "id": "negative_database",
+    "prompt": "Create a PostgreSQL migration to add an index on the users table",
+    "should_trigger": false,
+    "expected_keywords": []
+  },
+  {
+    "id": "negative_frontend",
+    "prompt": "Build a React component for the login form layout",
+    "should_trigger": false,
+    "expected_keywords": []
+  },
+  {
+    "id": "negative_docs",
+    "prompt": "Update the README with installation steps",
+    "should_trigger": false,
+    "expected_keywords": []
+  },
+  {
+    "id": "negative_deployment",
+    "prompt": "Set up a GitHub Actions workflow for CI/CD",
+    "should_trigger": false,
+    "expected_keywords": []
+  }
+]

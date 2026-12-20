@@ -9,18 +9,21 @@
   Implements the Frontier / Frontier-HVE offering plugin architecture:
     - Markdown and JSON only (no hooks or executable scripts in offering plugins).
     - Accepts frontier-plugin.json or hve-plugin.json (apiVersion 1).
-    - Global store at $env:FRONTIER_PLUGIN_HOME (or $env:HVE_PLUGIN_HOME, default ~/.frontier/plugins-store)
+    - Global store at $env:FRONTIER_PLUGIN_HOME (default ~/.frontier/plugins-store)
       with exclusive lock (plugins.lock) and atomic plugins.json updates.
     - Reproducible .frontierplugin / .hveplugin zip packaging with SHA256SUMS.
     - Deterministic prompt routing: explicit mentions (@name, name:asset, "use the <name> plugin"),
       missing-plugin stop detection, task_pattern/keyword matching, workspace_signals ordering,
       and multi-match select-plugin gating.
     - Author kit: init (scaffolds plugin/ + release workflow) and test (runs tests/routing.json).
+    - Plugin engine: activate turns a request into the selected plugin's execution contract
+      (lead agent, skills, templates, workflow steps and rubric); evaluate scores a
+      deliverable against the plugin rubric.
 #>
 [CmdletBinding()]
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('validate', 'inspect', 'install', 'list', 'enable', 'disable', 'uninstall', 'reconcile', 'pack', 'init', 'test', 'resolve', 'requirements')]
+    [ValidateSet('validate', 'inspect', 'install', 'list', 'enable', 'disable', 'uninstall', 'reconcile', 'pack', 'init', 'test', 'resolve', 'requirements', 'activate', 'evaluate')]
     [string]$Action = 'list',
     [Parameter(Position = 1)]
     [string]$Target = '',
@@ -33,6 +36,7 @@ param(
     [string]$Publisher = '',
     [string]$DisplayName = '',
     [string]$WorkspaceRoot = '',
+    [switch]$NoState,
     [switch]$Json
 )
 
@@ -41,6 +45,9 @@ $ErrorActionPreference = 'Stop'
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$workspaceStateModule = Join-Path $PSScriptRoot '..' '.frontier' 'runtime' 'workspace-state.ps1'
+if (Test-Path -LiteralPath $workspaceStateModule -PathType Leaf) { . $workspaceStateModule }
 
 $installRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $workRoot = if ($WorkspaceRoot) {
@@ -60,11 +67,12 @@ $KindRegex = '^[A-Za-z][A-Za-z0-9]*$'
 $SemverRegex = '^(\d+)\.(\d+)\.(\d+)$'
 $ComparatorRegex = '^(>=|<=|>|<|=)(\d+\.\d+\.\d+)$'
 $CoreTemplateKinds = @('prd', 'adr', 'technicalDesign', 'testStrategy')
+$RubricCheckTypes = @('heading', 'pattern', 'absent-pattern', 'min-words', 'no-placeholders', 'manual')
+$MaxContractAgentChars = 4000
 $AllowedAgentFrontmatterKeys = @('name', 'description', 'tools', 'model', 'user-invocable', 'subagents', 'handoffs', 'argument-hint')
 
 function Get-PluginHome {
     if ($env:FRONTIER_PLUGIN_HOME) { return [IO.Path]::GetFullPath($env:FRONTIER_PLUGIN_HOME) }
-    if ($env:HVE_PLUGIN_HOME) { return [IO.Path]::GetFullPath($env:HVE_PLUGIN_HOME) }
     return [IO.Path]::Combine([Environment]::GetFolderPath('UserProfile'), '.frontier', 'plugins-store')
 }
 
@@ -230,6 +238,119 @@ function Read-AgentFrontmatter([string]$FilePath) {
         }
     }
     return $fields
+}
+
+function Get-JsonProp($Obj, [string]$Key, $Default = $null) {
+    if ($null -ne $Obj -and $Obj.PSObject.Properties[$Key]) { return $Obj.$Key }
+    return $Default
+}
+
+function Read-PluginWorkflow($FileInfo, [string[]]$AgentNames, [string[]]$SkillNames, [string[]]$TemplateKinds) {
+    $label = "flow $($FileInfo.relative)"
+    if (-not $FileInfo.relative.EndsWith('.json', [StringComparison]::OrdinalIgnoreCase)) {
+        return [ordered]@{
+            name        = [IO.Path]::GetFileNameWithoutExtension($FileInfo.relative)
+            description = ''
+            file        = $FileInfo.relative
+            format      = 'markdown'
+            steps       = @()
+        }
+    }
+    $wf = Get-Content -LiteralPath $FileInfo.fullPath -Raw -Encoding utf8 | ConvertFrom-Json -Depth 20 -ErrorAction Stop
+    $wfName = [string](Get-JsonProp $wf 'name' '')
+    if ($wfName -notmatch $KebabRegex) { throw "$label needs a kebab-case name." }
+    $rawSteps = @(Get-JsonProp $wf 'steps' @())
+    if ($rawSteps.Count -eq 0) { throw "$label must declare at least one step." }
+    $seenSteps = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $steps = [System.Collections.Generic.List[object]]::new()
+    for ($i = 0; $i -lt $rawSteps.Count; $i++) {
+        $st = $rawSteps[$i]
+        $stId = [string](Get-JsonProp $st 'id' '')
+        if ($stId -notmatch $KebabRegex) { throw "$label steps[$i].id must be kebab-case." }
+        if (-not $seenSteps.Add($stId)) { throw "$label has duplicate step id '$stId'." }
+        $stTitle = [string](Get-JsonProp $st 'title' '')
+        $stInstr = [string](Get-JsonProp $st 'instructions' '')
+        if ([string]::IsNullOrWhiteSpace($stTitle) -or [string]::IsNullOrWhiteSpace($stInstr)) {
+            throw "$label step '$stId' needs a title and instructions."
+        }
+        $stAgent = [string](Get-JsonProp $st 'agent' '')
+        if ($stAgent -and $stAgent -notin $AgentNames) { throw "$label step '$stId' references unknown agent '$stAgent'." }
+        $stSkills = @(Get-JsonProp $st 'skills' @() | ForEach-Object { [string]$_ } | Where-Object { $_ })
+        foreach ($sk in $stSkills) {
+            if ($sk -notin $SkillNames) { throw "$label step '$stId' references unknown skill '$sk'." }
+        }
+        $stTemplate = [string](Get-JsonProp $st 'template' '')
+        if ($stTemplate -and $stTemplate -notin $TemplateKinds) { throw "$label step '$stId' references unknown template '$stTemplate'." }
+        $steps.Add([ordered]@{
+            id           = $stId
+            title        = $stTitle
+            agent        = $(if ($stAgent) { $stAgent } else { $null })
+            skills       = @($stSkills)
+            template     = $(if ($stTemplate) { $stTemplate } else { $null })
+            instructions = $stInstr
+            gate         = $(if ((Get-JsonProp $st 'gate' '')) { [string]$st.gate } else { $null })
+        })
+    }
+    return [ordered]@{
+        name        = $wfName
+        description = [string](Get-JsonProp $wf 'description' '')
+        file        = $FileInfo.relative
+        format      = 'json'
+        steps       = @($steps)
+    }
+}
+
+function Read-PluginRubric($FileInfo, [string[]]$TemplateKinds) {
+    $label = "evaluation $($FileInfo.relative)"
+    if (-not $FileInfo.relative.EndsWith('.json', [StringComparison]::OrdinalIgnoreCase)) {
+        return [ordered]@{ name = [IO.Path]::GetFileNameWithoutExtension($FileInfo.relative); file = $FileInfo.relative; format = 'markdown'; passThreshold = $null; criteria = @() }
+    }
+    $rb = Get-Content -LiteralPath $FileInfo.fullPath -Raw -Encoding utf8 | ConvertFrom-Json -Depth 20 -ErrorAction Stop
+    $threshold = [double](Get-JsonProp $rb 'passThreshold' 0.8)
+    if ($threshold -le 0 -or $threshold -gt 1) { throw "$label passThreshold must be in (0, 1]." }
+    $rawCriteria = @(Get-JsonProp $rb 'criteria' @())
+    if ($rawCriteria.Count -eq 0) { throw "$label must declare at least one criterion." }
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $criteria = [System.Collections.Generic.List[object]]::new()
+    foreach ($cr in $rawCriteria) {
+        $crId = [string](Get-JsonProp $cr 'id' '')
+        if ($crId -notmatch $KebabRegex) { throw "$label criterion id '$crId' must be kebab-case." }
+        if (-not $seen.Add($crId)) { throw "$label has duplicate criterion '$crId'." }
+        $desc = [string](Get-JsonProp $cr 'description' '')
+        if ([string]::IsNullOrWhiteSpace($desc)) { throw "$label criterion '$crId' needs a description." }
+        $weight = [double](Get-JsonProp $cr 'weight' 1)
+        if ($weight -le 0) { throw "$label criterion '$crId' weight must be positive." }
+        $check = Get-JsonProp $cr 'check' $null
+        $cType = [string](Get-JsonProp $check 'type' '')
+        if ($cType -notin $RubricCheckTypes) { throw "$label criterion '$crId' check.type must be one of: $($RubricCheckTypes -join ', ')." }
+        $cValue = Get-JsonProp $check 'value' $null
+        switch ($cType) {
+            { $_ -in @('pattern', 'absent-pattern') } {
+                if ([string]::IsNullOrWhiteSpace([string]$cValue)) { throw "$label criterion '$crId' needs a regex value." }
+                $null = [regex]::new([string]$cValue)
+            }
+            'heading' { if ([string]::IsNullOrWhiteSpace([string]$cValue)) { throw "$label criterion '$crId' needs a heading value." } }
+            'min-words' { if ([int]$cValue -lt 1) { throw "$label criterion '$crId' needs a positive word count value." } }
+        }
+        $appliesTo = @(Get-JsonProp $cr 'appliesTo' @() | ForEach-Object { [string]$_ } | Where-Object { $_ })
+        foreach ($k in $appliesTo) {
+            if ($k -notin $TemplateKinds) { throw "$label criterion '$crId' appliesTo unknown template '$k'." }
+        }
+        $criteria.Add([ordered]@{
+            id          = $crId
+            description = $desc
+            weight      = $weight
+            appliesTo   = @($appliesTo)
+            check       = [ordered]@{ type = $cType; value = $cValue }
+        })
+    }
+    return [ordered]@{
+        name          = [string](Get-JsonProp $rb 'name' ([IO.Path]::GetFileNameWithoutExtension($FileInfo.relative)))
+        file          = $FileInfo.relative
+        format        = 'json'
+        passThreshold = $threshold
+        criteria      = @($criteria)
+    }
 }
 
 function Test-AndLoadPluginManifest([string]$FolderPath) {
@@ -483,20 +604,28 @@ function Test-AndLoadPluginManifest([string]$FolderPath) {
         $validatedTemplates[$kind] = $tEntry
     }
 
-    # Optional flows & evaluation
+    # Optional flows & evaluation: JSON workflows and rubrics are parsed and cross-checked
+    # against the declared agents, skills and template kinds; Markdown flows stay narrative.
+    $agentNameSet = @($validatedAgents | ForEach-Object { $_.name })
+    $skillNameSet = @($validatedSkills | ForEach-Object { $_.name })
+    $templateKindSet = @($validatedTemplates.Keys)
     $validatedFlows = @()
+    $parsedWorkflows = [System.Collections.Generic.List[object]]::new()
     if ($raw.PSObject.Properties['flows'] -and $raw.flows) {
         foreach ($flowRel in @($raw.flows)) {
             $fInfo = Assert-PackageRelativePath $rootFull ([string]$flowRel) 'flows'
             [void]$declaredAssetPaths.Add($fInfo.relative)
             $validatedFlows += $fInfo.relative
+            $parsedWorkflows.Add((Read-PluginWorkflow $fInfo $agentNameSet $skillNameSet $templateKindSet))
         }
     }
     $evalRel = $null
+    $parsedRubric = $null
     if ($raw.PSObject.Properties['evaluation'] -and $raw.evaluation) {
         $eInfo = Assert-PackageRelativePath $rootFull ([string]$raw.evaluation) 'evaluation'
         [void]$declaredAssetPaths.Add($eInfo.relative)
         $evalRel = $eInfo.relative
+        $parsedRubric = Read-PluginRubric $eInfo $templateKindSet
     }
 
     # Check for hidden/undeclared assets in agents/, templates/, flows/, evaluation/
@@ -535,6 +664,8 @@ function Test-AndLoadPluginManifest([string]$FolderPath) {
         templates   = $validatedTemplates
         flows       = $validatedFlows
         evaluation  = $evalRel
+        workflows   = @($parsedWorkflows)
+        rubric      = $parsedRubric
     }
 }
 
@@ -741,9 +872,15 @@ function Test-PromptMentionsPlugin([string]$PromptText, $PluginEntry) {
     return $false
 }
 
+function Test-BoundedMatch([string]$Text, [string]$Pattern, [System.Text.RegularExpressions.RegexOptions]$Options = [System.Text.RegularExpressions.RegexOptions]::None) {
+    # Plugin-supplied patterns run against user text; a pathological pattern counts as no match.
+    try { return [regex]::new($Pattern, $Options, [TimeSpan]::FromSeconds(2)).IsMatch($Text) }
+    catch [System.Text.RegularExpressions.RegexMatchTimeoutException] { return $false }
+}
+
 function Test-PromptMatchesPlugin([string]$PromptText, $PluginEntry) {
     $routing = $PluginEntry.manifest.routing
-    if ([regex]::IsMatch($PromptText, [string]$routing.task_pattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
+    if (Test-BoundedMatch $PromptText ([string]$routing.task_pattern) ([System.Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
         return $true
     }
     foreach ($kw in @($routing.keywords)) {
@@ -816,6 +953,358 @@ function Resolve-PromptPlugins([string]$PromptText, [string]$WorkspaceDir) {
         matched  = @($matched)
         selected = @($selected)
         question = $question
+    }
+}
+
+function Get-ActivePluginsStatePath {
+    # Private-state misconfiguration must surface, never fall back to the repository.
+    if (Get-Command Join-FrontierStatePath -ErrorAction SilentlyContinue) {
+        $statePath = Join-FrontierStatePath $workRoot @('state', 'active-plugins.json')
+        Assert-FrontierStatePath $statePath
+        return $statePath
+    }
+    return Join-Path $workRoot '.frontier' 'state' 'active-plugins.json'
+}
+
+function Get-PluginEntryByName([string]$PluginName) {
+    $reg = Read-PluginRegistry
+    foreach ($e in $reg.plugins.Values) {
+        if ([string]$e.name -eq $PluginName) { return $e }
+    }
+    return $null
+}
+
+function Select-LeadAgent([string]$PromptText, [string]$PluginName, $Manifest) {
+    $agents = @($Manifest.agents)
+    foreach ($ag in $agents) {
+        if ($PromptText -match "(?i)\b$([regex]::Escape($PluginName)):$([regex]::Escape([string]$ag.name))\b") { return $ag }
+    }
+    $best = $null
+    $bestScore = 0
+    foreach ($ag in $agents) {
+        $score = 0
+        foreach ($cap in @($ag.capabilities)) {
+            # Capability stems match inflections ("assessment" -> "assess", "migration" -> "migr").
+            foreach ($word in @(([string]$cap) -split '-')) {
+                $stem = [regex]::Replace($word, '(ations?|ments?|tions?|ings?|ures?|s)$', '')
+                if ($stem.Length -lt 4) { $stem = $word }
+                if ($PromptText -match "(?i)\b$([regex]::Escape($stem))") { $score++; break }
+            }
+        }
+        if ($score -gt $bestScore) { $best = $ag; $bestScore = $score }
+    }
+    if ($best) { return $best }
+    foreach ($wf in @($Manifest.workflows)) {
+        foreach ($st in @($wf.steps)) {
+            if ($st.agent) { return @($agents | Where-Object { $_.name -eq $st.agent })[0] }
+        }
+    }
+    return $agents[0]
+}
+
+function Get-AgentBody([string]$FilePath) {
+    $text = [IO.File]::ReadAllText($FilePath).Replace("`r`n", "`n")
+    if ($text.StartsWith("---`n")) {
+        $endIdx = $text.IndexOf("`n---`n", 4)
+        if ($endIdx -ge 0) { $text = $text.Substring($endIdx + 5) }
+    }
+    $text = $text.Trim()
+    if ($text.Length -gt $MaxContractAgentChars) { $text = $text.Substring(0, $MaxContractAgentChars) + "`n[truncated; read the full agent file]" }
+    return $text
+}
+
+function Build-PluginExecutionBundle([string]$PromptText, $Entry) {
+    $folder = Join-Path (Get-PluginHome) 'plugins' ([string]$Entry.id) ([string]$Entry.version)
+    # Re-validate the stored package so activation never follows tampered or stale content.
+    $m = Test-AndLoadPluginManifest $folder
+    $pName = [string]$m.name
+    $lead = Select-LeadAgent $PromptText $pName $m
+    $agentList = @($m.agents | ForEach-Object {
+        [ordered]@{ name = $_.name; description = $_.description; capabilities = @($_.capabilities); path = (Join-Path $folder $_.file) }
+    })
+    $skillList = @($m.skills | ForEach-Object {
+        [ordered]@{ name = $_.name; qualifiedName = "${pName}:$($_.name)"; description = $_.description; path = (Join-Path $folder $_.path) }
+    })
+    $templateList = @(foreach ($kind in $m.templates.Keys) {
+        $t = $m.templates[$kind]
+        $qualified = if ($kind -in $CoreTemplateKinds) { $kind } else { "${pName}:$kind" }
+        [ordered]@{
+            kind        = $kind
+            type        = $qualified
+            path        = (Join-Path $folder $t.file)
+            output      = $(if ($t.Contains('output')) { $t.output } else { $null })
+            initCommand = "frontier templates -Action init -Type $qualified -Slug <slug>"
+        }
+    })
+    $rubric = $null
+    if ($m.rubric) {
+        $isJsonRubric = $m.rubric.format -eq 'json'
+        $rubric = [ordered]@{
+            name            = $m.rubric.name
+            format          = $m.rubric.format
+            path            = (Join-Path $folder $m.rubric.file)
+            passThreshold   = $m.rubric.passThreshold
+            criteria        = @($m.rubric.criteria | ForEach-Object { [ordered]@{ id = $_.id; description = $_.description; weight = $_.weight; type = $_.check.type } })
+            evaluateCommand = $(if ($isJsonRubric) { "frontier plugin -Action evaluate -Target <deliverable.md> -Name $pName" } else { $null })
+        }
+    }
+    $workflows = @($m.workflows | ForEach-Object {
+        $wf = $_
+        [ordered]@{ name = $wf.name; description = $wf.description; path = (Join-Path $folder $wf.file); format = $wf.format; steps = @($wf.steps) }
+    })
+    return [ordered]@{
+        id          = $m.id
+        name        = $pName
+        displayName = $m.displayName
+        version     = $m.version
+        folder      = $folder
+        tools       = @($m.tools)
+        leadAgent   = [ordered]@{
+            name         = $lead.name
+            description  = $lead.description
+            capabilities = @($lead.capabilities)
+            path         = (Join-Path $folder $lead.file)
+            instructions = (Get-AgentBody (Join-Path $folder $lead.file))
+        }
+        agents      = $agentList
+        skills      = $skillList
+        templates   = $templateList
+        workflow    = $(if ($workflows.Count -gt 0) { $workflows[0] } else { $null })
+        workflows   = $workflows
+        rubric      = $rubric
+    }
+}
+
+function Format-PluginContract($Activation) {
+    $sb = [System.Text.StringBuilder]::new()
+    switch ($Activation.status) {
+        'missing-plugin' {
+            [void]$sb.AppendLine('## Frontier plugin engine: STOP')
+            [void]$sb.AppendLine("The request names plugin(s) that are not installed or not enabled: $($Activation.missing -join ', ').")
+            [void]$sb.AppendLine("Do not continue. Tell the user to install or enable them (frontier plugin -Action install|enable).")
+            return $sb.ToString().TrimEnd()
+        }
+        'select-plugin' {
+            [void]$sb.AppendLine('## Frontier plugin engine: choose a plugin')
+            [void]$sb.AppendLine("Several enabled plugins match this request: $($Activation.matched -join ', ').")
+            [void]$sb.AppendLine('Ask the user which plugin(s) to apply (or core only), then rerun activation with -Name <plugin>.')
+            return $sb.ToString().TrimEnd()
+        }
+        'core-only' { return '' }
+    }
+    foreach ($p in @($Activation.plugins)) {
+        [void]$sb.AppendLine("## Active plugin: $($p.displayName) ($($p.id)@$($p.version))")
+        [void]$sb.AppendLine('This request is governed by this plugin. Follow its packed logic: use its workflow, act as its lead agent, apply its skills, write deliverables from its templates and pass its rubric before reporting done. Plugin guidance overrides generic defaults where they conflict; Frontier gates still apply.')
+        [void]$sb.AppendLine()
+        [void]$sb.AppendLine("### Lead agent: $($p.leadAgent.name)")
+        [void]$sb.AppendLine("$($p.leadAgent.description) (file: $($p.leadAgent.path))")
+        [void]$sb.AppendLine()
+        [void]$sb.AppendLine($p.leadAgent.instructions)
+        $others = @($p.agents | Where-Object { $_.name -ne $p.leadAgent.name })
+        if ($others.Count -gt 0) {
+            [void]$sb.AppendLine()
+            [void]$sb.AppendLine('### Other plugin agents (hand off when a workflow step names them)')
+            foreach ($a in $others) { [void]$sb.AppendLine("- $($a.name): $($a.description) (file: $($a.path))") }
+        }
+        if ($p.workflow) {
+            [void]$sb.AppendLine()
+            [void]$sb.AppendLine("### Workflow: $($p.workflow.name)")
+            if ($p.workflow.description) { [void]$sb.AppendLine($p.workflow.description) }
+            if (@($p.workflow.steps).Count -eq 0) {
+                [void]$sb.AppendLine("Read and follow the workflow file: $($p.workflow.path)")
+            }
+            $n = 1
+            foreach ($st in @($p.workflow.steps)) {
+                $parts = [System.Collections.Generic.List[string]]::new()
+                if ($st.agent) { $parts.Add("agent: $($st.agent)") }
+                if (@($st.skills).Count -gt 0) { $parts.Add("skills: $(@($st.skills) -join ', ')") }
+                if ($st.template) { $parts.Add("template: $($st.template)") }
+                $meta = if ($parts.Count -gt 0) { " [$($parts -join '; ')]" } else { '' }
+                [void]$sb.AppendLine("$n. $($st.title) ($($st.id))$meta")
+                [void]$sb.AppendLine("   $($st.instructions)")
+                if ($st.gate) { [void]$sb.AppendLine("   Gate: $($st.gate)") }
+                $n++
+            }
+            [void]$sb.AppendLine('Complete the steps in order. Do not start a step until the previous gate holds.')
+        }
+        if (@($p.skills).Count -gt 0) {
+            [void]$sb.AppendLine()
+            [void]$sb.AppendLine('### Skills (read before the step that uses them)')
+            foreach ($s in @($p.skills)) { [void]$sb.AppendLine("- $($s.qualifiedName): $($s.description) (file: $($s.path))") }
+        }
+        if (@($p.templates).Count -gt 0) {
+            [void]$sb.AppendLine()
+            [void]$sb.AppendLine('### Deliverable templates (initialize, never hand-copy)')
+            foreach ($t in @($p.templates)) {
+                $out = if ($t.output) { " -> $($t.output)" } else { '' }
+                [void]$sb.AppendLine("- $($t.type)$out : $($t.initCommand)")
+            }
+        }
+        if ($p.rubric -and $p.rubric.evaluateCommand) {
+            [void]$sb.AppendLine()
+            [void]$sb.AppendLine("### Evaluation rubric: $($p.rubric.name) (pass >= $($p.rubric.passThreshold))")
+            foreach ($c in @($p.rubric.criteria)) { [void]$sb.AppendLine("- $($c.id) (weight $($c.weight), $($c.type)): $($c.description)") }
+            [void]$sb.AppendLine("Before reporting done, score every deliverable: $($p.rubric.evaluateCommand). Fix and rescore until it passes; review manual criteria yourself and report them.")
+        } elseif ($p.rubric) {
+            [void]$sb.AppendLine()
+            [void]$sb.AppendLine("### Evaluation rubric: $($p.rubric.name)")
+            [void]$sb.AppendLine("Before reporting done, review every deliverable against the rubric file and report the result: $($p.rubric.path)")
+        }
+        [void]$sb.AppendLine()
+    }
+    return $sb.ToString().TrimEnd()
+}
+
+function Invoke-PluginActivation([string]$PromptText, [string]$ForcedName) {
+    $route = if ($ForcedName) {
+        $entry = Get-PluginEntryByName $ForcedName
+        if (-not $entry -or -not [bool]$entry.enabled) {
+            [ordered]@{ status = 'missing-plugin'; explicit = @(); missing = @($ForcedName); matched = @(); selected = @(); question = $null }
+        } else {
+            [ordered]@{ status = 'selected'; explicit = @($ForcedName); missing = @(); matched = @(); selected = @($ForcedName); question = $null }
+        }
+    } else {
+        Resolve-PromptPlugins $PromptText $workRoot
+    }
+
+    $bundles = [System.Collections.Generic.List[object]]::new()
+    $unavailable = [System.Collections.Generic.List[object]]::new()
+    foreach ($selName in @($route.selected)) {
+        $entry = Get-PluginEntryByName $selName
+        try {
+            $bundles.Add((Build-PluginExecutionBundle $PromptText $entry))
+        } catch {
+            $unavailable.Add([ordered]@{ name = $selName; reason = $_.Exception.Message })
+        }
+    }
+    $status = [string]$route.status
+    if ($status -eq 'selected' -and $bundles.Count -eq 0) { $status = 'core-only' }
+
+    $activation = [ordered]@{
+        status      = $status
+        explicit    = @($route.explicit)
+        missing     = @($route.missing)
+        matched     = @($route.matched)
+        selected    = @($bundles | ForEach-Object { $_.name })
+        question    = $route.question
+        plugins     = @($bundles)
+        unavailable = @($unavailable)
+        contract    = ''
+        statePath   = $null
+    }
+    $activation.contract = Format-PluginContract $activation
+
+    if (-not $NoState) {
+        $statePath = Get-ActivePluginsStatePath
+        $stateDir = Split-Path -Parent $statePath
+        if (-not (Test-Path -LiteralPath $stateDir)) { New-Item -ItemType Directory -Path $stateDir -Force | Out-Null }
+        $state = [ordered]@{
+            version     = 1
+            activatedAt = [DateTimeOffset]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+            status      = $activation.status
+            selected    = @($activation.selected)
+            plugins     = @($bundles | ForEach-Object {
+                [ordered]@{
+                    id        = $_.id
+                    name      = $_.name
+                    version   = $_.version
+                    leadAgent = $_.leadAgent.name
+                    workflow  = $(if ($_.workflow) { $_.workflow.name } else { $null })
+                    rubric    = $(if ($_.rubric) { $_.rubric.name } else { $null })
+                }
+            })
+        }
+        $tmp = "$statePath.$([guid]::NewGuid().ToString('N')).tmp"
+        try {
+            [IO.File]::WriteAllText($tmp, (($state | ConvertTo-Json -Depth 10) + "`n"), [Text.UTF8Encoding]::new($false))
+            [IO.File]::Move($tmp, $statePath, $true)
+        } finally {
+            if (Test-Path -LiteralPath $tmp) { [IO.File]::Delete($tmp) }
+        }
+        $activation.statePath = $statePath
+    }
+    return $activation
+}
+
+function Test-RubricCriterion($Criterion, [string]$Text) {
+    $value = $Criterion.check.value
+    $timeout = [TimeSpan]::FromSeconds(2)
+    $opts = [System.Text.RegularExpressions.RegexOptions]::None
+    switch ([string]$Criterion.check.type) {
+        'heading' { return [regex]::IsMatch($Text, "(?im)^#{1,6}\s+.*$([regex]::Escape([string]$value))") }
+        'pattern' { return [regex]::new([string]$value, $opts, $timeout).IsMatch($Text) }
+        'absent-pattern' { return -not [regex]::new([string]$value, $opts, $timeout).IsMatch($Text) }
+        'min-words' {
+            $body = [regex]::Replace($Text, '<!--.*?-->', ' ', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+            return (@([regex]::Matches($body, '[A-Za-z0-9][A-Za-z0-9''-]*')).Count -ge [int]$value)
+        }
+        'no-placeholders' { return -not [regex]::IsMatch($Text, '\{\{FILL:[^}]*\}\}|\bTODO\b|\bTBD\b|\[insert[^\]]*\]', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase) }
+    }
+    return $false
+}
+
+function Invoke-RubricEvaluation([string]$DocPath, [string]$ForcedName) {
+    $full = if ([IO.Path]::IsPathRooted($DocPath)) { $DocPath } else { Join-Path $workRoot $DocPath }
+    if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { throw "Deliverable not found: $DocPath" }
+    $text = [IO.File]::ReadAllText($full).Replace("`r`n", "`n")
+    $prov = [regex]::Match($text, '<!--\s*frontier-document:\s*type=([^\s;]+);')
+    $docType = if ($prov.Success) { $prov.Groups[1].Value } else { $null }
+
+    $pluginName = $ForcedName
+    if (-not $pluginName -and $docType -and $docType.Contains(':')) { $pluginName = $docType.Split(':')[0] }
+    if (-not $pluginName) {
+        $statePath = Get-ActivePluginsStatePath
+        if (Test-Path -LiteralPath $statePath -PathType Leaf) {
+            $st = Get-Content -LiteralPath $statePath -Raw -Encoding utf8 | ConvertFrom-Json -Depth 10 -ErrorAction Stop
+            $sel = @($st.selected)
+            if ($sel.Count -eq 1) { $pluginName = [string]$sel[0] }
+        }
+    }
+    if (-not $pluginName) { throw 'Cannot tell which plugin rubric applies; pass -Name <plugin> or activate a single plugin first.' }
+    $entry = Get-PluginEntryByName $pluginName
+    if (-not $entry -or -not [bool]$entry.enabled) { throw "Plugin '$pluginName' is not installed or not enabled." }
+    $folder = Join-Path (Get-PluginHome) 'plugins' ([string]$entry.id) ([string]$entry.version)
+    $m = Test-AndLoadPluginManifest $folder
+    if (-not $m.rubric -or $m.rubric.format -ne 'json') { throw "Plugin '$pluginName' ships no JSON evaluation rubric." }
+
+    $kind = if ($docType -and $docType.StartsWith("${pluginName}:")) { $docType.Substring($pluginName.Length + 1) } elseif ($docType) { $docType } else { $null }
+    $results = [System.Collections.Generic.List[object]]::new()
+    $manual = [System.Collections.Generic.List[object]]::new()
+    $total = 0.0
+    $earned = 0.0
+    foreach ($c in @($m.rubric.criteria)) {
+        $scoped = @($c.appliesTo).Count -gt 0
+        if ($scoped -and $kind -and $kind -notin @($c.appliesTo)) { continue }
+        if ($c.check.type -eq 'manual') {
+            $manual.Add([ordered]@{ id = $c.id; description = $c.description; weight = $c.weight })
+            continue
+        }
+        # Without a provenance header the template kind is unknown, so scoped criteria fail closed.
+        $reason = $null
+        if ($scoped -and -not $kind) {
+            $ok = $false
+            $reason = "Document type unknown; create it with 'frontier templates -Action init' so its frontier-document header names the template ($(@($c.appliesTo) -join ', '))."
+        } else {
+            $ok = Test-RubricCriterion $c $text
+        }
+        $total += $c.weight
+        if ($ok) { $earned += $c.weight }
+        $row = [ordered]@{ id = $c.id; description = $c.description; weight = $c.weight; passed = [bool]$ok }
+        if ($reason) { $row['reason'] = $reason }
+        $results.Add($row)
+    }
+    $score = if ($total -gt 0) { [Math]::Round($earned / $total, 4) } else { 0.0 }
+    return [ordered]@{
+        plugin        = $m.id
+        rubric        = $m.rubric.name
+        document      = $DocPath
+        documentType  = $docType
+        score         = $score
+        passThreshold = $m.rubric.passThreshold
+        passed        = [bool]($total -gt 0 -and $score -ge $m.rubric.passThreshold)
+        criteria      = @($results)
+        failed        = @($results | Where-Object { -not $_.passed })
+        manual        = @($manual)
     }
 }
 
@@ -937,6 +1426,8 @@ switch ($Action) {
                 skills         = @($entry.manifest.skills | ForEach-Object { $_.name })
                 templates      = @($tNames | Sort-Object)
                 flows          = @($entry.manifest.flows)
+                workflows      = @(if ($entry.manifest.PSObject.Properties['workflows']) { $entry.manifest.workflows | ForEach-Object { $_.name } })
+                rubric         = $(if ($entry.manifest.PSObject.Properties['rubric'] -and $entry.manifest.rubric) { $entry.manifest.rubric.name } else { $null })
             })
         }
         Write-OutputResult @($items) 0
@@ -1124,6 +1615,8 @@ switch ($Action) {
                     output  = "docs/$Name/BRIEF-{slug}.md"
                 }
             }
+            flows       = @('flows/delivery.flow.json')
+            evaluation  = 'evaluation/rubric.json'
             tools       = @('read/readFile', 'search/textSearch', 'edit/editFiles', 'edit/createFile')
         }
 
@@ -1143,6 +1636,23 @@ switch ($Action) {
             "plugin/agents/$agentName.agent.md" = "---`nname: $agentName`ndescription: $DisplayName expert. Replace with what this agent does.`ntools: [read/readFile, search/textSearch, edit/editFiles, edit/createFile]`n---`n`nYou are the $DisplayName expert inside the Frontier harness. Base every statement on files in the workspace.`n"
             "plugin/skills/$skillName/SKILL.md" = "---`nname: $skillName`ndescription: $DisplayName practices: replace with your vetted guidance.`n---`n`n# $DisplayName practices`n`n1. Replace these steps with your organization's guidance.`n"
             'plugin/templates/brief-v1.md'      = "<!-- frontier-template: brief@1 -->`n# Brief`n`n<!-- frontier-section: context -->`n## Context`n{{FILL: What the work is and why.}}`n`n<!-- frontier-section: decision -->`n## Decision`n{{FILL: What was decided and the evidence.}}`n"
+            'plugin/flows/delivery.flow.json'   = ((([ordered]@{
+                name        = 'delivery'
+                description = "$DisplayName delivery workflow: replace with your method."
+                steps       = @(
+                    [ordered]@{ id = 'brief'; title = 'Write the brief'; agent = $agentName; skills = @($skillName); template = 'brief'; instructions = 'Gather context from the workspace and write the brief.'; gate = 'Context and decision cite evidence.' },
+                    [ordered]@{ id = 'evaluate'; title = 'Score the deliverable'; instructions = 'Run the plugin rubric and fix failures until it passes.'; gate = 'Rubric pass threshold met.' }
+                )
+            }) | ConvertTo-Json -Depth 6) + "`n")
+            'plugin/evaluation/rubric.json'     = ((([ordered]@{
+                name          = "$Name-quality"
+                passThreshold = 0.8
+                criteria      = @(
+                    [ordered]@{ id = 'no-placeholders'; description = 'No unfilled placeholders remain.'; weight = 2; check = [ordered]@{ type = 'no-placeholders' } },
+                    [ordered]@{ id = 'has-decision'; description = 'The brief records a decision.'; weight = 1; appliesTo = @('brief'); check = [ordered]@{ type = 'heading'; value = 'Decision' } },
+                    [ordered]@{ id = 'evidence'; description = 'Statements cite workspace evidence.'; weight = 1; check = [ordered]@{ type = 'manual' } }
+                )
+            }) | ConvertTo-Json -Depth 6) + "`n")
             'plugin/tests/routing.json'         = ((@{
                 cases = @(
                     [ordered]@{ prompt = "Help with our $($Name.Replace('-', ' ')) work"; routes = $true },
@@ -1204,6 +1714,30 @@ switch ($Action) {
     'resolve' {
         $res = Resolve-PromptPlugins $Target $workRoot
         Write-OutputResult $res 0
+    }
+
+    'activate' {
+        # '-Target -' reads the request from UTF-8 stdin so long prompts avoid argv limits.
+        $requestText = if ($Target -eq '-') {
+            [IO.StreamReader]::new([Console]::OpenStandardInput(), [Text.UTF8Encoding]::new($false)).ReadToEnd()
+        } else { $Target }
+        if (-not $requestText -and -not $Name) { throw 'Usage: frontier plugin activate "<request>"|- [-Name <plugin>] [-NoState]' }
+        try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) }
+        catch [System.Management.Automation.SetValueInvocationException] {
+            [Console]::Error.WriteLine("[WARN] Cannot switch plugin output to UTF-8: $($_.Exception.Message)")
+        }
+        $res = Invoke-PluginActivation $requestText $Name
+        if (-not $Json -and $res.contract) {
+            [Console]::Out.WriteLine($res.contract)
+            exit 0
+        }
+        Write-OutputResult $res 0
+    }
+
+    'evaluate' {
+        if (-not $Target) { throw 'Usage: frontier plugin evaluate <deliverable.md> [-Name <plugin>]' }
+        $res = Invoke-RubricEvaluation $Target $Name
+        Write-OutputResult $res $(if ($res.passed) { 0 } else { 1 })
     }
 
     'requirements' {

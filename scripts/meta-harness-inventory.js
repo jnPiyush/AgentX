@@ -75,7 +75,7 @@ const rules = [
   ['policy', exactFiles({ hooks: policyHooks }), 'Adapt', '.frontier/runtime/hooks/',
     ['C02', 'C07', 'C08', 'C09', 'C11', 'C12', 'C13', 'C14', 'C16', 'C17', 'C18', 'C21', 'C24', 'C26', 'C27', 'C41']],
   ['git-choices', /^tools\/git\//, 'Adapt', 'vscode-extension/src/parallel/', ['C27']],
-  ['solution-map', /^(?:tools\/map\/|docs\/architecture\/)/, 'Extend', '.frontier/runtime/repository-context.ps1', ['C16']],
+  ['solution-map', /^(?:tools\/map\/|docs\/architecture\/)/, 'Extend', '.frontier/runtime/repository/context.ps1', ['C16']],
   ['prototype', /^tools\/prototype\//, 'Extend', 'docs/ux/', ['C25']],
   ['backlog', /^tools\/backlog\//, 'Adapt', '.frontier/runtime/local-issue-manager.ps1', ['C35']],
   ['evaluation', /^(?:tools\/(?:evaluation|verify)\/|evaluation\/|tests\/prompts\/|research\/)/, 'Research', 'evaluation/', ['C04', 'C32', 'C33'],

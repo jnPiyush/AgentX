@@ -1,16 +1,16 @@
 {
   "$schemaVersion": 1,
-  "generated": "2026-12-06T14:33:58Z",
+  "generated": "2026-12-20T01:52:06Z",
   "source": ".github/skills/**/SKILL.md",
-  "totalCount": 63,
+  "totalCount": 54,
   "countsByCategory": [
     {
       "category": "ai-systems",
-      "count": 10
+      "count": 8
     },
     {
       "category": "architecture",
-      "count": 6
+      "count": 4
     },
     {
       "category": "data",
@@ -18,11 +18,11 @@
     },
     {
       "category": "design",
-      "count": 9
+      "count": 8
     },
     {
       "category": "development",
-      "count": 13
+      "count": 9
     },
     {
       "category": "diagrams",
@@ -89,13 +89,6 @@
       "description": "Write code against Microsoft Foundry SDKs (azure-ai-projects). Use when coding Foundry project clients, agents, evaluations, datasets, indexes, connections, tracing or SDK tool wiring."
     },
     {
-      "id": "ai-systems/iterative-retrieval",
-      "name": "iterative-retrieval",
-      "category": "ai-systems",
-      "path": ".github/skills/ai-systems/iterative-retrieval/SKILL.md",
-      "description": "Progressive scope, probe, filter, read and cite loop for subagents with tight context budgets. Use when delegating research, code reading or document Q and A that must return cited evidence."
-    },
-    {
       "id": "ai-systems/mcp-apps-development",
       "name": "mcp-apps-development",
       "category": "ai-systems",
@@ -108,27 +101,6 @@
       "category": "ai-systems",
       "path": ".github/skills/ai-systems/mcp-server-development/SKILL.md",
       "description": "Build Model Context Protocol servers that expose tools, resources and prompts to AI agents. Use when creating MCP servers in TypeScript or Python, defining tools or resources, or configuring them in VS Code."
-    },
-    {
-      "id": "ai-systems/reasoning-models",
-      "name": "reasoning-models",
-      "category": "ai-systems",
-      "path": ".github/skills/ai-systems/reasoning-models/SKILL.md",
-      "description": "Use reasoning models (GPT-6 Astra, Claude Opus 5.5, DeepSeek R1, Gemini Thinking) well. Use when choosing reasoning vs fast models, setting effort, prompting reasoners or controlling their cost."
-    },
-    {
-      "id": "architecture/api-design",
-      "name": "api-design",
-      "category": "architecture",
-      "path": ".github/skills/architecture/api-design/SKILL.md",
-      "description": "Design REST APIs with consistent resources, versioning, pagination, errors and rate limits; use when creating endpoints, adding pagination or filtering, or documenting APIs with OpenAPI."
-    },
-    {
-      "id": "architecture/core-principles",
-      "name": "core-principles",
-      "category": "architecture",
-      "path": ".github/skills/architecture/core-principles/SKILL.md",
-      "description": "Apply SOLID, DRY, KISS and YAGNI and the standard layered C# project layout; use when refactoring, reviewing design quality, setting up project structure, or organizing modules."
     },
     {
       "id": "architecture/cost-analysis",
@@ -201,13 +173,6 @@
       "description": "Turn product context into a UI direction (posture, page archetype, visual direction, tokens, anti-patterns); use when choosing a design style or checking that a direction fits before implementation."
     },
     {
-      "id": "design/frontend-ui",
-      "name": "frontend-ui",
-      "category": "design",
-      "path": ".github/skills/design/frontend-ui/SKILL.md",
-      "description": "Build HTML5, CSS3 and Tailwind frontends with semantic structure, WCAG 2.1 AA and performance defaults; use when creating responsive layouts, accessible forms or common UI patterns."
-    },
-    {
       "id": "design/impeccable-integration",
       "name": "impeccable-integration",
       "category": "design",
@@ -250,13 +215,6 @@
       "description": "Build a runnable SPA prototype (Vite, React, Tailwind, Framer Motion, Lucide) with data-driven pages and persisted state; use when static HTML cannot show routing, state or dynamic flows."
     },
     {
-      "id": "development/code-optimization",
-      "name": "code-optimization",
-      "category": "development",
-      "path": ".github/skills/development/code-optimization/SKILL.md",
-      "description": "Rewrite working code into its simplest correct form with lower complexity and no dead code or needless abstraction. Use when asked to compress, minimize, simplify or make code more elegant."
-    },
-    {
       "id": "development/code-review",
       "name": "code-review",
       "category": "development",
@@ -278,25 +236,11 @@
       "description": "Create upload-ready Microsoft 365 Copilot Cowork skill zips containing SKILL.md plus assets, references and scripts. Use when authoring, reviewing or packaging a Cowork skill."
     },
     {
-      "id": "development/documentation",
-      "name": "documentation",
-      "category": "development",
-      "path": ".github/skills/development/documentation/SKILL.md",
-      "description": "Write READMEs, API docs, ADRs, doc comments and code comments. Use when writing README files, documenting APIs, recording architecture decisions or adding inline documentation."
-    },
-    {
       "id": "development/iterative-loop",
       "name": "iterative-loop",
       "category": "development",
       "path": ".github/skills/development/iterative-loop/SKILL.md",
       "description": "Run the Frontier quality-loop CLI for covered PRD, TechSpec, code or unit-test changes. Use when starting, iterating, completing, recovering or verifying a loop."
-    },
-    {
-      "id": "development/karpathy-guidelines",
-      "name": "karpathy-guidelines",
-      "category": "development",
-      "path": ".github/skills/development/karpathy-guidelines/SKILL.md",
-      "description": "Use when writing, reviewing or refactoring code to avoid common LLM coding mistakes: hidden assumptions, overcomplication, drive-by edits and vague success criteria."
     },
     {
       "id": "development/no-ai-slop",
@@ -318,13 +262,6 @@
       "category": "development",
       "path": ".github/skills/development/skill-creator/SKILL.md",
       "description": "Scaffold, validate, and restructure Frontier skills to the agentskills.io spec and Frontier rubric. Use when creating a skill, auditing compliance, or adding scripts, references, or assets."
-    },
-    {
-      "id": "development/systematic-debugging",
-      "name": "systematic-debugging",
-      "category": "development",
-      "path": ".github/skills/development/systematic-debugging/SKILL.md",
-      "description": "Root-cause discipline for stalled bug fixes. Use when two or more fixes have failed, the symptom keeps moving, or a test keeps failing for different reasons."
     },
     {
       "id": "development/testing",

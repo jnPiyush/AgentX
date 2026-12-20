@@ -7,7 +7,7 @@ import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { workspace } from '../mocks/vscode';
 import { computeNextAction, describeCliError, parseLoopStatus, pickOpenTaskId } from '../../views/missionControlData';
-import { buildJourney, buildMissionControlModel, buildNeeds } from '../../views/missionControlModel';
+import { buildJourney, buildMissionControlModel, buildNeeds, MissionControlModel } from '../../views/missionControlModel';
 import { readMissionControlModel, readOpenIssues } from '../../views/missionControlSources';
 import { collectOpenableFiles, MISSION_CONTROL_COMMANDS, MissionControlProvider } from '../../views/missionControlProvider';
 import { renderMissionControlHtml } from '../../views/missionControlHtml';
@@ -177,6 +177,83 @@ describe('Mission Control sources and provider', () => {
   let sandbox: sinon.SinonSandbox;
   beforeEach(() => { sandbox = sinon.createSandbox(); });
   afterEach(() => { sandbox.restore(); workspace.isTrusted = true; });
+
+  function dashboard() {
+    const { context } = createContext(createRoot(), { 'task list': EMPTY_LIST, 'loop status': NO_LOOP });
+    const models: MissionControlModel[] = [];
+    const messages: string[] = [];
+    let send!: (message: unknown) => void;
+    let close!: () => void;
+    const webview = {
+      cspSource: 'x', asWebviewUri: (uri: vscode.Uri) => uri,
+      postMessage: async ({ type, model }: { type: string; model?: MissionControlModel }) => {
+        messages.push(type);
+        if (model) {models.push(model);}
+        return true;
+      },
+      onDidReceiveMessage: (listener: typeof send) => { send = listener; return new vscode.Disposable(() => undefined); },
+    };
+    sandbox.stub(vscode.window, 'createWebviewPanel').returns({
+      webview, onDidDispose: (listener: () => void) => { close = listener; },
+    } as unknown as vscode.WebviewPanel);
+    const provider = new MissionControlProvider(context);
+    provider.openDashboard();
+    return { context, provider, models, messages, send, close };
+  }
+
+  it('renders the workspace and Visuals while the issue provider is still pending', async () => {
+    const { context, models, send } = dashboard();
+    let releaseIssues!: (output: string) => void;
+    const issues = new Promise<string>(resolve => { releaseIssues = resolve; });
+    const runCli = sandbox.stub(context, 'runCli').callThrough();
+    runCli.withArgs('issue').returns(issues);
+    send({ type: 'ready', page: 'overview' });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(models.at(-1)?.availability, 'ready');
+    assert.equal(models.at(-1)?.loop?.ok, true);
+    assert.equal(models.at(-1)?.work.issuesLoading, true);
+    send({ type: 'page', page: 'visuals' });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.ok(models.at(-1)?.graph);
+    releaseIssues('[{"number":9,"title":"Late issue","state":"open"}]');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(models.at(-1)?.work.issues[0]?.title, 'Late issue');
+    assert.ok(!models.at(-1)?.work.issuesLoading);
+    assert.ok(models.at(-1)?.graph);
+    sinon.assert.calledOnce(runCli.withArgs('issue'));
+  });
+
+  it('ignores a closed panel read even when the same workspace is reopened', async () => {
+    const { context, models, provider, close, send } = dashboard();
+    let release!: (output: string) => void;
+    const slow = new Promise<string>(resolve => { release = resolve; });
+    sandbox.stub(context, 'runCli').callThrough().withArgs('issue').onFirstCall().returns(slow);
+    send({ type: 'ready', page: 'overview' });
+    close();
+    provider.openDashboard();
+    send({ type: 'ready', page: 'overview' });
+    await new Promise(resolve => setImmediate(resolve));
+    const latest = models.at(-1);
+    assert.equal(latest?.work.issues.length, 0);
+    assert.ok(!latest?.work.issuesLoading);
+    release('[{"number":1,"title":"Obsolete"}]');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(models.at(-1), latest);
+  });
+
+  it('notifies the webview of an initial failure and recovers on refresh', async () => {
+    const { context, messages, models, send } = dashboard();
+    sandbox.stub(context, 'getPendingClarification').onFirstCall().rejects(new Error('Unavailable'));
+    sandbox.stub(vscode.window, 'showWarningMessage').resolves(undefined);
+    send({ type: 'ready', page: 'overview' });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(messages.at(-1), 'readError');
+    send({ type: 'refresh' });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(messages.at(-1), 'model');
+    assert.equal(models.at(-1)?.loop?.ok, true);
+    assert.ok(!models.at(-1)?.work.issuesLoading);
+  });
 
   it('reads the chosen task, its plan status and the loop with read-only commands only', async () => {
     const { context, calls } = createContext(createRoot(), { 'task list': TASK_LIST, 'task show': taskShow('current'), 'loop status': loopStatus(1, 3) });

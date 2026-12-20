@@ -21,6 +21,10 @@ const rootDirs = [
     { src: path.join(repoRoot, '.frontier', 'runtime', 'templates'), dest: path.join('.frontier', 'runtime', 'templates') },
     { src: path.join(repoRoot, '.frontier', 'runtime', 'plugins'), dest: path.join('.frontier', 'runtime', 'plugins') },
     { src: path.join(repoRoot, '.frontier', 'runtime', 'cli'), dest: path.join('.frontier', 'runtime', 'cli') },
+    { src: path.join(repoRoot, '.frontier', 'runtime', 'runner'), dest: path.join('.frontier', 'runtime', 'runner') },
+    { src: path.join(repoRoot, '.frontier', 'runtime', 'hydrafusion'), dest: path.join('.frontier', 'runtime', 'hydrafusion') },
+    // The parser package is copied separately with its pinned dependencies.
+    { src: path.join(repoRoot, '.frontier', 'runtime', 'repository'), dest: path.join('.frontier', 'runtime', 'repository'), filter: (file) => !/[\\/]repository[\\/]parser([\\/]|$)/.test(file) },
     { src: path.join(repoRoot, '.cursor'), dest: path.join('.frontier', 'runtime', 'cursor-assets') },
     { src: path.join(repoRoot, 'packs'), dest: 'packs' },
 ];
@@ -77,39 +81,11 @@ const rootRuntimeFiles = [
     'frontier.sh',
     'frontier-cli.ps1',
     'agentic-runner.ps1',
-    'agentic-runner-core.ps1',
-    'agentic-runner-providers.ps1',
-    'agentic-runner-session-summary.ps1',
-    'agentic-runner-loop-state.ps1',
-    'agentic-runner-models.ps1',
-    'agentic-runner-usage.ps1',
-    'agentic-runner-tools.ps1',
-    'agentic-runner-api.ps1',
-    'agentic-runner-claude-code.ps1',
-    'agentic-runner-llm.ps1',
-    'agentic-runner-agents.ps1',
-    'agentic-runner-sessions.ps1',
-    'agentic-runner-boundaries.ps1',
-    'agentic-runner-clarification.ps1',
-    'agentic-runner-self-review.ps1',
-    'agentic-runner-clarification-loop.ps1',
-    'agentic-runner-learnings.ps1',
-    'agentic-runner-hydrafusion.ps1',
-    'agentic-runner-loop.ps1',
     'guided-interaction.ps1',
-    'repository-context.ps1',
-    'repository-symbols.ps1',
-    'repository-retrieval.ps1',
-    'repository-parser-worker.ps1',
-    'repository-process.cs',
     'workspace-sandbox.ps1',
     'workspace-state.ps1',
     'loop-engineering.ps1',
     'loop-static-checks.js',
-    'hydrafusion.ps1',
-    'hydrafusion-policy.ps1',
-    'hydrafusion-protocol.ps1',
-    'hydrafusion-workspace.ps1',
     'cursor.js',
     'cursor-mcp.js',
     'cursor-hook.js',
@@ -314,7 +290,7 @@ for (const dir of githubDirs) {
 for (const entry of rootDirs) {
     if (fs.existsSync(entry.src)) {
         const dest = path.join(destRoot, entry.dest);
-        fs.cpSync(entry.src, dest, { recursive: true });
+        fs.cpSync(entry.src, dest, { recursive: true, filter: entry.filter });
         const count = countFiles(dest);
         totalFiles += count;
         console.log('  Copied ' + entry.dest + '/ (' + count + ' files)');
@@ -394,12 +370,12 @@ if (runtimeFileCount > 0) {
     console.log('  Copied ' + runtimeFileCount + ' runtime files');
 }
 
-const parserSource = path.join(repoRoot, '.frontier', 'runtime', 'repository-parser');
-const parserDestination = path.join(destRoot, '.frontier', 'runtime', 'repository-parser');
+const parserSource = path.join(repoRoot, '.frontier', 'runtime', 'repository/parser');
+const parserDestination = path.join(destRoot, '.frontier', 'runtime', 'repository/parser');
 for (const dependency of ['typescript', '@vscode/tree-sitter-wasm']) {
     if (!fs.existsSync(path.join(parserSource, 'node_modules', dependency, 'package.json'))) {
         throw new Error('Missing managed graph parser dependency: ' + dependency
-            + '. Run npm ci --prefix .frontier/runtime/repository-parser --ignore-scripts.');
+            + '. Run npm ci --prefix .frontier/runtime/repository/parser --ignore-scripts.');
     }
 }
 fs.cpSync(parserSource, parserDestination, {

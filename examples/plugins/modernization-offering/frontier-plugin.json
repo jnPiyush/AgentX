@@ -1,0 +1,59 @@
+{
+  "$schema": "https://github.com/jnPiyush/AgentX/.github/schemas/frontier-plugin.schema.json",
+  "name": "modernization-offering",
+  "displayName": "Application Modernization",
+  "version": "1.0.0",
+  "publisher": "contoso-modernization-practice",
+  "harness": {
+    "apiVersion": 1,
+    "frontier": ">=9.8.0 <10.0.0"
+  },
+  "description": "Legacy application modernization: assessment, target architecture, incremental migration and verification.",
+  "routing": {
+    "domains": ["modernization", "migration", "legacy"],
+    "keywords": ["modernization", "modernisation", "modernize", "modernise", "legacy app", "mainframe", "cobol", "monolith", "replatform", "re-platform", "strangler fig"],
+    "task_pattern": "\\b(moderni[sz](e|es|ed|ing|ation)|legacy (app|application|system|code)|mainframe|cobol|monolith|re-?platform|re-?host|strangler)\\b",
+    "workspace_signals": ["**/*.cbl", "**/*.vbproj", "web.config:system.web", "pom.xml:<source>1.8</source>"]
+  },
+  "agents": [
+    {
+      "name": "modernization-architect",
+      "file": "agents/modernization-architect.agent.md",
+      "capabilities": ["assessment", "architecture", "migration-planning"]
+    },
+    {
+      "name": "modernization-engineer",
+      "file": "agents/modernization-engineer.agent.md",
+      "capabilities": ["implementation", "refactoring", "testing"]
+    }
+  ],
+  "skills": "registry.json",
+  "templates": {
+    "assessment": {
+      "file": "templates/modernization-assessment-v1.md",
+      "version": 1,
+      "output": "docs/modernization/ASSESSMENT-{slug}.md"
+    },
+    "technicalDesign": {
+      "file": "templates/modernization-target-design-v1.md",
+      "version": 1
+    },
+    "migrationPlan": {
+      "file": "templates/modernization-migration-plan-v1.md",
+      "version": 1,
+      "output": "docs/modernization/MIGRATION-PLAN-{slug}.md"
+    }
+  },
+  "flows": ["flows/modernization-delivery.flow.json"],
+  "evaluation": "evaluation/modernization-rubric.json",
+  "tools": [
+    "read/readFile",
+    "search/fileSearch",
+    "search/textSearch",
+    "search/listDirectory",
+    "edit/editFiles",
+    "edit/createFile",
+    "execute/runInTerminal",
+    "execute/getTerminalOutput"
+  ]
+}

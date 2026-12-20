@@ -10,9 +10,9 @@ describe('managed graph parser provisioning', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'vscode-extension', 'package.json'), 'utf8'));
     assert.equal(
       pkg.scripts.postinstall,
-      'npm ci --prefix ../.frontier/runtime/repository-parser --ignore-scripts --no-audit --no-fund',
+      'npm ci --prefix ../.frontier/runtime/repository/parser --ignore-scripts --no-audit --no-fund',
     );
-    const parser = JSON.parse(fs.readFileSync(path.join(repoRoot, '.frontier', 'runtime', 'repository-parser', 'package.json'), 'utf8'));
+    const parser = JSON.parse(fs.readFileSync(path.join(repoRoot, '.frontier', 'runtime', 'repository/parser', 'package.json'), 'utf8'));
     const copyAssets = fs.readFileSync(path.join(repoRoot, 'vscode-extension', 'scripts', 'copy-assets.js'), 'utf8');
     for (const dependency of Object.keys(parser.dependencies)) {
       assert.ok(copyAssets.includes(`'${dependency}'`), `copy-assets checks ${dependency}`);

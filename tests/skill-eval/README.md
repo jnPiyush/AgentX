@@ -10,7 +10,7 @@ Deterministic evaluation harness for Frontier skills, inspired by
 .\tests\skill-eval\eval-harness.ps1
 
 # Evaluate a single skill with verbose output
-.\tests\skill-eval\eval-harness.ps1 -SkillPath .github/skills/architecture/api-design -Verbose
+.\tests\skill-eval\eval-harness.ps1 -SkillPath .github/skills/architecture/security -Verbose
 
 # Include prompt-set testing
 .\tests\skill-eval\eval-harness.ps1 -WithPrompts
@@ -97,7 +97,7 @@ Checks are weighted by severity: HIGH (3 pts), MEDIUM (2 pts), LOW (1 pt).
 tests/skill-eval/
   eval-harness.ps1        # Main evaluator (15 deterministic checks)
   prompts/                # Per-skill prompt sets (JSON)
-    api-design.json       # Sample prompt set
+    security.json         # Sample prompt set
   README.md               # This file
 ```
 

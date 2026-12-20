@@ -15,6 +15,9 @@ extension when the workspace has no copy).
 - Frontier CLI: `.frontier/runtime/frontier.ps1 help`; setup guide: `docs/GUIDE.md`.
 - Templates: `.github/templates/`. Deliverables: `docs/artifacts/`, `docs/ux/`,
   `docs/execution/plans/`.
+- Offering plugins: before acting on a request, run `plugin -Action activate
+  -Target "<request>"`. When it returns a contract, follow that plugin's workflow,
+  lead agent, skills, templates and rubric (details: `AGENT-PROTOCOL.md` section 9).
 
 ## Done
 - It builds, lint does not get worse, and tests for the touched area pass.

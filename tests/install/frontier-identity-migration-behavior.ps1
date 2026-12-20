@@ -103,7 +103,7 @@ $tempRoot = Join-Path ([IO.Path]::GetTempPath()) ("frontier-identity-{0}" -f [gu
 
 try {
     $runnerPath = Join-Path $repoRoot '.frontier/runtime/agentic-runner.ps1'
-    $runnerModules = @(Get-ChildItem -LiteralPath (Split-Path $runnerPath -Parent) -Filter 'agentic-runner-*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
+    $runnerModules = @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $runnerPath -Parent) 'runner') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
     $cliModules = @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $cliPath -Parent) 'cli') -Filter '*.ps1' -File | Sort-Object Name | ForEach-Object FullName)
     foreach ($runtimeFile in @($cliPath, $runnerPath) + $runnerModules + $cliModules) {
         $tokens = $null

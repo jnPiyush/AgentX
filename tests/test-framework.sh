@@ -135,10 +135,10 @@ PROBE_LITERAL=false
 [[ "$PROBE_OUTPUT" == *"[FAIL]"* ]] && PROBE_LITERAL=true
 assert_true "$PROBE_LITERAL" "assert_file_contains matches quoted patterns literally"
 
-# Agentic runner checks (the entry plus its agentic-runner-*.ps1 modules)
+# Agentic runner checks (the entry plus its runner/*.ps1 modules)
 assert_runner_contains() {
   local found=false
-  grep -qF -- "$1" "$ROOT"/.frontier/runtime/agentic-runner*.ps1 && found=true
+  grep -qF -- "$1" "$ROOT"/.frontier/runtime/agentic-runner.ps1 "$ROOT"/.frontier/runtime/runner/*.ps1 && found=true
   assert_true "$found" "$2"
 }
 assert_runner_contains "Invoke-AgenticLoop" "Agentic runner has main loop function"
@@ -157,7 +157,7 @@ assert_file_exists ".github/skills/ai-systems/cognitive-architecture/SKILL.md"  
 assert_file_exists ".github/skills/ai-systems/cognitive-architecture/scripts/scaffold-cognitive.py" "Cognitive scaffold script"
 
 # Instructions
-assert_file_exists ".github/instructions/typescript.instructions.md" "TypeScript instruction file"
+assert_file_exists ".github/instructions/ai.instructions.md" "AI instruction file"
 assert_file_exists ".github/skills/architecture/infra-governance/SKILL.md" "Infrastructure governance skill"
 
 # Schemas

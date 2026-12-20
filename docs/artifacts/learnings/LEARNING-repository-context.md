@@ -60,6 +60,6 @@ post-loop decision; live provider comparisons need authorized access.
 ## Sources
 
 - [Repository context guide](../../guides/REPOSITORY-CONTEXT.md)
-- [Execution plan](../../execution/plans/EXEC-PLAN-repository-context.md)
+- Execution plan (in git history)
 - [VS Code hooks](https://code.visualstudio.com/docs/agent-customization/hooks)
 - [Copilot hooks](https://docs.github.com/en/copilot/reference/hooks-reference)

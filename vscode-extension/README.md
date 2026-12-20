@@ -4,55 +4,21 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.10.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.12.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
 
-## 9.10.0 - Lean Context for Frontier Models
+## 9.12.0 - Offering plugins and a leaner harness
 
-Always-on context drops to 553 tokens, and skills, agents and templates are cut
-by more than half, so frontier models spend their context on your code. The 15
-templates are diagram-first with 69 Mermaid diagrams, the AI-agent scaffolds use
-the current Microsoft Agent Framework API, and the Power Platform example packs
-with `pac`. `cross-spawn` 7.1.1 clears the critical advisory that blocked
-releases.
+Enable an offering plugin in Mission Control's **Skills & packs** page.
+`frontier run` matches requests to enabled plugins and supplies their agent,
+workflow, skills, templates and evaluation rubric. The built-in library now
+focuses on 54 specialized skills.
 
-Install with **Extensions: Install from VSIX...** and `agentx-9.10.0.vsix`,
-then reload VS Code. See the [9.10.0 release guide](../docs/guides/RELEASE-9.10.0.md).
-
-## 9.9.2 - Repairs
-
-This patch repairs Mission Control: Progress groups plan tasks by stage and
-keeps the selected plan, backlog details open from their own source, closed work
-stays on the board, and Telemetry, Visuals and Skills & packs explain when a
-folder is required. Graphify discovery and installation are fixed.
-
-It also carries the unpublished 9.9.1 changes: chat-first next steps,
-artifact-backed Progress, automatic dashboard refresh and initialization fixes.
-The activity icon opens the editor dashboard, and seeded workspaces disable
-duplicate bundled agents locally.
-
-Version 9.9.0 introduced data-only offering plugins, session provenance,
-configured deliverable templates, skill-loadout budgets and context-load reports.
-Mission Control replaces the side-panel tree views with one webview, and durable
-task records arrive through `frontier task`.
-It also consolidates packaging and setup helpers and includes plugin-store,
-UTF-8 subprocess and model-discovery fixes. Marketplace availability is separate
-from the version shown above.
-
-Install the prepared package with **Extensions: Install from VSIX...**, select
-`agentx-9.9.2.vsix`, then reload VS Code. VS Code 1.134.0+, Node.js and
-PowerShell 7.4+ must be available for the applicable runtime features.
-
-Known issues retained in this release: invalid harness-compliance baseline
-references can yield a false empty comparison; an initialization test can select
-the Windows WSL Bash stub; the mock audit flags two type-only references; three
-skill-registry descriptions are stale. (The `cross-spawn` advisory is fixed in 9.10.0.)
-These are not repaired by packaging.
-Fresh end-to-end execution is not certified by a successful build.
-See the [9.9.2 release guide](../docs/guides/RELEASE-9.9.2.md) for that release.
+Install `agentx-9.12.0.vsix` with **Extensions: Install from VSIX...** and
+reload VS Code. See the [9.12.0 release guide](../docs/guides/RELEASE-9.12.0.md).
 
 ---
 
@@ -73,7 +39,6 @@ while preserving the repository as the system of record.
 | **26 Forward Deployed Engineers** | 15 visible lifecycle FDEs, including Frontier Orchestration FDE for end-to-end delivery, plus 11 hidden specialists that remain parent-invocable. |
 | **Model Council (core)** | Multi-model deliberation on high-stakes decisions -- **Analyst + Strategist + Skeptic** debate PRD scope, ADR options, AI design, code reviews, and deep research before they ship. Agent-internal by default; optional `gh models` multi-vendor auto-invoke. Mandatory gate for PM, Architect, Reviewer, Data Scientist, and Consulting Research on high-stakes work. |
 | **Copilot Chat Participant** | Native `@frontier` chat participant for triggering routines, brainstorm, learnings, and compound-loop inspection. |
-| **Karpathy Guidelines (built-in)** | The `karpathy-guidelines` skill is auto-loaded for Engineer, Architect, Reviewer, Auto-Fix Reviewer, DevOps, Tester, and Data Scientist -- enforcing *think before coding*, surgical diffs, assumption audits, and goal-driven execution to block common LLM coding pitfalls at authoring and review time. |
 | **Workspace Setup Wizard** | Local-runtime-first setup with optional remote adapters for GitHub or Azure DevOps and configurable LLM adapters. |
 | **Mission Control** | An editor dashboard opened from the Frontier activity icon. Progress shows the issue status board, execution-plan checklist, quality loop and backlog. Without a CLI task record, Open chat continues the work using persisted artifacts; explicit task records remain supported. |
 | **53 Commands** | Workflow, loop management, knowledge compounding, AI evaluation, task bundles, bounded parallel delivery, and plugin management from the Command Palette. |
@@ -445,14 +410,18 @@ The Frontier activity bar holds one view, **Mission Control**. Its dashboard (`F
 
 | Page | Contents |
 |:-----|:---------|
-| **Overview** | Needs you, the journey strip with "you are here", the next step, the quality loop (iterations against the minimum, last review, and the iteration history folded underneath) and work at a glance. |
-| **Workflow** | The request (task, plan and approval state) with progress over stages and tasks; each stage opens into its tasks like a backlog (done, open, the next one), and each task opens the plan at its line; then the backlog of pending clarification and open issues. Tasks are the plan's checklist items (`- [ ]`, `- [x]`) under a heading or list item that names the stage. |
-| **Telemetry** | Per-request activity of a Copilot chat in this workspace, read from its local transcript: requests as bars, then one request's time, model turns, tool calls, failed calls, where the tokens went, and the skills and files it read. Token figures are estimates (about four characters per token). |
-| **Visuals** | The graphify code graph of the workspace: build it on request (code only, kept in Frontier's state folder: `.frontier/state/graph/`, or the private state root), see the best-connected nodes coloured by group, pick a node for its links and file. Install graphify prepares `uv tool install "graphifyy[mcp]==0.9.71"; uv tool update-shell` in a terminal for you to run. |
-| **Skills & packs** | Skills the selected request and the whole chat read; installed plugins (expertise packs) with Enable, Disable and Uninstall; Install plugin from a folder or a workspace example after reviewing its id, version, SHA-256 and tools; the 63 production skills and the output templates with a filter, Add skill and Add agent. |
+| **Overview** | Review pending decisions, the current step, plan and quality loop. Select an open, blocked, in-progress or in-review count to see the matching issues. |
+| **Progress** | Inspect stages and checklist items, jump to plan lines, and search the issue board or list by number, title or description. Filter by state and status. Select an issue to see its source, description, checklist, parent and children. |
+| **Requests** | Pick a local Copilot chat and request. Review the latest reply or update, skills read, subagents and the execution timeline. Filter calls by outcome or type. Expand the estimates for token usage and files read. |
+| **Code graph** | Build the graphify map on demand in the Frontier state folder. Search all indexed symbols, files and groups. Select a node to see incoming and outgoing links, open its file, zoom or fit the map, and return to matches or all hubs. |
+| **Skills & packs** | Review skills for the selected request and the displayed requests. Filter the skill and template library, add skills or agents and manage plugins. Review a plugin's id, version, SHA-256 and tools before installing it. |
 | **Setup** | Workspace, version, mode, LLM adapter, MCP connections, Azure skills. |
 
-Workflow, Telemetry, Visuals and Skills & packs read their data from the first time their page is opened, and on each refresh while the dashboard stays open.
+Progress, Requests, Code graph and Skills & packs load on first visit. Refresh reads the visited pages again.
+
+Requests lists the 12 most recently updated local chats, with 60 requests per page. Use Older and Newer to move through a chat. Each request shows up to 8,000 characters of the latest assistant text and its last 200 calls. The timeline uses recorded tool results, not raw tool arguments or command output. **No result** means the transcript did not confirm an outcome. Token counts are estimates, not billed usage.
+
+The graph shows up to 120 nodes and 480 links at once. Searching the index can find nodes outside the current map. The graph is stored under `.frontier/state/graph/` or the private state root.
 
 ---
 
@@ -570,174 +539,7 @@ listed below and 11 hidden specialists that remain parent-invocable.
 
 ## Recent Changes
 
-### 9.8.0
-
-- Guided native execution: clarification, versioned plan approval, milestone
-  progress and durable resume, including from the optional companions.
-- Automatic private workspace state; repository initialization is optional.
-- Repository graph v2 retrieval, faster non-test loop preparation, and review
-  revalidation at commit and handoff.
-- Bounded Claude Code/Anthropic calls, compatible bundled plugin installation
-  and backlog/dependency correctness fixes.
-- AgentX/HVE compatibility aliases removed; the extension ID is unchanged.
-
-### 9.7.0
-
-- Discover initialized workspaces into a local reference graph and reuse bounded
-  cached context at session start while preserving curated map notes.
-- Prefer GPT-6 Astra for Engineer, Architect and UX Designer on Copilot and
-  Claude Opus 5.5 for other roles.
-- Add opt-in HydraFusion candidate generation with isolated snapshots, explicit
-  budgets, durable recovery and independently reviewed promotion. Native remains
-  the default; the adapter's live and platform qualification is separate.
-- Correct runner aliases, repository-context results and Windows process identity
-  capture. Update the standalone MCP runtime's patched dependencies.
-
-### 9.6.2
-
-- Ask explicitly about test-suite execution after loop completion; reviews and
-  iterations do not launch suites. CI requirements remain separate.
-- Report cosmetic lint/style as LOW local advisories and request cleanup
-  approval; strict gates and genuine defect severity remain intact.
-- Add opt-in minimal workspace initialization without starter memories or empty
-  output folders; preserve the standard default and existing project files.
-- Preserve the selected remote or multi-root folder URI when reading settings.
-- Clarify that Frontier terminal commands do not require CLI asset seeding.
-- Correct packaged README image URLs and use the canonical Frontier PNG.
-- Render workflow diagrams as PNGs with editable Mermaid sources for previews
-  that do not support Mermaid.
-
-### 9.6.1
-
-- Add `frontier.useBundledAgents` to select one agent source per workspace.
-- Keep bundled agents enabled by default and preserve other extension features.
-- Correct collaborator, handoff and prompt targets after local agent renames.
-- Add generator, source-selection and reference-resolution regression checks.
-
-### 9.6.0
-
-- Use the new Frontier icon for the Marketplace listing and chat avatar.
-- Use matching monochrome SVG artwork for the theme-coloured Activity Bar.
-- Align README, website/favicon, and generated Teams icons with the same mark.
-- Preserve functional icons, layout, and theme tokens; add focused icon-wiring
-  and packaging regression checks.
-
-### 9.5.0
-
-- Align current extension, runtime, pack and installer version references.
-- Regenerate the VSIX and associated release artifacts for version 9.5.0.
-- Preserve published release history and dependency versions; no additional
-  runtime behavior change is introduced by this version alignment.
-
-### 9.4.1
-
-- Consolidated repeated guidance in four skills while retaining safeguards,
-  examples and required outputs.
-- Preserved folded YAML descriptions in the generated skill catalogue and
-  synchronized the bundled discovery metadata.
-- Aligned suite-selection guidance across engineering and review; required CI
-  and release gates remain in effect.
-- Corrected the installed-launcher regression path and added catalogue coverage.
-
-### 9.0.0
-
-- Quality-loop approval now requires an attributable structured reviewer verdict with zero HIGH/MEDIUM findings on the final work iteration.
-- Commit-time gates enforce risk-based `1/2/3/5` iteration minimums, staged/worktree agreement, and post-commit loop consumption.
-- Autonomous workspace tools reject traversal, alternate streams, credentials, protected gate paths, links, aliases, and hardlinks.
-- Autonomous shell execution and Claude-native tools remain disabled until an externally sandboxed adapter is available.
-- Regression suites cover review exhaustion, hook lifecycle, path controls, staged and untracked harness enforcement, and VS Code evidence forwarding.
-
-### 8.7.1
-
-- Hardened fixed-source release recovery with tag, release-target, source-version, master-reachability, and checkout-SHA validation before repository scripts execute.
-- Added SBOMs, SLSA provenance, and recovery-source attestations to recovered VSIX and MCP artifacts.
-- Required Marketplace publication to verify provenance and the exact embedded publisher, extension name, and version while isolating the publish-only PAT to the final upload step.
-- Fixed clean release packaging by installing extension dependencies before bundled asset synchronization.
-- Made stamped-version release detection work for both linear and merge commits.
-- Made version stamping portable across LF and CRLF package locks.
-
-### 8.7.0
-
-- Migrated agent defaults and provider routing to Claude Opus 5 and Sonnet 5.
-- Added cost optimization and infrastructure governance skills with supply-chain, SSRF, and evaluation hardening.
-- Added Fabric Engineer and promoted Power Platform Builder into core Frontier, bringing the inventory to 26 agents (15 visible, 11 internal).
-- Added fail-closed Power Platform terminal enforcement, domain routing, canonical handoffs, installer parity, and adversarial regression coverage.
-- Hardened the local WhatsApp companion with read-only defaults, confirmation-gated mutation, replay and voice safeguards, bounded CLI execution, sandboxed Chromium, and zero production audit findings.
-- Added a deterministic 100-point skill-quality rubric with strict YAML, stable JSON evidence, blocking floors, trusted-base changed-skill enforcement, and Windows/POSIX installer parity.
-- Release validation passed at the time of that release: extension coverage and 1013 tests, WhatsApp 23/23 with 90%+ line coverage, skill rubric behavior and 130-skill inventory validation, frontmatter 623/623, and zero HIGH/CRITICAL production dependency findings.
-
-### 8.4.68
-
-- Claude-backed Frontier defaults now use Claude Opus 4.8 across runtime model maps, VS Code adapter setup, agent creation pickers, and bundled agent definitions.
-- Workspace-local launchers now keep loop state in their own workspace even when `AGENTX_WORKSPACE_ROOT` leaks from another process, while extension-bundled runtimes still support explicit workspace roots.
-- Bundled Frontier assets were regenerated for 8.4.68, including pack manifests, installers, docs, skills, and runtime scripts.
-- Release validation passed: extension tests 913 passing, provider behavior 97/97, framework self-tests 134/134, and runner behavior 163/163.
-
-### 8.4.63
-
-- Model Council deepened into persona+purpose-specific deliberation (PRD scope, ADR options, AI design, code review, research) with multi-topic support in a single run
-- Council persona model defaults refreshed to the current frontier tier (Opus 4.7 -> 4.8, GPT 5.4 -> 5.5); model names remain advisory diversity slots
-- Extension opts into the VS Code Agents Window on activation as a user-side setting (SPEC-400) so Frontier surfaces in the agent-first window without leaving the editor experience
-- Runtime hardening: resolved review-400 findings, restored quality-loop parity, and fixed a shell test flake
-
-### 8.4.52
-
-- New `convert-slides` plugin renders Markdown storyboards into Microsoft PowerPoint (`.pptx`) via Pandoc, alongside the existing `convert-docs` (MD->DOCX) plugin
-- Frontier Orchestration FDE agent documents both plugins with trigger conditions and invocation rules (PATH precheck, no shell concatenation, regenerate-from-Markdown discipline)
-- Consulting Research agent adopts a Markdown-first plugin-bridge workflow: storyboard Markdown is the source of truth and is rendered to `.pptx` only on explicit request
-- Zero-copy asset rewrite regression fix: agent context loader, runtime asset utilities, and agent-native review surface correctly resolve canonical template references through the bundled extension path (16/16 tests green)
-
-### 8.4.51
-
-- Bump version, sync bundled extension assets, repackage VSIX
-
-### 8.4.47 - 8.4.49
-
-- Bundled-asset sync fixes and VSIX repackaging across point releases
-
-### 8.4.39
-
-- MCP-only Azure DevOps provider: ADO work-item operations route through the official `@azure-devops/mcp` server with configurable tool overrides
-
-### 8.4.36
-
-- New `product/prd` skill: PRD authoring available to non-PM agents (Engineer, Architect, Auto) with a requirements-quality catalogue, vague-vs-concrete examples, and an AI-contract worked example
-- New `diagrams/diagram-as-code` skill: Mermaid, PlantUML, C4/Structurizr, Graphviz, and draw.io patterns with first-class support for cross-functional swimlanes, BPMN, and Visio (`.vsdx`) interop
-- New internal `diagram-specialist` sub-agent wired into Architect, Engineer, PM, UX Designer, Data Scientist, Reviewer, and Power BI Analyst
-
-### 8.4.35
-
-- Model Council mechanism: opt-in multi-perspective brief (Analyst, Strategist, Skeptic) for PRD scope, ADR options, AI design, code review, and research, completed agent-internally without involving the user
-- New `karpathy-guidelines` skill wired into Engineer, Architect, Reviewer, Auto-Fix Reviewer, DevOps, Tester, and Data Scientist to reduce common LLM coding pitfalls
-
-### 8.4.30
-
-- Updated agent model assignments across core roles (Frontier Orchestration FDE, PM, Architect, Engineer, Reviewer, Auto-Fix Reviewer)
-
-### 8.4.29
-
-- Fixed ADO provider `--project` flag handling for work item operations
-- Provider-aware issue counting in the Work sidebar
-- Closed stale issues with evidence-backed comments
-
-### 8.4.28
-
-- Bounded parallel delivery: assess, start, and reconcile parallel work slices
-- Task bundle create, resolve, and promote commands
-- Plugin system with `Add Plugin`, `Add Skill`, `Add Agent`
-- AI evaluation contract scaffolding and execution
-
-### 8.4.25
-
-- Workspace LLM adapter setup (Claude, OpenAI, Claude Code + LiteLLM)
-- Conversational repo-adapter setup with pending state across turns
-- Secure secret collection via VS Code password prompt
-
-### Earlier
-
-- Compound loop, brainstorm, and knowledge-capture surfaces (8.4.7)
-- Workspace initialization and remote adapter setup (8.4.0)
-- Full sidebar views for Work, Status, Templates, Skills
+Release history lives in the [changelog](https://github.com/jnPiyush/AgentX/blob/master/CHANGELOG.md).
 
 ---
 

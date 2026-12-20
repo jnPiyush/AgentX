@@ -1,6 +1,6 @@
 ---
 description: 'AI and ML specific coding instructions for building AI agents, LLM integrations, and intelligent workflows.'
-applyTo: '**/*agent*, **/*llm*, **/*model*, **/*workflow*, **/agents/**, **/*ai*'
+applyTo: '**/*agent*, **/*llm*, **/*prompt*, **/agents/**'
 ---
 
 # AI and Agent Development

@@ -83,6 +83,32 @@ Complex work keeps a living plan in `docs/execution/plans/` from
 
 ## 9. Plugins (Optional Capabilities)
 
+### Offering plugins (domain packs)
+
+Offering plugins pack domain logic: agents, skills, deliverable templates, a
+workflow (`flows/*.flow.json`) and an evaluation rubric (`evaluation/*.json`).
+Users install and enable them (`frontier plugin -Action install|enable`, or Mission
+Control); the plugin engine picks the right one per request.
+
+1. Activate: `frontier plugin -Action activate -Target "<request>"` (MCP:
+   `frontier_plugin` with `action: activate`). `frontier run` does this for you.
+   Routing uses explicit mentions (`@name`, `name:asset`, "use the X plugin"), then
+   the plugin's `task_pattern`, keywords and workspace signals.
+2. Act on the status: `selected` returns a contract; follow it. `select-plugin`
+   means ask the user which plugin applies, then rerun with `-Name <plugin>`.
+   `missing-plugin` means stop and ask the user to install or enable it.
+   `core-only` means no plugin applies; use core Frontier.
+3. Follow the contract: act as its lead agent, run the workflow steps in order and
+   hold each gate, read a step's skills before it, and create deliverables with
+   `frontier templates -Action init -Type <plugin>:<kind> -Slug <slug>`.
+4. Score: `frontier plugin -Action evaluate -Target <deliverable.md>` (exit 1 below
+   the pass threshold). Fix and rescore; report manual criteria yourself.
+
+Plugin guidance overrides generic defaults where they conflict. It never overrides
+the quality loop, review or other Frontier gates.
+
+### Conversion plugins
+
 Conversion plugins live in `.frontier/runtime/plugins/` (see `registry.json`):
 `convert-docs` (Markdown to .docx), `convert-slides` (Markdown to .pptx),
 `read-docs`, `read-slides` and `read-pdf` (to Markdown). Use them only when the user

@@ -31,7 +31,7 @@ Scope: Comparison, adoption planning and the P0 inventory; no live certification
 
 ## Evidence
 
-[Comparison and phased adoption plan](../../execution/plans/EXEC-PLAN-meta-harness-adoption.md)
+Comparison and phased adoption plan (in git history)
 contains current local owner links and immutable upstream source references.
 
 ## Increment P1/P3: Task Records and Full-Body Skill Accounting
@@ -67,5 +67,5 @@ quality loop complete, independent review r2 approved at 86/100; suites not run.
   Keep self-run stage evidence under `<ask>/<stage>/` instead.
 
 Evidence: `docs/execution/plans/EXEC-PLAN-meta-harness-p1-p3.md` (on the branch until it
-merges), [TEST-STRATEGY-meta-harness-p1-p3.md](../../testing/TEST-STRATEGY-meta-harness-p1-p3.md),
+merges), TEST-STRATEGY-meta-harness-p1-p3.md (in git history),
 and the ask's `build/review.md`.
