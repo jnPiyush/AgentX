@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 9.12.0 - 2026-12-20
+
 ### Added
 
 - Plugin engine: `frontier plugin activate` turns a request into the matching
@@ -37,6 +39,8 @@
 
 - `install-manifest.ps1 generate` records LF-normalized hashes, so a manifest
   generated on Windows matches one generated on Linux.
+- Retiring historical execution plans no longer invalidates a replacement
+  plan. Complex changes still require a current plan with evidence.
 
 ## 9.11.0 - 2026-12-19
 

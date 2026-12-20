@@ -99,8 +99,10 @@ $codeFileCount = @($changedFiles | Where-Object { $_ -match $codeLikePattern }).
 $domainCount = @($changedFiles | ForEach-Object { Get-Domain $_ } | Select-Object -Unique).Count
 
 $requiresPlan = $changedCount -ge 8 -or $codeFileCount -ge 4 -or $domainCount -ge 3
-# docs/execution/plans/ is the canonical location; docs/plans/ is the legacy fallback
-$planFiles = @($changedFiles | Where-Object { $_ -match '^docs/execution/plans/.+\.md$' -or $_ -match '^docs/plans/.+\.md$' -or $_ -match '(^|/)EXEC-PLAN.+\.md$' })
+# Deletions count toward complexity, but only a surviving plan can supply evidence.
+$planFiles = @($changedFiles | Where-Object {
+    $_ -match '^docs/(execution/)?plans/.+\.md$' -or $_ -match '(^|/)EXEC-PLAN.+\.md$'
+} | Where-Object { Test-Path -LiteralPath (Join-Path $workspaceRoot $_) -PathType Leaf })
 
 Write-Host "[INFO] Changed files: $changedCount"
 Write-Host "[INFO] Code-like files: $codeFileCount"
@@ -123,12 +125,7 @@ $requiredSections = @(
 )
 
 foreach ($planFile in $planFiles) {
-    if (-not (Test-Path -LiteralPath $planFile -PathType Leaf)) {
-        $failures += "Execution plan file '$planFile' was referenced by the diff but does not exist on disk."
-        continue
-    }
-
-    $content = Get-Content -LiteralPath $planFile -Raw
+    $content = Get-Content -LiteralPath (Join-Path $workspaceRoot $planFile) -Raw
     foreach ($section in $requiredSections) {
         if (-not (Test-RequiredSection -Content $content -Section $section)) {
             $failures += "Execution plan '$planFile' is missing required section '$section'."

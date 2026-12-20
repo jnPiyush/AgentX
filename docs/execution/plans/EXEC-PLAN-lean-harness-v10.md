@@ -118,6 +118,9 @@ git revert of the plan commits restores the previous layout and content.
 ## Artifacts and Notes
 
 - Evidence: baseline and final suite results recorded in the loop evidence.
+- Release #489: the lean harness ships in [9.12.0](../../guides/RELEASE-9.12.0.md).
+  Validate the install manifest and VSIX against the clean release tree, not the
+  local workspace launchers. GitHub creates the tag after preflight on `master`.
 
 ## Outcomes & Retrospective
 

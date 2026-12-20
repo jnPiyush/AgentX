@@ -440,7 +440,9 @@ function Test-RunnerPluginMayRoute([string]$Prompt, [object[]]$EnabledEntries) {
         $routing = $entry.manifest.routing
         try {
             if ([regex]::new([string]$routing.task_pattern, 'IgnoreCase', $timeout).IsMatch($Prompt)) { return $true }
-        } catch [System.Text.RegularExpressions.RegexMatchTimeoutException] { }
+        } catch [System.Text.RegularExpressions.RegexMatchTimeoutException] {
+            Write-RunnerConsole "[WARN] Plugin '$($entry.name)' routing pattern timed out; checking keywords."
+        }
         foreach ($keyword in @($routing.keywords)) {
             if ($Prompt -match "(?i)(?<!\w)$([regex]::Escape([string]$keyword))(?!\w)") { return $true }
         }
@@ -472,7 +474,10 @@ function Get-RunnerPluginContract([string]$WorkspaceRoot, [string]$Prompt, [swit
     $errFile = [IO.Path]::GetTempFileName()
     try {
         $OutputEncoding = $utf8
-        try { [Console]::OutputEncoding = $utf8 } catch { }
+        try { [Console]::OutputEncoding = $utf8 }
+        catch [System.Management.Automation.SetValueInvocationException] {
+            Write-RunnerConsole "[WARN] Cannot switch the plugin console to UTF-8: $($_.Exception.Message)"
+        }
         $raw = $Prompt | & pwsh @pluginArgs 2>$errFile | Out-String
         $exitCode = $LASTEXITCODE
         if ($exitCode -ne 0) {
@@ -482,8 +487,11 @@ function Get-RunnerPluginContract([string]$WorkspaceRoot, [string]$Prompt, [swit
         }
     } finally {
         $OutputEncoding = $previousEncoding
-        try { [Console]::OutputEncoding = $previousConsoleEncoding } catch { }
         Remove-Item -LiteralPath $errFile -Force -ErrorAction SilentlyContinue
+        try { [Console]::OutputEncoding = $previousConsoleEncoding }
+        catch [System.Management.Automation.SetValueInvocationException] {
+            Write-RunnerConsole "[WARN] Cannot restore the console encoding: $($_.Exception.Message)"
+        }
     }
     if ([string]::IsNullOrWhiteSpace($raw)) { return $null }
     $activation = $raw | ConvertFrom-Json -Depth 30 -ErrorAction Stop

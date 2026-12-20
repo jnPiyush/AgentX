@@ -72,7 +72,8 @@ describe('Mission Control Progress', () => {
  const render = renderers();
  const ignore: Action = () => undefined;
  const page = (value: MissionControlModel, act = ignore, ui = {}) => render.mcWorkflow.page(value, act, ui);
- const section = (tree: Child, label: string) => nodes(tree).find(node => node.attrs['aria-label'] === label);
+ const section = (tree: Child, label: string, tag = 'section') =>
+  nodes(tree).find(node => node.tag === tag && node.attrs['aria-label'] === label);
 
  it('filters issue state, status and description without losing linked detail context', () => {
   const value = model({ issues: [
@@ -86,7 +87,7 @@ describe('Mission Control Progress', () => {
   const results = text(section(tree, 'Backlog'));
   assert.match(results, /#2 Release/);
   assert.doesNotMatch(results, /Feature|Other release/);
-  assert.match(text(section(tree, 'Issue details')), /Parent: #1 Feature.*1 of 2 checklist items done/);
+  assert.match(text(section(tree, 'Issue details', 'aside')), /Parent: #1 Feature.*1 of 2 checklist items done/);
   assert.match(text(page(value, ignore, { issueScope: 'Closed', issueStatus: 'In Review' })), /No matching issues/);
  });
 
@@ -101,7 +102,7 @@ describe('Mission Control Progress', () => {
    sessionId: 'current', sessions: [], skippedLines: 0, requests: [request, { ...request, index: 2, reply: 'Last reply' }] } });
   const tree = render.mcTelemetry.page(value, ignore, { request: 1, requestSession: 'current', traceFilter: 'failed' });
   assert.match(text(section(tree, 'Request 1')), /Reviewer.*testing.*Review recorded/);
-  const timeline = text(section(tree, 'Calls in execution order'));
+  const timeline = text(section(tree, 'Calls in execution order', 'ol'));
   assert.match(timeline, /run_in_terminal.*Failed/);
   assert.doesNotMatch(timeline, /Reviewer|Succeeded/);
   const switched = render.mcTelemetry.page(value, ignore, { request: 1, requestSession: 'different' });

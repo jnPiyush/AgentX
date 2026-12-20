@@ -4,20 +4,21 @@
 
 **Frontier Corp's FDE fleet for Hypervelocity Engineering in VS Code**
 
-[![Version](https://img.shields.io/badge/Version-9.11.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+[![Version](https://img.shields.io/badge/Version-9.12.0-0EA5E9?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
 [![License](https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge)](LICENSE)
 
 Frontier deploys specialized Forward Deployed Engineers (FDEs) into your
 workspace with governed workflows, live state, and repo-local evidence.
 
-## 9.11.0 - Mission Control
+## 9.12.0 - Offering plugins and a leaner harness
 
-Open **Frontier: Open Mission Control** to follow work from Overview to the
-filtered backlog, inspect a request's reply and tool timeline, or search the
-workspace code graph. Navigation is available while issues load.
+Enable an offering plugin in Mission Control's **Skills & packs** page.
+`frontier run` matches requests to enabled plugins and supplies their agent,
+workflow, skills, templates and evaluation rubric. The built-in library now
+focuses on 54 specialized skills.
 
-Install `agentx-9.11.0.vsix` with **Extensions: Install from VSIX...** and
-reload VS Code. See the [9.11.0 release guide](../docs/guides/RELEASE-9.11.0.md).
+Install `agentx-9.12.0.vsix` with **Extensions: Install from VSIX...** and
+reload VS Code. See the [9.12.0 release guide](../docs/guides/RELEASE-9.12.0.md).
 
 ---
 

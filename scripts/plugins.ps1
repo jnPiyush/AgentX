@@ -1722,7 +1722,10 @@ switch ($Action) {
             [IO.StreamReader]::new([Console]::OpenStandardInput(), [Text.UTF8Encoding]::new($false)).ReadToEnd()
         } else { $Target }
         if (-not $requestText -and -not $Name) { throw 'Usage: frontier plugin activate "<request>"|- [-Name <plugin>] [-NoState]' }
-        try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) } catch { }
+        try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) }
+        catch [System.Management.Automation.SetValueInvocationException] {
+            [Console]::Error.WriteLine("[WARN] Cannot switch plugin output to UTF-8: $($_.Exception.Message)")
+        }
         $res = Invoke-PluginActivation $requestText $Name
         if (-not $Json -and $res.contract) {
             [Console]::Out.WriteLine($res.contract)

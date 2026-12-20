@@ -3,7 +3,7 @@
   <h1>Frontier Corp</h1>
   <p><strong>A fleet of Forward Deployed Engineers for Hypervelocity Engineering.</strong></p>
   <p>
-    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.11.0-b11f4b?style=for-the-badge" alt="Source version 9.11.0"></a>
+    <a href="https://github.com/jnPiyush/AgentX/releases"><img src="https://img.shields.io/badge/Version-9.12.0-b11f4b?style=for-the-badge" alt="Source version 9.12.0"></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx"><img src="https://img.shields.io/badge/VS_Code-Marketplace-0078d4?style=for-the-badge" alt="Visual Studio Marketplace"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-16a34a?style=for-the-badge" alt="Apache 2.0 License"></a>
     <a href="https://securityscorecards.dev/viewer/?uri=github.com/jnPiyush/AgentX"><img src="https://img.shields.io/ossf-scorecard/github.com/jnPiyush/AgentX?style=for-the-badge&amp;label=OpenSSF" alt="OpenSSF Scorecard"></a>
@@ -31,19 +31,17 @@ Frontier Corp builds and deploys specialized AI engineering teams inside the rep
 | Work tracking | Local mode, GitHub, or Azure DevOps |
 | Model adapters | GitHub Copilot, Claude Subscription/API, OpenAI API, and Claude Code through LiteLLM + Ollama |
 
-Source version and published package availability are separate. Version **9.11.0**
-is published to GitHub releases by the auto-release workflow once its preflight passes on
-`master`; this README does not assert that it is
-available in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
-or [GitHub releases](https://github.com/jnPiyush/AgentX/releases).
-See the [9.11.0 release guide](docs/guides/RELEASE-9.11.0.md) for installation,
-publication steps, verification limits and known issues.
+See the [9.12.0 release guide](docs/guides/RELEASE-9.12.0.md) for installation
+and upgrade steps. Check [GitHub releases](https://github.com/jnPiyush/AgentX/releases)
+for the VSIX. [Marketplace](https://marketplace.visualstudio.com/items?itemName=jnPiyush.agentx)
+publication is separate.
 
-### New in 9.11.0
+### New in 9.12.0
 
-- Mission Control opens while issues load and links Overview counts to the filtered board or list.
-- Requests shows replies and a timeline of subagent, skill and tool activity from local chat transcripts.
-- Code graph searches the complete index and explores incoming and outgoing connections.
+- `frontier run` selects matching enabled offering plugins. See the
+  [Modernization example](examples/plugins/modernization-offering/README.md).
+- `frontier plugin evaluate` checks deliverables against the plugin's JSON rubric.
+- The harness loads less instruction metadata and groups runtime modules by subsystem.
 
 Earlier releases are in the [changelog](CHANGELOG.md).
 

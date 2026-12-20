@@ -471,6 +471,8 @@ try {
         git config user.email 'harness-test@example.com'
         git config user.name 'Harness Test'
         Set-Content README.md '# Harness fixture' -Encoding utf8
+        New-Item -ItemType Directory -Path 'docs/execution/plans' -Force | Out-Null
+        Set-Content 'docs/execution/plans/EXEC-PLAN-retired.md' '# Retired plan' -Encoding utf8
         git add .
         git commit --quiet -m 'test: initialize harness fixture'
 
@@ -483,6 +485,9 @@ try {
         foreach ($index in 1..4) {
             Set-Content "module-$index.ps1" "Write-Output 'dirty $index'" -Encoding utf8
         }
+        git rm --quiet docs/execution/plans/EXEC-PLAN-retired.md
+        $deletedPlanText = Invoke-HarnessCompliance $dirtyWorkspace
+        Assert-True ($deletedPlanText -match 'no execution plan file was updated') 'Deleting a plan cannot satisfy the plan requirement'
         New-Item -ItemType Directory -Path 'docs/execution/plans' -Force | Out-Null
         @'
 # Execution Plan: Dirty Worktree Fixture
@@ -512,6 +517,7 @@ Evidence: current-worktree-first fixture.
     $dirtyText = Invoke-HarnessCompliance $dirtyWorkspace
     Assert-True ($dirtyText -match 'Requires execution plan: True') 'Dirty worktree fixture requires an execution plan'
     Assert-True ($dirtyText -notmatch 'no execution plan file was updated') 'Current dirty plan takes precedence over the prior commit diff'
+    Assert-True ($dirtyText -notmatch 'EXEC-PLAN-retired\.md') 'Retired plans do not invalidate a replacement plan'
 
     Push-Location $dirtyWorkspace
     try {

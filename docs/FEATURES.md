@@ -8,7 +8,7 @@ description: Source inventory of Frontier agents, workflows, context, quality co
 Frontier is a repository-aware AI engineering platform for planning, designing,
 implementing, reviewing and delivering software.
 
-Counts were checked against source on **2026-12-19** for **9.11.0**. This is a
+Counts were checked against source on **2026-12-20** for **9.12.0**. This is a
 source inventory, not an end-to-end certification; see the
 [changelog](../CHANGELOG.md) for release notes.
 
