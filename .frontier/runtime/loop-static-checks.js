@@ -7,7 +7,7 @@ const { spawnSync } = require('node:child_process');
 
 function compilerPath() {
   return require.resolve('typescript', {
-    paths: [path.join(__dirname, 'repository-parser'), path.resolve(__dirname, '..', '..', 'vscode-extension')],
+    paths: [path.join(__dirname, 'repository/parser'), path.resolve(__dirname, '..', '..', 'vscode-extension')],
   });
 }
 

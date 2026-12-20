@@ -9,7 +9,7 @@
   Implements the Frontier / Frontier-HVE offering plugin architecture:
     - Markdown and JSON only (no hooks or executable scripts in offering plugins).
     - Accepts frontier-plugin.json or hve-plugin.json (apiVersion 1).
-    - Global store at $env:FRONTIER_PLUGIN_HOME (or $env:HVE_PLUGIN_HOME, default ~/.frontier/plugins-store)
+    - Global store at $env:FRONTIER_PLUGIN_HOME (default ~/.frontier/plugins-store)
       with exclusive lock (plugins.lock) and atomic plugins.json updates.
     - Reproducible .frontierplugin / .hveplugin zip packaging with SHA256SUMS.
     - Deterministic prompt routing: explicit mentions (@name, name:asset, "use the <name> plugin"),
@@ -73,7 +73,6 @@ $AllowedAgentFrontmatterKeys = @('name', 'description', 'tools', 'model', 'user-
 
 function Get-PluginHome {
     if ($env:FRONTIER_PLUGIN_HOME) { return [IO.Path]::GetFullPath($env:FRONTIER_PLUGIN_HOME) }
-    if ($env:HVE_PLUGIN_HOME) { return [IO.Path]::GetFullPath($env:HVE_PLUGIN_HOME) }
     return [IO.Path]::Combine([Environment]::GetFolderPath('UserProfile'), '.frontier', 'plugins-store')
 }
 

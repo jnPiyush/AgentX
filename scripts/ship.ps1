@@ -150,7 +150,7 @@ if ($DryRun) {
 
 $candidateState = Join-FrontierStatePath (Get-Location).Path @('state', 'hydrafusion')
 if (Test-Path -LiteralPath $candidateState -PathType Container) {
-    $candidateRuntime = Join-Path $PSScriptRoot '../.frontier/runtime/hydrafusion.ps1'
+    $candidateRuntime = Join-Path $PSScriptRoot '../.frontier/runtime/hydrafusion/engine.ps1'
     if (-not (Test-Path -LiteralPath $candidateRuntime -PathType Leaf)) {
         throw 'HydraFusion state exists but its delivery guard is unavailable.'
     }

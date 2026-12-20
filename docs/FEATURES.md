@@ -8,23 +8,20 @@ description: Source inventory of Frontier agents, workflows, context, quality co
 Frontier is a repository-aware AI engineering platform for planning, designing,
 implementing, reviewing and delivering software.
 
-Release metadata and contribution counts were checked on **2026-11-30** for
-the **9.9.0** manual-publication candidate, based on source commit
-[`f9da12f5`](https://github.com/jnPiyush/AgentX/commit/f9da12f59120485ced5d42efb16e78f54d3eddd4).
-This is a source inventory, not a fresh end-to-end certification or a claim
-that every feature is present in an already installed Marketplace package.
-See the [release guide](guides/RELEASE-9.9.0.md) for known issues and checks.
+Counts were checked against source on **2026-12-19** for **9.11.0**. This is a
+source inventory, not an end-to-end certification; see the
+[changelog](../CHANGELOG.md) for release notes.
 
 | Component | Count |
 | --- | ---: |
 | Specialized agents | 26 |
 | User-facing agent roles | 15 |
 | Internal specialists | 11 |
-| Skills | 63 |
+| Skills | 54 |
 | VS Code commands | 53 |
 | MCP tools | 29 |
 
-### 9.9.0 additions
+### Recent additions
 
 - Data-only offering plugin packages with a global store, manifest validation,
   digest approval, lifecycle management and prompt routing.
@@ -232,8 +229,7 @@ provisioned external services.
 ### Implementation corrections included in this snapshot
 
 The 2026-10-05 corrections address the implementation gaps found at `d1074854`;
-they are included in the source snapshot above. See the
-[acceptance map](execution/plans/EXEC-PLAN-feature-audit-fixes.md).
+they are included in the source snapshot above.
 
 - Provider selection occurs before execution. An authentication failure does
   not silently transfer an approved plan to another provider.

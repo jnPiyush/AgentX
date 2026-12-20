@@ -27,7 +27,7 @@ constraints:
   - "MUST NOT fabricate statistics, case studies, quotes, or sources"
   - "MUST NOT simulate Model Council members or claim a council ran without real model responses"
   - "MUST NOT write product code, architecture specifications, or application UX"
-  - "MUST create all files locally using editFiles -- MUST NOT use mcp_github_create_or_update_file or mcp_github_push_files to push files directly to GitHub"
+  - "MUST edit files in the workspace; MUST NOT write to the remote repository directly"
 boundaries:
   can_modify:
     - "docs/coaching/**"

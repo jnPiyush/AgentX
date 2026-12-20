@@ -1324,16 +1324,16 @@ try {
     Assert-True (-not (Test-SandboxPath -Path '.git/hooks/pre-commit' -WorkspaceRoot $sandboxRoot).allowed) 'git hooks directory is blocked'
     Assert-True (-not (Test-SandboxPath -Path '.git/config' -WorkspaceRoot $sandboxRoot).allowed) 'git config is blocked'
     Assert-True (-not (Test-SandboxPath -Path '.frontier/state/loop-state.json' -WorkspaceRoot $sandboxRoot).allowed) 'gate-bearing loop state is blocked'
-    $runnerModulePaths = @(Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.frontier/runtime') -Filter 'agentic-runner-*.ps1' -File | ForEach-Object { '.frontier/runtime/' + $_.Name })
+    $runnerModulePaths = @(Get-ChildItem -LiteralPath (Join-Path $script:repoRoot '.frontier/runtime/runner') -Filter '*.ps1' -File | ForEach-Object { '.frontier/runtime/runner/' + $_.Name })
     foreach ($protectedPath in @('.frontier/state/tests-baseline.json', '.frontier/runtime/frontier.ps1', '.frontier/runtime/frontier.sh', '.frontier/runtime/agentic-runner.ps1',
-        '.frontier/runtime/hydrafusion.ps1', '.frontier/runtime/hydrafusion-policy.ps1', '.frontier/runtime/hydrafusion-protocol.ps1', '.frontier/runtime/hydrafusion-workspace.ps1') + $runnerModulePaths) {
+        '.frontier/runtime/hydrafusion/engine.ps1', '.frontier/runtime/hydrafusion/policy.ps1', '.frontier/runtime/hydrafusion/protocol.ps1', '.frontier/runtime/hydrafusion/workspace.ps1') + $runnerModulePaths) {
         Assert-True (-not (Test-SandboxPath -Path $protectedPath -WorkspaceRoot $sandboxRoot).allowed) "$protectedPath is protected"
         $protectedWrite = Invoke-Tool 'file_write' @{ filePath = $protectedPath; content = 'tampered' } $sandboxRoot
         Assert-True $protectedWrite.error "file_write rejects $protectedPath"
     }
     # The gate implementations are protected by the same rationale as the state.
     Assert-True (-not (Test-SandboxPath -Path '.frontier/runtime/frontier-cli.ps1' -WorkspaceRoot $sandboxRoot).allowed) 'the CLI that implements the gate is blocked'
-    Assert-True (-not (Test-SandboxPath -Path '.frontier/runtime/cli/loop-4.ps1' -WorkspaceRoot $sandboxRoot).allowed) 'the CLI command modules that implement the gate are blocked'
+    Assert-True (-not (Test-SandboxPath -Path '.frontier/runtime/cli/loop-iterate.ps1' -WorkspaceRoot $sandboxRoot).allowed) 'the CLI command modules that implement the gate are blocked'
     Assert-True (-not (Test-SandboxPath -Path '.github/hooks/pre-commit' -WorkspaceRoot $sandboxRoot).allowed) 'the installed hook source is blocked'
     Assert-True (Test-SandboxPath -Path '.github/workflows/ci.yml' -WorkspaceRoot $sandboxRoot).allowed 'the .github directory is not confused with .git'
     Assert-True (Test-SandboxPath -Path '.frontier/runtime/plugins/readme.md' -WorkspaceRoot $sandboxRoot).allowed 'only gate-bearing paths under .frontier/runtime are blocked'

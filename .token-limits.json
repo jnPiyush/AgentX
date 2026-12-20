@@ -11,10 +11,6 @@
     "docs/**/*.md": 8000
   },
   "overrides": {
-    "docs/artifacts/adr/ADR-Frontier.md": 20000,
-    "docs/architecture/MIGRATION-PLAN.md": 25000,
-    "docs/artifacts/prd/PRD-Frontier.md": 50000,
-    "docs/artifacts/specs/SPEC-Frontier.md": 45000,
     "docs/WORKFLOW.md": 5500,
     "docs/GUIDE.md": 6000,
     ".github/instructions/ado/ado-wit-planning.instructions.md": 3000

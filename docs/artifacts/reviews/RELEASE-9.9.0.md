@@ -63,4 +63,4 @@ report records the checks executed after the archive was built.
 
 No claim of full runtime certification is made. The retained compliance,
 Bash-selection, registry and mock-audit issues are described in the
-[manual release guide](../../guides/RELEASE-9.9.0.md).
+manual release guide (in git history).

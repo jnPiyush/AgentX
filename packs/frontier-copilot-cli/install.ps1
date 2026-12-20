@@ -83,42 +83,14 @@ $RuntimeBundleFiles = @(
  'frontier.sh',
  'frontier-cli.ps1',
  'agentic-runner.ps1',
- 'agentic-runner-core.ps1',
- 'agentic-runner-providers.ps1',
- 'agentic-runner-session-summary.ps1',
- 'agentic-runner-loop-state.ps1',
- 'agentic-runner-models.ps1',
- 'agentic-runner-usage.ps1',
- 'agentic-runner-tools.ps1',
- 'agentic-runner-api.ps1',
- 'agentic-runner-claude-code.ps1',
- 'agentic-runner-llm.ps1',
- 'agentic-runner-agents.ps1',
- 'agentic-runner-sessions.ps1',
- 'agentic-runner-boundaries.ps1',
- 'agentic-runner-clarification.ps1',
- 'agentic-runner-self-review.ps1',
- 'agentic-runner-clarification-loop.ps1',
- 'agentic-runner-learnings.ps1',
- 'agentic-runner-hydrafusion.ps1',
- 'agentic-runner-loop.ps1',
  'guided-interaction.ps1',
- 'repository-context.ps1',
- 'repository-symbols.ps1',
- 'repository-retrieval.ps1',
- 'repository-parser-worker.ps1',
- 'repository-process.cs',
  'workspace-sandbox.ps1',
  'workspace-state.ps1',
  'loop-engineering.ps1',
  'loop-static-checks.js',
- 'repository-parser/index.js',
- 'repository-parser/package.json',
- 'repository-parser/package-lock.json',
- 'hydrafusion.ps1',
- 'hydrafusion-policy.ps1',
- 'hydrafusion-protocol.ps1',
- 'hydrafusion-workspace.ps1',
+ 'repository/parser/index.js',
+ 'repository/parser/package.json',
+ 'repository/parser/package-lock.json',
  'local-issue-manager.ps1',
  'local-issue-manager.sh'
 )
@@ -381,10 +353,12 @@ function Install-CliRuntimeBundle {
   $copied += $result.Copied
   $skipped += $result.Skipped
  }
- foreach ($moduleFile in @(Get-ChildItem -LiteralPath (Join-Path $SourceRoot '.frontier' 'runtime' 'cli') -Filter '*.ps1' -File -ErrorAction SilentlyContinue | Sort-Object Name)) {
-  $result = Copy-FileIfNeeded -SrcPath $moduleFile.FullName -DestPath (Join-Path $TargetRoot $RuntimeBundleRoot 'cli' $moduleFile.Name) -Overwrite:$Force
-  $copied += $result.Copied
-  $skipped += $result.Skipped
+ foreach ($moduleDir in @('cli', 'runner', 'repository', 'hydrafusion')) {
+  foreach ($moduleFile in @(Get-ChildItem -LiteralPath (Join-Path $SourceRoot '.frontier' 'runtime' $moduleDir) -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in '.ps1', '.cs' } | Sort-Object Name)) {
+   $result = Copy-FileIfNeeded -SrcPath $moduleFile.FullName -DestPath (Join-Path $TargetRoot $RuntimeBundleRoot $moduleDir $moduleFile.Name) -Overwrite:$Force
+   $copied += $result.Copied
+   $skipped += $result.Skipped
+  }
  }
  $trustedFiles = @(
   @{ Source = 'scripts/scrub.ps1'; Destination = '.github/frontier/scripts/scrub.ps1' },
@@ -625,9 +599,9 @@ Write-Host " Files copied  : $totalCopied" -ForegroundColor White
 Write-Host " Files skipped : $totalSkipped (already exist, use -Force to overwrite)" -ForegroundColor DarkGray
 Write-Host ""
  Write-Host " Agents        : 26 (15 external + 11 internal)" -ForegroundColor White
- Write-Host " Skills        : 63 across 10 categories" -ForegroundColor White
- Write-Host " Instructions  : 15 (auto-applied by file pattern)" -ForegroundColor White
- Write-Host " Prompts       : 24 reference templates" -ForegroundColor White
+ Write-Host " Skills        : 54 across 10 categories" -ForegroundColor White
+ Write-Host " Instructions  : 9 (auto-applied by file pattern)" -ForegroundColor White
+ Write-Host " Prompts       : 22 reference templates" -ForegroundColor White
 if ($IncludeCli) {
  Write-Host " CLI utilities : 4 Frontier wrappers + bundled runtime (.github/frontier/.frontier/runtime)" -ForegroundColor White
 }

@@ -26,7 +26,7 @@ constraints:
   - "MUST NOT emit wireframes, prototypes or HTML while the design language (PRODUCT.md and DESIGN.md) is undefined"
   - "MUST NOT write application or business logic code, technical architecture or ADRs"
   - "MUST NOT hand off with an open axe HIGH/MEDIUM finding, Nielsen severity 3-4 finding or BLOCKED audit pass unless an accepted waiver exists"
-  - "MUST create files locally; MUST NOT push files to GitHub with mcp_github_create_or_update_file or mcp_github_push_files"
+  - "MUST edit files in the workspace; MUST NOT write to the remote repository directly"
 boundaries:
   can_modify:
     - "PRODUCT.md"

@@ -28,22 +28,7 @@
 
 #Requires -Version 7.0
 
-. (Join-Path $PSScriptRoot 'agentic-runner-core.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-providers.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-session-summary.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-loop-state.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-models.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-usage.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-tools.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-api.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-claude-code.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-llm.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-agents.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-sessions.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-boundaries.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-clarification.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-self-review.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-clarification-loop.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-learnings.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-hydrafusion.ps1')
-. (Join-Path $PSScriptRoot 'agentic-runner-loop.ps1')
+# Runner modules are dot-sourced in dependency order.
+foreach ($runnerModule in @(
+    'core', 'providers', 'session-summary', 'loop-state', 'models', 'usage', 'tools', 'api', 'claude-code', 'llm', 'agents', 'sessions', 'boundaries', 'clarification', 'self-review', 'clarification-loop', 'learnings', 'hydrafusion-bridge', 'loop'
+)) { . (Join-Path $PSScriptRoot 'runner' "$runnerModule.ps1") }

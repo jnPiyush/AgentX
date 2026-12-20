@@ -103,8 +103,12 @@ try {
     & git -C $root archive --format=zip "--output=$archive" $commit
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create the frozen evaluation corpus.' }
     Expand-Archive -LiteralPath $archive -DestinationPath $corpus
+    # The frozen corpus predates the runtime/repository/ layout.
     $baseline = Join-Path $corpus '.frontier' 'runtime' 'repository-context.ps1'
-    $current = Join-Path $root '.frontier' 'runtime' 'repository-context.ps1'
+    if (-not (Test-Path -LiteralPath $baseline -PathType Leaf)) {
+        throw "Corpus commit $commit has no .frontier/runtime/repository-context.ps1; update the baseline module path for the dataset's baselineCommit."
+    }
+    $current = Join-Path $root '.frontier' 'runtime' 'repository/context.ps1'
     $mapPath = Join-Path $corpus '.frontier' 'state' 'repo-context' 'map.md'
     $curation = "Evaluation human-owned orientation.`n<!-- frontier:repo-context:begin -->`n<!-- frontier:repo-context:end -->`nEvaluation human-owned footer.`n"
     foreach ($arm in @('v1', 'v2')) {
@@ -176,10 +180,10 @@ try {
         }
     )
     $implementationFiles = @(
-        '.frontier/runtime/repository-context.ps1', '.frontier/runtime/repository-symbols.ps1',
-        '.frontier/runtime/repository-retrieval.ps1', '.frontier/runtime/repository-parser-worker.ps1',
-        '.frontier/runtime/repository-process.cs', '.frontier/runtime/workspace-sandbox.ps1',
-        '.frontier/runtime/repository-parser/index.js', '.frontier/runtime/repository-parser/package-lock.json',
+        '.frontier/runtime/repository/context.ps1', '.frontier/runtime/repository/symbols.ps1',
+        '.frontier/runtime/repository/retrieval.ps1', '.frontier/runtime/repository/parser-worker.ps1',
+        '.frontier/runtime/repository/process.cs', '.frontier/runtime/workspace-sandbox.ps1',
+        '.frontier/runtime/repository/parser/index.js', '.frontier/runtime/repository/parser/package-lock.json',
         'scripts/evaluate-repository-context.ps1', 'scripts/repository-context-evaluation.ps1'
     )
     $report = [ordered]@{

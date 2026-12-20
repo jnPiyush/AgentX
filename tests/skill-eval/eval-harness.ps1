@@ -9,7 +9,7 @@
 #
 # Usage:
 #   .\tests\skill-eval\eval-harness.ps1                         # Evaluate all skills
-#   .\tests\skill-eval\eval-harness.ps1 -SkillPath .github/skills/architecture/api-design
+#   .\tests\skill-eval\eval-harness.ps1 -SkillPath .github/skills/architecture/security
 #   .\tests\skill-eval\eval-harness.ps1 -WithPrompts            # Include prompt-set checks
 #   .\tests\skill-eval\eval-harness.ps1 -Json                   # JSON output
 #Requires -Version 7.0

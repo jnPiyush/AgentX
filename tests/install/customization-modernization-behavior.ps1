@@ -39,7 +39,7 @@ $bundleAgentFiles = @(Get-ChildItem -LiteralPath $bundleAgentRoot -Filter '*.age
 Assert-True ($agentFiles.Count -eq 26) 'Compatibility keeps all 26 agent paths'
 $registeredSkills = (Get-Content -LiteralPath (Join-Path $repoRoot '.github/registries/skills.json') -Raw | ConvertFrom-Json).totalCount
 Assert-True ($skillFiles.Count -eq $registeredSkills) 'Compatibility keeps every registered skill path'
-Assert-True ($promptFiles.Count -eq 24) 'Compatibility keeps all 24 prompt paths'
+Assert-True ($promptFiles.Count -eq 22) 'Compatibility keeps all 22 prompt paths'
 Assert-True ($bundleAgentFiles.Count -eq $agentFiles.Count) 'Extension bundles every canonical agent'
 $agentFrontmatter = @($agentFiles | ForEach-Object { Get-Frontmatter $_.FullName })
 $agentNames = @($agentFrontmatter | ForEach-Object { $_.name })
@@ -192,7 +192,7 @@ Assert-True ($policyCli -match "'policy-hook'") 'Zero-copy CLI exposes policy ho
 $bundledCli = Get-Content -LiteralPath (Join-Path $repoRoot 'vscode-extension/.github/frontier/.frontier/runtime/frontier-cli.ps1') -Raw -Encoding utf8
 Assert-True ($bundledCli -match "'policy-hook'") 'Extension bundles the zero-copy policy command'
 
-foreach ($skillName in @('code-review','core-principles','iterative-loop','karpathy-guidelines','prd','scrub','ux-ui-design')) {
+foreach ($skillName in @('code-review','iterative-loop','prd','scrub','ux-ui-design')) {
     $file = $skillFiles | Where-Object { $_.Directory.Name -eq $skillName } | Select-Object -First 1
     Assert-True ((Get-PropertyValue (Get-Frontmatter $file.FullName) 'user-invocable') -eq $false) "$skillName is background knowledge"
 }

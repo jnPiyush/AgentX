@@ -4,7 +4,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$modulePath = Join-Path $repoRoot '.frontier\runtime\repository-context.ps1'
+$modulePath = Join-Path $repoRoot '.frontier\runtime\repository/context.ps1'
 $script:passed = 0
 $script:failed = 0
 $script:skipped = 0

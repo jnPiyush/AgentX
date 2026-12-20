@@ -1,6 +1,6 @@
 ---
 description: AI / agent / LLM workflow standards (Frontier)
-globs: **/*agent*,**/*llm*,**/*model*,**/*workflow*,**/agents/**,**/*ai*
+globs: **/*agent*,**/*llm*,**/*prompt*,**/agents/**
 alwaysApply: false
 ---
 

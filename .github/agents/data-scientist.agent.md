@@ -27,7 +27,7 @@ constraints:
   - "MUST NOT deploy model changes without evaluation gate approval"
   - "MUST NOT modify PRD, ADR, UX docs or CI/CD pipelines"
   - "MUST NOT embed prompts inline in code; store them as files in prompts/"
-  - "MUST create files locally; MUST NOT push files to GitHub with mcp_github_create_or_update_file or mcp_github_push_files"
+  - "MUST edit files in the workspace; MUST NOT write to the remote repository directly"
 boundaries:
   can_modify:
     - "src/**"

@@ -4,7 +4,7 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-. (Join-Path $repo '.frontier\runtime\hydrafusion.ps1')
+. (Join-Path $repo '.frontier\runtime\hydrafusion/engine.ps1')
 $script:passed = 0
 $script:failed = 0
 

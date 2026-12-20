@@ -1,7 +1,7 @@
 # Evaluator Calibration Examples
 
 Reference set for the self-review evaluator. `Invoke-SelfReviewLoop` in
-`.frontier/runtime/agentic-runner-self-review.ps1` embeds three abbreviated
+`.frontier/runtime/runner/self-review.ps1` embeds three abbreviated
 examples in its review prompt (toggle: `harness.selfReview.enableCalibrationExamples`).
 The evaluator gives per-category verdicts and must neither rubber-stamp the
 agent's claim nor fail work over style.

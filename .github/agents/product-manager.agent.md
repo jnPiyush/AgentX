@@ -27,7 +27,7 @@ constraints:
   - "MUST NOT add constraints that contradict the user's stated technology intent or downgrade an AI request to rule-based without user confirmation"
   - "MUST NOT create backlog items before the PRD exists"
   - "MUST NOT simulate Model Council members; councils follow the execution-evidence contract in AGENT-PROTOCOL.md"
-  - "MUST create files locally; MUST NOT push files to GitHub with mcp_github_create_or_update_file or mcp_github_push_files"
+  - "MUST edit files in the workspace; MUST NOT write to the remote repository directly"
 boundaries:
   can_modify:
     - "docs/artifacts/prd/**"

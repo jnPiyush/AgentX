@@ -222,10 +222,10 @@ function syncBundledAssets(version) {
       relativePath: 'vscode-extension/.github/frontier/.frontier/runtime/agentic-runner.ps1',
       label: 'bundled agentic runner',
     },
-    ...fs.readdirSync(path.join(root, '.frontier', 'runtime'))
-      .filter((name) => /^agentic-runner-[a-z0-9-]+\.ps1$/.test(name))
+    ...fs.readdirSync(path.join(root, '.frontier', 'runtime', 'runner'))
+      .filter((name) => name.endsWith('.ps1'))
       .map((name) => ({
-        relativePath: `vscode-extension/.github/frontier/.frontier/runtime/${name}`,
+        relativePath: `vscode-extension/.github/frontier/.frontier/runtime/runner/${name}`,
         label: `bundled agentic runner module ${name}`,
       })),
     {

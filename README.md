@@ -23,8 +23,8 @@ Frontier Corp builds and deploys specialized AI engineering teams inside the rep
 | What you get | Current source |
 |:-------------|:----------------|
 | Frontier FDEs | **26 total**: 15 visible roles and 11 internal specialists |
-| Production knowledge | **63 skills** across architecture, AI, data, development, design, low-code, and domain consulting |
-| Reusable delivery assets | **15 templates**, **24 reusable prompt templates**, and **5 root instruction files**, plus scoped instruction sets |
+| Production knowledge | **54 skills** across architecture, AI, data, development, design, low-code, and domain consulting |
+| Reusable delivery assets | **15 templates**, **22 reusable prompt templates**, and **1 root instruction file**, plus scoped instruction sets |
 | Quality discipline | **Artifact-scoped evidenced iterations** (one approved review per feature), fresh verification, independent review, scrub, and completion gates |
 | Durable artifacts | PRDs, ADRs, specs, UX prototypes, plans, reviews, learnings, issue state, and memory stored in the repository |
 | Runtime surfaces | VS Code, GitHub Copilot Chat, GitHub Copilot CLI, Claude Code, Cursor, PowerShell, and Bash |
@@ -45,41 +45,7 @@ publication steps, verification limits and known issues.
 - Requests shows replies and a timeline of subagent, skill and tool activity from local chat transcripts.
 - Code graph searches the complete index and explores incoming and outgoing connections.
 
-### New in 9.10.0
-
-- Lean context for frontier models: always-on instructions at 553 tokens, skills,
-  agents and templates cut by more than half.
-- Templates are diagram-first, with 69 Mermaid diagrams.
-- Current Agent Framework scaffolds and a Power Platform example that packs.
-- `cross-spawn` 7.1.1 clears the critical advisory that blocked releases.
-
-### New in 9.9.2
-
-- Mission Control Progress shows stage-grouped plan tasks and keeps the
-  selected plan; closed work stays on the status board.
-- Backlog details open from the source that listed them.
-- Overview, Telemetry and the optional tabs report real progress and clear
-  unavailable states; graphify discovery and installation are repaired.
-
-### New in 9.9.1
-
-- Mission Control opens the editor dashboard from the Frontier activity icon.
-- Chat-first next steps and local artifact progress work without a CLI task.
-- Workspace initialization offers a direct action and avoids duplicate agents.
-- Persisted artifact changes refresh the dashboard automatically.
-
-### New in 9.9.0
-
-- Data-only offering plugins with validation, digest confirmation, lifecycle
-  management and routing; plugin skills and templates join the native workflow.
-- Session provenance, configured templates, budgeted skill recommendations and
-  context-load reporting.
-- Mission Control as one webview (Overview, Workflow, Telemetry, Visuals, Skills
-  & packs, Setup), a modular CLI and durable task records through `frontier task`.
-- Consolidated extension packaging and setup helpers, plus plugin-store,
-  UTF-8 subprocess and model-discovery reliability fixes.
-
-See the [changelog](CHANGELOG.md#990---2026-11-30) for details.
+Earlier releases are in the [changelog](CHANGELOG.md).
 
 ### The core idea
 
@@ -175,15 +141,15 @@ Frontier GitHub Ops FDE, Frontier ADO Ops FDE, Frontier ADO Planning FDE, Fronti
 
 ---
 
-## 63 Production Skills
+## 54 Production Skills
 
 Skills are compact, versioned knowledge packages that load only when the task needs them. Each `SKILL.md` can include scripts, references, and assets.
 
 | Area | Examples |
 |:-----|:---------|
 | **AI systems** | Agent Framework, Foundry SDK, safety, memory |
-| **Architecture** | API design, security, cost analysis, infrastructure governance, low-code vs pro-code |
-| **Development** | Testing, debugging, code review, prose anti-slop editing |
+| **Architecture** | Security, cost analysis, infrastructure governance, low-code vs pro-code |
+| **Development** | Testing, code review, quality loop, scrub, prose anti-slop editing |
 | **Data and analytics** | Fabric, Power BI, forecasting |
 | **Design** | UX/UI, prototype craft, anti-slop |
 | **Low-code** | Dataverse schema, canvas/model-driven apps, Power Automate, Power Pages, PCF, security roles, PAC CLI |
@@ -356,42 +322,6 @@ Evaluate three deployment options for this service and create an ADR with the tr
 | [evaluation/](evaluation/) | Datasets, rubrics and baselines |
 
 ---
-
-## New In 9.8.0
-
-Frontier 9.8.0 adds guided collaboration and zero-setup workspaces:
-
-- clarify, propose a versioned plan and wait for explicit approval before
-  guided native execution; report milestones and resume durable sessions
-- work in any folder without per-workspace initialization; private state is
-  created on first use and repository support stays optional
-- retrieve bounded repository context from hierarchical summaries, AST symbols
-  and typed relationships with token budgets
-- prepare quality loops faster with change-aware non-test preflight, reusable
-  receipts, factual review packets and phase timing
-- continue guided sessions from the optional WhatsApp and Teams/GitHub companions
-- revalidate approved reviews at commit and handoff, bound model and CLI calls,
-  and install compatible bundled plugins without a catalog download
-
-AgentX/HVE compatibility aliases are removed; see
-[Frontier-only interfaces](docs/GUIDE.md#frontier-only-interfaces). Frontier
-9.7.0 (repository graph, model routing and opt-in HydraFusion) is included.
-
-Local validation and remaining provider/platform limitations are recorded with
-the release package. Public publishing and experimental HydraFusion qualification
-remain separate from packaging and source review.
-
-### Unreleased source improvements
-
-- Stage learned skills for human review before explicit publication.
-- Record post-loop test outcomes through the CLI without treating review approval
-  as a test pass.
-- Append native model-usage metadata as responses arrive, and retain full final
-  clarification guidance without the former 600-character cut-off.
-
-These additions are described in [CHANGELOG.md](CHANGELOG.md#unreleased);
-an older installed VSIX does not acquire them merely because its version matches
-the source version.
 
 Read [CHANGELOG.md](CHANGELOG.md) for validation evidence, limitations, and prior releases.
 

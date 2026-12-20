@@ -27,7 +27,7 @@ constraints:
   - "MUST NOT execute test suites inside loops or reviews; after successful loop completion MUST ask the user whether to run the suite, per AGENT-PROTOCOL.md section 1"
   - "MUST NOT apply cosmetic lint cleanup without user approval; report it as LOW"
   - "MUST NOT report an unexecuted test as red or green"
-  - "MUST create files locally; MUST NOT push files to GitHub with mcp_github_create_or_update_file or mcp_github_push_files"
+  - "MUST edit files in the workspace; MUST NOT write to the remote repository directly"
 boundaries:
   can_modify:
     - "src/**"

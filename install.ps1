@@ -596,10 +596,6 @@ $agentxBlock = @(
  ".cursor/commands/ux-designer.md"
  ".cursor/rules/000-frontier-core.mdc"
  ".cursor/rules/ai.mdc"
- ".cursor/rules/csharp.mdc"
- ".cursor/rules/python.mdc"
- ".cursor/rules/react.mdc"
- ".cursor/rules/typescript.mdc"
  "scripts/"
  "packs/"
  $MARKER_END

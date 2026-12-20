@@ -71,10 +71,6 @@
 | File | Grade | Notes |
 |------|-------|-------|
 | ai.instructions.md | A | Comprehensive AI/ML patterns |
-| python.instructions.md | A | Type hints, pytest, project layout |
-| csharp.instructions.md | A | .NET, async, EF Core, DI |
-| typescript.instructions.md | A | Backend TS patterns |
-| react.instructions.md | A | React 19+, hooks, server components |
 
 ### CLI Utilities (.frontier/runtime/)
 

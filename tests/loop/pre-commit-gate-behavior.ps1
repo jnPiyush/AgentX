@@ -499,7 +499,7 @@ if (-not $bashPath) {
     Assert-True ($launcherDrift.ExitCode -ne 0) 'unstaged Frontier launcher changes block staged code'
     Assert-True ($launcherDrift.Output -match 'validators have unstaged changes') 'Frontier launcher drift rejection is actionable'
 
-    $moduleDrift = Invoke-HookGate -BashPath $bashPath -StageUnstagedValidatorDrift -ValidatorPath '.frontier/runtime/cli/loop-4.ps1' -LoopState (New-HookLoopState -History @(
+    $moduleDrift = Invoke-HookGate -BashPath $bashPath -StageUnstagedValidatorDrift -ValidatorPath '.frontier/runtime/cli/loop-iterate.ps1' -LoopState (New-HookLoopState -History @(
         (New-HookHistoryEntry -Iteration 5 -Summary 'Subagent Review: approved' -Review $approved),
         $completionEntry
     ))

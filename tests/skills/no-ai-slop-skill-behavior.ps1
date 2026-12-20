@@ -117,8 +117,10 @@ if ($bash) {
             Assert-True ((Get-Content -LiteralPath (Join-Path $bashInstallTarget '.frontier/runtime/legal/LICENSE') -Raw) -match 'Apache License') 'Bash-installed pack contains the Frontier Apache license'
             Assert-True (Test-Path -LiteralPath (Join-Path $bashInstallTarget '.frontier/runtime/legal/NOTICE')) 'Bash-installed pack contains repository NOTICE'
         }
-        Assert-True ($bashOutput -match 'Skills\s+: 63 across 10 categories') 'Bash installer reports the current skill inventory'
-        Assert-True ($bashOutput -match 'Prompts\s+: 24 reference templates') 'Bash installer reports the current prompt inventory'
+        $skillTotal = @(Get-ChildItem -LiteralPath (Join-Path $root '.github/skills') -Recurse -Filter 'SKILL.md' -File).Count
+        $promptTotal = @(Get-ChildItem -LiteralPath (Join-Path $root '.github/prompts') -Filter '*.prompt.md' -File).Count
+        Assert-True ($bashOutput -match "Skills\s+: $skillTotal across 10 categories") 'Bash installer reports the current skill inventory'
+        Assert-True ($bashOutput -match "Prompts\s+: $promptTotal reference templates") 'Bash installer reports the current prompt inventory'
     } finally {
         Remove-Item -LiteralPath $bashInstallerCopy -Force -ErrorAction SilentlyContinue
         Remove-Item -LiteralPath $bashInstallTarget -Recurse -Force -ErrorAction SilentlyContinue

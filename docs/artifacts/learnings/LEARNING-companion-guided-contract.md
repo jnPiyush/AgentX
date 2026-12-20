@@ -8,7 +8,7 @@ description: Preserve session identity, sender ownership and lifecycle evidence 
 Issue #411 requested validation and integration of the optional WhatsApp and
 Teams/GitHub companions. The existing offline suites passed before edits, but
 their mocked runtime results did not exercise the current native pending-input
-contract. See the [integration plan](../../execution/plans/EXEC-PLAN-companion-integration.md)
+contract. See the integration plan (in git history)
 and [companion guide](../../../companions/README.md).
 
 ## Reusable guidance

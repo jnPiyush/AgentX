@@ -1,7 +1,7 @@
 #Requires -Version 7.4
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-. (Join-Path $PSScriptRoot '..' '..' '.frontier' 'runtime' 'repository-context.ps1')
+. (Join-Path $PSScriptRoot '..' '..' '.frontier' 'runtime' 'repository/context.ps1')
 . (Join-Path $PSScriptRoot '..' '..' '.frontier' 'runtime' 'guided-interaction.ps1')
 
 $passed = 0

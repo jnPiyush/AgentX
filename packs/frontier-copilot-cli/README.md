@@ -6,7 +6,7 @@ the core Frontier install. Requires Copilot CLI >= 1.0.0 and PowerShell >= 7.4.
 | Artifact | Count | Notes |
 |----------|-------|-------|
 | Agents | 26 | 15 external + 11 internal sub-agents |
-| Skills | 63 | 10 categories |
+| Skills | 54 | 10 categories |
 | Instructions | 13 | 5 top-level + 8 nested ADO, applied by file pattern |
 | Prompts | 24 | Reference templates |
 | Templates | 15 | PRD, ADR, Spec, UX, Review, Arch Review, Security Plan, Progress, Roadmap, Exec Plan, Contract, Evidence Summary, Backlog, Design System, Learning |
@@ -55,7 +55,7 @@ bash AgentX/packs/frontier-copilot-cli/install.sh -f                            
 your-project/
   .github/
     agents/                    # 26 agents, internal/ holds sub-agents (e.g. github-ops.agent.md)
-    skills/                    # 63 skills (architecture/, development/, languages/, ...)
+    skills/                    # 54 skills (architecture/, development/, languages/, ...)
     instructions/              # instruction files, ado/ holds the ADO set
     prompts/                   # 24 prompt templates
     templates/                 # 15 document templates

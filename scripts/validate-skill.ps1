@@ -4,7 +4,7 @@
 #
 # Usage:
 #   .\scripts\validate-skill.ps1                    # Validate all skills
-#   .\scripts\validate-skill.ps1 -SkillPath .github/skills/architecture/api-design
+#   .\scripts\validate-skill.ps1 -SkillPath .github/skills/architecture/security
 #   .\scripts\validate-skill.ps1 -MinScore 20       # Set minimum passing score
 #   .\scripts\validate-skill.ps1 -FailFast          # Stop on first failure
 #Requires -Version 7.0

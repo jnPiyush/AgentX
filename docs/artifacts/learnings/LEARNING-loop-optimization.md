@@ -8,7 +8,7 @@ description: Preserve complete-input fingerprints and independent final review w
 Issue #411 approved non-test loop preflight, review preparation, timing and
 conservative reuse. The implementation extends existing CLI process handling,
 scrub manifests, verification feedback and review scoring. The source contract is
-[the execution plan](../../execution/plans/EXEC-PLAN-loop-optimization.md).
+the execution plan (in git history).
 
 ## Reusable guidance
 
