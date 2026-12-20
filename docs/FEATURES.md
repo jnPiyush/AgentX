@@ -28,6 +28,11 @@ See the [release guide](guides/RELEASE-9.9.0.md) for known issues and checks.
 
 - Data-only offering plugin packages with a global store, manifest validation,
   digest approval, lifecycle management and prompt routing.
+- Plugin engine: `frontier plugin activate` turns a request into the matching
+  plugin's execution contract (lead agent, workflow steps, skills, templates and
+  rubric), injected automatically into `frontier run`; `frontier plugin evaluate`
+  scores deliverables against the plugin rubric. Reference plugin:
+  `examples/plugins/modernization-offering`.
 - Plugin skill and deliverable-template integration.
 - Session provenance, configured templates, skill-loadout budgeting and
   context-load reporting through native CLI and MCP surfaces.

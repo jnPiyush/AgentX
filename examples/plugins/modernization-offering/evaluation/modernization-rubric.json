@@ -1,0 +1,59 @@
+{
+  "name": "modernization-quality",
+  "passThreshold": 0.8,
+  "criteria": [
+    {
+      "id": "no-placeholders",
+      "description": "No unfilled template placeholders, TODO or TBD markers remain.",
+      "weight": 3,
+      "check": { "type": "no-placeholders" }
+    },
+    {
+      "id": "six-r-disposition",
+      "description": "Assessment assigns 6R dispositions.",
+      "weight": 2,
+      "appliesTo": ["assessment"],
+      "check": { "type": "pattern", "value": "(?i)\\b(retire|retain|rehost|replatform|refactor|rebuild)\\b" }
+    },
+    {
+      "id": "risks-section",
+      "description": "Assessment records risks.",
+      "weight": 1,
+      "appliesTo": ["assessment"],
+      "check": { "type": "heading", "value": "Risks" }
+    },
+    {
+      "id": "rollback-defined",
+      "description": "Migration plan and design define rollback.",
+      "weight": 2,
+      "appliesTo": ["migrationPlan", "technicalDesign"],
+      "check": { "type": "pattern", "value": "(?i)\\brollback\\b" }
+    },
+    {
+      "id": "parity-evidence",
+      "description": "Migration plan defines parity verification.",
+      "weight": 2,
+      "appliesTo": ["migrationPlan"],
+      "check": { "type": "heading", "value": "Parity Verification" }
+    },
+    {
+      "id": "substantive",
+      "description": "Deliverable has enough substance to act on.",
+      "weight": 1,
+      "check": { "type": "min-words", "value": 80 }
+    },
+    {
+      "id": "no-big-bang",
+      "description": "Plan does not commit to a big-bang rewrite.",
+      "weight": 1,
+      "appliesTo": ["migrationPlan"],
+      "check": { "type": "absent-pattern", "value": "(?i)big[- ]bang (rewrite|cutover)" }
+    },
+    {
+      "id": "evidence-cited",
+      "description": "Findings cite workspace evidence a reviewer can check.",
+      "weight": 1,
+      "check": { "type": "manual" }
+    }
+  ]
+}

@@ -137,11 +137,13 @@
       }
     },
     "flows": {
-      "$ref": "#/$defs/strings"
+      "$ref": "#/$defs/strings",
+      "description": "Workflow files. A .json flow is {name, description, steps:[{id, title, instructions, agent?, skills?, template?, gate?}]}; agent, skill and template references must exist in this plugin. A .md flow is narrative guidance."
     },
     "evaluation": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Rubric file. A .json rubric is {name, passThreshold (0-1], criteria:[{id, description, weight?, appliesTo?:[templateKind], check:{type: heading|pattern|absent-pattern|min-words|no-placeholders|manual, value?}}]} scored by 'frontier plugin evaluate'."
     },
     "tools": {
       "$ref": "#/$defs/strings"

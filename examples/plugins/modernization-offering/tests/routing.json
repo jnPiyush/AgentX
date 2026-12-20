@@ -1,0 +1,8 @@
+{
+  "cases": [
+    { "prompt": "Modernize our legacy COBOL mainframe billing system", "routes": true },
+    { "prompt": "Plan a strangler fig migration for the monolith", "routes": true },
+    { "prompt": "Use the modernization-offering plugin to assess this repo", "routes": true },
+    { "prompt": "Fix the CSS padding on the React navigation bar", "routes": false }
+  ]
+}

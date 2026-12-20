@@ -839,13 +839,13 @@ const TOOLS = [
   },
   {
     name: 'frontier_plugin',
-    description: 'Manage Frontier offering plugins in the global store: validate, inspect, install, list, enable, disable, uninstall, reconcile, pack, init, test, resolve, or requirements.',
+    description: 'Manage Frontier offering plugins in the global store: validate, inspect, install, list, enable, disable, uninstall, reconcile, pack, init, test, resolve, requirements, activate (turn a request into the matching plugin execution contract: lead agent, workflow, skills, templates, rubric) or evaluate (score a deliverable against the plugin rubric).',
     inputSchema: {
       type: 'object',
       properties: {
         action: {
           type: 'string',
-          enum: ['validate', 'inspect', 'install', 'list', 'enable', 'disable', 'uninstall', 'reconcile', 'pack', 'init', 'test', 'resolve', 'requirements'],
+          enum: ['validate', 'inspect', 'install', 'list', 'enable', 'disable', 'uninstall', 'reconcile', 'pack', 'init', 'test', 'resolve', 'requirements', 'activate', 'evaluate'],
           default: 'list',
         },
         target: { type: 'string', maxLength: 4096 },

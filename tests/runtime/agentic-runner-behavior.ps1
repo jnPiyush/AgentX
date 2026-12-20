@@ -2066,6 +2066,78 @@ try {
     $Script:CurrentUsageLedger = $null
     Remove-Item -LiteralPath $ledgerRoot -Recurse -Force -ErrorAction SilentlyContinue
 }
+
+# Plugin engine: contract selection and system-prompt injection
+$pluginTestRoot = Join-Path ([IO.Path]::GetTempPath()) ('plugin-engine-' + [guid]::NewGuid().ToString('N'))
+$savedPluginHome = $env:FRONTIER_PLUGIN_HOME
+$savedPluginFunctions = @{}
+foreach ($functionName in @('Get-GitHubToken', 'Initialize-ApiMode', 'Get-ProviderExecutionToken', 'Get-RunnerConfig', 'Get-RunnerRelevantLearnings', 'Get-RunnerPluginContract')) {
+    $savedPluginFunctions[$functionName] = (Get-Item "Function:$functionName").ScriptBlock
+}
+try {
+    $pluginWs = Join-Path $pluginTestRoot 'ws'
+    [IO.Directory]::CreateDirectory((Join-Path $pluginWs '.frontier')) | Out-Null
+    [IO.Directory]::CreateDirectory((Join-Path $pluginWs '.github/agents')) | Out-Null
+    Set-Content -LiteralPath (Join-Path $pluginWs '.frontier/config.json') -Value '{"provider":"local"}'
+    Copy-Item -LiteralPath (Join-Path $script:repoRoot '.github/agents/engineer.agent.md') -Destination (Join-Path $pluginWs '.github/agents/engineer.agent.md')
+    $env:FRONTIER_PLUGIN_HOME = Join-Path $pluginTestRoot 'store'
+    Assert-True ($null -eq (Get-RunnerPluginContract -WorkspaceRoot $pluginWs -Prompt 'Modernize the legacy monolith')) 'No plugin store means no plugin contract'
+
+    $pluginsScript = Join-Path $script:repoRoot 'scripts/plugins.ps1'
+    foreach ($sample in @('modernization-offering', 'oracle-offering')) {
+        $samplePath = Join-Path $script:repoRoot "examples/plugins/$sample"
+        $digest = (& (Get-Process -Id $PID).Path -NoProfile -File $pluginsScript -Action inspect -Target $samplePath -Json | ConvertFrom-Json).sha256
+        & (Get-Process -Id $PID).Path -NoProfile -File $pluginsScript -Action install -Target $samplePath -ConfirmHash $digest -Json | Out-Null
+    }
+    $selected = Get-RunnerPluginContract -WorkspaceRoot $pluginWs -Prompt 'Modernize the legacy monolith billing app'
+    Assert-Equal $selected.status 'selected' 'A matching enabled plugin is selected for the runner'
+    Assert-True ($selected.contract -match 'Active plugin: Application Modernization' -and $selected.contract -match 'Workflow: modernization-delivery') 'The runner contract carries the plugin lead agent and workflow'
+    Assert-True ($null -eq (Get-RunnerPluginContract -WorkspaceRoot $pluginWs -Prompt 'Fix the CSS padding on the nav bar')) 'Unrelated requests stay core-only'
+    $ambiguous = 'Modernize our legacy Oracle PL/SQL packages'
+    Assert-Equal (Get-RunnerPluginContract -WorkspaceRoot $pluginWs -Prompt $ambiguous).status 'select-plugin' 'Several matching plugins ask the user to choose'
+    Assert-True ($null -eq (Get-RunnerPluginContract -WorkspaceRoot $pluginWs -Prompt $ambiguous -Delegated)) 'Delegated runs do not inject a choose-plugin contract they cannot ask about'
+    $registryEntries = @((Get-Content -LiteralPath (Join-Path $env:FRONTIER_PLUGIN_HOME 'plugins.json') -Raw | ConvertFrom-Json).plugins.PSObject.Properties.Value)
+    $prefilterMisses = @(foreach ($sample in @('modernization-offering', 'oracle-offering')) {
+        $cases = (Get-Content -LiteralPath (Join-Path $script:repoRoot "examples/plugins/$sample/tests/routing.json") -Raw | ConvertFrom-Json).cases
+        foreach ($case in @($cases | Where-Object { $_.routes })) {
+            if (-not (Test-RunnerPluginMayRoute ([string]$case.prompt) $registryEntries)) { $case.prompt }
+        }
+    })
+    Assert-Equal $prefilterMisses.Count 0 'The runner prefilter admits every prompt the example plugins route'
+
+    function Get-GitHubToken { return 'synthetic-token' }
+    function Get-ProviderExecutionToken { param($ProviderId, $GitHubToken) return 'synthetic-token' }
+    function Initialize-ApiMode {
+        param($ghToken)
+        $Script:ApiMode = 'anthropic-api'
+        $Script:ActiveProvider = [PSCustomObject]@{ id = 'anthropic-api'; displayName = 'Offline fixture'; transport = 'anthropic-api'; authSource = 'mock'; reason = 'mock'; selectionSource = 'test'; ready = $true }
+    }
+    function Get-RunnerConfig { param($WorkspaceRoot) return @{ researchFirstMode = 'off' } }
+    function Get-RunnerRelevantLearnings { param($WorkspaceRoot, $Query, $Limit) return @() }
+    function Invoke-RestMethod {
+        param($Uri, $Method, $Headers, $Body, $ErrorAction)
+        $script:pluginSystemPrompt = [string]($Body | ConvertFrom-Json).system
+        $usage = [PSCustomObject]@{ input_tokens = 10; cache_read_input_tokens = 0; cache_creation_input_tokens = 0; output_tokens = 5 }
+        return [PSCustomObject]@{ stop_reason = 'end_turn'; usage = $usage; content = @([PSCustomObject]@{ type = 'text'; text = 'Plugin fixture answer' }) }
+    }
+    function Get-RunnerPluginContract { param($WorkspaceRoot, $Prompt, [switch]$Delegated) return [PSCustomObject]@{ status = 'selected'; selected = @('fixture-plugin'); contract = '## Active plugin: FIXTURE-CONTRACT-MARKER' } }
+    $injectedRun = Invoke-AgenticLoop -Agent 'engineer' -Prompt 'Modernize fixture' -Model 'claude-opus-4.8' -WorkspaceRoot $pluginWs -MaxIterations 2 -SkipLoopStateSync -InteractionMode autonomous
+    Assert-Equal $injectedRun.exitReason 'text_response' 'A run with a plugin contract completes'
+    Assert-True ($script:pluginSystemPrompt -match 'FIXTURE-CONTRACT-MARKER') 'The plugin contract is injected into the system prompt'
+    function Get-RunnerPluginContract { param($WorkspaceRoot, $Prompt, [switch]$Delegated) throw 'plugin activation exited 1: fixture failure' }
+    $failedActivationRun = Invoke-AgenticLoop -Agent 'engineer' -Prompt 'Modernize fixture' -Model 'claude-opus-4.8' -WorkspaceRoot $pluginWs -MaxIterations 2 -SkipLoopStateSync -InteractionMode autonomous
+    Assert-Equal $failedActivationRun.exitReason 'text_response' 'A failed plugin activation falls back to core behavior'
+    Assert-True ($script:pluginSystemPrompt -notmatch 'Active plugin') 'A failed activation injects no plugin contract'
+} finally {
+    Remove-Item Function:Invoke-RestMethod -ErrorAction SilentlyContinue
+    foreach ($functionName in $savedPluginFunctions.Keys) {
+        Set-Item -Path "Function:$functionName" -Value $savedPluginFunctions[$functionName]
+    }
+    $env:FRONTIER_PLUGIN_HOME = $savedPluginHome
+    $Script:ActiveProvider = $null
+    $Script:CurrentUsageLedger = $null
+    Remove-Item -LiteralPath $pluginTestRoot -Recurse -Force -ErrorAction SilentlyContinue
+}
 Write-Host ' ================================================' -ForegroundColor DarkGray
 $total = $script:pass + $script:fail
 Write-Host " Results: $($script:pass)/$total passed" -ForegroundColor $(if ($script:fail -eq 0) { 'Green' } else { 'Yellow' })

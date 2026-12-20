@@ -427,3 +427,73 @@ function Build-SystemPrompt([hashtable]$agentDef, [string]$agentName) {
 
     return ($parts -join "`n")
 }
+
+# Plugin engine: when an enabled offering plugin matches the request, return its
+# execution contract (lead agent, workflow, skills, templates, rubric) for the system prompt.
+function Test-RunnerPluginMayRoute([string]$Prompt, [object[]]$EnabledEntries) {
+    # Conservative superset of the routing triggers in scripts/plugins.ps1, so the
+    # activation process is spawned only when some enabled plugin could be selected.
+    if ($Prompt -match '(?i)\bplugin\b') { return $true }
+    $timeout = [TimeSpan]::FromSeconds(2)
+    foreach ($entry in $EnabledEntries) {
+        if ($Prompt -match "(?i)\b$([regex]::Escape([string]$entry.name))\b") { return $true }
+        $routing = $entry.manifest.routing
+        try {
+            if ([regex]::new([string]$routing.task_pattern, 'IgnoreCase', $timeout).IsMatch($Prompt)) { return $true }
+        } catch [System.Text.RegularExpressions.RegexMatchTimeoutException] { }
+        foreach ($keyword in @($routing.keywords)) {
+            if ($Prompt -match "(?i)(?<!\w)$([regex]::Escape([string]$keyword))(?!\w)") { return $true }
+        }
+    }
+    return $false
+}
+
+function Get-RunnerPluginContract([string]$WorkspaceRoot, [string]$Prompt, [switch]$Delegated) {
+    if ([string]::IsNullOrWhiteSpace($Prompt)) { return $null }
+    $pluginHome = if ($env:FRONTIER_PLUGIN_HOME) { [IO.Path]::GetFullPath($env:FRONTIER_PLUGIN_HOME) }
+        elseif ($env:HVE_PLUGIN_HOME) { [IO.Path]::GetFullPath($env:HVE_PLUGIN_HOME) }
+        else { [IO.Path]::Combine([Environment]::GetFolderPath('UserProfile'), '.frontier', 'plugins-store') }
+    $registryFile = Join-Path $pluginHome 'plugins.json'
+    if (-not (Test-Path -LiteralPath $registryFile -PathType Leaf)) { return $null }
+    $registry = Get-Content -LiteralPath $registryFile -Raw -Encoding utf8 | ConvertFrom-Json -Depth 20 -ErrorAction Stop
+    if (-not $registry -or -not $registry.PSObject.Properties['plugins']) { return $null }
+    $enabled = @($registry.plugins.PSObject.Properties.Value | Where-Object { [bool]$_.enabled })
+    if ($enabled.Count -eq 0 -or -not (Test-RunnerPluginMayRoute $Prompt $enabled)) { return $null }
+
+    $installRoot = (Resolve-Path (Join-Path $PSScriptRoot '..' '..')).Path
+    $script = @((Join-Path $installRoot 'scripts' 'plugins.ps1'), (Join-Path $WorkspaceRoot 'scripts' 'plugins.ps1')) |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+    if (-not $script) { return $null }
+    $pluginArgs = @('-NoProfile', '-NonInteractive', '-File', $script, '-Action', 'activate', '-Target', '-', '-WorkspaceRoot', $WorkspaceRoot, '-Json')
+    # Delegated runs must not replace the parent's active-plugin state.
+    if ($Delegated) { $pluginArgs += '-NoState' }
+    $utf8 = [Text.UTF8Encoding]::new($false)
+    $previousEncoding = $OutputEncoding
+    $previousConsoleEncoding = [Console]::OutputEncoding
+    $errFile = [IO.Path]::GetTempFileName()
+    try {
+        $OutputEncoding = $utf8
+        try { [Console]::OutputEncoding = $utf8 } catch { }
+        $raw = $Prompt | & pwsh @pluginArgs 2>$errFile | Out-String
+        $exitCode = $LASTEXITCODE
+        if ($exitCode -ne 0) {
+            $reason = @(Get-Content -LiteralPath $errFile -Encoding utf8 -ErrorAction SilentlyContinue | Where-Object { $_.Trim() }) | Select-Object -Last 1
+            if ($reason) { $reason = $reason.Trim().TrimStart('|').Trim() }
+            throw "plugin activation exited $exitCode$(if ($reason) { ": $reason" })"
+        }
+    } finally {
+        $OutputEncoding = $previousEncoding
+        try { [Console]::OutputEncoding = $previousConsoleEncoding } catch { }
+        Remove-Item -LiteralPath $errFile -Force -ErrorAction SilentlyContinue
+    }
+    if ([string]::IsNullOrWhiteSpace($raw)) { return $null }
+    $activation = $raw | ConvertFrom-Json -Depth 30 -ErrorAction Stop
+    if ([string]::IsNullOrWhiteSpace([string]$activation.contract)) { return $null }
+    # A delegated run cannot ask the user to pick or install a plugin; the parent run owns that.
+    if ($Delegated -and [string]$activation.status -ne 'selected') { return $null }
+    return [PSCustomObject]@{
+        status   = [string]$activation.status
+        selected = @($activation.selected)
+        contract = [string]$activation.contract
+    }
+}

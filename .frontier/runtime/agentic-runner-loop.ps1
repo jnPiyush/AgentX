@@ -247,6 +247,19 @@ function Invoke-AgenticLoop {
         Write-RunnerConsole "`e[90m  [WARN] Curated-learning injection skipped: $($_.Exception.Message)`e[0m"
     }
 
+    # Plugin engine: apply the packed logic of the enabled plugin that matches this request.
+    # Best-effort like learnings; a plugin failure falls back to core behavior.
+    try {
+        $pluginContract = Get-RunnerPluginContract -WorkspaceRoot $WorkspaceRoot -Prompt $Prompt -Delegated:([bool]$DelegatedRun)
+        if ($pluginContract) {
+            $systemPrompt += "`n`n" + $pluginContract.contract
+            $pluginLabel = if (@($pluginContract.selected).Count -gt 0) { @($pluginContract.selected) -join ', ' } else { $pluginContract.status }
+            Write-RunnerConsole "`e[36m  Plugin engine: $pluginLabel ($($pluginContract.status))`e[0m"
+        }
+    } catch {
+        Write-RunnerConsole "`e[90m  [WARN] Plugin activation skipped: $($_.Exception.Message)`e[0m"
+    }
+
     # Parse can_clarify targets from frontmatter collaborators first, then fall back to body hints.
     $canClarify = @(Resolve-ClarificationTargetList -agentDef $agentDef)
 
