@@ -40,7 +40,7 @@ jobs:
       tag_name: ${{ steps.detect.outputs.tag_name }}
       tag_exists: ${{ steps.detect.outputs.tag_exists }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
 
@@ -75,7 +75,7 @@ jobs:
     if: needs.detect-version-bump.outputs.tag_exists != 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -121,7 +121,7 @@ jobs:
       tag_name: ${{ steps.publish.outputs.tag_name }}
       version: ${{ steps.publish.outputs.version }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Create GitHub release for stamped version
         id: publish
@@ -155,7 +155,7 @@ jobs:
       RELEASE_TAG: ${{ needs.create-release.outputs.tag_name || needs.create-version-bump-release.outputs.tag_name }}
       RELEASE_VERSION: ${{ needs.create-release.outputs.version || needs.create-version-bump-release.outputs.version }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
