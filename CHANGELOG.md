@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [9.11.0](https://github.com/jnPiyush/AgentX/compare/v9.10.0...v9.11.0) (2026-12-20)
+
+
+### Features
+
+* plugin activation engine that applies the packed logic of enabled plugins ([8eb7536](https://github.com/jnPiyush/AgentX/commit/8eb75368e85d053f5c2f3507e9b2293f234ea4cb))
+
 ## 9.12.0 - 2026-12-20
 
 ### Added
